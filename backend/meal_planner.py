@@ -322,6 +322,7 @@ def build_weekly_plan(
                 "diet_type": selected["diet_type"],
                 "portion_g": grams,
                 "ingredients": selected["ingredients"],
+                "preparation_method": selected["preparation_method"],
                 "nutrition": nutrition,
                 "health_warnings": selected.get(
                     "health_warnings", []

@@ -1149,3 +1149,121 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* Recipe information icon */
+
+.weekly-meal-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.meal-recipe-button {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #d6e5d4;
+  border-radius: 50%;
+  background: #f2f7ee;
+  color: var(--green-dark);
+  cursor: pointer;
+}
+
+.meal-recipe-button:hover {
+  background: var(--green-soft);
+}
+
+.meal-recipe-button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* Recipe popup */
+
+.recipe-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(620px, calc(100% - 32px));
+  max-height: min(85vh, 720px);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--ink);
+  padding: clamp(18px, 4vw, 28px);
+  box-shadow: 0 20px 60px #17241d40;
+  font: inherit;
+}
+
+.recipe-dialog::backdrop {
+  background: #17241d80;
+}
+
+.recipe-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.recipe-dialog-eyebrow {
+  margin: 0 0 6px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.recipe-dialog-header h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(20px, 4vw, 25px);
+  line-height: 1.25;
+}
+
+.recipe-serving-note {
+  margin: 14px 0 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.recipe-section {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.recipe-section h3 {
+  margin: 0 0 12px;
+  color: var(--green-dark);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.recipe-component + .recipe-component {
+  margin-top: 14px;
+}
+
+.recipe-component h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.recipe-section p,
+.recipe-component ul {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.recipe-component ul {
+  padding-left: 20px;
+  list-style: disc;
+}

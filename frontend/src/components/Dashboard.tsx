@@ -8,6 +8,7 @@ import {
   Dumbbell,
   Flame,
   Home,
+  Info,
   Leaf,
   LogOut,
   MessageCircle,
@@ -25,14 +26,15 @@ import {
 } from "../services/nutrition";
 import {
   generatePersonalizedPlan,
+  type PlannedMeal,
   type PersonalizedPlanResponse,
 } from "../services/personalizedPlan";
 import {
   getFoodCatalog,
   type FoodRecord,
 } from "../services/foods";
+import RecipeDialog from "./RecipeDialog";
 import "./Dashboard.css";
-
 interface DashboardProps {
   profile: UserProfile;
   onExit: () => void;
@@ -137,7 +139,9 @@ export default function Dashboard({
   const [planError, setPlanError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
   const [activeNav, setActiveNav] = useState<DashboardNav>("Dashboard");
-  const [selectedDay, setSelectedDay] = useState(0);
+ const [selectedDay, setSelectedDay] = useState(0);
+const [recipeMeal, setRecipeMeal] =
+  useState<PlannedMeal | null>(null);
   const [retryCount, setRetryCount] = useState(0);
 
   const [foodCatalog, setFoodCatalog] = useState<FoodRecord[]>([]);
@@ -816,13 +820,25 @@ export default function Dashboard({
                           className="weekly-meal-card"
                           key={`${activeDay.day}-${meal.meal}-${meal.food_id}`}
                         >
-                          <span className="meal-tag">{label(meal.meal)}</span>
+                          <div className="weekly-meal-card-header">
+  <span className="meal-tag">{label(meal.meal)}</span>
+
+  <button
+    type="button"
+    className="meal-recipe-button"
+    aria-label={`View recipe for ${meal.food_item}`}
+    title="View recipe"
+    onClick={() => setRecipeMeal(meal)}
+  >
+    <Info size={19} />
+  </button>
+</div>
                           <h3>{meal.food_item}</h3>
                           <p>
                             {label(meal.diet_type)} · {number(meal.portion_g)} g
                             serving
                           </p>
-                          <p>{meal.ingredients}</p>
+                    
                           <div className="daily-total-grid" style={{ marginTop: 12 }}>
                             <div>
                               <span>Calories</span>
@@ -974,7 +990,18 @@ export default function Dashboard({
         <p className="dashboard-footer">
           General nutrition information only — not medical advice.
         </p>
-      </main>
+            </main>
+
+      {recipeMeal && (
+        <RecipeDialog
+          meal={recipeMeal}
+          catalogFood={foodCatalog.find(
+            (food) => food.food_id === recipeMeal.food_id
+          )}
+          catalogLoading={catalogLoading}
+          onClose={() => setRecipeMeal(null)}
+        />
+      )}
     </div>
   );
 }

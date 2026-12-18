@@ -16,6 +16,7 @@ export interface PlannedMeal {
   diet_type: string;
   portion_g: number;
   ingredients: string;
+  preparation_method?: string;
   nutrition: MealNutrition;
   health_warnings: Array<{
     action: string;
