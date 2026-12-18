@@ -122,7 +122,11 @@ def load_health_rules(condition):
     if condition not in filenames:
         raise ValueError("Unknown health condition")
 
-    path = DATASET_DIR / filenames[condition]
+    filename = filenames[condition]
+    path = DATASET_DIR / "guidance_datasets" / filename
+
+    if not path.is_file():
+        path = DATASET_DIR / filename
 
     with path.open(encoding="utf-8-sig", newline="") as file:
         return list(csv.DictReader(file))

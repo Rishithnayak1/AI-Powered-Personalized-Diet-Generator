@@ -1,32 +1,30 @@
-# NutriAI Expanded South Indian / Indian-style Food Catalog
+# POSHIKA food catalog: 270 prepared meals
 
-Contains 11 CSVs: 8 meal categories and 3 health-guidance datasets. **159 original + 70 added = 229 food records.** The original 159 food records remain unchanged and their IDs are preserved. The 30 health rules are unchanged.
+## Replacement scope
+Eight food CSVs only. This package does not modify the GitHub repository or replace the existing diabetes, thyroid, or PCOS guidance CSVs. Copy the eight files into the repository's datasets folder after review. Do not delete the existing health-guidance files. The docs folder contains the corresponding 270-record audit and references.
 
-Food CSV schema has exactly 10 columns, no region: food_id, food_item, food_category, calories_per_100g, protein_per_100g, carbs_per_100g, fats_per_100g, fibre_per_100g, ingredients, preparation_method. Nonvegetarian/vegetarian selection inferred from filenames. No recipe names contain “homemade”.
+| Category | Vegetarian | Non-vegetarian |
+| --- | ---: | ---: |
+| Breakfast | 37 | 12 |
+| Lunch | 43 | 45 |
+| Snacks | 34 | 28 |
+| Dinner | 36 | 35 |
+| Total | 150 | 120 |
 
-## New dishes
-Added idli/dosa combinations with peanut, coconut and tomato chutney; soya chunks; paneer; mushroom dishes; veg/egg/chicken/fish/country chicken/mutton biryanis; fried rice variants; chilli and pepper preparations. Multi-component entries include their accompaniment ingredients. The same dish may appear in lunch and dinner by design.
+## Backend schema
+The eight CSVs use the exact 10 columns in the repository's food_loader.py, in the existing column order. Diet type is inferred from the filename; food_category is lowercase. IDs are the IDs of the new 270-meal dataset (P, V, NV prefixes), not the old catalog IDs.
 
-## Critical reliability notice
-**All nutrition values, including the original 159 records, are DEVELOPMENT ESTIMATES, not values validated against weighed prepared recipes or directly reconciled to IFCT/USDA.** Estimates use the ingredient table in the original user-provided files(1).zip, which explicitly says its nutrient values are approximate/unverified, plus unweighed ingredient and cooked-yield assumptions. New records calculate per 100 g estimated prepared batch from ingredient amounts and approximate cooked yield (some starchy ingredients expand with water). The docs/RECIPE_ASSUMPTIONS_AUDIT.csv records batches. Do not claim verified nutrition or clinical safety; do not use as prescribed diets.
+Nutrition columns represent *100 g of the complete prepared dish or meal combination*, not 100 g of raw ingredients. Conversion:
+    nutrient_per_100g = nutrient_per_serving * 100 / proposed_cooked_weight_g
+All nutrient values are retained to four decimal places for computation. Available carbohydrate excludes dietary fibre. Ingredient amounts and preparation methods describe the full standard serving, not a 100 g recipe. Each component's recipe is separated by a vertical bar in the backend files; the original component and serving labels appear in the companion file.
 
-**Particular caution:** the source reference has **no mushrooms entry**: mushroom recipes use mixed-vegetable nutrient values as a DEMONSTRATION-ONLY proxy; source table has **no country-chicken-specific value**: country chicken uses chicken-thigh values as proxy. These recipes require true nutrient data before reliable nutrient-focused planning. Do not treat the proxies as evidence. Wheat noodles use an approximate flour-based proxy instead of verified prepared-noodle nutrient values. Spices/sauces and oil retention are not fully represented, and fried rice recipes are simplified.
+## Documentation
+- RECIPE_ASSUMPTIONS_AUDIT.csv: food ID, proposed cooked yield, aggregated ingredient input grams, nutritional provenance. Whole aromatics used for flavour but removed are recorded in inputs; use the corresponding recipe to distinguish them from eaten ingredients.
+- SERVING_AND_RECIPE_REFERENCES.csv: original 270-meal serving values, portion components, preparation, recipe-base reference tags and links, prior recipe leads (not independently verified), and energy plausibility screen.
+- REFERENCES.csv: reference names, clean source URLs and source limitations.
 
-## Backend compatibility
-Replace the 11 CSVs in ~/Desktop/NutriAI/datasets. Existing food_loader.py reads the exact same 10 food columns and dietary types from filenames; no Python code needs modification. The current meal_planner.py normalizes most names but should add aliases/recipe identities for synonymous dish names. Hard limits: once per day, max 3/week; omnivore two veg and two nonveg slots daily.
+## Reliability and clinical scope
+The original computed meal nutrients and portions were not changed. This release is a recipe-calculated development dataset, not a clinically or laboratory-validated dataset. IFCT 2017 is the primary composition source, with UK CoFID, USDA FNDDS and ICAR-IIMR data where required. Exact regional recipes, cooking yields and nutrient retention were not independently measured for all meals. Four original entries have an energy-factor discrepancy above 10% and remain flagged in the companion file. This is a project review flag, not a clinical threshold. Do not prescribe diet plans or infer clinical suitability from these estimates alone.
 
-Health CSVs are preliminary rules, not universal clinical exclusion rules. Adult calorie management and especially minors and medical conditions require stronger safeguards.
-
-Sources for future verification (not sources of the specific estimates):
-ICMR-NIN IFCT 2017: https://www.nin.res.in/ebooks/IFCT2017.pdf
-USDA FoodData Central: https://fdc.nal.usda.gov/
-
-## Added counts
-- nonveg_breakfast.csv: 2
-- nonveg_dinner.csv: 9
-- nonveg_lunch.csv: 13
-- nonveg_snacks.csv: 5
-- veg_breakfast.csv: 9
-- veg_dinner.csv: 9
-- veg_lunch.csv: 16
-- veg_snacks.csv: 7
+## Integration note
+The existing loader can read all eight files unchanged. Its planner currently scales per-100-g values to an arbitrary gram portion; it does not read the standard-serving records in docs. For natural portion units and ingredient quantity scaling, update the backend to use the serving reference records. Review any app state that refers to old food IDs. Health-guidance files are not included in this replacement package.
