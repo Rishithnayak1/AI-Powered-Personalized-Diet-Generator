@@ -1,0 +1,206 @@
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, EmailStr, SecretStr, Field
+from database import get_db
+from security import hash_password
+from fastapi import Request, Response, Depends
+from security import verify_password
+
+from sessions import (
+    COOKIE_NAME,
+    SESSION_DURATION,
+    SECURE_COOKIE,
+    create_session,
+    get_current_user,
+    delete_session
+)
+
+router = APIRouter(
+    prefix="/api/auth",
+    tags=["Authentication"]
+)
+
+
+class RegisterRequest(BaseModel):
+    full_name: str = Field(min_length=2, max_length=100)
+    email: EmailStr
+    password: SecretStr
+
+
+@router.post("/register", status_code=201)
+def register_user(user: RegisterRequest):
+
+    name = user.full_name.strip()
+    email = user.email.lower()
+    password = user.password.get_secret_value()
+
+    if len(name) < 2:
+        raise HTTPException(
+            status_code=400,
+            detail="Enter a valid full name."
+        )
+
+    if not 12 <= len(password) <= 128:
+        raise HTTPException(
+            status_code=400,
+            detail="Password must contain 12 to 128 characters."
+        )
+
+    hashed_password = hash_password(password)
+
+    with get_db() as conn:
+
+        cursor = conn.execute("""
+            INSERT INTO users (full_name, email, password_hash)
+            VALUES (?, ?, ?)
+            ON CONFLICT(email) DO NOTHING
+        """, (name, email, hashed_password))
+
+        if cursor.rowcount == 0:
+            raise HTTPException(
+                status_code=409,
+                detail="An account with this email already exists."
+            )
+
+        user_id = cursor.lastrowid
+
+    return {
+        "success": True,
+        "message": "Account created successfully",
+        "user": {
+            "id": user_id,
+            "full_name": name,
+            "email": email
+        }
+    }
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: SecretStr
+
+
+DUMMY_HASH = hash_password("DummyPasswordForVerification")
+
+
+TRUSTED_ORIGINS = {
+    f"http://{host}:{port}"
+    for host in ("localhost", "127.0.0.1")
+    for port in (8000, 5173, 5174, 5175)
+}
+
+
+def check_origin(request: Request):
+
+    origin = request.headers.get("origin")
+
+    if origin and origin not in TRUSTED_ORIGINS:
+        raise HTTPException(
+            status_code=403,
+            detail="Untrusted request origin"
+        )
+
+
+@router.post("/login")
+def login_user(
+    user: LoginRequest,
+    request: Request,
+    response: Response
+):
+
+    check_origin(request)
+
+    email = user.email.lower()
+    password = user.password.get_secret_value()
+
+    if len(password) > 128:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid email or password"
+        )
+
+    with get_db() as conn:
+        account = conn.execute("""
+            SELECT * FROM users WHERE email = ?
+        """, (email,)).fetchone()
+
+    stored_hash = (
+        account["password_hash"]
+        if account else DUMMY_HASH
+    )
+
+    valid_password = verify_password(password, stored_hash)
+
+    if account is None or not valid_password:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid email or password"
+        )
+
+    old_token = request.cookies.get(COOKIE_NAME)
+
+    if old_token:
+        delete_session(old_token)
+
+    token = create_session(account["id"])
+
+    response.set_cookie(
+        key=COOKIE_NAME,
+        value=token,
+        httponly=True,
+        secure=SECURE_COOKIE,
+        samesite="strict",
+        max_age=SESSION_DURATION,
+        path="/"
+    )
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return {
+        "success": True,
+        "message": "Login successful",
+        "user": {
+            "id": account["id"],
+            "full_name": account["full_name"],
+            "email": account["email"]
+        }
+    }
+
+
+@router.get("/me")
+def current_user(
+    response: Response,
+    user: dict = Depends(get_current_user)
+):
+    response.headers["Cache-Control"] = "no-store"
+
+    return {
+        "success": True,
+        "user": user
+    }
+
+
+@router.post("/logout")
+def logout_user(
+    request: Request,
+    response: Response
+):
+
+    check_origin(request)
+
+    token = request.cookies.get(COOKIE_NAME)
+
+    if token:
+        delete_session(token)
+
+    response.delete_cookie(
+        key=COOKIE_NAME,
+        path="/",
+        httponly=True,
+        secure=SECURE_COOKIE,
+        samesite="strict"
+    )
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return {
+        "success": True,
+        "message": "Logged out successfully"
+    }

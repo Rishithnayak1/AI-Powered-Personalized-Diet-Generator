@@ -1,9 +1,34 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from fastapi import Depends, Response
+from sessions import get_current_user
+from database import get_db
+from auth_routes import check_origin
+from fastapi.exception_handlers import (
+    request_validation_exception_handler
+)
 from pydantic import BaseModel, Field
 from typing import Literal
 
+
 app = FastAPI(title="NutriAI Nutrition API", version="1.0.0")
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_handler(
+    request: Request,
+    exc: RequestValidationError
+):
+    if request.url.path.startswith("/api/auth/"):
+        return JSONResponse(
+            status_code=422,
+            content={"detail": "Invalid authentication details."}
+        )
+
+    return await request_validation_exception_handler(request, exc)
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -15,6 +40,7 @@ app.add_middleware(
         "http://localhost:5175",
         "http://127.0.0.1:5175",
     ],
+    allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
@@ -161,3 +187,69 @@ from meal_plan_routes import router as meal_plan_router
 app.include_router(meal_plan_router)
 from personalized_plan_routes import router as personalized_router
 app.include_router(personalized_router)
+from database import init_db
+from auth_routes import router as auth_router
+
+init_db()
+app.include_router(auth_router)
+@app.get("/api/profile")
+def load_profile(
+    response: Response,
+    user: dict = Depends(get_current_user)
+):
+
+    response.headers["Cache-Control"] = "no-store"
+
+    with get_db() as conn:
+        record = conn.execute("""
+            SELECT profile_json
+            FROM user_profiles
+            WHERE user_id = ?
+        """, (user["id"],)).fetchone()
+
+    return {
+        "success": True,
+        "profile": (
+            UserProfile.model_validate_json(
+                record["profile_json"]
+            )
+            if record else None
+        )
+    }
+
+
+@app.post("/api/profile")
+def save_profile(
+    profile: UserProfile,
+    request: Request,
+    response: Response,
+    user: dict = Depends(get_current_user)
+):
+
+    check_origin(request)
+
+    with get_db() as conn:
+        conn.execute("""
+            INSERT INTO user_profiles (
+                user_id,
+                profile_json
+            )
+            VALUES (?, ?)
+
+            ON CONFLICT(user_id)
+            DO UPDATE SET
+                profile_json = excluded.profile_json,
+                updated_at = CURRENT_TIMESTAMP
+
+        """, (
+            user["id"],
+            profile.model_dump_json()
+        ))
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return {
+        "success": True,
+        "message": "Profile saved successfully",
+        "profile": profile
+    }
