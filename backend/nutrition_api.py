@@ -69,7 +69,13 @@ def health():
     return {"status": "healthy"}
 
 
-@app.post("/api/nutrition/assess")
+@app.post(
+    "/api/nutrition/assess",
+    dependencies=[
+        Depends(get_current_user),
+        Depends(check_origin)
+    ]
+)
 def assess_nutrition(profile: UserProfile):
     bmi = profile.weightKg / ((profile.heightCm / 100) ** 2)
 
@@ -184,9 +190,21 @@ def assess_nutrition(profile: UserProfile):
 from food_routes import router as food_router
 app.include_router(food_router)
 from meal_plan_routes import router as meal_plan_router
-app.include_router(meal_plan_router)
+app.include_router(
+    meal_plan_router,
+    dependencies=[
+        Depends(get_current_user),
+        Depends(check_origin)
+    ]
+)
 from personalized_plan_routes import router as personalized_router
-app.include_router(personalized_router)
+app.include_router(
+    personalized_router,
+    dependencies=[
+        Depends(get_current_user),
+        Depends(check_origin)
+    ]
+)
 from database import init_db
 from auth_routes import router as auth_router
 

@@ -38,6 +38,7 @@ import "./Dashboard.css";
 interface DashboardProps {
   profile: UserProfile;
   onExit: () => void;
+  onEditProfile: () => void;
 }
 
 type DashboardTab = "overview" | "weekly" | "settings";
@@ -127,6 +128,7 @@ function getMealArt(meal: string): string {
 export default function Dashboard({
   profile,
   onExit,
+  onEditProfile,
 }: DashboardProps) {
   const [assessment, setAssessment] =
     useState<NutritionAssessment | null>(null);
@@ -928,43 +930,91 @@ const [recipeMeal, setRecipeMeal] =
           </section>
         )}
 
-        {activeTab === "settings" && (
+               {activeTab === "settings" && (
+
           <section className="settings-view">
+
             <header className="settings-header">
+
               <div>
-                <p className="eyebrow">YOUR PERSONAL DETAILS</p>
+
+                <p className="eyebrow">
+                  YOUR PERSONAL DETAILS
+                </p>
+
                 <h1>Profile Settings</h1>
-                <p>Review the profile used to personalize your plan.</p>
+
+                <p>
+                  Review and update your nutrition profile.
+                </p>
+
               </div>
+
               <button
                 type="button"
                 className="secondary-button"
                 onClick={() => navigateTo("Dashboard")}
               >
-                <Home size={15} /> Dashboard
+                <Home size={15} />
+                Dashboard
               </button>
+
             </header>
+
+
             <section className="settings-card">
+
               <h2>Nutrition profile</h2>
+
               <div className="settings-list">
+
                 {profileDetails.map(([name, value]) => (
-                  <div className="settings-item" key={name}>
+
+                  <div
+                    className="settings-item"
+                    key={name}
+                  >
+
                     <span>{name}</span>
                     <strong>{value}</strong>
-                  </div>
-                ))}
-              </div>
-            </section>
-            <button
-              type="button"
-              onClick={onExit}
-              className="secondary-button"
-            >
-              <LogOut size={15} /> Exit dashboard to start over
-            </button>
-          </section>
-        )}
 
+                  </div>
+
+                ))}
+
+              </div>
+
+            </section>
+
+
+            <div className="flex flex-wrap gap-3">
+
+              <button
+                type="button"
+                onClick={() => onEditProfile()}
+                className="secondary-button"
+              >
+
+                <Settings size={15} />
+                Edit Profile
+
+              </button>
+
+
+              <button
+  type="button"
+  onClick={onEditProfile}
+  className="secondary-button"
+>
+  <Settings size={15} />
+  Edit Profile
+</button>
+
+            </div>
+
+          </section>
+
+        )}
         {(assessmentLoading || planLoading) && activeTab !== "overview" && (
           <div className="status-card" role="status">
             <RefreshCw className="animate-spin" size={16} />

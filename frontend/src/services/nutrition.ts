@@ -14,7 +14,10 @@ export interface NutritionAssessment {
   notes: string[];
 }
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = import.meta.env.DEV
+  ? ""
+  : (import.meta.env.VITE_API_BASE_URL || "")
+      .replace(/\/$/, "");
 
 export async function assessNutrition(
   profile: UserProfile,
@@ -26,6 +29,7 @@ export async function assessNutrition(
     `${API_URL}/api/nutrition/assess`,
     {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },
@@ -42,7 +46,7 @@ export async function assessNutrition(
 
   const data: NutritionAssessment = await response.json();
 
-  console.log("Nutrition assessment received:", data);
+
 
   return data;
 }

@@ -62,10 +62,10 @@ export interface PersonalizedPlanResponse {
   notices: string[];
 }
 
-const API_URL = (
-  import.meta.env.VITE_API_BASE_URL ||
-  "http://127.0.0.1:8000"
-).replace(/\/$/, "");
+const API_URL = import.meta.env.DEV
+  ? ""
+  : (import.meta.env.VITE_API_BASE_URL || "")
+      .replace(/\/$/, "");
 
 export async function generatePersonalizedPlan(
   profile: UserProfile,
@@ -88,6 +88,7 @@ export async function generatePersonalizedPlan(
     `${API_URL}/api/personalized-plan/generate`,
     {
       method: "POST",
+      credentials: "include",
       signal,
       headers: {
         "Content-Type": "application/json",

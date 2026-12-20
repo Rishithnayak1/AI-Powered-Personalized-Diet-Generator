@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import type { UserProfile } from "../types/profile";
 
 interface OnboardingProps {
-  onComplete: (profile: UserProfile) => void;
+  initialValues?: UserProfile;
+  onComplete: (profile: UserProfile) => void | Promise<void>;
   onBack: () => void;
 }
 
@@ -61,12 +62,20 @@ function ChoiceButton({
 }
 
 export default function Onboarding({
+  initialValues,
   onComplete,
   onBack,
 }: OnboardingProps) {
+
   const [step, setStep] = useState(0);
+
   const [profile, setProfile] =
-    useState<ProfileDraft>(initialProfile);
+    useState<ProfileDraft>(
+      initialValues
+        ? { ...initialValues }
+        : { ...initialProfile }
+    );
+
   const [error, setError] = useState("");
 
   function update<K extends keyof UserProfile>(
@@ -190,7 +199,9 @@ export default function Onboarding({
         </h1>
 
         <p className="mt-2 text-sm text-gray-500">
-          Help NutriAI understand your nutritional preferences.
+          {initialValues
+  ? "Update your existing nutrition profile."
+  : "Help POSHIKA understand your nutritional preferences."}
         </p>
 
         <div className="mt-8 space-y-5">
@@ -399,7 +410,11 @@ export default function Onboarding({
             onClick={next}
             className="flex items-center gap-2 rounded-full bg-green-800 px-6 py-3 font-medium text-white hover:bg-green-900"
           >
-            {step === steps.length - 1 ? "Finish" : "Continue"}
+            {step === steps.length - 1
+  ? initialValues
+    ? "Save Changes"
+    : "Finish"
+  : "Continue"}
             <ArrowRight size={17} />
           </button>
         </div>

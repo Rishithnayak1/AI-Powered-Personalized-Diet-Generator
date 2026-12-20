@@ -54,6 +54,9 @@ export default function App() {
   const [showOnboarding, setShowOnboarding] =
     useState(false);
 
+  const [editingProfile, setEditingProfile] =
+    useState(false);
+
   const [userProfile, setUserProfile] =
     useState<UserProfile | null>(null);
 
@@ -67,7 +70,7 @@ export default function App() {
     useState(true);
 
 
-  // Restore existing login session and saved profile.
+  // Restore an existing login session.
 
   useEffect(() => {
 
@@ -76,6 +79,7 @@ export default function App() {
     async function restoreSession() {
 
       try {
+
         const user = await getCurrentUser();
 
         if (!active || !user) {
@@ -87,19 +91,24 @@ export default function App() {
         const profile = await loadSavedProfile();
 
         if (active) {
+
           setUserProfile(profile);
           setShowOnboarding(profile === null);
+
         }
 
       } catch {
+
         console.warn(
           "Unable to restore session or profile"
         );
 
       } finally {
+
         if (active) {
           setCheckingSession(false);
         }
+
       }
     }
 
@@ -112,36 +121,41 @@ export default function App() {
   }, []);
 
 
-  // Retrieve the authenticated user's saved profile.
+  // Load saved user profile.
 
   async function loadUserProfile() {
 
     setCheckingSession(true);
 
     try {
+
       const profile = await loadSavedProfile();
 
       setUserProfile(profile);
       setShowOnboarding(profile === null);
 
     } catch {
+
       window.alert(
         "Unable to load profile. Please try again."
       );
 
     } finally {
+
       setCheckingSession(false);
+
     }
   }
 
 
-  // Handle successful registration or login.
+  // Handle successful login or registration.
 
   function handleAuthenticated(user: AuthUser) {
 
     setAuthUser(user);
     setAuthMode(null);
     setMenuOpen(false);
+    setEditingProfile(false);
 
     void loadUserProfile();
   }
@@ -152,10 +166,13 @@ export default function App() {
   function handleGetStarted() {
 
     if (authUser) {
+
       void loadUserProfile();
 
     } else {
+
       setAuthMode("register");
+
     }
   }
 
@@ -165,31 +182,38 @@ export default function App() {
   function handleLoginButton() {
 
     if (authUser) {
+
       void exitDashboard();
 
     } else {
+
       setMenuOpen(false);
       setAuthMode("login");
+
     }
   }
 
 
-  // Save completed onboarding profile to database.
+  // Save a new or edited nutrition profile.
 
   async function completeOnboarding(
     profile: UserProfile
   ) {
 
     try {
+
       const savedProfile = await saveUserProfile(profile);
 
       setUserProfile(savedProfile);
       setShowOnboarding(false);
+      setEditingProfile(false);
 
     } catch {
+
       window.alert(
         "Unable to save your profile. Please try again."
       );
+
     }
   }
 
@@ -199,18 +223,22 @@ export default function App() {
   async function exitDashboard() {
 
     try {
+
       await logoutUser();
 
       setAuthUser(null);
       setUserProfile(null);
       setShowOnboarding(false);
+      setEditingProfile(false);
       setAuthMode(null);
       setMenuOpen(false);
 
     } catch {
+
       window.alert(
         "Unable to log out. Please try again."
       );
+
     }
   }
 
@@ -218,7 +246,9 @@ export default function App() {
   // Loading screen.
 
   if (checkingSession) {
+
     return (
+
       <div className="min-h-screen flex items-center justify-center bg-[#FAFCF8]">
 
         <p className="text-green-700">
@@ -226,45 +256,76 @@ export default function App() {
         </p>
 
       </div>
+
     );
   }
 
 
-  // Login and registration interface.
+  // Login and registration screen.
 
   if (authMode !== null && !authUser) {
+
     return (
+
       <AuthPage
         initialMode={authMode}
         onAuthenticated={handleAuthenticated}
         onBack={() => setAuthMode(null)}
       />
+
     );
   }
 
 
-  // Dashboard for authenticated users with saved profiles.
+  // Edit existing nutrition profile.
+  // Edit existing nutrition profile.
+
+  if (authUser && userProfile && editingProfile) {
+
+    return (
+
+      <Onboarding
+        initialValues={userProfile}
+        onComplete={completeOnboarding}
+        onBack={() => setEditingProfile(false)}
+      />
+
+    );
+  }
+
+
+  // Dashboard for authenticated users.
 
   if (authUser && userProfile) {
+
     return (
+
       <Dashboard
         profile={userProfile}
         onExit={() => void exitDashboard()}
+        onEditProfile={() => setEditingProfile(true)}
       />
+
     );
   }
 
 
-  // Onboarding for authenticated users without a saved profile.
+  // New user onboarding.
 
   if (authUser && showOnboarding) {
+
     return (
+
       <Onboarding
         onComplete={completeOnboarding}
         onBack={() => setShowOnboarding(false)}
       />
+
     );
   }
+  
+    
+  
 
 
   // Main landing page.
@@ -278,10 +339,12 @@ export default function App() {
         <a href="/" className="flex items-center gap-2">
 
           <div className="rounded-xl bg-[#E4F1E6] p-2">
+
             <Leaf
               size={25}
               className="text-[#286B47]"
             />
+
           </div>
 
           <span className="text-2xl font-bold tracking-tight">
@@ -322,7 +385,9 @@ export default function App() {
           onClick={handleLoginButton}
           className="hidden rounded-full border border-[#286B47] px-7 py-2.5 font-medium hover:bg-green-50 md:block"
         >
+
           {authUser ? "Logout" : "Login"}
+
         </button>
 
 
@@ -333,7 +398,9 @@ export default function App() {
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
         >
+
           {menuOpen ? <X /> : <Menu />}
+
         </button>
 
       </header>
@@ -371,7 +438,9 @@ export default function App() {
             onClick={handleLoginButton}
             className="text-left font-medium text-green-700"
           >
+
             {authUser ? "Logout" : "Login"}
+
           </button>
 
         </nav>
@@ -389,12 +458,14 @@ export default function App() {
 
           <div className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-emerald-100/60 blur-3xl" />
 
-
           <div className="relative mx-auto max-w-4xl">
 
             <span className="inline-block rounded-full bg-[#E5F2E8] px-5 py-2 text-sm font-medium text-[#286B47]">
+
               PLAN • TRACK • EAT HEALTHY
+
             </span>
+
 
             <h1 className="mt-8 text-4xl font-bold leading-tight tracking-tight md:text-6xl">
 
@@ -431,7 +502,9 @@ export default function App() {
 
 
             <p className="mt-5 text-sm text-gray-500">
+
               Personalized nutrition, made simple.
+
             </p>
 
           </div>
@@ -449,11 +522,15 @@ export default function App() {
           <div className="text-center">
 
             <p className="font-medium text-[#34845A]">
+
               WHY NUTRIAI?
+
             </p>
 
             <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+
               Everything you need to eat smarter
+
             </h2>
 
           </div>
@@ -483,12 +560,16 @@ export default function App() {
 
 
                   <h3 className="text-xl font-semibold">
+
                     {feature.title}
+
                   </h3>
 
 
                   <p className="mt-4 leading-7 text-gray-600">
+
                     {feature.description}
+
                   </p>
 
                 </article>
@@ -511,7 +592,9 @@ export default function App() {
           <div className="mx-auto max-w-3xl">
 
             <h2 className="text-3xl font-bold">
+
               Nutrition that fits your lifestyle
+
             </h2>
 
 
@@ -529,7 +612,7 @@ export default function App() {
         </section>
 
 
-        {/* How It Works section */}
+        {/* How it works section */}
 
         <section
           id="how-it-works"
@@ -537,7 +620,9 @@ export default function App() {
         >
 
           <h2 className="text-3xl font-bold">
+
             How NutriAI Works
+
           </h2>
 
 
@@ -567,17 +652,21 @@ export default function App() {
               >
 
                 <span className="text-3xl font-bold text-[#34845A]">
+
                   {number}
+
                 </span>
 
+                <h3 className="mt-4 text-xl font-semibold">
 
-                <h3 className="mt-4 text-lg font-semibold">
                   {title}
+
                 </h3>
 
-
                 <p className="mt-3 text-gray-600">
+
                   {description}
+
                 </p>
 
               </div>
