@@ -180,3 +180,33 @@ Team POSHIKA
         subject,
         body
     )
+def send_verification_email(
+    recipient: str,
+    full_name: str,
+    code: str
+):
+
+    subject = "POSHIKA - Email Verification"
+
+    body = f"""Hello {full_name},
+
+Your POSHIKA email verification code is:
+
+{code}
+
+This code is valid for 10 minutes.
+
+Do not share this code with anyone.
+
+If you did not request verification, please ignore
+this email.
+
+Regards,
+Team POSHIKA
+"""
+
+    send_notification(
+        recipient,
+        subject,
+        body
+    )

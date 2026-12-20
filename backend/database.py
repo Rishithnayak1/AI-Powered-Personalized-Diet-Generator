@@ -1,31 +1,40 @@
 import sqlite3
+
 from pathlib import Path
 from contextlib import contextmanager
+
 
 DB_PATH = Path(__file__).resolve().parent / "poshika.db"
 
 
 @contextmanager
 def get_db():
+
     conn = sqlite3.connect(DB_PATH)
+
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
 
     try:
         with conn:
             yield conn
+
     finally:
         conn.close()
 
 
 def init_db():
+
     with get_db() as conn:
+
         conn.executescript("""
+
             CREATE TABLE IF NOT EXISTS users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 full_name TEXT NOT NULL,
                 email TEXT NOT NULL COLLATE NOCASE UNIQUE,
                 password_hash TEXT NOT NULL,
+                email_verified INTEGER NOT NULL DEFAULT 0,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP
             );
 
@@ -33,6 +42,7 @@ def init_db():
                 session_hash TEXT PRIMARY KEY,
                 user_id INTEGER NOT NULL,
                 expires_at INTEGER NOT NULL,
+
                 FOREIGN KEY (user_id)
                     REFERENCES users(id)
                     ON DELETE CASCADE
@@ -40,12 +50,52 @@ def init_db():
 
             CREATE INDEX IF NOT EXISTS idx_sessions_user
             ON sessions(user_id);
+
             CREATE TABLE IF NOT EXISTS user_profiles (
-    user_id INTEGER PRIMARY KEY,
-    profile_json TEXT NOT NULL,
-    updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id)
-        REFERENCES users(id)
-        ON DELETE CASCADE
-);
+                user_id INTEGER PRIMARY KEY,
+                profile_json TEXT NOT NULL,
+                updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (user_id)
+                    REFERENCES users(id)
+                    ON DELETE CASCADE
+            );
+
+        """)
+
+        # Upgrade existing user accounts safely.
+
+        columns = {
+            row["name"]
+            for row in conn.execute(
+                "PRAGMA table_info(users)"
+            )
+        }
+
+        if "email_verified" not in columns:
+
+            conn.execute("""
+                ALTER TABLE users
+                ADD COLUMN email_verified
+                INTEGER NOT NULL DEFAULT 0
+            """)
+
+        # Create email OTP storage.
+
+        conn.execute("""
+
+            CREATE TABLE IF NOT EXISTS email_verifications (
+                user_id INTEGER PRIMARY KEY,
+                code_hash TEXT NOT NULL,
+                expires_at INTEGER NOT NULL,
+                attempts_remaining INTEGER NOT NULL DEFAULT 5,
+                last_sent_at INTEGER NOT NULL,
+                send_window_started_at INTEGER NOT NULL,
+                send_count INTEGER NOT NULL DEFAULT 1,
+
+                FOREIGN KEY (user_id)
+                    REFERENCES users(id)
+                    ON DELETE CASCADE
+            )
+
         """)

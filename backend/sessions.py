@@ -56,6 +56,7 @@ def get_current_user(request: Request):
             JOIN users ON sessions.user_id = users.id
             WHERE sessions.session_hash = ?
             AND sessions.expires_at > ?
+            AND users.email_verified = 1
         """, (
             hash_token(token),
             int(time.time())

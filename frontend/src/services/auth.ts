@@ -3,11 +3,13 @@ const API_URL = import.meta.env.DEV
   : (import.meta.env.VITE_API_BASE_URL || "")
       .replace(/\/$/, "");
 
+
 export interface AuthUser {
   id: number;
   full_name: string;
   email: string;
 }
+
 
 interface AuthResponse {
   success: boolean;
@@ -15,10 +17,35 @@ interface AuthResponse {
   user: AuthUser;
 }
 
-async function authRequest(
+
+interface VerificationResponse {
+  success: boolean;
+  email_verified: boolean;
+  message: string;
+}
+
+
+export class AuthError extends Error {
+
+  status: number;
+  code: string | undefined;
+
+  constructor(
+    message: string,
+    status: number,
+    code?: string
+  ) {
+    super(message);
+    this.status = status;
+    this.code = code;
+  }
+}
+
+
+async function authRequest<T>(
   endpoint: string,
   body: object
-): Promise<AuthResponse> {
+): Promise<T> {
 
   const response = await fetch(
     `${API_URL}/api/auth/${endpoint}`,
@@ -32,40 +59,78 @@ async function authRequest(
     }
   );
 
-  const data = await response.json();
+  const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new Error(
-      typeof data.detail === "string"
-        ? data.detail
-        : "Authentication failed"
+
+    const detail = data?.detail;
+
+    throw new AuthError(
+      typeof detail === "string"
+        ? detail
+        : detail?.message || "Authentication failed",
+      response.status,
+      detail?.code
     );
   }
 
   return data;
 }
 
+
 export function registerUser(
   fullName: string,
   email: string,
   password: string
 ) {
-  return authRequest("register", {
-    full_name: fullName,
-    email,
-    password,
-  });
+
+  return authRequest<AuthResponse>(
+    "register",
+    {
+      full_name: fullName,
+      email,
+      password,
+    }
+  );
 }
+
 
 export function loginUser(
   email: string,
   password: string
 ) {
-  return authRequest("login", {
-    email,
-    password,
-  });
+
+  return authRequest<AuthResponse>(
+    "login",
+    { email, password }
+  );
 }
+
+
+export function requestVerification(
+  email: string,
+  password: string
+) {
+
+  return authRequest<VerificationResponse>(
+    "request-verification",
+    { email, password }
+  );
+}
+
+
+export function verifyEmail(
+  email: string,
+  password: string,
+  code: string
+) {
+
+  return authRequest<VerificationResponse>(
+    "verify-email",
+    { email, password, code }
+  );
+}
+
 
 export async function getCurrentUser():
   Promise<AuthUser | null> {
@@ -89,6 +154,7 @@ export async function getCurrentUser():
 
   return data.user;
 }
+
 
 export async function logoutUser(): Promise<void> {
 

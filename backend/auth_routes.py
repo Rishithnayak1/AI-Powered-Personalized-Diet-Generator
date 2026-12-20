@@ -10,6 +10,9 @@ from fastapi import (
 from pydantic import BaseModel, EmailStr, SecretStr, Field
 from database import get_db
 from security import hash_password, verify_password
+from otp_service import generate_otp, verify_otp
+
+from email_service import send_verification_email
 
 from email_service import (
     send_registration_email,
@@ -84,11 +87,7 @@ def register_user(
 
     # Send registration email in the background.
 
-    background_tasks.add_task(
-        send_registration_email,
-        email,
-        name
-    )
+    
 
     return {
         "success": True,
@@ -171,6 +170,15 @@ def login_user(
             status_code=401,
             detail="Invalid email or password"
         )
+        
+    if not account["email_verified"]:
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "EMAIL_VERIFICATION_REQUIRED",
+                "message": "Please verify your email before logging in."
+            }
+        )
 
     old_token = request.cookies.get(COOKIE_NAME)
 
@@ -250,4 +258,122 @@ def logout_user(
     return {
         "success": True,
         "message": "Logged out successfully"
+    }
+class EmailVerificationRequest(LoginRequest):
+
+    code: str = Field(
+        pattern=r"^[0-9]{6}$"
+    )
+
+
+def get_otp_account(user: LoginRequest):
+
+    email = user.email.lower()
+    password = user.password.get_secret_value()
+
+    if len(password) > 128:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid email or password."
+        )
+
+    with get_db() as conn:
+
+        account = conn.execute("""
+            SELECT *
+            FROM users
+            WHERE email = ?
+        """, (email,)).fetchone()
+
+    stored_hash = (
+        account["password_hash"]
+        if account else DUMMY_HASH
+    )
+
+    valid_password = verify_password(
+        password,
+        stored_hash
+    )
+
+    if account is None or not valid_password:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid email or password."
+        )
+
+    return dict(account)
+
+
+@router.post("/request-verification")
+def request_verification(
+    user: LoginRequest,
+    request: Request,
+    background_tasks: BackgroundTasks
+):
+
+    check_origin(request)
+
+    account = get_otp_account(user)
+
+    if account["email_verified"]:
+        return {
+            "success": True,
+            "email_verified": True,
+            "message": "Email already verified."
+        }
+
+    code = generate_otp(account["id"])
+
+    background_tasks.add_task(
+        send_verification_email,
+        account["email"],
+        account["full_name"],
+        code
+    )
+
+    return {
+        "success": True,
+        "email_verified": False,
+        "message": "Verification code requested."
+    }
+
+
+@router.post("/verify-email")
+def verify_email(
+    user: EmailVerificationRequest,
+    request: Request,
+    background_tasks: BackgroundTasks
+):
+
+    check_origin(request)
+
+    account = get_otp_account(user)
+
+    if account["email_verified"]:
+        return {
+            "success": True,
+            "email_verified": True,
+            "message": "Email already verified."
+        }
+
+    success = verify_otp(
+        account["id"],
+        user.code
+    )
+
+    if not success:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid or expired OTP."
+        )
+        background_tasks.add_task(
+        send_registration_email,
+        account["email"],
+        account["full_name"]
+    )
+
+    return {
+        "success": True,
+        "email_verified": True,
+        "message": "Email verified successfully."
     }
