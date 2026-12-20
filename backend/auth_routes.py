@@ -11,6 +11,19 @@ from pydantic import BaseModel, EmailStr, SecretStr, Field
 from database import get_db
 from security import hash_password, verify_password
 from otp_service import generate_otp, verify_otp
+import logging
+
+from auth_rate_limit import allow_request
+
+from password_reset_service import (
+    generate_reset_code,
+    reset_password
+)
+
+from email_service import (
+    send_password_reset_email,
+    send_password_changed_email
+)
 
 from email_service import send_verification_email
 
@@ -366,7 +379,8 @@ def verify_email(
             status_code=400,
             detail="Invalid or expired OTP."
         )
-        background_tasks.add_task(
+
+    background_tasks.add_task(
         send_registration_email,
         account["email"],
         account["full_name"]
@@ -376,4 +390,229 @@ def verify_email(
         "success": True,
         "email_verified": True,
         "message": "Email verified successfully."
+    }
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    email: EmailStr
+
+    code: str = Field(
+        pattern=r"^[0-9]{8}$"
+    )
+
+    new_password: SecretStr
+    confirm_password: SecretStr
+    
+def verify_email(
+    user: EmailVerificationRequest,
+    request: Request,
+    background_tasks: BackgroundTasks
+):
+
+    check_origin(request)
+
+    account = get_otp_account(user)
+
+    if account["email_verified"]:
+        return {
+            "success": True,
+            "email_verified": True,
+            "message": "Email already verified."
+        }
+
+    success = verify_otp(
+        account["id"],
+        user.code
+    )
+
+    if not success:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid or expired OTP."
+        )
+
+    background_tasks.add_task(
+        send_registration_email,
+        account["email"],
+        account["full_name"]
+    )
+
+    return {
+        "success": True,
+        "email_verified": True,
+        "message": "Email verified successfully."
+    }
+    
+    
+    class ForgotPasswordRequest(BaseModel):
+     email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+
+    email: EmailStr
+
+    code: str = Field(
+        pattern=r"^[0-9]{8}$"
+    )
+
+    new_password: SecretStr
+    confirm_password: SecretStr
+
+
+def process_password_reset(email: str):
+
+    try:
+
+        if not allow_request(
+            "password-reset-global",
+            "all",
+            100,
+            86400
+        ):
+            return
+
+        result = generate_reset_code(email)
+
+        if result:
+
+            send_password_reset_email(
+                result["email"],
+                result["full_name"],
+                result["code"]
+            )
+
+    except Exception as error:
+
+        logging.getLogger("uvicorn.error").warning(
+            "Recovery email failed: %s",
+            type(error).__name__
+        )
+
+
+@router.post("/forgot-password")
+def forgot_password(
+    user: ForgotPasswordRequest,
+    request: Request,
+    background_tasks: BackgroundTasks
+):
+
+    check_origin(request)
+
+    client_ip = (
+        request.client.host
+        if request.client else "unknown"
+    )
+
+    if not allow_request(
+        "password-reset-request",
+        client_ip,
+        10,
+        3600
+    ):
+
+        raise HTTPException(
+            status_code=429,
+            detail="Too many requests. Please try again later."
+        )
+
+    background_tasks.add_task(
+        process_password_reset,
+        user.email.lower()
+    )
+
+    return {
+        "success": True,
+        "message": (
+            "If an eligible account exists, "
+            "a recovery code will be sent."
+        )
+    }
+
+
+@router.post("/reset-password")
+def reset_user_password(
+    user: ResetPasswordRequest,
+    request: Request,
+    response: Response,
+    background_tasks: BackgroundTasks
+):
+
+    check_origin(request)
+
+    client_ip = (
+        request.client.host
+        if request.client else "unknown"
+    )
+
+    if not allow_request(
+        "password-reset-submit",
+        client_ip,
+        30,
+        900
+    ):
+
+        raise HTTPException(
+            status_code=429,
+            detail="Too many attempts. Please try again later."
+        )
+
+    new_password = (
+        user.new_password.get_secret_value()
+    )
+
+    confirm_password = (
+        user.confirm_password.get_secret_value()
+    )
+
+    if new_password != confirm_password:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Passwords do not match."
+        )
+
+    if not 8 <= len(new_password) <= 128:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Password must contain 8 to 128 characters."
+        )
+
+    account = reset_password(
+        user.email.lower(),
+        user.code,
+        new_password
+    )
+
+    if account is None:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid or expired recovery code."
+        )
+
+    response.delete_cookie(
+        key=COOKIE_NAME,
+        path="/",
+        httponly=True,
+        secure=SECURE_COOKIE,
+        samesite="strict"
+    )
+
+    response.headers["Cache-Control"] = "no-store"
+
+    background_tasks.add_task(
+        send_password_changed_email,
+        account["email"],
+        account["full_name"]
+    )
+
+    return {
+        "success": True,
+        "message": "Password reset successfully. Please log in."
     }

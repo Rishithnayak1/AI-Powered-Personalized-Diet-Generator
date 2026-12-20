@@ -210,3 +210,65 @@ Team POSHIKA
         subject,
         body
     )
+def send_password_reset_email(
+    recipient: str,
+    full_name: str,
+    code: str
+):
+
+    subject = "POSHIKA - Password Reset"
+
+    body = f"""Hello {full_name},
+
+We received a request to reset your POSHIKA password.
+
+Your password recovery code is:
+
+{code}
+
+This code is valid for 10 minutes.
+
+Do not share this code with anyone.
+
+If you did not request a password reset,
+please ignore this email.
+
+Regards,
+Team POSHIKA
+"""
+
+    send_notification(
+        recipient,
+        subject,
+        body
+    )
+
+
+def send_password_changed_email(
+    recipient: str,
+    full_name: str
+):
+
+    subject = "POSHIKA - Password Changed"
+
+    body = f"""Hello {full_name},
+
+Your POSHIKA password has been reset successfully.
+
+For your security, previous login sessions
+have been terminated.
+
+Please log in using your new password.
+
+If you did not make this change, please
+secure your email account.
+
+Regards,
+Team POSHIKA
+"""
+
+    send_notification(
+        recipient,
+        subject,
+        body
+    )

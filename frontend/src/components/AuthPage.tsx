@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
+import ForgotPassword from "./ForgotPassword";
 
 import {
   Leaf,
@@ -49,6 +50,8 @@ export default function AuthPage({
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showForgotPassword, setShowForgotPassword] =
+  useState(false);
 
 
   const inputStyle =
@@ -218,6 +221,36 @@ export default function AuthPage({
     setError("");
     setNotice("");
     setShowPassword(false);
+  }
+    if (showForgotPassword) {
+
+    return (
+      <ForgotPassword
+        initialEmail={email}
+
+        onBack={() => {
+          setShowForgotPassword(false);
+          setMode("login");
+        }}
+
+        onComplete={(updatedEmail) => {
+
+          setEmail(updatedEmail);
+          setPassword("");
+          setConfirmPassword("");
+          setOtp("");
+          setError("");
+          setShowPassword(false);
+          setMode("login");
+          setShowForgotPassword(false);
+
+          setNotice(
+            "Password reset successfully. Please log in."
+          );
+        }}
+      />
+    );
+
   }
 
 
@@ -484,7 +517,34 @@ export default function AuthPage({
 
           )}
 
+          {mode === "login" && (
 
+            <div className="text-right">
+
+              <button
+                type="button"
+                disabled={loading}
+                onClick={() => {
+
+                  setPassword("");
+                  setConfirmPassword("");
+                  setOtp("");
+                  setError("");
+                  setNotice("");
+                  setShowPassword(false);
+                  setShowForgotPassword(true);
+
+                }}
+                className="text-sm font-semibold text-green-700 hover:underline"
+              >
+
+                Forgot Password?
+
+              </button>
+
+            </div>
+
+          )}
           {notice && (
 
             <p

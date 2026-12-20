@@ -80,7 +80,7 @@ def init_db():
                 INTEGER NOT NULL DEFAULT 0
             """)
 
-        # Create email OTP storage.
+        # Email verification OTP storage.
 
         conn.execute("""
 
@@ -96,6 +96,38 @@ def init_db():
                 FOREIGN KEY (user_id)
                     REFERENCES users(id)
                     ON DELETE CASCADE
+            )
+
+        """)
+
+        # Password reset OTP storage.
+
+        conn.execute("""
+
+            CREATE TABLE IF NOT EXISTS password_resets (
+                user_id INTEGER PRIMARY KEY,
+                code_hash TEXT NOT NULL,
+                expires_at INTEGER NOT NULL,
+                attempts_remaining INTEGER NOT NULL DEFAULT 5,
+                last_sent_at INTEGER NOT NULL,
+                send_window_started_at INTEGER NOT NULL,
+                send_count INTEGER NOT NULL DEFAULT 1,
+
+                FOREIGN KEY (user_id)
+                    REFERENCES users(id)
+                    ON DELETE CASCADE
+            )
+
+        """)
+
+        # Authentication rate limit storage.
+
+        conn.execute("""
+
+            CREATE TABLE IF NOT EXISTS auth_rate_limits (
+                rate_key TEXT PRIMARY KEY,
+                request_count INTEGER NOT NULL,
+                expires_at INTEGER NOT NULL
             )
 
         """)

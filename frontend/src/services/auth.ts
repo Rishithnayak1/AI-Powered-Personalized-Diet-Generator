@@ -170,3 +170,37 @@ export async function logoutUser(): Promise<void> {
     throw new Error("Unable to log out");
   }
 }
+interface PasswordRecoveryResponse {
+  success: boolean;
+  message: string;
+}
+
+
+export function requestPasswordReset(
+  email: string
+) {
+
+  return authRequest<PasswordRecoveryResponse>(
+    "forgot-password",
+    { email }
+  );
+}
+
+
+export function resetUserPassword(
+  email: string,
+  code: string,
+  newPassword: string,
+  confirmPassword: string
+) {
+
+  return authRequest<PasswordRecoveryResponse>(
+    "reset-password",
+    {
+      email,
+      code,
+      new_password: newPassword,
+      confirm_password: confirmPassword
+    }
+  );
+}
