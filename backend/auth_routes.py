@@ -1,9 +1,20 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import (
+    APIRouter,
+    HTTPException,
+    Request,
+    Response,
+    Depends,
+    BackgroundTasks
+)
+
 from pydantic import BaseModel, EmailStr, SecretStr, Field
 from database import get_db
-from security import hash_password
-from fastapi import Request, Response, Depends
-from security import verify_password
+from security import hash_password, verify_password
+
+from email_service import (
+    send_registration_email,
+    send_login_email
+)
 
 from sessions import (
     COOKIE_NAME,
@@ -13,6 +24,7 @@ from sessions import (
     get_current_user,
     delete_session
 )
+
 
 router = APIRouter(
     prefix="/api/auth",
@@ -27,7 +39,10 @@ class RegisterRequest(BaseModel):
 
 
 @router.post("/register", status_code=201)
-def register_user(user: RegisterRequest):
+def register_user(
+    user: RegisterRequest,
+    background_tasks: BackgroundTasks
+):
 
     name = user.full_name.strip()
     email = user.email.lower()
@@ -39,10 +54,10 @@ def register_user(user: RegisterRequest):
             detail="Enter a valid full name."
         )
 
-    if not 12 <= len(password) <= 128:
+    if not 8 <= len(password) <= 128:
         raise HTTPException(
             status_code=400,
-            detail="Password must contain 12 to 128 characters."
+            detail="Password must contain 8 to 128 characters."
         )
 
     hashed_password = hash_password(password)
@@ -50,7 +65,11 @@ def register_user(user: RegisterRequest):
     with get_db() as conn:
 
         cursor = conn.execute("""
-            INSERT INTO users (full_name, email, password_hash)
+            INSERT INTO users (
+                full_name,
+                email,
+                password_hash
+            )
             VALUES (?, ?, ?)
             ON CONFLICT(email) DO NOTHING
         """, (name, email, hashed_password))
@@ -63,6 +82,14 @@ def register_user(user: RegisterRequest):
 
         user_id = cursor.lastrowid
 
+    # Send registration email in the background.
+
+    background_tasks.add_task(
+        send_registration_email,
+        email,
+        name
+    )
+
     return {
         "success": True,
         "message": "Account created successfully",
@@ -72,12 +99,16 @@ def register_user(user: RegisterRequest):
             "email": email
         }
     }
+
+
 class LoginRequest(BaseModel):
     email: EmailStr
     password: SecretStr
 
 
-DUMMY_HASH = hash_password("DummyPasswordForVerification")
+DUMMY_HASH = hash_password(
+    "DummyPasswordForVerification"
+)
 
 
 TRUSTED_ORIGINS = {
@@ -102,7 +133,8 @@ def check_origin(request: Request):
 def login_user(
     user: LoginRequest,
     request: Request,
-    response: Response
+    response: Response,
+    background_tasks: BackgroundTasks
 ):
 
     check_origin(request)
@@ -117,8 +149,11 @@ def login_user(
         )
 
     with get_db() as conn:
+
         account = conn.execute("""
-            SELECT * FROM users WHERE email = ?
+            SELECT *
+            FROM users
+            WHERE email = ?
         """, (email,)).fetchone()
 
     stored_hash = (
@@ -126,7 +161,10 @@ def login_user(
         if account else DUMMY_HASH
     )
 
-    valid_password = verify_password(password, stored_hash)
+    valid_password = verify_password(
+        password,
+        stored_hash
+    )
 
     if account is None or not valid_password:
         raise HTTPException(
@@ -153,6 +191,14 @@ def login_user(
 
     response.headers["Cache-Control"] = "no-store"
 
+    # Send login security alert in the background.
+
+    background_tasks.add_task(
+        send_login_email,
+        account["email"],
+        account["full_name"]
+    )
+
     return {
         "success": True,
         "message": "Login successful",
@@ -169,6 +215,7 @@ def current_user(
     response: Response,
     user: dict = Depends(get_current_user)
 ):
+
     response.headers["Cache-Control"] = "no-store"
 
     return {
