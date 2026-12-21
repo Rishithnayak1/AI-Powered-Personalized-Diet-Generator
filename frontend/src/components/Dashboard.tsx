@@ -19,29 +19,44 @@ import {
   Wheat,
   type LucideIcon,
 } from "lucide-react";
+
 import type { UserProfile } from "../types/profile";
+import type { AuthUser } from "../services/auth";
+
 import {
   assessNutrition,
   type NutritionAssessment,
 } from "../services/nutrition";
+
 import {
   generatePersonalizedPlan,
   type PlannedMeal,
   type PersonalizedPlanResponse,
 } from "../services/personalizedPlan";
+
 import {
   getFoodCatalog,
   type FoodRecord,
 } from "../services/foods";
+
 import RecipeDialog from "./RecipeDialog";
+import AccountSettings from "./AccountSettings";
+
 import "./Dashboard.css";
+
+
 interface DashboardProps {
   profile: UserProfile;
+  user: AuthUser;
   onExit: () => void;
   onEditProfile: () => void;
+  onNameUpdated: (user: AuthUser) => void;
+  onSignInRequired: (message: string) => void;
 }
 
+
 type DashboardTab = "overview" | "weekly" | "settings";
+
 type DashboardNav =
   | "Dashboard"
   | "Nutrition Calculator"
@@ -49,6 +64,7 @@ type DashboardNav =
   | "Progress"
   | "Chatbot"
   | "Settings";
+
 
 const navigation: Array<{
   label: DashboardNav;
@@ -62,15 +78,43 @@ const navigation: Array<{
   { label: "Settings", icon: Settings },
 ];
 
+
 const calculatorNutrients = [
-  { key: "calories_per_100g", label: "Calories", unit: "kcal", icon: Flame },
-  { key: "protein_per_100g", label: "Protein", unit: "g", icon: Dumbbell },
-  { key: "carbs_per_100g", label: "Carbs", unit: "g", icon: Wheat },
-  { key: "fats_per_100g", label: "Fats", unit: "g", icon: Droplet },
-  { key: "fibre_per_100g", label: "Fibre", unit: "g", icon: Sprout },
+  {
+    key: "calories_per_100g",
+    label: "Calories",
+    unit: "kcal",
+    icon: Flame
+  },
+  {
+    key: "protein_per_100g",
+    label: "Protein",
+    unit: "g",
+    icon: Dumbbell
+  },
+  {
+    key: "carbs_per_100g",
+    label: "Carbs",
+    unit: "g",
+    icon: Wheat
+  },
+  {
+    key: "fats_per_100g",
+    label: "Fats",
+    unit: "g",
+    icon: Droplet
+  },
+  {
+    key: "fibre_per_100g",
+    label: "Fibre",
+    unit: "g",
+    icon: Sprout
+  },
 ] as const;
 
+
 function label(value: string): string {
+
   const labels: Record<string, string> = {
     male: "Male",
     female: "Female",
@@ -100,11 +144,17 @@ function label(value: string): string {
   return labels[value] ?? value.replaceAll("_", " ");
 }
 
+
 function number(
   value: number | null | undefined,
   decimals = 0
 ): string {
-  if (value === undefined || value === null || !Number.isFinite(value)) {
+
+  if (
+    value === undefined ||
+    value === null ||
+    !Number.isFinite(value)
+  ) {
     return "—";
   }
 
@@ -114,7 +164,9 @@ function number(
   });
 }
 
+
 function getMealArt(meal: string): string {
+
   const art: Record<string, string> = {
     breakfast: "🍳",
     lunch: "🥗",
@@ -125,39 +177,73 @@ function getMealArt(meal: string): string {
   return art[meal] ?? "🥣";
 }
 
+
 export default function Dashboard({
   profile,
+  user,
   onExit,
   onEditProfile,
+  onNameUpdated,
+  onSignInRequired,
 }: DashboardProps) {
+
   const [assessment, setAssessment] =
     useState<NutritionAssessment | null>(null);
+
   const [personalized, setPersonalized] =
     useState<PersonalizedPlanResponse | null>(null);
-  const [assessmentLoading, setAssessmentLoading] = useState(true);
-  const [planLoading, setPlanLoading] = useState(true);
+
+  const [assessmentLoading, setAssessmentLoading] =
+    useState(true);
+
+  const [planLoading, setPlanLoading] =
+    useState(true);
+
   const [assessmentError, setAssessmentError] =
     useState<string | null>(null);
-  const [planError, setPlanError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
-  const [activeNav, setActiveNav] = useState<DashboardNav>("Dashboard");
- const [selectedDay, setSelectedDay] = useState(0);
-const [recipeMeal, setRecipeMeal] =
-  useState<PlannedMeal | null>(null);
+
+  const [planError, setPlanError] =
+    useState<string | null>(null);
+
+  const [activeTab, setActiveTab] =
+    useState<DashboardTab>("overview");
+
+  const [activeNav, setActiveNav] =
+    useState<DashboardNav>("Dashboard");
+
+  const [selectedDay, setSelectedDay] = useState(0);
+
+  const [recipeMeal, setRecipeMeal] =
+    useState<PlannedMeal | null>(null);
+
   const [retryCount, setRetryCount] = useState(0);
 
-  const [foodCatalog, setFoodCatalog] = useState<FoodRecord[]>([]);
-  const [catalogLoading, setCatalogLoading] = useState(true);
-  const [catalogError, setCatalogError] = useState<string | null>(null);
+  const [foodCatalog, setFoodCatalog] =
+    useState<FoodRecord[]>([]);
+
+  const [catalogLoading, setCatalogLoading] =
+    useState(true);
+
+  const [catalogError, setCatalogError] =
+    useState<string | null>(null);
+
   const [foodQuery, setFoodQuery] = useState("");
   const [quantity, setQuantity] = useState("100");
-  const [calculatorError, setCalculatorError] = useState<string | null>(null);
-  const [calculatedFood, setCalculatedFood] = useState<{
-    food: FoodRecord;
-    grams: number;
-  } | null>(null);
+
+  const [calculatorError, setCalculatorError] =
+    useState<string | null>(null);
+
+  const [calculatedFood, setCalculatedFood] =
+    useState<{
+      food: FoodRecord;
+      grams: number;
+    } | null>(null);
+
+
+  // Load nutrition assessment and personalized plan.
 
   useEffect(() => {
+
     const controller = new AbortController();
 
     assessNutrition(profile, controller.signal)
@@ -204,9 +290,14 @@ const [recipeMeal, setRecipeMeal] =
       });
 
     return () => controller.abort();
+
   }, [profile, retryCount]);
 
+
+  // Load food catalog.
+
   useEffect(() => {
+
     const controller = new AbortController();
 
     getFoodCatalog(controller.signal)
@@ -231,12 +322,15 @@ const [recipeMeal, setRecipeMeal] =
       });
 
     return () => controller.abort();
+
   }, []);
+
 
   const calculated = personalized?.assessment;
   const days = personalized?.plan.days ?? [];
   const activeDay = days[selectedDay];
   const dailyTotals = activeDay?.totals;
+
 
   const metricCards = [
     {
@@ -269,6 +363,7 @@ const [recipeMeal, setRecipeMeal] =
     },
   ];
 
+
   const planTargets = [
     ["Calories", calculated?.target_calories, "kcal"],
     ["Protein", calculated?.target_protein, "g"],
@@ -276,6 +371,7 @@ const [recipeMeal, setRecipeMeal] =
     ["Fats", assessment?.fatsGrams, "g"],
     ["Fibre (plan)", dailyTotals?.fibre, "g"],
   ] as const;
+
 
   const profileDetails: Array<[string, string]> = [
     ["Age", `${profile.age} years`],
@@ -288,16 +384,20 @@ const [recipeMeal, setRecipeMeal] =
     ["Activity", label(profile.activityLevel)],
   ];
 
+
   const chartData = days.map((day) => ({
     day: day.day.slice(0, 3),
     calories: Math.round(day.totals.calories),
   }));
+
   const maximumPlannedCalories = Math.max(
     1,
     ...chartData.map((day) => day.calories)
   );
 
+
   function navigateTo(item: DashboardNav): void {
+
     setActiveNav(item);
 
     if (item === "Dashboard") {
@@ -326,7 +426,14 @@ const [recipeMeal, setRecipeMeal] =
     }
 
     setActiveTab("overview");
-    const sectionIds: Record<Exclude<DashboardNav, "Dashboard" | "Diet Plan" | "Settings" | "Chatbot">, string> = {
+
+    const sectionIds: Record<
+      Exclude<
+        DashboardNav,
+        "Dashboard" | "Diet Plan" | "Settings" | "Chatbot"
+      >,
+      string
+    > = {
       "Nutrition Calculator": "nutrition-calculator",
       Progress: "nutrition-progress",
     };
@@ -334,17 +441,30 @@ const [recipeMeal, setRecipeMeal] =
     window.requestAnimationFrame(() => {
       document
         .getElementById(sectionIds[item])
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
     });
+
   }
+
 
   function openWeeklyPlan(): void {
+
     setActiveNav("Diet Plan");
     setActiveTab("weekly");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
   }
 
+
   function retry(): void {
+
     setAssessmentLoading(true);
     setPlanLoading(true);
     setAssessment(null);
@@ -352,148 +472,268 @@ const [recipeMeal, setRecipeMeal] =
     setAssessmentError(null);
     setPlanError(null);
     setRetryCount((previous) => previous + 1);
+
   }
 
-  function calculateFood(event: FormEvent<HTMLFormElement>): void {
+
+  function calculateFood(
+    event: FormEvent<HTMLFormElement>
+  ): void {
+
     event.preventDefault();
     setCalculatorError(null);
 
     const grams = Number(quantity);
+
     if (!Number.isFinite(grams) || grams <= 0) {
-      setCalculatorError("Enter a quantity greater than 0 grams.");
+
+      setCalculatorError(
+        "Enter a quantity greater than 0 grams."
+      );
+
       return;
     }
 
     const matchedFood = foodCatalog.find(
-      (food) => food.food_item.toLowerCase() === foodQuery.trim().toLowerCase()
+      (food) =>
+        food.food_item.toLowerCase() ===
+        foodQuery.trim().toLowerCase()
     );
 
     if (!matchedFood) {
-      setCalculatorError("Select a food item from the available list.");
+
+      setCalculatorError(
+        "Select a food item from the available list."
+      );
+
       return;
     }
 
-    setCalculatedFood({ food: matchedFood, grams });
+    setCalculatedFood({
+      food: matchedFood,
+      grams
+    });
+
   }
+
 
   const calculatedNutrients = calculatedFood
     ? calculatorNutrients.map((nutrient) => ({
         ...nutrient,
         value:
-          (calculatedFood.food[nutrient.key] * calculatedFood.grams) /
-          100,
+          (
+            calculatedFood.food[nutrient.key] *
+            calculatedFood.grams
+          ) / 100,
       }))
     : [];
 
+
   return (
+
     <div className="nutrition-app">
+
+      {/* Sidebar */}
+
       <aside className="dashboard-sidebar">
+
         <div className="brand-lockup">
+
           <span className="brand-mark">
             <Leaf size={22} />
           </span>
+
           <span>NutriAI</span>
+
         </div>
 
-        <nav className="sidebar-nav" aria-label="Main navigation">
+
+        <nav
+          className="sidebar-nav"
+          aria-label="Main navigation"
+        >
+
           {navigation.map(({ label: item, icon: Icon }) => (
+
             <button
               key={item}
               type="button"
               onClick={() => navigateTo(item)}
-              className={`sidebar-link${activeNav === item ? " active" : ""}`}
-              aria-current={activeNav === item ? "page" : undefined}
+              className={`sidebar-link${
+                activeNav === item ? " active" : ""
+              }`}
+              aria-current={
+                activeNav === item ? "page" : undefined
+              }
             >
+
               <Icon size={17} />
               <span>{item}</span>
+
             </button>
+
           ))}
+
         </nav>
 
+
         <div className="sidebar-spacer" />
+
         <button
           type="button"
           onClick={onExit}
           className="sidebar-link sidebar-logout"
         >
+
           <LogOut size={16} />
           <span>Logout</span>
+
         </button>
+
       </aside>
 
+
       <main className="dashboard-main">
+
+        {/* Dashboard overview */}
+
         {activeTab === "overview" && (
+
           <div className="dashboard-overview-grid">
+
             <section className="dashboard-panel welcome-panel">
+
               <header className="welcome-heading">
+
                 <div>
-                  <h1>Welcome back! 👋</h1>
+
+                  <h1>Welcome back, {user.full_name}! 👋</h1>
+
                   <p>Eat smart. Live healthy.</p>
+
                 </div>
+
                 <button
                   type="button"
                   className="profile-avatar"
                   aria-label="Open profile settings"
                   onClick={() => navigateTo("Settings")}
                 >
+
                   <Activity size={20} />
+
                 </button>
+
               </header>
 
+
               <div className="hero-banner">
+
                 <div className="hero-copy">
-                  <p className="eyebrow">Made for your goals</p>
-                  <h2>Your Personalized Nutrition Dashboard</h2>
-                  <p>
-                    Track your plan, explore your meals and make informed
-                    choices every day.
+
+                  <p className="eyebrow">
+                    Made for your goals
                   </p>
+
+                  <h2>
+                    Your Personalized Nutrition Dashboard
+                  </h2>
+
+                  <p>
+                    Track your plan, explore your meals
+                    and make informed choices every day.
+                  </p>
+
                   <button
                     type="button"
                     className="primary-button"
                     onClick={openWeeklyPlan}
                   >
+
                     View Diet Plan <ArrowRight size={15} />
+
                   </button>
+
                 </div>
+
                 <div className="bowl-art" aria-hidden="true">
                   🥗
                 </div>
+
               </div>
 
-              <div className="metric-grid" aria-label="Estimated nutrition for selected day">
+
+              <div
+                className="metric-grid"
+                aria-label="Estimated nutrition for selected day"
+              >
+
                 {metricCards.map((metric) => {
+
                   const Icon = metric.icon;
+
                   return (
-                    <article className="metric-card" key={metric.label}>
+
+                    <article
+                      className="metric-card"
+                      key={metric.label}
+                    >
+
                       <div className="metric-icon">
                         <Icon size={18} />
                       </div>
-                      <strong>{number(metric.value, metric.decimals)}</strong>
+
+                      <strong>
+                        {number(metric.value, metric.decimals)}
+                      </strong>
+
                       <span>{metric.label}</span>
+
                       <small>
-                        {metric.target === undefined || metric.target === null
+
+                        {metric.target === undefined ||
+                         metric.target === null
                           ? "plan"
-                          : `of ${number(metric.target, metric.decimals)} target`}
+                          : `of ${number(
+                              metric.target,
+                              metric.decimals
+                            )} target`}
+
                       </small>
+
                     </article>
+
                   );
                 })}
+
               </div>
+
             </section>
+
+
+            {/* Nutrition calculator */}
 
             <section
               className="dashboard-panel calculator-panel"
               id="nutrition-calculator"
             >
+
               <div className="panel-heading">
+
                 <span className="panel-heading-icon">
                   <Calculator size={23} />
                 </span>
+
                 <h2>Nutritional Calculator</h2>
+
               </div>
 
-              <form className="calculator-fields" onSubmit={calculateFood}>
+
+              <form
+                className="calculator-fields"
+                onSubmit={calculateFood}
+              >
+
                 <input
                   className="dashboard-input"
                   aria-label="Food item"
@@ -506,11 +746,21 @@ const [recipeMeal, setRecipeMeal] =
                   }}
                   required
                 />
+
                 <datalist id="nutriai-food-options">
+
                   {foodCatalog.map((food) => (
-                    <option key={food.food_id} value={food.food_item} />
+
+                    <option
+                      key={food.food_id}
+                      value={food.food_item}
+                    />
+
                   ))}
+
                 </datalist>
+
+
                 <input
                   className="dashboard-input"
                   aria-label="Quantity in grams"
@@ -519,129 +769,252 @@ const [recipeMeal, setRecipeMeal] =
                   max="5000"
                   step="1"
                   value={quantity}
-                  onChange={(event) => setQuantity(event.target.value)}
+                  onChange={(event) =>
+                    setQuantity(event.target.value)
+                  }
                   required
                 />
+
+
                 <select
                   className="dashboard-select"
                   aria-label="Quantity unit"
                   value="g"
                   disabled
                 >
+
                   <option value="g">grams (g)</option>
+
                 </select>
+
+
                 <button
                   type="submit"
                   className="primary-button"
-                  disabled={catalogLoading || foodCatalog.length === 0}
+                  disabled={
+                    catalogLoading ||
+                    foodCatalog.length === 0
+                  }
                 >
+
                   Calculate
+
                 </button>
+
               </form>
 
+
               {catalogLoading && (
+
                 <div className="food-result-empty" role="status">
-                  <RefreshCw className="animate-spin" size={17} />
+
+                  <RefreshCw
+                    className="animate-spin"
+                    size={17}
+                  />
+
                   &nbsp; Loading foods from your dataset…
+
                 </div>
+
               )}
+
+
               {catalogError && (
+
                 <div className="error-card" role="alert">
+
                   <h2>Food catalog unavailable</h2>
                   <p>{catalogError}</p>
+
                 </div>
+
               )}
+
+
               {calculatorError && (
+
                 <p className="form-error" role="alert">
                   {calculatorError}
                 </p>
+
               )}
+
 
               {calculatedFood ? (
-                <div className="food-result" aria-live="polite">
+
+                <div
+                  className="food-result"
+                  aria-live="polite"
+                >
+
                   <div className="food-result-top">
-                    <span className="food-result-icon" aria-hidden="true">
+
+                    <span
+                      className="food-result-icon"
+                      aria-hidden="true"
+                    >
                       🍛
                     </span>
+
                     <div>
-                      <h3>{calculatedFood.food.food_item}</h3>
-                      <p>{number(calculatedFood.grams)} g serving</p>
+
+                      <h3>
+                        {calculatedFood.food.food_item}
+                      </h3>
+
+                      <p>
+                        {number(calculatedFood.grams)} g serving
+                      </p>
+
                     </div>
+
                   </div>
+
+
                   <div className="nutrient-row">
+
                     {calculatedNutrients.map((nutrient) => {
+
                       const Icon = nutrient.icon;
+
                       return (
-                        <div className="nutrient-item" key={nutrient.label}>
+
+                        <div
+                          className="nutrient-item"
+                          key={nutrient.label}
+                        >
+
                           <Icon size={16} />
+
                           <strong>
+
                             {number(
                               nutrient.value,
-                              nutrient.key === "calories_per_100g" ? 0 : 1
+                              nutrient.key === "calories_per_100g"
+                                ? 0
+                                : 1
                             )}{" "}
+
                             {nutrient.unit}
+
                           </strong>
+
                           <span>{nutrient.label}</span>
+
                         </div>
+
                       );
                     })}
+
                   </div>
+
                 </div>
+
               ) : (
+
                 !catalogLoading &&
                 !catalogError && (
+
                   <div className="food-result-empty">
-                    Nutrition results will appear here after you choose a food
-                    and calculate its serving.
+
+                    Nutrition results will appear here after
+                    you choose a food and calculate its serving.
+
                   </div>
+
                 )
+
               )}
+
             </section>
 
+
+            {/* Personalized diet plan */}
+
             <section className="dashboard-panel meal-panel">
+
               <div className="panel-heading">
+
                 <span className="panel-heading-icon">
                   <Utensils size={22} />
                 </span>
+
                 <h2>Your Personalized Diet Plan</h2>
+
               </div>
+
+
               <p className="panel-subtitle">
                 Based on your profile, goals and estimated nutrition needs.
               </p>
 
+
               <div className="meal-targets">
+
                 {planTargets.map(([title, value, unit]) => (
+
                   <div className="meal-target" key={title}>
+
                     <span>{title}</span>
+
                     <strong>
                       {number(value)} {unit}
                     </strong>
+
                   </div>
+
                 ))}
+
               </div>
+
+
               <div className="suggested-heading">
+
                 <h3>
-                  Suggested Meals{activeDay ? ` · ${activeDay.day}` : ""}
+
+                  Suggested Meals
+                  {activeDay ? ` · ${activeDay.day}` : ""}
+
                 </h3>
+
                 <button
                   type="button"
                   className="text-button"
                   onClick={openWeeklyPlan}
                 >
+
                   View Full Plan <ArrowRight size={13} />
+
                 </button>
+
               </div>
 
+
               {planLoading && (
+
                 <div className="status-card" role="status">
-                  <RefreshCw className="animate-spin" size={16} />
+
+                  <RefreshCw
+                    className="animate-spin"
+                    size={16}
+                  />
+
                   Generating your CSV-based meal timetable…
+
                 </div>
+
               )}
+
+
               {planError && (
+
                 <div className="error-card" role="alert">
+
                   <h2>Unable to generate your meal plan</h2>
+
                   <p>{planError}</p>
+
                   <button
                     type="button"
                     className="secondary-button"
@@ -650,113 +1023,222 @@ const [recipeMeal, setRecipeMeal] =
                   >
                     Try again
                   </button>
+
                 </div>
+
               )}
+
+
               {!planLoading && !planError && activeDay && (
+
                 <div className="suggested-meals">
+
                   {activeDay.meals
                     .filter((meal) => meal.meal !== "snacks")
                     .slice(0, 3)
                     .map((meal) => (
+
                       <article
                         className="suggested-meal"
                         key={`${meal.meal}-${meal.food_id}`}
                       >
-                        <span className="suggested-meal-art" aria-hidden="true">
+
+                        <span
+                          className="suggested-meal-art"
+                          aria-hidden="true"
+                        >
                           {getMealArt(meal.meal)}
                         </span>
+
                         <div className="suggested-meal-copy">
+
                           <span>{label(meal.meal)}</span>
                           <strong>{meal.food_item}</strong>
+
                         </div>
+
                       </article>
+
                     ))}
+
                 </div>
+
               )}
+
             </section>
 
+
+            {/* Weekly progress chart */}
+
             <div className="lower-panels">
+
               <section
                 className="dashboard-panel progress-panel"
                 id="nutrition-progress"
               >
+
                 <div className="compact-heading">
+
                   <span className="panel-heading-icon">
+
                     <ChartNoAxesCombined size={17} />
+
                   </span>
+
                   <h2>Weekly Plan Overview</h2>
+
                 </div>
+
+
                 <p className="panel-subtitle">
+
                   Estimated calories across your seven planned days.
+
                 </p>
+
+
                 {chartData.length > 0 ? (
+
                   <div className="chart-wrap">
-                    <div className="chart-y-axis" aria-hidden="true">
-                      <span>{number(maximumPlannedCalories)}</span>
-                      <span>{number(maximumPlannedCalories / 2)}</span>
+
+                    <div
+                      className="chart-y-axis"
+                      aria-hidden="true"
+                    >
+
+                      <span>
+                        {number(maximumPlannedCalories)}
+                      </span>
+
+                      <span>
+                        {number(maximumPlannedCalories / 2)}
+                      </span>
+
                       <span>0</span>
+
                     </div>
+
+
                     <div
                       className="chart-bars"
                       role="img"
                       aria-label="Estimated planned calories for each weekday"
                     >
+
                       {chartData.map((day) => (
-                        <div className="chart-bar-slot" key={day.day}>
+
+                        <div
+                          className="chart-bar-slot"
+                          key={day.day}
+                        >
+
                           <div className="chart-bar-track">
+
                             <div
                               className="chart-bar-fill"
-                              title={`${day.day}: ${number(day.calories)} kcal planned`}
+                              title={`${day.day}: ${number(
+                                day.calories
+                              )} kcal planned`}
                               style={{
                                 height: `${Math.max(
                                   8,
-                                  (day.calories / maximumPlannedCalories) * 100
+                                  (day.calories /
+                                    maximumPlannedCalories) * 100
                                 )}%`,
                               }}
                             />
+
                           </div>
+
                           <span>{day.day}</span>
+
                         </div>
+
                       ))}
+
                     </div>
+
                   </div>
+
                 ) : (
+
                   <div className="chart-empty">
+
                     Weekly plan estimates will appear here.
+
                   </div>
+
                 )}
+
               </section>
+
             </div>
+
           </div>
+
         )}
 
+
+        {/* Weekly meal timetable */}
+
         {activeTab === "weekly" && (
+
           <section className="weekly-view">
+
             <header className="weekly-header">
+
               <div>
-                <p className="eyebrow">YOUR SEVEN-DAY TIMETABLE</p>
+
+                <p className="eyebrow">
+                  YOUR SEVEN-DAY TIMETABLE
+                </p>
+
                 <h1>Your Personalized Diet Plan</h1>
-                <p>Your seven-day timetable, personalized to your profile.</p>
+
+                <p>
+                  Your seven-day timetable, personalized to your profile.
+                </p>
+
               </div>
+
+
               <button
                 type="button"
                 className="secondary-button"
                 onClick={() => navigateTo("Dashboard")}
               >
+
                 <Home size={15} /> Dashboard
+
               </button>
+
             </header>
 
+
             {planLoading && (
+
               <div className="status-card" role="status">
-                <RefreshCw className="animate-spin" size={16} />
+
+                <RefreshCw
+                  className="animate-spin"
+                  size={16}
+                />
+
                 Generating your seven-day meal plan…
+
               </div>
+
             )}
+
+
             {planError && (
+
               <div className="error-card" role="alert">
+
                 <h2>Unable to generate your meal plan</h2>
+
                 <p>{planError}</p>
+
                 <button
                   type="button"
                   className="secondary-button"
@@ -765,116 +1247,192 @@ const [recipeMeal, setRecipeMeal] =
                 >
                   Try again
                 </button>
+
               </div>
-            )}
-            {assessmentError && (
-              <div className="error-card" role="alert">
-                <h2>Nutrition assessment unavailable</h2>
-                <p>{assessmentError}</p>
-              </div>
+
             )}
 
+
+            {assessmentError && (
+
+              <div className="error-card" role="alert">
+
+                <h2>Nutrition assessment unavailable</h2>
+
+                <p>{assessmentError}</p>
+
+              </div>
+
+            )}
+
+
             {personalized && (
+
               <>
+
                 <div className="weekly-target-grid">
+
                   <article className="weekly-target-card">
+
                     <span>Daily calorie target</span>
+
                     <strong>
                       {number(calculated?.target_calories)} kcal
                     </strong>
+
                   </article>
+
+
                   <article className="weekly-target-card">
+
                     <span>Daily protein target</span>
-                    <strong>{number(calculated?.target_protein)} g</strong>
+
+                    <strong>
+                      {number(calculated?.target_protein)} g
+                    </strong>
+
                   </article>
+
+
                   <article className="weekly-target-card">
+
                     <span>Weekly meals</span>
-                    <strong>{personalized.plan.summary.total_meals}</strong>
+
+                    <strong>
+                      {personalized.plan.summary.total_meals}
+                    </strong>
+
                   </article>
+
                 </div>
+
 
                 <div
                   className="day-selector"
                   role="group"
                   aria-label="Select day for meal timetable"
                 >
+
                   {days.map((day, index) => (
+
                     <button
                       key={day.day}
                       type="button"
                       onClick={() => setSelectedDay(index)}
-                      className={`day-button${selectedDay === index ? " selected" : ""}`}
+                      className={`day-button${
+                        selectedDay === index ? " selected" : ""
+                      }`}
                       aria-pressed={selectedDay === index}
                     >
+
                       {day.day}
+
                     </button>
+
                   ))}
+
                 </div>
 
+
                 {activeDay && (
+
                   <>
+
                     <h2 className="weekly-header">
+
                       <span>{activeDay.day}’s Meals</span>
+
                     </h2>
+
+
                     <div className="weekly-meal-grid">
+
                       {activeDay.meals.map((meal) => (
+
                         <article
                           className="weekly-meal-card"
                           key={`${activeDay.day}-${meal.meal}-${meal.food_id}`}
                         >
-                          <div className="weekly-meal-card-header">
-  <span className="meal-tag">{label(meal.meal)}</span>
 
-  <button
-    type="button"
-    className="meal-recipe-button"
-    aria-label={`View recipe for ${meal.food_item}`}
-    title="View recipe"
-    onClick={() => setRecipeMeal(meal)}
-  >
-    <Info size={19} />
-  </button>
-</div>
+                          <div className="weekly-meal-card-header">
+
+                            <span className="meal-tag">
+                              {label(meal.meal)}
+                            </span>
+
+                            <button
+                              type="button"
+                              className="meal-recipe-button"
+                              aria-label={`View recipe for ${meal.food_item}`}
+                              title="View recipe"
+                              onClick={() => setRecipeMeal(meal)}
+                            >
+
+                              <Info size={19} />
+
+                            </button>
+
+                          </div>
+
+
                           <h3>{meal.food_item}</h3>
+
+
                           <p>
-                            {label(meal.diet_type)} · {number(meal.portion_g)} g
-                            serving
+
+                            {label(meal.diet_type)} ·{" "}
+                            {number(meal.portion_g)} g serving
+
                           </p>
-                    
-                          <div className="daily-total-grid" style={{ marginTop: 12 }}>
+
+
+                          <div
+                            className="daily-total-grid"
+                            style={{ marginTop: 12 }}
+                          >
+
                             <div>
                               <span>Calories</span>
                               <strong>
                                 {number(meal.nutrition.calories)} kcal
                               </strong>
                             </div>
+
                             <div>
                               <span>Protein</span>
                               <strong>
                                 {number(meal.nutrition.protein, 1)} g
                               </strong>
                             </div>
+
                             <div>
                               <span>Carbs</span>
                               <strong>
                                 {number(meal.nutrition.carbs, 1)} g
                               </strong>
                             </div>
+
                             <div>
                               <span>Fats</span>
                               <strong>
                                 {number(meal.nutrition.fats, 1)} g
                               </strong>
                             </div>
+
                             <div>
                               <span>Fibre</span>
                               <strong>
                                 {number(meal.nutrition.fibre, 1)} g
                               </strong>
                             </div>
+
                           </div>
+
+
                           {meal.health_warnings.length > 0 && (
+
                             <div className="health-warning-list">
+
                               {Array.from(
                                 new Set(
                                   meal.health_warnings.map(
@@ -883,54 +1441,107 @@ const [recipeMeal, setRecipeMeal] =
                                   )
                                 )
                               ).map((warning) => (
-                                <p className="health-warning" key={warning}>
+
+                                <p
+                                  className="health-warning"
+                                  key={warning}
+                                >
+
                                   {warning}
+
                                 </p>
+
                               ))}
+
                             </div>
+
                           )}
+
                         </article>
+
                       ))}
+
                     </div>
 
+
                     <section className="daily-totals">
-                      <h2>{activeDay.day} · Estimated daily nutrition</h2>
+
+                      <h2>
+                        {activeDay.day} · Estimated daily nutrition
+                      </h2>
+
                       <div className="daily-total-grid">
+
                         <div>
+
                           <span>Calories</span>
+
                           <strong>
                             {number(activeDay.totals.calories)} kcal
                           </strong>
+
                         </div>
+
                         <div>
+
                           <span>Protein</span>
+
                           <strong>
                             {number(activeDay.totals.protein, 1)} g
                           </strong>
+
                         </div>
+
                         <div>
+
                           <span>Carbs</span>
-                          <strong>{number(activeDay.totals.carbs, 1)} g</strong>
+
+                          <strong>
+                            {number(activeDay.totals.carbs, 1)} g
+                          </strong>
+
                         </div>
+
                         <div>
+
                           <span>Fats</span>
-                          <strong>{number(activeDay.totals.fats, 1)} g</strong>
+
+                          <strong>
+                            {number(activeDay.totals.fats, 1)} g
+                          </strong>
+
                         </div>
+
                         <div>
+
                           <span>Fibre</span>
-                          <strong>{number(activeDay.totals.fibre, 1)} g</strong>
+
+                          <strong>
+                            {number(activeDay.totals.fibre, 1)} g
+                          </strong>
+
                         </div>
+
                       </div>
+
                     </section>
+
                   </>
+
                 )}
+
               </>
+
             )}
 
           </section>
+
         )}
 
-               {activeTab === "settings" && (
+
+        {/* Profile and account settings */}
+
+        {activeTab === "settings" && (
 
           <section className="settings-view">
 
@@ -938,25 +1549,24 @@ const [recipeMeal, setRecipeMeal] =
 
               <div>
 
-                <p className="eyebrow">
-                  YOUR PERSONAL DETAILS
-                </p>
-
                 <h1>Profile Settings</h1>
 
                 <p>
-                  Review and update your nutrition profile.
+                  Manage your account and nutrition profile.
                 </p>
 
               </div>
+
 
               <button
                 type="button"
                 className="secondary-button"
                 onClick={() => navigateTo("Dashboard")}
               >
+
                 <Home size={15} />
                 Dashboard
+
               </button>
 
             </header>
@@ -964,7 +1574,7 @@ const [recipeMeal, setRecipeMeal] =
 
             <section className="settings-card">
 
-              <h2>Nutrition profile</h2>
+              <h2>Nutrition Profile</h2>
 
               <div className="settings-list">
 
@@ -984,15 +1594,12 @@ const [recipeMeal, setRecipeMeal] =
 
               </div>
 
-            </section>
-
-
-            <div className="flex flex-wrap gap-3">
 
               <button
                 type="button"
-                onClick={() => onEditProfile()}
+                onClick={onEditProfile}
                 className="secondary-button"
+                style={{ marginTop: 16 }}
               >
 
                 <Settings size={15} />
@@ -1000,32 +1607,61 @@ const [recipeMeal, setRecipeMeal] =
 
               </button>
 
+            </section>
 
-              <button
-  type="button"
-  onClick={onEditProfile}
-  className="secondary-button"
->
-  <Settings size={15} />
-  Edit Profile
-</button>
 
-            </div>
+            <AccountSettings
+              user={user}
+              onNameUpdated={onNameUpdated}
+              onSignInRequired={onSignInRequired}
+            />
+
+
+            <button
+              type="button"
+              onClick={onExit}
+              className="secondary-button"
+            >
+
+              <LogOut size={15} />
+              Logout
+
+            </button>
 
           </section>
 
         )}
-        {(assessmentLoading || planLoading) && activeTab !== "overview" && (
+
+
+        {(assessmentLoading || planLoading) &&
+          activeTab !== "overview" && (
+
           <div className="status-card" role="status">
-            <RefreshCw className="animate-spin" size={16} />
+
+            <RefreshCw
+              className="animate-spin"
+              size={16}
+            />
+
             Loading your personalized nutrition data…
+
           </div>
+
         )}
 
+
         {activeTab === "overview" && assessmentError && (
-          <div className="error-card" role="alert" style={{ marginTop: 14 }}>
+
+          <div
+            className="error-card"
+            role="alert"
+            style={{ marginTop: 14 }}
+          >
+
             <h2>Nutrition assessment unavailable</h2>
+
             <p>{assessmentError}</p>
+
             <button
               type="button"
               className="secondary-button"
@@ -1034,24 +1670,38 @@ const [recipeMeal, setRecipeMeal] =
             >
               Try again
             </button>
+
           </div>
+
         )}
 
+
         <p className="dashboard-footer">
+
           General nutrition information only — not medical advice.
+
         </p>
-            </main>
+
+      </main>
+
+
+      {/* Recipe information dialog */}
 
       {recipeMeal && (
+
         <RecipeDialog
           meal={recipeMeal}
           catalogFood={foodCatalog.find(
-            (food) => food.food_id === recipeMeal.food_id
+            (food) =>
+              food.food_id === recipeMeal.food_id
           )}
           catalogLoading={catalogLoading}
           onClose={() => setRecipeMeal(null)}
         />
+
       )}
+
     </div>
+
   );
 }

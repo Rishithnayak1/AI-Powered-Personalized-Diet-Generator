@@ -688,3 +688,205 @@ def reset_user_password(
         "success": True,
         "message": "Password reset successfully. Please log in."
     }
+    
+    # ==================================================
+# ACCOUNT SETTINGS
+# ==================================================
+
+class UpdateNameRequest(BaseModel):
+    full_name: str = Field(min_length=2, max_length=100)
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: SecretStr
+    new_password: SecretStr
+    confirm_password: SecretStr
+
+
+# ==================================================
+# UPDATE FULL NAME
+# ==================================================
+
+@router.post("/update-name")
+def update_name(
+    data: UpdateNameRequest,
+    request: Request,
+    response: Response,
+    user: dict = Depends(get_current_user)
+):
+
+    check_origin(request)
+
+    enforce_rate_limit(
+        "change-name-user",
+        str(user["id"]),
+        10,
+        3600
+    )
+
+    name = data.full_name.strip()
+
+    if len(name) < 2:
+        raise HTTPException(
+            status_code=400,
+            detail="Enter a valid full name."
+        )
+
+    with get_db() as conn:
+
+        conn.execute("""
+            UPDATE users
+            SET full_name = ?
+            WHERE id = ?
+        """, (name, user["id"]))
+
+        updated_user = conn.execute("""
+            SELECT id, full_name, email
+            FROM users
+            WHERE id = ?
+        """, (user["id"],)).fetchone()
+
+    if updated_user is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Account unavailable."
+        )
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return {
+        "success": True,
+        "message": "Name updated successfully.",
+        "user": dict(updated_user)
+    }
+
+
+# ==================================================
+# CHANGE PASSWORD
+# ==================================================
+
+@router.post("/change-password")
+def change_password(
+    data: ChangePasswordRequest,
+    request: Request,
+    response: Response,
+    background_tasks: BackgroundTasks,
+    user: dict = Depends(get_current_user)
+):
+
+    check_origin(request)
+
+    limit_password_checks(
+        request,
+        user["email"]
+    )
+
+    current_password = (
+        data.current_password.get_secret_value()
+    )
+
+    new_password = (
+        data.new_password.get_secret_value()
+    )
+
+    confirm_password = (
+        data.confirm_password.get_secret_value()
+    )
+
+    if len(current_password) > 128:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid current password."
+        )
+
+    if new_password != confirm_password:
+        raise HTTPException(
+            status_code=400,
+            detail="Passwords do not match."
+        )
+
+    if not 8 <= len(new_password) <= 128:
+        raise HTTPException(
+            status_code=400,
+            detail="Password must contain 8 to 128 characters."
+        )
+
+    if current_password == new_password:
+        raise HTTPException(
+            status_code=400,
+            detail="New password must be different from the current password."
+        )
+
+    with get_db() as conn:
+
+        account = conn.execute("""
+            SELECT id, full_name, email, password_hash
+            FROM users
+            WHERE id = ?
+        """, (user["id"],)).fetchone()
+
+    if account is None or not verify_password(
+        current_password,
+        account["password_hash"]
+    ):
+
+        raise HTTPException(
+            status_code=400,
+            detail="Incorrect current password."
+        )
+
+    new_hash = hash_password(new_password)
+
+    with get_db() as conn:
+
+        cursor = conn.execute("""
+            UPDATE users
+            SET password_hash = ?
+            WHERE id = ?
+            AND password_hash = ?
+        """, (
+            new_hash,
+            user["id"],
+            account["password_hash"]
+        ))
+
+        if cursor.rowcount != 1:
+            raise HTTPException(
+                status_code=409,
+                detail="Account credentials changed. Please log in again."
+            )
+
+        # Invalidate existing password recovery codes.
+
+        conn.execute("""
+            DELETE FROM password_resets
+            WHERE user_id = ?
+        """, (user["id"],))
+
+        # Terminate existing login sessions.
+
+        conn.execute("""
+            DELETE FROM sessions
+            WHERE user_id = ?
+        """, (user["id"],))
+
+    response.delete_cookie(
+        key=COOKIE_NAME,
+        path="/",
+        httponly=True,
+        secure=SECURE_COOKIE,
+        samesite="strict"
+    )
+
+    response.headers["Cache-Control"] = "no-store"
+
+    background_tasks.add_task(
+        send_password_changed_email,
+        account["email"],
+        account["full_name"]
+    )
+
+    return {
+        "success": True,
+        "message": "Password changed successfully. Please log in again."
+    }

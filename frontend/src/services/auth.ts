@@ -204,3 +204,32 @@ export function resetUserPassword(
     }
   );
 }
+
+export function updateUserName(
+  fullName: string
+) {
+
+  return authRequest<AuthResponse>(
+    "update-name",
+    {
+      full_name: fullName
+    }
+  );
+}
+
+
+export function changeUserPassword(
+  currentPassword: string,
+  newPassword: string,
+  confirmPassword: string
+) {
+
+  return authRequest<PasswordRecoveryResponse>(
+    "change-password",
+    {
+      current_password: currentPassword,
+      new_password: newPassword,
+      confirm_password: confirmPassword
+    }
+  );
+}

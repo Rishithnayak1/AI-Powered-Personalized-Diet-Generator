@@ -253,7 +253,7 @@ def send_password_changed_email(
 
     body = f"""Hello {full_name},
 
-Your POSHIKA password has been reset successfully.
+Your POSHIKA password has been changed successfully.
 
 For your security, previous login sessions
 have been terminated.

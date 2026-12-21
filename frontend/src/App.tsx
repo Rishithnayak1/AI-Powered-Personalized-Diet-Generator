@@ -4,7 +4,10 @@ import AuthPage from "./components/AuthPage";
 import Onboarding from "./components/Onboarding";
 import Dashboard from "./components/Dashboard";
 
-import { getCurrentUser, logoutUser } from "./services/auth";
+import {
+  getCurrentUser,
+  logoutUser
+} from "./services/auth";
 
 import {
   loadSavedProfile,
@@ -70,7 +73,7 @@ export default function App() {
     useState(true);
 
 
-  // Restore an existing login session.
+  // Restore existing login session.
 
   useEffect(() => {
 
@@ -121,7 +124,7 @@ export default function App() {
   }, []);
 
 
-  // Load saved user profile.
+  // Load saved profile.
 
   async function loadUserProfile() {
 
@@ -148,7 +151,7 @@ export default function App() {
   }
 
 
-  // Handle successful login or registration.
+  // Handle successful authentication.
 
   function handleAuthenticated(user: AuthUser) {
 
@@ -158,6 +161,7 @@ export default function App() {
     setEditingProfile(false);
 
     void loadUserProfile();
+
   }
 
 
@@ -177,7 +181,7 @@ export default function App() {
   }
 
 
-  // Handle Login or Logout button.
+  // Handle Login and Logout button.
 
   function handleLoginButton() {
 
@@ -194,7 +198,7 @@ export default function App() {
   }
 
 
-  // Save a new or edited nutrition profile.
+  // Save new or edited nutrition profile.
 
   async function completeOnboarding(
     profile: UserProfile
@@ -205,7 +209,9 @@ export default function App() {
       const savedProfile = await saveUserProfile(profile);
 
       setUserProfile(savedProfile);
+
       setShowOnboarding(false);
+
       setEditingProfile(false);
 
     } catch {
@@ -218,7 +224,7 @@ export default function App() {
   }
 
 
-  // Log out and clear application state.
+  // Logout and clear application state.
 
   async function exitDashboard() {
 
@@ -243,6 +249,23 @@ export default function App() {
   }
 
 
+  // Return to login after password change
+  // or session expiration.
+
+  function handleSignInRequired(message: string) {
+
+    setAuthUser(null);
+    setUserProfile(null);
+    setShowOnboarding(false);
+    setEditingProfile(false);
+    setMenuOpen(false);
+    setAuthMode("login");
+
+    window.alert(message);
+
+  }
+
+
   // Loading screen.
 
   if (checkingSession) {
@@ -261,7 +284,7 @@ export default function App() {
   }
 
 
-  // Login and registration screen.
+  // Login and registration.
 
   if (authMode !== null && !authUser) {
 
@@ -277,7 +300,6 @@ export default function App() {
   }
 
 
-  // Edit existing nutrition profile.
   // Edit existing nutrition profile.
 
   if (authUser && userProfile && editingProfile) {
@@ -302,8 +324,11 @@ export default function App() {
 
       <Dashboard
         profile={userProfile}
+        user={authUser}
         onExit={() => void exitDashboard()}
         onEditProfile={() => setEditingProfile(true)}
+        onNameUpdated={setAuthUser}
+        onSignInRequired={handleSignInRequired}
       />
 
     );
@@ -323,12 +348,9 @@ export default function App() {
 
     );
   }
-  
-    
-  
 
 
-  // Main landing page.
+  // Landing page.
 
   return (
 
@@ -433,6 +455,7 @@ export default function App() {
             How It Works
           </a>
 
+
           <button
             type="button"
             onClick={handleLoginButton}
@@ -457,6 +480,7 @@ export default function App() {
           <div className="absolute -left-32 top-8 h-80 w-80 rounded-full bg-green-100/50 blur-3xl" />
 
           <div className="absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-emerald-100/60 blur-3xl" />
+
 
           <div className="relative mx-auto max-w-4xl">
 
@@ -512,7 +536,7 @@ export default function App() {
         </section>
 
 
-        {/* Features section */}
+        {/* Features */}
 
         <section
           id="features"
@@ -582,7 +606,7 @@ export default function App() {
         </section>
 
 
-        {/* About section */}
+        {/* About */}
 
         <section
           id="about"
@@ -612,7 +636,7 @@ export default function App() {
         </section>
 
 
-        {/* How it works section */}
+        {/* How it works */}
 
         <section
           id="how-it-works"
@@ -657,11 +681,13 @@ export default function App() {
 
                 </span>
 
+
                 <h3 className="mt-4 text-xl font-semibold">
 
                   {title}
 
                 </h3>
+
 
                 <p className="mt-3 text-gray-600">
 
