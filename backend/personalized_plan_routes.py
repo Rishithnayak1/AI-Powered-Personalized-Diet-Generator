@@ -1,6 +1,15 @@
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+import json
+import sqlite3
+
+from datetime import datetime, timezone, timedelta
+from fastapi import Depends, Response
+from fastapi.encoders import jsonable_encoder
+
+from database import get_db
+from sessions import get_current_user
 
 from meal_planner import build_weekly_plan
 
@@ -114,8 +123,7 @@ def calculate_nutrition(profile):
     }
 
 
-@router.post("/api/personalized-plan/generate")
-def generate_personalized_plan(profile: UserProfile):
+def build_personalized_response(profile: UserProfile):
     try:
         assessment = calculate_nutrition(profile)
 
@@ -188,3 +196,192 @@ def generate_personalized_plan(profile: UserProfile):
             status_code=422,
             detail=str(error)
         )
+
+# ==========================================
+# MEAL PLAN HISTORY
+# ==========================================
+
+def save_meal_history(user_id, result):
+
+    # Indian Standard Time
+    ist = timezone(timedelta(hours=5, minutes=30))
+
+    created = datetime.now(ist).isoformat()
+
+    payload = json.dumps(
+        jsonable_encoder(result),
+        sort_keys=True,
+        allow_nan=False
+    )
+
+    with get_db() as conn:
+
+        conn.execute("BEGIN IMMEDIATE")
+
+        # Check the most recent saved plan.
+        previous = conn.execute("""
+
+            SELECT created, payload
+            FROM meal_history
+            WHERE user_id = ?
+            ORDER BY id DESC
+            LIMIT 1
+
+        """, (user_id,)).fetchone()
+
+        # Prevent consecutive identical plans
+        # from being saved on the same day.
+
+        if previous:
+
+            if (
+                previous["created"][:10] == created[:10]
+                and previous["payload"] == payload
+            ):
+                return
+
+        conn.execute("""
+
+            INSERT INTO meal_history (
+                user_id,
+                created,
+                payload
+            )
+
+            VALUES (?, ?, ?)
+
+        """, (
+            user_id,
+            created,
+            payload
+        ))
+
+
+# ==========================================
+# GENERATE AND AUTOMATICALLY SAVE PLAN
+# ==========================================
+
+@router.post("/api/personalized-plan/generate")
+def generate_personalized_plan(
+    profile: UserProfile,
+    user: dict = Depends(get_current_user)
+):
+
+    result = build_personalized_response(profile)
+
+    try:
+
+        save_meal_history(
+            user["id"],
+            result
+        )
+
+    except sqlite3.Error:
+
+        # Allow users to view their generated plan
+        # even if history storage fails.
+
+        result["history_failed"] = True
+
+    return result
+
+
+# ==========================================
+# GET ALL SAVED MEAL PLANS
+# ==========================================
+
+@router.get("/api/meal-history")
+def get_meal_history(
+    response: Response,
+    user: dict = Depends(get_current_user)
+):
+
+    response.headers["Cache-Control"] = "private, no-store"
+
+    with get_db() as conn:
+
+        rows = conn.execute("""
+
+            SELECT id, created
+            FROM meal_history
+            WHERE user_id = ?
+            ORDER BY id DESC
+
+        """, (user["id"],)).fetchall()
+
+    return [
+        dict(row) for row in rows
+    ]
+
+
+# ==========================================
+# VIEW A PARTICULAR SAVED MEAL PLAN
+# ==========================================
+
+@router.get("/api/meal-history/{plan_id}")
+def get_saved_meal_plan(
+    plan_id: int,
+    response: Response,
+    user: dict = Depends(get_current_user)
+):
+
+    response.headers["Cache-Control"] = "private, no-store"
+
+    with get_db() as conn:
+
+        row = conn.execute("""
+
+            SELECT payload
+            FROM meal_history
+            WHERE id = ?
+            AND user_id = ?
+
+        """, (
+            plan_id,
+            user["id"]
+        )).fetchone()
+
+    if row is None:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Meal plan not found"
+        )
+
+    return json.loads(row["payload"])
+
+
+# ==========================================
+# DELETE A SAVED MEAL PLAN
+# ==========================================
+
+@router.post("/api/meal-history/{plan_id}/delete")
+def delete_meal_plan(
+    plan_id: int,
+    user: dict = Depends(get_current_user)
+):
+
+    with get_db() as conn:
+
+        cursor = conn.execute("""
+
+            DELETE FROM meal_history
+            WHERE id = ?
+            AND user_id = ?
+
+        """, (
+            plan_id,
+            user["id"]
+        ))
+
+        if cursor.rowcount == 0:
+
+            raise HTTPException(
+                status_code=404,
+                detail="Meal plan not found"
+            )
+
+    return {
+        "success": True,
+        "message": "Meal plan deleted successfully"
+    }

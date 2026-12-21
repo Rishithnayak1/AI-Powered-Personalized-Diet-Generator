@@ -61,6 +61,22 @@ def init_db():
                     ON DELETE CASCADE
             );
 
+            -- Meal Plan History
+
+            CREATE TABLE IF NOT EXISTS meal_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                created TEXT NOT NULL,
+                payload TEXT NOT NULL,
+
+                FOREIGN KEY (user_id)
+                    REFERENCES users(id)
+                    ON DELETE CASCADE
+            );
+
+            CREATE INDEX IF NOT EXISTS history_owner
+            ON meal_history(user_id, id);
+
         """)
 
         # Upgrade existing user accounts safely.

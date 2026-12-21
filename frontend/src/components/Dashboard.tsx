@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+
 import {
   Activity,
   ArrowRight,
@@ -16,6 +17,7 @@ import {
   Settings,
   Sprout,
   Utensils,
+  History,
   Wheat,
   type LucideIcon,
 } from "lucide-react";
@@ -40,6 +42,7 @@ import {
 } from "../services/foods";
 
 import RecipeDialog from "./RecipeDialog";
+import MealHistory from "./MealHistory";
 import AccountSettings from "./AccountSettings";
 
 import "./Dashboard.css";
@@ -55,12 +58,18 @@ interface DashboardProps {
 }
 
 
-type DashboardTab = "overview" | "weekly" | "settings";
+type DashboardTab =
+  | "overview"
+  | "weekly"
+  | "history"
+  | "settings";
+
 
 type DashboardNav =
   | "Dashboard"
   | "Nutrition Calculator"
   | "Diet Plan"
+  | "Meal History"
   | "Progress"
   | "Chatbot"
   | "Settings";
@@ -73,6 +82,7 @@ const navigation: Array<{
   { label: "Dashboard", icon: Home },
   { label: "Nutrition Calculator", icon: Calculator },
   { label: "Diet Plan", icon: Utensils },
+  { label: "Meal History", icon: History },
   { label: "Progress", icon: ChartNoAxesCombined },
   { label: "Chatbot", icon: MessageCircle },
   { label: "Settings", icon: Settings },
@@ -84,34 +94,38 @@ const calculatorNutrients = [
     key: "calories_per_100g",
     label: "Calories",
     unit: "kcal",
-    icon: Flame
+    icon: Flame,
   },
   {
     key: "protein_per_100g",
     label: "Protein",
     unit: "g",
-    icon: Dumbbell
+    icon: Dumbbell,
   },
   {
     key: "carbs_per_100g",
     label: "Carbs",
     unit: "g",
-    icon: Wheat
+    icon: Wheat,
   },
   {
     key: "fats_per_100g",
     label: "Fats",
     unit: "g",
-    icon: Droplet
+    icon: Droplet,
   },
   {
     key: "fibre_per_100g",
     label: "Fibre",
     unit: "g",
-    icon: Sprout
+    icon: Sprout,
   },
 ] as const;
 
+
+// ==========================================
+// HELPER FUNCTIONS
+// ==========================================
 
 function label(value: string): string {
 
@@ -162,6 +176,7 @@ function number(
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
+
 }
 
 
@@ -175,8 +190,13 @@ function getMealArt(meal: string): string {
   };
 
   return art[meal] ?? "🥣";
+
 }
 
+
+// ==========================================
+// DASHBOARD COMPONENT
+// ==========================================
 
 export default function Dashboard({
   profile,
@@ -211,12 +231,14 @@ export default function Dashboard({
   const [activeNav, setActiveNav] =
     useState<DashboardNav>("Dashboard");
 
-  const [selectedDay, setSelectedDay] = useState(0);
+  const [selectedDay, setSelectedDay] =
+    useState(0);
 
   const [recipeMeal, setRecipeMeal] =
     useState<PlannedMeal | null>(null);
 
-  const [retryCount, setRetryCount] = useState(0);
+  const [retryCount, setRetryCount] =
+    useState(0);
 
   const [foodCatalog, setFoodCatalog] =
     useState<FoodRecord[]>([]);
@@ -227,8 +249,11 @@ export default function Dashboard({
   const [catalogError, setCatalogError] =
     useState<string | null>(null);
 
-  const [foodQuery, setFoodQuery] = useState("");
-  const [quantity, setQuantity] = useState("100");
+  const [foodQuery, setFoodQuery] =
+    useState("");
+
+  const [quantity, setQuantity] =
+    useState("100");
 
   const [calculatorError, setCalculatorError] =
     useState<string | null>(null);
@@ -240,7 +265,9 @@ export default function Dashboard({
     } | null>(null);
 
 
-  // Load nutrition assessment and personalized plan.
+  // ==========================================
+  // LOAD NUTRITION ASSESSMENT AND MEAL PLAN
+  // ==========================================
 
   useEffect(() => {
 
@@ -248,45 +275,64 @@ export default function Dashboard({
 
     assessNutrition(profile, controller.signal)
       .then((data) => {
+
         if (!controller.signal.aborted) {
           setAssessment(data);
         }
+
       })
       .catch((error: unknown) => {
+
         if (!controller.signal.aborted) {
+
           setAssessmentError(
             error instanceof Error
               ? error.message
               : "Unable to calculate nutrition assessment."
           );
+
         }
+
       })
       .finally(() => {
+
         if (!controller.signal.aborted) {
           setAssessmentLoading(false);
         }
+
       });
+
 
     generatePersonalizedPlan(profile, controller.signal)
       .then((data) => {
+
         if (!controller.signal.aborted) {
+
           setPersonalized(data);
           setSelectedDay(0);
+
         }
+
       })
       .catch((error: unknown) => {
+
         if (!controller.signal.aborted) {
+
           setPlanError(
             error instanceof Error
               ? error.message
               : "Unable to generate weekly meal plan."
           );
+
         }
+
       })
       .finally(() => {
+
         if (!controller.signal.aborted) {
           setPlanLoading(false);
         }
+
       });
 
     return () => controller.abort();
@@ -294,7 +340,9 @@ export default function Dashboard({
   }, [profile, retryCount]);
 
 
-  // Load food catalog.
+  // ==========================================
+  // LOAD FOOD CATALOG
+  // ==========================================
 
   useEffect(() => {
 
@@ -302,23 +350,31 @@ export default function Dashboard({
 
     getFoodCatalog(controller.signal)
       .then((foods) => {
+
         if (!controller.signal.aborted) {
           setFoodCatalog(foods);
         }
+
       })
       .catch((error: unknown) => {
+
         if (!controller.signal.aborted) {
+
           setCatalogError(
             error instanceof Error
               ? error.message
               : "Unable to load food catalog."
           );
+
         }
+
       })
       .finally(() => {
+
         if (!controller.signal.aborted) {
           setCatalogLoading(false);
         }
+
       });
 
     return () => controller.abort();
@@ -326,9 +382,16 @@ export default function Dashboard({
   }, []);
 
 
+  // ==========================================
+  // NUTRITION DATA
+  // ==========================================
+
   const calculated = personalized?.assessment;
+
   const days = personalized?.plan.days ?? [];
+
   const activeDay = days[selectedDay];
+
   const dailyTotals = activeDay?.totals;
 
 
@@ -396,41 +459,90 @@ export default function Dashboard({
   );
 
 
+  // ==========================================
+  // SIDEBAR NAVIGATION
+  // ==========================================
+
   function navigateTo(item: DashboardNav): void {
 
     setActiveNav(item);
 
     if (item === "Dashboard") {
+
       setActiveTab("overview");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+
       return;
     }
+
 
     if (item === "Diet Plan") {
+
       setActiveTab("weekly");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+
       return;
     }
+
+
+    if (item === "Meal History") {
+
+      setActiveTab("history");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+
+      return;
+    }
+
 
     if (item === "Settings") {
+
       setActiveTab("settings");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+
       return;
     }
 
+
     if (item === "Chatbot") {
+
       setActiveTab("overview");
       setActiveNav("Chatbot");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+
       return;
     }
+
 
     setActiveTab("overview");
 
     const sectionIds: Record<
       Exclude<
         DashboardNav,
-        "Dashboard" | "Diet Plan" | "Settings" | "Chatbot"
+        | "Dashboard"
+        | "Diet Plan"
+        | "Meal History"
+        | "Settings"
+        | "Chatbot"
       >,
       string
     > = {
@@ -439,12 +551,14 @@ export default function Dashboard({
     };
 
     window.requestAnimationFrame(() => {
+
       document
         .getElementById(sectionIds[item])
         ?.scrollIntoView({
           behavior: "smooth",
-          block: "center"
+          block: "center",
         });
+
     });
 
   }
@@ -457,11 +571,15 @@ export default function Dashboard({
 
     window.scrollTo({
       top: 0,
-      behavior: "smooth"
+      behavior: "smooth",
     });
 
   }
 
+
+  // ==========================================
+  // RETRY FAILED REQUESTS
+  // ==========================================
 
   function retry(): void {
 
@@ -471,16 +589,22 @@ export default function Dashboard({
     setPersonalized(null);
     setAssessmentError(null);
     setPlanError(null);
+
     setRetryCount((previous) => previous + 1);
 
   }
 
+
+  // ==========================================
+  // NUTRITION CALCULATOR
+  // ==========================================
 
   function calculateFood(
     event: FormEvent<HTMLFormElement>
   ): void {
 
     event.preventDefault();
+
     setCalculatorError(null);
 
     const grams = Number(quantity);
@@ -494,11 +618,13 @@ export default function Dashboard({
       return;
     }
 
+
     const matchedFood = foodCatalog.find(
       (food) =>
         food.food_item.toLowerCase() ===
         foodQuery.trim().toLowerCase()
     );
+
 
     if (!matchedFood) {
 
@@ -509,9 +635,10 @@ export default function Dashboard({
       return;
     }
 
+
     setCalculatedFood({
       food: matchedFood,
-      grams
+      grams,
     });
 
   }
@@ -529,11 +656,15 @@ export default function Dashboard({
     : [];
 
 
+  // ==========================================
+  // DASHBOARD INTERFACE
+  // ==========================================
+
   return (
 
     <div className="nutrition-app">
 
-      {/* Sidebar */}
+      {/* SIDEBAR */}
 
       <aside className="dashboard-sidebar">
 
@@ -553,31 +684,37 @@ export default function Dashboard({
           aria-label="Main navigation"
         >
 
-          {navigation.map(({ label: item, icon: Icon }) => (
+          {navigation.map(
+            ({ label: item, icon: Icon }) => (
 
-            <button
-              key={item}
-              type="button"
-              onClick={() => navigateTo(item)}
-              className={`sidebar-link${
-                activeNav === item ? " active" : ""
-              }`}
-              aria-current={
-                activeNav === item ? "page" : undefined
-              }
-            >
+              <button
+                key={item}
+                type="button"
+                onClick={() => navigateTo(item)}
+                className={`sidebar-link${
+                  activeNav === item ? " active" : ""
+                }`}
+                aria-current={
+                  activeNav === item
+                    ? "page"
+                    : undefined
+                }
+              >
 
-              <Icon size={17} />
-              <span>{item}</span>
+                <Icon size={17} />
 
-            </button>
+                <span>{item}</span>
 
-          ))}
+              </button>
+
+            )
+          )}
 
         </nav>
 
 
         <div className="sidebar-spacer" />
+
 
         <button
           type="button"
@@ -586,6 +723,7 @@ export default function Dashboard({
         >
 
           <LogOut size={16} />
+
           <span>Logout</span>
 
         </button>
@@ -593,9 +731,31 @@ export default function Dashboard({
       </aside>
 
 
+      {/* MAIN CONTENT */}
+
       <main className="dashboard-main">
 
-        {/* Dashboard overview */}
+        {/* HISTORY STORAGE WARNING */}
+
+        {personalized &&
+          "history_failed" in personalized &&
+          personalized.history_failed === true && (
+
+            <div className="error-card" role="alert">
+
+              <h2>Meal plan could not be saved</h2>
+
+              <p>
+                Your current meal plan is available,
+                but it could not be added to your history.
+              </p>
+
+            </div>
+
+          )}
+
+
+        {/* DASHBOARD OVERVIEW */}
 
         {activeTab === "overview" && (
 
@@ -607,11 +767,14 @@ export default function Dashboard({
 
                 <div>
 
-                  <h1>Welcome back, {user.full_name}! 👋</h1>
+                  <h1>
+                    Welcome back, {user.full_name}! 👋
+                  </h1>
 
                   <p>Eat smart. Live healthy.</p>
 
                 </div>
+
 
                 <button
                   type="button"
@@ -626,6 +789,8 @@ export default function Dashboard({
 
               </header>
 
+
+              {/* HERO BANNER */}
 
               <div className="hero-banner">
 
@@ -650,18 +815,26 @@ export default function Dashboard({
                     onClick={openWeeklyPlan}
                   >
 
-                    View Diet Plan <ArrowRight size={15} />
+                    View Diet Plan
+
+                    <ArrowRight size={15} />
 
                   </button>
 
                 </div>
 
-                <div className="bowl-art" aria-hidden="true">
+
+                <div
+                  className="bowl-art"
+                  aria-hidden="true"
+                >
                   🥗
                 </div>
 
               </div>
 
+
+              {/* NUTRITION METRIC CARDS */}
 
               <div
                 className="metric-grid"
@@ -680,11 +853,18 @@ export default function Dashboard({
                     >
 
                       <div className="metric-icon">
+
                         <Icon size={18} />
+
                       </div>
 
                       <strong>
-                        {number(metric.value, metric.decimals)}
+
+                        {number(
+                          metric.value,
+                          metric.decimals
+                        )}
+
                       </strong>
 
                       <span>{metric.label}</span>
@@ -704,6 +884,7 @@ export default function Dashboard({
                     </article>
 
                   );
+
                 })}
 
               </div>
@@ -711,7 +892,7 @@ export default function Dashboard({
             </section>
 
 
-            {/* Nutrition calculator */}
+            {/* NUTRITION CALCULATOR */}
 
             <section
               className="dashboard-panel calculator-panel"
@@ -721,7 +902,9 @@ export default function Dashboard({
               <div className="panel-heading">
 
                 <span className="panel-heading-icon">
+
                   <Calculator size={23} />
+
                 </span>
 
                 <h2>Nutritional Calculator</h2>
@@ -741,11 +924,14 @@ export default function Dashboard({
                   placeholder="Enter food item (e.g. idli)"
                   value={foodQuery}
                   onChange={(event) => {
+
                     setFoodQuery(event.target.value);
                     setCalculatorError(null);
+
                   }}
                   required
                 />
+
 
                 <datalist id="nutriai-food-options">
 
@@ -783,7 +969,9 @@ export default function Dashboard({
                   disabled
                 >
 
-                  <option value="g">grams (g)</option>
+                  <option value="g">
+                    grams (g)
+                  </option>
 
                 </select>
 
@@ -806,7 +994,10 @@ export default function Dashboard({
 
               {catalogLoading && (
 
-                <div className="food-result-empty" role="status">
+                <div
+                  className="food-result-empty"
+                  role="status"
+                >
 
                   <RefreshCw
                     className="animate-spin"
@@ -822,9 +1013,13 @@ export default function Dashboard({
 
               {catalogError && (
 
-                <div className="error-card" role="alert">
+                <div
+                  className="error-card"
+                  role="alert"
+                >
 
                   <h2>Food catalog unavailable</h2>
+
                   <p>{catalogError}</p>
 
                 </div>
@@ -834,8 +1029,13 @@ export default function Dashboard({
 
               {calculatorError && (
 
-                <p className="form-error" role="alert">
+                <p
+                  className="form-error"
+                  role="alert"
+                >
+
                   {calculatorError}
+
                 </p>
 
               )}
@@ -874,38 +1074,44 @@ export default function Dashboard({
 
                   <div className="nutrient-row">
 
-                    {calculatedNutrients.map((nutrient) => {
+                    {calculatedNutrients.map(
+                      (nutrient) => {
 
-                      const Icon = nutrient.icon;
+                        const Icon = nutrient.icon;
 
-                      return (
+                        return (
 
-                        <div
-                          className="nutrient-item"
-                          key={nutrient.label}
-                        >
+                          <div
+                            className="nutrient-item"
+                            key={nutrient.label}
+                          >
 
-                          <Icon size={16} />
+                            <Icon size={16} />
 
-                          <strong>
+                            <strong>
 
-                            {number(
-                              nutrient.value,
-                              nutrient.key === "calories_per_100g"
-                                ? 0
-                                : 1
-                            )}{" "}
+                              {number(
+                                nutrient.value,
+                                nutrient.key ===
+                                "calories_per_100g"
+                                  ? 0
+                                  : 1
+                              )}{" "}
 
-                            {nutrient.unit}
+                              {nutrient.unit}
 
-                          </strong>
+                            </strong>
 
-                          <span>{nutrient.label}</span>
+                            <span>
+                              {nutrient.label}
+                            </span>
 
-                        </div>
+                          </div>
 
-                      );
-                    })}
+                        );
+
+                      }
+                    )}
 
                   </div>
 
@@ -930,14 +1136,16 @@ export default function Dashboard({
             </section>
 
 
-            {/* Personalized diet plan */}
+            {/* PERSONALIZED DIET PLAN */}
 
             <section className="dashboard-panel meal-panel">
 
               <div className="panel-heading">
 
                 <span className="panel-heading-icon">
+
                   <Utensils size={22} />
+
                 </span>
 
                 <h2>Your Personalized Diet Plan</h2>
@@ -946,25 +1154,35 @@ export default function Dashboard({
 
 
               <p className="panel-subtitle">
-                Based on your profile, goals and estimated nutrition needs.
+
+                Based on your profile, goals and
+                estimated nutrition needs.
+
               </p>
 
 
               <div className="meal-targets">
 
-                {planTargets.map(([title, value, unit]) => (
+                {planTargets.map(
+                  ([title, value, unit]) => (
 
-                  <div className="meal-target" key={title}>
+                    <div
+                      className="meal-target"
+                      key={title}
+                    >
 
-                    <span>{title}</span>
+                      <span>{title}</span>
 
-                    <strong>
-                      {number(value)} {unit}
-                    </strong>
+                      <strong>
 
-                  </div>
+                        {number(value)} {unit}
 
-                ))}
+                      </strong>
+
+                    </div>
+
+                  )
+                )}
 
               </div>
 
@@ -974,9 +1192,13 @@ export default function Dashboard({
                 <h3>
 
                   Suggested Meals
-                  {activeDay ? ` · ${activeDay.day}` : ""}
+
+                  {activeDay
+                    ? ` · ${activeDay.day}`
+                    : ""}
 
                 </h3>
+
 
                 <button
                   type="button"
@@ -984,7 +1206,9 @@ export default function Dashboard({
                   onClick={openWeeklyPlan}
                 >
 
-                  View Full Plan <ArrowRight size={13} />
+                  View Full Plan
+
+                  <ArrowRight size={13} />
 
                 </button>
 
@@ -993,7 +1217,10 @@ export default function Dashboard({
 
               {planLoading && (
 
-                <div className="status-card" role="status">
+                <div
+                  className="status-card"
+                  role="status"
+                >
 
                   <RefreshCw
                     className="animate-spin"
@@ -1009,9 +1236,14 @@ export default function Dashboard({
 
               {planError && (
 
-                <div className="error-card" role="alert">
+                <div
+                  className="error-card"
+                  role="alert"
+                >
 
-                  <h2>Unable to generate your meal plan</h2>
+                  <h2>
+                    Unable to generate your meal plan
+                  </h2>
 
                   <p>{planError}</p>
 
@@ -1029,46 +1261,58 @@ export default function Dashboard({
               )}
 
 
-              {!planLoading && !planError && activeDay && (
+              {!planLoading &&
+                !planError &&
+                activeDay && (
 
-                <div className="suggested-meals">
+                  <div className="suggested-meals">
 
-                  {activeDay.meals
-                    .filter((meal) => meal.meal !== "snacks")
-                    .slice(0, 3)
-                    .map((meal) => (
+                    {activeDay.meals
+                      .filter(
+                        (meal) => meal.meal !== "snacks"
+                      )
+                      .slice(0, 3)
+                      .map((meal) => (
 
-                      <article
-                        className="suggested-meal"
-                        key={`${meal.meal}-${meal.food_id}`}
-                      >
-
-                        <span
-                          className="suggested-meal-art"
-                          aria-hidden="true"
+                        <article
+                          className="suggested-meal"
+                          key={`${meal.meal}-${meal.food_id}`}
                         >
-                          {getMealArt(meal.meal)}
-                        </span>
 
-                        <div className="suggested-meal-copy">
+                          <span
+                            className="suggested-meal-art"
+                            aria-hidden="true"
+                          >
 
-                          <span>{label(meal.meal)}</span>
-                          <strong>{meal.food_item}</strong>
+                            {getMealArt(meal.meal)}
 
-                        </div>
+                          </span>
 
-                      </article>
 
-                    ))}
+                          <div className="suggested-meal-copy">
 
-                </div>
+                            <span>
+                              {label(meal.meal)}
+                            </span>
 
-              )}
+                            <strong>
+                              {meal.food_item}
+                            </strong>
+
+                          </div>
+
+                        </article>
+
+                      ))}
+
+                  </div>
+
+                )}
 
             </section>
 
 
-            {/* Weekly progress chart */}
+            {/* WEEKLY PROGRESS CHART */}
 
             <div className="lower-panels">
 
@@ -1092,7 +1336,8 @@ export default function Dashboard({
 
                 <p className="panel-subtitle">
 
-                  Estimated calories across your seven planned days.
+                  Estimated calories across your
+                  seven planned days.
 
                 </p>
 
@@ -1142,8 +1387,10 @@ export default function Dashboard({
                               style={{
                                 height: `${Math.max(
                                   8,
-                                  (day.calories /
-                                    maximumPlannedCalories) * 100
+                                  (
+                                    day.calories /
+                                    maximumPlannedCalories
+                                  ) * 100
                                 )}%`,
                               }}
                             />
@@ -1179,7 +1426,7 @@ export default function Dashboard({
         )}
 
 
-        {/* Weekly meal timetable */}
+        {/* WEEKLY MEAL TIMETABLE */}
 
         {activeTab === "weekly" && (
 
@@ -1196,7 +1443,8 @@ export default function Dashboard({
                 <h1>Your Personalized Diet Plan</h1>
 
                 <p>
-                  Your seven-day timetable, personalized to your profile.
+                  Your seven-day timetable,
+                  personalized to your profile.
                 </p>
 
               </div>
@@ -1208,7 +1456,9 @@ export default function Dashboard({
                 onClick={() => navigateTo("Dashboard")}
               >
 
-                <Home size={15} /> Dashboard
+                <Home size={15} />
+
+                Dashboard
 
               </button>
 
@@ -1217,7 +1467,10 @@ export default function Dashboard({
 
             {planLoading && (
 
-              <div className="status-card" role="status">
+              <div
+                className="status-card"
+                role="status"
+              >
 
                 <RefreshCw
                   className="animate-spin"
@@ -1233,9 +1486,14 @@ export default function Dashboard({
 
             {planError && (
 
-              <div className="error-card" role="alert">
+              <div
+                className="error-card"
+                role="alert"
+              >
 
-                <h2>Unable to generate your meal plan</h2>
+                <h2>
+                  Unable to generate your meal plan
+                </h2>
 
                 <p>{planError}</p>
 
@@ -1245,7 +1503,9 @@ export default function Dashboard({
                   onClick={retry}
                   style={{ marginTop: 10 }}
                 >
+
                   Try again
+
                 </button>
 
               </div>
@@ -1255,9 +1515,14 @@ export default function Dashboard({
 
             {assessmentError && (
 
-              <div className="error-card" role="alert">
+              <div
+                className="error-card"
+                role="alert"
+              >
 
-                <h2>Nutrition assessment unavailable</h2>
+                <h2>
+                  Nutrition assessment unavailable
+                </h2>
 
                 <p>{assessmentError}</p>
 
@@ -1270,6 +1535,8 @@ export default function Dashboard({
 
               <>
 
+                {/* WEEKLY NUTRITION TARGETS */}
+
                 <div className="weekly-target-grid">
 
                   <article className="weekly-target-card">
@@ -1277,7 +1544,11 @@ export default function Dashboard({
                     <span>Daily calorie target</span>
 
                     <strong>
-                      {number(calculated?.target_calories)} kcal
+
+                      {number(
+                        calculated?.target_calories
+                      )} kcal
+
                     </strong>
 
                   </article>
@@ -1288,7 +1559,11 @@ export default function Dashboard({
                     <span>Daily protein target</span>
 
                     <strong>
-                      {number(calculated?.target_protein)} g
+
+                      {number(
+                        calculated?.target_protein
+                      )} g
+
                     </strong>
 
                   </article>
@@ -1299,13 +1574,17 @@ export default function Dashboard({
                     <span>Weekly meals</span>
 
                     <strong>
+
                       {personalized.plan.summary.total_meals}
+
                     </strong>
 
                   </article>
 
                 </div>
 
+
+                {/* DAY SELECTION */}
 
                 <div
                   className="day-selector"
@@ -1320,7 +1599,9 @@ export default function Dashboard({
                       type="button"
                       onClick={() => setSelectedDay(index)}
                       className={`day-button${
-                        selectedDay === index ? " selected" : ""
+                        selectedDay === index
+                          ? " selected"
+                          : ""
                       }`}
                       aria-pressed={selectedDay === index}
                     >
@@ -1340,10 +1621,14 @@ export default function Dashboard({
 
                     <h2 className="weekly-header">
 
-                      <span>{activeDay.day}’s Meals</span>
+                      <span>
+                        {activeDay.day}’s Meals
+                      </span>
 
                     </h2>
 
+
+                    {/* INDIVIDUAL MEALS */}
 
                     <div className="weekly-meal-grid">
 
@@ -1357,15 +1642,20 @@ export default function Dashboard({
                           <div className="weekly-meal-card-header">
 
                             <span className="meal-tag">
+
                               {label(meal.meal)}
+
                             </span>
+
 
                             <button
                               type="button"
                               className="meal-recipe-button"
                               aria-label={`View recipe for ${meal.food_item}`}
                               title="View recipe"
-                              onClick={() => setRecipeMeal(meal)}
+                              onClick={() =>
+                                setRecipeMeal(meal)
+                              }
                             >
 
                               <Info size={19} />
@@ -1381,6 +1671,7 @@ export default function Dashboard({
                           <p>
 
                             {label(meal.diet_type)} ·{" "}
+
                             {number(meal.portion_g)} g serving
 
                           </p>
@@ -1392,42 +1683,87 @@ export default function Dashboard({
                           >
 
                             <div>
+
                               <span>Calories</span>
+
                               <strong>
-                                {number(meal.nutrition.calories)} kcal
+
+                                {number(
+                                  meal.nutrition.calories
+                                )} kcal
+
                               </strong>
+
                             </div>
 
+
                             <div>
+
                               <span>Protein</span>
+
                               <strong>
-                                {number(meal.nutrition.protein, 1)} g
+
+                                {number(
+                                  meal.nutrition.protein,
+                                  1
+                                )} g
+
                               </strong>
+
                             </div>
 
+
                             <div>
+
                               <span>Carbs</span>
+
                               <strong>
-                                {number(meal.nutrition.carbs, 1)} g
+
+                                {number(
+                                  meal.nutrition.carbs,
+                                  1
+                                )} g
+
                               </strong>
+
                             </div>
 
+
                             <div>
+
                               <span>Fats</span>
+
                               <strong>
-                                {number(meal.nutrition.fats, 1)} g
+
+                                {number(
+                                  meal.nutrition.fats,
+                                  1
+                                )} g
+
                               </strong>
+
                             </div>
 
+
                             <div>
+
                               <span>Fibre</span>
+
                               <strong>
-                                {number(meal.nutrition.fibre, 1)} g
+
+                                {number(
+                                  meal.nutrition.fibre,
+                                  1
+                                )} g
+
                               </strong>
+
                             </div>
 
                           </div>
 
+
+                          {/* HEALTH WARNINGS */}
 
                           {meal.health_warnings.length > 0 && (
 
@@ -1437,7 +1773,8 @@ export default function Dashboard({
                                 new Set(
                                   meal.health_warnings.map(
                                     (warning) =>
-                                      warning.reason || warning.action
+                                      warning.reason ||
+                                      warning.action
                                   )
                                 )
                               ).map((warning) => (
@@ -1464,11 +1801,16 @@ export default function Dashboard({
                     </div>
 
 
+                    {/* DAILY NUTRITION TOTALS */}
+
                     <section className="daily-totals">
 
                       <h2>
+
                         {activeDay.day} · Estimated daily nutrition
+
                       </h2>
+
 
                       <div className="daily-total-grid">
 
@@ -1477,47 +1819,75 @@ export default function Dashboard({
                           <span>Calories</span>
 
                           <strong>
-                            {number(activeDay.totals.calories)} kcal
+
+                            {number(
+                              activeDay.totals.calories
+                            )} kcal
+
                           </strong>
 
                         </div>
+
 
                         <div>
 
                           <span>Protein</span>
 
                           <strong>
-                            {number(activeDay.totals.protein, 1)} g
+
+                            {number(
+                              activeDay.totals.protein,
+                              1
+                            )} g
+
                           </strong>
 
                         </div>
+
 
                         <div>
 
                           <span>Carbs</span>
 
                           <strong>
-                            {number(activeDay.totals.carbs, 1)} g
+
+                            {number(
+                              activeDay.totals.carbs,
+                              1
+                            )} g
+
                           </strong>
 
                         </div>
+
 
                         <div>
 
                           <span>Fats</span>
 
                           <strong>
-                            {number(activeDay.totals.fats, 1)} g
+
+                            {number(
+                              activeDay.totals.fats,
+                              1
+                            )} g
+
                           </strong>
 
                         </div>
+
 
                         <div>
 
                           <span>Fibre</span>
 
                           <strong>
-                            {number(activeDay.totals.fibre, 1)} g
+
+                            {number(
+                              activeDay.totals.fibre,
+                              1
+                            )} g
+
                           </strong>
 
                         </div>
@@ -1539,7 +1909,20 @@ export default function Dashboard({
         )}
 
 
-        {/* Profile and account settings */}
+        {/* ======================================
+            MEAL PLAN HISTORY
+        ====================================== */}
+
+        {activeTab === "history" && (
+
+          <MealHistory
+            onViewRecipe={setRecipeMeal}
+          />
+
+        )}
+
+
+        {/* PROFILE AND ACCOUNT SETTINGS */}
 
         {activeTab === "settings" && (
 
@@ -1565,6 +1948,7 @@ export default function Dashboard({
               >
 
                 <Home size={15} />
+
                 Dashboard
 
               </button>
@@ -1576,6 +1960,7 @@ export default function Dashboard({
 
               <h2>Nutrition Profile</h2>
 
+
               <div className="settings-list">
 
                 {profileDetails.map(([name, value]) => (
@@ -1586,6 +1971,7 @@ export default function Dashboard({
                   >
 
                     <span>{name}</span>
+
                     <strong>{value}</strong>
 
                   </div>
@@ -1603,6 +1989,7 @@ export default function Dashboard({
               >
 
                 <Settings size={15} />
+
                 Edit Profile
 
               </button>
@@ -1624,6 +2011,7 @@ export default function Dashboard({
             >
 
               <LogOut size={15} />
+
               Logout
 
             </button>
@@ -1633,59 +2021,75 @@ export default function Dashboard({
         )}
 
 
+        {/* LOADING STATUS */}
+
         {(assessmentLoading || planLoading) &&
-          activeTab !== "overview" && (
+          activeTab !== "overview" &&
+          activeTab !== "history" && (
 
-          <div className="status-card" role="status">
-
-            <RefreshCw
-              className="animate-spin"
-              size={16}
-            />
-
-            Loading your personalized nutrition data…
-
-          </div>
-
-        )}
-
-
-        {activeTab === "overview" && assessmentError && (
-
-          <div
-            className="error-card"
-            role="alert"
-            style={{ marginTop: 14 }}
-          >
-
-            <h2>Nutrition assessment unavailable</h2>
-
-            <p>{assessmentError}</p>
-
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={retry}
-              style={{ marginTop: 10 }}
+            <div
+              className="status-card"
+              role="status"
             >
-              Try again
-            </button>
 
-          </div>
+              <RefreshCw
+                className="animate-spin"
+                size={16}
+              />
 
-        )}
+              Loading your personalized nutrition data…
 
+            </div>
+
+          )}
+
+
+        {/* ASSESSMENT ERROR */}
+
+        {activeTab === "overview" &&
+          assessmentError && (
+
+            <div
+              className="error-card"
+              role="alert"
+              style={{ marginTop: 14 }}
+            >
+
+              <h2>
+                Nutrition assessment unavailable
+              </h2>
+
+              <p>{assessmentError}</p>
+
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={retry}
+                style={{ marginTop: 10 }}
+              >
+
+                Try again
+
+              </button>
+
+            </div>
+
+          )}
+
+
+        {/* FOOTER */}
 
         <p className="dashboard-footer">
 
-          General nutrition information only — not medical advice.
+          General nutrition information only —
+          not medical advice.
 
         </p>
 
       </main>
 
 
-      {/* Recipe information dialog */}
+      {/* RECIPE INFORMATION DIALOG */}
 
       {recipeMeal && (
 
@@ -1704,4 +2108,5 @@ export default function Dashboard({
     </div>
 
   );
+
 }
