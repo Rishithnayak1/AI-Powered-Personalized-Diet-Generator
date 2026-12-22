@@ -1,3 +1,4 @@
+from food_preferences import select_foods
 import random
 
 from collections import Counter
@@ -86,7 +87,7 @@ def alternatives(old, catalog, counts, calories):
 # MEAL REGENERATION ENGINE
 # ==========================================
 
-def revise(original, day=None, meal=None, *, rng=None):
+def revise(original, day=None, meal=None, *, rng=None, preferences=None):
 
     rng = rng or random.Random()
 
@@ -110,7 +111,7 @@ def revise(original, day=None, meal=None, *, rng=None):
         diet_type=plan["diet_type"]
     )
 
-    catalog = result["eligible_foods"]
+    catalog, favorites = select_foods(result["eligible_foods"], preferences)
 
     calories = plan["target_calories"]
     protein = plan["target_protein"]
@@ -274,6 +275,7 @@ def revise(original, day=None, meal=None, *, rng=None):
                 + 0.30 * protein_gap
                 + repetition_penalty
                 + variation
+                - 0.025 * sum(item["food_id"] in favorites for item in items)
             )
 
             if cost < score:

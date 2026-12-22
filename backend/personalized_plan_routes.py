@@ -1,3 +1,4 @@
+from food_preferences import read_preferences, compatible
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -126,7 +127,7 @@ def calculate_nutrition(profile):
     }
 
 
-def build_personalized_response(profile: UserProfile):
+def build_personalized_response(profile: UserProfile, preferences=None):
     try:
         assessment = calculate_nutrition(profile)
 
@@ -165,6 +166,7 @@ def build_personalized_response(profile: UserProfile):
             raise ValueError("Invalid health condition")
 
         plan = build_weekly_plan(
+            preferences=preferences,
             diet_type=diet,
             condition=condition,
             target_calories=assessment["target_calories"],
@@ -276,7 +278,9 @@ def generate_personalized_plan(
     resume: bool = False
 ):
 
-    result = build_personalized_response(profile)
+    prefs, version = read_preferences(user["id"])
+    result = build_personalized_response(profile, prefs)
+    result["preference_version"] = version
 
     try:
 
@@ -309,6 +313,8 @@ def generate_personalized_plan(
 
                     and saved["plan"].get("diet_type")
                     == result["plan"]["diet_type"]
+                    and saved.get("preference_version", 0) == version
+                    and compatible(saved["plan"], prefs)
                 ):
 
                     return {
@@ -491,11 +497,15 @@ def revise_saved_plan(
     try:
 
         # Generate updated meal plan
+        prefs, version = read_preferences(user["id"])
+        if change.scope != "week" and result.get("preference_version", 0) != version:
+            raise ValueError("Preferences changed. Reload your weekly plan.")
+        result["preference_version"] = version
 
         result["plan"] = revise(
             result["plan"],
             change.day,
-            change.meal
+            change.meal, preferences=prefs
         )
 
         result["message"] = (
@@ -503,6 +513,8 @@ def revise_saved_plan(
         )
 
         # Save the revised plan in meal history
+        if not compatible(result["plan"], prefs):
+            raise ValueError("Excluded food detected. Reload your weekly plan.")
 
         result["history_id"] = save_meal_history(
             user["id"],

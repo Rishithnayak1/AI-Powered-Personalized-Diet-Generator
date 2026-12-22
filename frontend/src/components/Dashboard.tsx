@@ -1,3 +1,4 @@
+import FoodPreferences from "./FoodPreferences";
 import {
   useEffect,
   useState,
@@ -905,6 +906,7 @@ async function changePlan(
       {/* MAIN CONTENT */}
 
       <main className="dashboard-main">
+        <FoodPreferences onSaved={retry} busy={changing} />
 
         {/* HISTORY STORAGE WARNING */}
 

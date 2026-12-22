@@ -1,3 +1,4 @@
+from food_preferences import select_foods
 
 import random
 import re
@@ -157,6 +158,7 @@ def build_weekly_plan(
     target_calories=2000,
     target_protein=None,
     seed=42,
+    preferences=None,
 ):
     """
     Generate a seven-day South Indian meal plan.
@@ -183,7 +185,7 @@ def build_weekly_plan(
         diet_type=diet_type,
     )
 
-    catalog = result["eligible_foods"]
+    catalog, favorites = select_foods(result["eligible_foods"], preferences)
 
     food_groups = {
         (meal, diet): []
@@ -249,7 +251,7 @@ def build_weekly_plan(
             if not available:
                 raise ValueError(
                     f"No eligible {required_diet} food "
-                    f"for {meal} on {day_name}"
+                    f"for {meal} on {day_name}. Too few recipes meet all restrictions and repetition limits."
                 )
 
             meal_target = (
@@ -299,6 +301,7 @@ def build_weekly_plan(
                     calorie_gap
                     + 0.30 * protein_gap
                     + repetition_penalty
+                    - (0.025 if food["food_id"] in favorites else 0)
                 )
 
                 scored.append(

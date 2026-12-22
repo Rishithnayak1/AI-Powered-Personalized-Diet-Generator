@@ -210,6 +210,33 @@ from auth_routes import router as auth_router
 
 init_db()
 app.include_router(auth_router)
+from fastapi import HTTPException
+from food_loader import load_foods
+from food_preferences import Preferences, initialize, read_preferences, save_preferences, clean, matcher
+
+initialize()
+
+
+@app.get("/api/profile/food-preferences")
+def get_preferences(response: Response, user: dict = Depends(get_current_user)):
+    response.headers["Cache-Control"] = "no-store"
+    return read_preferences(user["id"])[0]
+
+
+@app.post("/api/profile/food-preferences", dependencies=[Depends(check_origin)])
+def update_preferences(settings: Preferences, response: Response, user: dict = Depends(get_current_user)):
+    response.headers["Cache-Control"] = "no-store"
+    foods = load_foods()
+    for field in ("allergies", "excluded", "preferred"):
+        for name in getattr(settings, field):
+            match = matcher(name, field == "allergies", field == "preferred")
+            if not any(match(clean(("" if field == "preferred" else f["food_item"] + " ") +
+                                   f["ingredients"])) for f in foods):
+                raise HTTPException(422, f'No recipe matches "{name}". Check spelling. Changes were not saved.')
+    save_preferences(user["id"], settings)
+    return settings
+
+
 @app.get("/api/profile")
 def load_profile(
     response: Response,

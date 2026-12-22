@@ -1,3 +1,6 @@
+from food_preferences import read_preferences
+from sessions import get_current_user
+from fastapi import Depends
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -61,12 +64,13 @@ def normalize_condition(value: str) -> str:
 
 
 @router.post("/api/meal-plan/generate")
-def generate_meal_plan(request: MealPlanRequest):
+def generate_meal_plan(request: MealPlanRequest, user: dict = Depends(get_current_user)):
     diet_type = normalize_diet(request.diet_type)
     condition = normalize_condition(request.condition)
 
     try:
         plan = build_weekly_plan(
+            preferences=read_preferences(user["id"])[0],
             diet_type=diet_type,
             condition=condition,
             target_calories=request.target_calories,
