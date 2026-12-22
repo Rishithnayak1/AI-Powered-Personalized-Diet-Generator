@@ -26,6 +26,7 @@ export interface PlannedMeal {
 }
 
 export interface PersonalizedPlanResponse {
+  history_id?: number;
   success: boolean;
   message: string;
 
@@ -85,7 +86,7 @@ export async function generatePersonalizedPlan(
   };
 
   const response = await fetch(
-    `${API_URL}/api/personalized-plan/generate`,
+    `${API_URL}/api/personalized-plan/generate?resume=true`,
     {
       method: "POST",
       credentials: "include",
@@ -112,6 +113,75 @@ export async function generatePersonalizedPlan(
 
   if (!data.success || !Array.isArray(data.plan?.days)) {
     throw new Error("Invalid meal plan response from backend.");
+  }
+
+  return data;
+}
+
+
+// ==========================================
+// MEAL REGENERATION REQUEST
+// ==========================================
+
+export interface MealRevisionRequest {
+  scope: "meal" | "day" | "week";
+  day?: number;
+  meal?: string;
+}
+
+
+// ==========================================
+// REPLACE FOOD / REGENERATE MEAL PLAN
+// ==========================================
+
+export async function revisePlan(
+  id: number,
+  change: MealRevisionRequest,
+  signal?: AbortSignal
+): Promise<PersonalizedPlanResponse> {
+
+  const response = await fetch(
+    `${API_URL}/api/meal-history/${id}/revise`,
+    {
+      method: "POST",
+
+      credentials: "include",
+
+      signal,
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify(change),
+    }
+  );
+
+  const data = await response
+    .json()
+    .catch(() => null);
+
+  if (!response.ok) {
+
+    throw new Error(
+      typeof data?.detail === "string"
+        ? data.detail
+        : "Unable to regenerate meal plan."
+    );
+
+  }
+
+  if (
+    !data?.success ||
+    !data?.history_id ||
+    !Array.isArray(data?.plan?.days) ||
+    data.plan.days.length !== 7
+  ) {
+
+    throw new Error(
+      "Invalid meal plan response from backend."
+    );
+
   }
 
   return data;

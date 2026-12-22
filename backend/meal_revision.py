@@ -1,0 +1,334 @@
+import random
+
+from collections import Counter
+from copy import deepcopy
+from itertools import product
+
+from health_filter import filter_foods
+
+from meal_planner import (
+    MEALS,
+    MEAL_SHARES,
+    NUTRIENTS,
+    PORTIONS,
+    choose_portion,
+    food_key,
+    nutrients_for_portion,
+    validate_plan,
+)
+
+
+# ==========================================
+# FIND SUITABLE FOOD ALTERNATIVES
+# ==========================================
+
+def alternatives(old, catalog, counts, calories):
+
+    slot = old["meal"]
+
+    for food in catalog:
+
+        # Maintain meal category
+        if food["food_category"] != slot:
+            continue
+
+        # Maintain dietary preference
+        if food["diet_type"] != old["diet_type"]:
+            continue
+
+        # Exclude the current food
+        if food_key(food) == food_key(old):
+            continue
+
+        # Prevent excessive weekly repetition
+        if counts[food_key(food)] >= 3:
+            continue
+
+        if float(food["calories_per_100g"]) <= 0:
+            continue
+
+        # Calculate suitable serving size
+        ideal = choose_portion(
+            food,
+            slot,
+            calories * MEAL_SHARES[slot]
+        )
+
+        low, high = PORTIONS[slot]
+
+        # Evaluate multiple portion sizes
+        for grams in range(
+            max(low, ideal - 50),
+            min(high, ideal + 50) + 1,
+            25
+        ):
+
+            yield {
+                "meal": slot,
+                "food_id": food["food_id"],
+                "food_item": food["food_item"],
+                "diet_type": food["diet_type"],
+                "portion_g": grams,
+                "ingredients": food["ingredients"],
+                "preparation_method": food[
+                    "preparation_method"
+                ],
+                "nutrition": nutrients_for_portion(
+                    food, grams
+                ),
+                "health_warnings": food.get(
+                    "health_warnings", []
+                ),
+            }
+
+
+# ==========================================
+# MEAL REGENERATION ENGINE
+# ==========================================
+
+def revise(original, day=None, meal=None, *, rng=None):
+
+    rng = rng or random.Random()
+
+    # Preserve the original meal plan
+    plan = deepcopy(original)
+
+    days = plan["days"]
+
+    # Validate requested day and meal
+    if day is not None and day not in range(7):
+        raise ValueError("Invalid day selected.")
+
+    if meal is not None and (
+        day is None or meal not in MEALS
+    ):
+        raise ValueError("Invalid meal selected.")
+
+    # Apply existing health restrictions
+    result = filter_foods(
+        condition=plan["condition"],
+        diet_type=plan["diet_type"]
+    )
+
+    catalog = result["eligible_foods"]
+
+    calories = plan["target_calories"]
+    protein = plan["target_protein"]
+
+    counts = Counter()
+
+    eligible = {
+        food["food_id"]
+        for food in catalog
+    }
+
+    # Count foods that remain unchanged
+    for i, entry in enumerate(days):
+
+        for item in entry["meals"]:
+
+            if (
+                (day is not None and i != day)
+                or (meal and item["meal"] != meal)
+            ):
+
+                if item["food_id"] not in eligible:
+                    raise ValueError(
+                        "Food eligibility changed. "
+                        "Regenerate the entire week."
+                    )
+
+                counts[food_key(item)] += 1
+
+
+    # ======================================
+    # GENERATE REPLACEMENT CANDIDATES
+    # ======================================
+
+    for i, entry in enumerate(days):
+
+        if day is not None and day != i:
+            continue
+
+        pools = []
+
+        for old in entry["meals"]:
+
+            if meal and old["meal"] != meal:
+
+                pools.append([old])
+
+            else:
+
+                pools.append(
+                    list(
+                        alternatives(
+                            old,
+                            catalog,
+                            counts,
+                            calories
+                        )
+                    )
+                )
+
+        # Individual food replacement
+        if meal:
+
+            candidates = product(*pools)
+
+        # Daily or weekly regeneration
+        elif all(pools):
+
+            candidates = (
+                [
+                    rng.choice(pool)
+                    for pool in pools
+                ]
+                for _ in range(3000)
+            )
+
+        else:
+
+            candidates = ()
+
+
+        # ==================================
+        # NUTRITIONAL TARGET VALIDATION
+        # ==================================
+
+        best = None
+        score = float("inf")
+
+        previous = entry["totals"]
+
+        energy_limit = max(
+            0.05 * calories,
+            abs(previous["calories"] - calories)
+        )
+
+        protein_floor = min(
+            0.95 * protein,
+            previous["protein"]
+        )
+
+
+        # ==================================
+        # WEIGHTED HEURISTIC SCORING
+        # ==================================
+
+        for items in candidates:
+
+            energy = round(
+                sum(
+                    item["nutrition"]["calories"]
+                    for item in items
+                ),
+                1
+            )
+
+            grams = round(
+                sum(
+                    item["nutrition"]["protein"]
+                    for item in items
+                ),
+                1
+            )
+
+            # Check calorie and protein limits
+            if (
+                abs(energy - calories) > energy_limit
+                or grams < protein_floor
+            ):
+                continue
+
+            keys = [
+                food_key(item)
+                for item in items
+            ]
+
+            # Prevent duplicate foods in a day
+            if len(set(keys)) != len(items):
+                continue
+
+            calorie_gap = (
+                abs(energy - calories)
+                / calories
+            )
+
+            protein_gap = (
+                max(0, protein - grams)
+                / protein
+            )
+
+            repetition_penalty = (
+                0.015 * sum(
+                    counts[key]
+                    for key in keys
+                )
+            )
+
+            variation = rng.random() * 0.012
+
+            cost = (
+                calorie_gap
+                + 0.30 * protein_gap
+                + repetition_penalty
+                + variation
+            )
+
+            if cost < score:
+
+                score = cost
+                best = list(items)
+
+
+        # ==================================
+        # HANDLE UNAVAILABLE ALTERNATIVES
+        # ==================================
+
+        if best is None:
+
+            raise ValueError(
+                f"No suitable alternative found "
+                f"for {entry['day']}. "
+                "Your original plan remains unchanged. "
+                "Try another meal or regenerate "
+                "the entire day."
+            )
+
+
+        # ==================================
+        # UPDATE MEALS AND NUTRITION
+        # ==================================
+
+        counts.update(
+            food_key(item)
+            for item in best
+        )
+
+        entry["meals"] = best
+
+        entry["totals"] = {
+
+            nutrient: round(
+                sum(
+                    item["nutrition"][nutrient]
+                    for item in best
+                ),
+                1
+            )
+
+            for nutrient in NUTRIENTS
+        }
+
+
+    # ======================================
+    # FINAL WEEKLY PLAN VALIDATION
+    # ======================================
+
+    plan["summary"] = validate_plan(
+        days,
+        plan["diet_type"]
+    )
+
+    return plan

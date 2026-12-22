@@ -1,0 +1,266 @@
+/* ==========================================
+   MEAL REGENERATION CONTROLS
+========================================== */
+
+.plan-changes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin: 18px 0 24px;
+  padding: 18px 20px;
+
+  background: #f4faf6;
+  border: 1px solid #dcece2;
+  border-radius: 16px;
+}
+
+
+/* ==========================================
+   REGENERATE DAY BUTTON
+========================================== */
+
+.plan-changes .regenerate-day-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 20px;
+
+  background: #18794e;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+
+  box-shadow: 0 3px 8px rgba(24, 121, 78, 0.12);
+}
+
+.plan-changes .regenerate-day-btn:hover:not(:disabled) {
+  background: #11633e;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 12px rgba(24, 121, 78, 0.2);
+}
+
+.plan-changes .regenerate-day-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+
+/* ==========================================
+   REGENERATE WEEK BUTTON
+========================================== */
+
+.plan-changes .regenerate-week-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 20px;
+
+  background: #ffffff;
+  color: #18794e;
+
+  border: 1.5px solid #18794e;
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.plan-changes .regenerate-week-btn:hover:not(:disabled) {
+  background: #e2f4e9;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 4px 10px rgba(24, 121, 78, 0.12);
+}
+
+.plan-changes .regenerate-week-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+
+/* ==========================================
+   INDIVIDUAL FOOD REPLACEMENT BUTTON
+========================================== */
+
+.weekly-meal-card .replace-dish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  align-self: flex-start;
+
+  width: fit-content;
+
+  margin: 8px 0 12px;
+
+  padding: 8px 16px;
+
+  background: #edf8f1;
+  color: #176b45;
+
+  border: 1px solid #b9dfc8;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.weekly-meal-card .replace-dish:hover:not(:disabled) {
+  background: #18794e;
+  color: #ffffff;
+
+  border-color: #18794e;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 4px 10px rgba(24, 121, 78, 0.15);
+}
+
+.weekly-meal-card .replace-dish:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+
+/* ==========================================
+   LOADING AND DISABLED STATES
+========================================== */
+
+.plan-changes button:disabled,
+.weekly-meal-card .replace-dish:disabled {
+  opacity: 0.55;
+
+  cursor: wait;
+
+  transform: none;
+  box-shadow: none;
+}
+
+.day-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+
+/* ==========================================
+   SUCCESS MESSAGE
+========================================== */
+
+.plan-changes .revision-success {
+  flex: 1 1 200px;
+
+  color: #18794e;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.plan-changes .revision-error {
+  flex: 1 1 200px;
+
+  color: #b42318;
+  background: #fff1f0;
+
+  padding: 10px 14px;
+
+  border: 1px solid #f5c2be;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 1.6;
+}
+
+
+/* ==========================================
+   KEYBOARD ACCESSIBILITY
+========================================== */
+
+.plan-changes button:focus-visible,
+.weekly-meal-card .replace-dish:focus-visible {
+  outline: 3px solid #65b58d;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 768px) {
+
+  .plan-changes {
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .plan-changes .regenerate-day-btn,
+  .plan-changes .regenerate-week-btn {
+    width: 100%;
+
+    padding: 13px 16px;
+  }
+
+  .plan-changes .revision-success,
+  .plan-changes .revision-error {
+    flex: none;
+
+    text-align: center;
+  }
+
+  .weekly-meal-card .replace-dish {
+    width: 100%;
+
+    padding: 11px 16px;
+  }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .plan-changes button,
+  .weekly-meal-card .replace-dish {
+    transition: none;
+    transform: none !important;
+  }
+
+}

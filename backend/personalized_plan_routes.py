@@ -11,7 +11,10 @@ from fastapi.encoders import jsonable_encoder
 from database import get_db
 from sessions import get_current_user
 
+
 from meal_planner import build_weekly_plan
+from meal_revision import revise
+from typing import Literal
 
 router = APIRouter()
 
@@ -200,7 +203,6 @@ def build_personalized_response(profile: UserProfile):
 # ==========================================
 # MEAL PLAN HISTORY
 # ==========================================
-
 def save_meal_history(user_id, result):
 
     # Indian Standard Time
@@ -218,10 +220,11 @@ def save_meal_history(user_id, result):
 
         conn.execute("BEGIN IMMEDIATE")
 
-        # Check the most recent saved plan.
+        # Retrieve the latest saved plan
+
         previous = conn.execute("""
 
-            SELECT created, payload
+            SELECT id, created, payload
             FROM meal_history
             WHERE user_id = ?
             ORDER BY id DESC
@@ -229,8 +232,7 @@ def save_meal_history(user_id, result):
 
         """, (user_id,)).fetchone()
 
-        # Prevent consecutive identical plans
-        # from being saved on the same day.
+        # Prevent consecutive duplicate plans
 
         if previous:
 
@@ -238,9 +240,12 @@ def save_meal_history(user_id, result):
                 previous["created"][:10] == created[:10]
                 and previous["payload"] == payload
             ):
-                return
 
-        conn.execute("""
+                return previous["id"]
+
+        # Save the new meal plan
+
+        cursor = conn.execute("""
 
             INSERT INTO meal_history (
                 user_id,
@@ -256,6 +261,9 @@ def save_meal_history(user_id, result):
             payload
         ))
 
+        # Return the newly generated history ID
+
+        return cursor.lastrowid
 
 # ==========================================
 # GENERATE AND AUTOMATICALLY SAVE PLAN
@@ -264,27 +272,62 @@ def save_meal_history(user_id, result):
 @router.post("/api/personalized-plan/generate")
 def generate_personalized_plan(
     profile: UserProfile,
-    user: dict = Depends(get_current_user)
+    user: dict = Depends(get_current_user),
+    resume: bool = False
 ):
 
     result = build_personalized_response(profile)
 
     try:
 
-        save_meal_history(
+        # Restore the latest matching meal plan
+
+        if resume:
+
+            with get_db() as conn:
+
+                row = conn.execute("""
+
+                    SELECT id, payload
+                    FROM meal_history
+                    WHERE user_id = ?
+                    ORDER BY id DESC
+                    LIMIT 1
+
+                """, (user["id"],)).fetchone()
+
+            if row:
+
+                saved = json.loads(row["payload"])
+
+                if (
+                    saved.get("assessment")
+                    == result["assessment"]
+
+                    and saved["plan"].get("condition")
+                    == result["plan"]["condition"]
+
+                    and saved["plan"].get("diet_type")
+                    == result["plan"]["diet_type"]
+                ):
+
+                    return {
+                        **saved,
+                        "history_id": row["id"]
+                    }
+
+        # Automatically save newly generated plan
+
+        result["history_id"] = save_meal_history(
             user["id"],
             result
         )
 
     except sqlite3.Error:
 
-        # Allow users to view their generated plan
-        # even if history storage fails.
-
         result["history_failed"] = True
 
     return result
-
 
 # ==========================================
 # GET ALL SAVED MEAL PLANS
@@ -385,3 +428,99 @@ def delete_meal_plan(
         "success": True,
         "message": "Meal plan deleted successfully"
     }
+    
+    # ==========================================
+# MEAL REGENERATION REQUEST MODEL
+# ==========================================
+
+class Revision(BaseModel):
+
+    scope: Literal["week", "day", "meal"]
+
+    day: int | None = Field(
+        default=None,
+        ge=0,
+        le=6,
+        strict=True
+    )
+
+    meal: str | None = None
+
+    model_config = {
+        "extra": "forbid"
+    }
+
+
+# ==========================================
+# MEAL REGENERATION AND FOOD REPLACEMENT
+# ==========================================
+
+@router.post("/api/meal-history/{plan_id}/revise")
+def revise_saved_plan(
+    plan_id: int,
+    change: Revision,
+    response: Response,
+    user: dict = Depends(get_current_user)
+):
+
+    # Validate regeneration request
+
+    if (
+        (change.day is not None)
+        != (change.scope != "week")
+
+        or
+
+        (change.meal is not None)
+        != (change.scope == "meal")
+    ):
+
+        raise HTTPException(
+            status_code=422,
+            detail="Invalid revision scope."
+        )
+
+    # Retrieve authenticated user's saved plan
+
+    result = get_saved_meal_plan(
+        plan_id,
+        response,
+        user
+    )
+
+    try:
+
+        # Generate updated meal plan
+
+        result["plan"] = revise(
+            result["plan"],
+            change.day,
+            change.meal
+        )
+
+        result["message"] = (
+            "Updated meal plan saved successfully."
+        )
+
+        # Save the revised plan in meal history
+
+        result["history_id"] = save_meal_history(
+            user["id"],
+            result
+        )
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=422,
+            detail=str(error)
+        )
+
+    except sqlite3.Error as error:
+
+        raise HTTPException(
+            status_code=503,
+            detail="Unable to save revised meal plan."
+        )
+
+    return result

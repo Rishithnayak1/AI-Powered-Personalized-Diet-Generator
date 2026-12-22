@@ -1,4 +1,12 @@
-import { useEffect, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useState,
+  useRef,
+  type FormEvent
+} from "react";
+
+import "./mealChanges.css";
+
 
 import {
   Activity,
@@ -32,6 +40,7 @@ import {
 
 import {
   generatePersonalizedPlan,
+  revisePlan,
   type PlannedMeal,
   type PersonalizedPlanResponse,
 } from "../services/personalizedPlan";
@@ -212,6 +221,23 @@ export default function Dashboard({
 
   const [personalized, setPersonalized] =
     useState<PersonalizedPlanResponse | null>(null);
+    // ==========================================
+// MEAL REGENERATION STATES
+// ==========================================
+
+const revision = useRef<AbortController | null>(null);
+
+const [changing, setChanging] =
+  useState(false);
+
+const [feedback, setFeedback] =
+  useState("");
+
+const [revisionError, setRevisionError] =
+  useState(false);
+
+const [changingMeal, setChangingMeal] =
+  useState<string | null>(null);
 
   const [assessmentLoading, setAssessmentLoading] =
     useState(true);
@@ -335,7 +361,20 @@ export default function Dashboard({
 
       });
 
-    return () => controller.abort();
+    setChanging(false);
+setChangingMeal(null);
+setFeedback("");
+setRevisionError(false);
+
+return () => {
+
+  controller.abort();
+
+  revision.current?.abort();
+
+  revision.current = null;
+
+};
 
   }, [profile, retryCount]);
 
@@ -387,7 +426,139 @@ export default function Dashboard({
   // ==========================================
 
   const calculated = personalized?.assessment;
+// ==========================================
+// FOOD REPLACEMENT AND MEAL REGENERATION
+// ==========================================
 
+async function changePlan(
+  day?: number,
+  meal?: string
+) {
+
+  if (!personalized?.history_id || revision.current) {
+    return;
+  }
+
+  const scope = meal
+    ? "meal"
+    : day === undefined
+    ? "week"
+    : "day";
+
+  // Confirm entire weekly regeneration
+
+  if (scope === "week") {
+
+    const confirmed = window.confirm(
+      "Regenerate the entire weekly meal plan? " +
+      "Your previous plan will remain available " +
+      "in Meal History."
+    );
+
+    if (!confirmed) return;
+  }
+
+  const controller = new AbortController();
+
+  revision.current = controller;
+
+  setChanging(true);
+
+  setChangingMeal(meal ?? null);
+
+  setRevisionError(false);
+
+  if (scope === "meal") {
+
+    setFeedback(
+      "Finding a suitable food alternative..."
+    );
+
+  } else if (scope === "day") {
+
+    setFeedback(
+      "Regenerating your daily meal plan..."
+    );
+
+  } else {
+
+    setFeedback(
+      "Generating a new weekly meal plan..."
+    );
+
+  }
+
+  try {
+
+    const updated = await revisePlan(
+      personalized.history_id,
+      {
+        scope,
+        day,
+        meal,
+      },
+      controller.signal
+    );
+
+    if (!controller.signal.aborted) {
+
+      setPersonalized(updated);
+
+      setRecipeMeal(null);
+
+      setRevisionError(false);
+
+      if (scope === "meal") {
+
+        setFeedback(
+          "Food replaced successfully!"
+        );
+
+      } else if (scope === "day") {
+
+        setFeedback(
+          "Daily meal plan regenerated successfully!"
+        );
+
+      } else {
+
+        setFeedback(
+          "Weekly meal plan regenerated successfully!"
+        );
+
+      }
+
+    }
+
+  } catch (error) {
+
+    if (!controller.signal.aborted) {
+
+      setRevisionError(true);
+
+      setFeedback(
+        error instanceof Error
+          ? error.message
+          : "Unable to update your meal plan."
+      );
+
+    }
+
+  } finally {
+
+    if (revision.current === controller) {
+
+      revision.current = null;
+
+      setChanging(false);
+
+      setChangingMeal(null);
+
+    }
+
+  }
+
+}
   const days = personalized?.plan.days ?? [];
 
   const activeDay = days[selectedDay];
@@ -1597,6 +1768,7 @@ export default function Dashboard({
                     <button
                       key={day.day}
                       type="button"
+                      disabled={changing}
                       onClick={() => setSelectedDay(index)}
                       className={`day-button${
                         selectedDay === index
@@ -1627,7 +1799,47 @@ export default function Dashboard({
 
                     </h2>
 
+{/* MEAL REGENERATION CONTROLS */}
 
+{personalized?.history_id && (
+
+  <div className="plan-changes">
+
+    <button
+      type="button"
+      className="regenerate-day-btn"
+      disabled={changing}
+      onClick={() => changePlan(selectedDay)}
+    >
+      {changing && !changingMeal
+        ? "Generating..."
+        : `Regenerate ${activeDay.day}`}
+    </button>
+
+    <button
+      type="button"
+      className="regenerate-week-btn"
+      disabled={changing}
+      onClick={() => changePlan()}
+    >
+      Regenerate Week
+    </button>
+
+    <small
+      role="status"
+      className={
+        revisionError
+          ? "revision-error"
+          : "revision-success"
+      }
+    >
+      {feedback ||
+        "Previous plans will remain in Meal History."}
+    </small>
+
+  </div>
+
+)}
                     {/* INDIVIDUAL MEALS */}
 
                     <div className="weekly-meal-grid">
@@ -1666,6 +1878,27 @@ export default function Dashboard({
 
 
                           <h3>{meal.food_item}</h3>
+                          {/* REPLACE INDIVIDUAL FOOD */}
+
+{personalized?.history_id && (
+
+  <button
+    type="button"
+    className="replace-dish"
+    disabled={changing}
+    aria-label={`Replace ${meal.food_item}`}
+    onClick={() =>
+      changePlan(selectedDay, meal.meal)
+    }
+  >
+
+    {changing && changingMeal === meal.meal
+      ? "Replacing..."
+      : "Replace Food"}
+
+  </button>
+
+)}
 
 
                           <p>
