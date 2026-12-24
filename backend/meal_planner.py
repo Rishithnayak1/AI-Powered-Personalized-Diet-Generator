@@ -152,6 +152,85 @@ def validate_plan(weekly_plan, diet_type):
     }
 
 
+def totals_for(items):
+    return {k: round(sum(m["nutrition"][k] for m in items), 1) for k in NUTRIENTS}
+
+
+def balance_cost(values, calories, protein, fibre_reference):
+    """Relative errors. Weights are tuning parameters, not clinical limits."""
+    cost = 3 * abs(values["calories"] / calories - 1)
+    if protein:
+        fat = round(calories * .25 / 9)
+        carbs = round((calories - 4 * protein - 9 * fat) / 4)
+        for key, target, weight in (("protein", protein, 1.2),
+                                    ("carbs", carbs, 1), ("fats", fat, 1)):
+            if target > 0:
+                delta = values[key] / target - 1
+                cost += weight * abs(delta) + .5 * max(0, delta) ** 2
+    # Discourage fibre losses relative to the starting plan.
+    if fibre_reference > 0:
+        cost += .25 * max(0, 1 - values["fibre"] / fibre_reference)
+    return cost
+
+
+def refine_day(entry, catalog, counts, favorites, calories, protein,
+               *, replaced=None, slot=None, limits=None):
+    """Greedy local search. Counts include the whole current week."""
+    meals = entry["meals"]
+    reference = entry["totals"]["fibre"]
+
+    def score(items):
+        totals = totals_for(items)
+        penalty = 0
+        if limits:
+            excess = max(0, abs(totals["calories"] - calories) - limits[0])
+            deficit = max(0, limits[1] - totals["protein"])
+            if excess or deficit:
+                penalty = 100 + 100 * (excess / calories + deficit / protein)
+        share_error = sum(abs(m["nutrition"]["calories"] / calories
+                              - MEAL_SHARES[m["meal"]]) for m in items)
+        return (penalty + balance_cost(totals, calories, protein, reference)
+                + .35 * share_error
+                - .025 * sum(m["food_id"] in favorites for m in items))
+
+    for _ in range(3):
+        changed = False
+        for i, old in enumerate(meals):
+            category = old["meal"]
+            if slot and category != slot:
+                continue
+            counts[food_key(old)] -= 1
+            used = {food_key(m) for j, m in enumerate(meals) if j != i}
+            if replaced:
+                used.add(food_key(replaced[i]))
+            best = old
+            best_cost = score(meals) + .035 * counts[food_key(old)]
+            low, high = PORTIONS[category]
+            for food in catalog:
+                if (food["food_category"] != category or food["diet_type"] != old["diet_type"]
+                        or float(food["calories_per_100g"]) <= 0):
+                    continue
+                key = food_key(food)
+                if key in used or counts[key] >= 3:
+                    continue
+                candidate = {k: food[k] for k in ("food_id", "food_item", "diet_type",
+                                                   "ingredients", "preparation_method")}
+                candidate.update(meal=category, health_warnings=food.get("health_warnings", []))
+                for grams in range(low, high + 1, 25):
+                    option = dict(candidate, portion_g=grams,
+                                  nutrition=nutrients_for_portion(food, grams))
+                    meals[i] = option
+                    cost = score(meals) + .035 * counts[key]
+                    if cost < best_cost:
+                        best, best_cost = option, cost
+            meals[i] = best
+            counts[food_key(best)] += 1
+            changed |= best is not old
+        if not changed:
+            break
+    entry["totals"] = totals_for(meals)
+
+
 def build_weekly_plan(
     diet_type="omnivore",
     condition="healthy",
@@ -345,6 +424,9 @@ def build_weekly_plan(
                 for key, value in daily_totals.items()
             },
         })
+
+    for entry in weekly_plan:
+        refine_day(entry, catalog, weekly_counts, favorites, target_calories, target_protein)
 
     # Final validation of all hard rules
     summary = validate_plan(

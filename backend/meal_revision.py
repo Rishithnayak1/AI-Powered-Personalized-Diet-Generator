@@ -16,6 +16,7 @@ from meal_planner import (
     food_key,
     nutrients_for_portion,
     validate_plan,
+    balance_cost, refine_day, totals_for,
 )
 
 
@@ -23,7 +24,7 @@ from meal_planner import (
 # FIND SUITABLE FOOD ALTERNATIVES
 # ==========================================
 
-def alternatives(old, catalog, counts, calories):
+def alternatives(old, catalog, counts, calories, full_range=False):
 
     slot = old["meal"]
 
@@ -59,8 +60,8 @@ def alternatives(old, catalog, counts, calories):
 
         # Evaluate multiple portion sizes
         for grams in range(
-            max(low, ideal - 50),
-            min(high, ideal + 50) + 1,
+            low if full_range else max(low, ideal - 50),
+            high + 1 if full_range else min(high, ideal + 50) + 1,
             25
         ):
 
@@ -167,7 +168,7 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
                             old,
                             catalog,
                             counts,
-                            calories
+                            calories, full_range=bool(meal)
                         )
                     )
                 )
@@ -200,6 +201,8 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
         best = None
         score = float("inf")
 
+        fallback = None
+        nearest = float("inf")
         previous = entry["totals"]
 
         energy_limit = max(
@@ -235,13 +238,6 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
                 1
             )
 
-            # Check calorie and protein limits
-            if (
-                abs(energy - calories) > energy_limit
-                or grams < protein_floor
-            ):
-                continue
-
             keys = [
                 food_key(item)
                 for item in items
@@ -251,15 +247,13 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
             if len(set(keys)) != len(items):
                 continue
 
-            calorie_gap = (
-                abs(energy - calories)
-                / calories
-            )
-
-            protein_gap = (
-                max(0, protein - grams)
-                / protein
-            )
+            # Keep a starting point for local repair if sampling misses the limits.
+            gap = (max(0, abs(energy - calories) - energy_limit) / calories
+                   + max(0, protein_floor - grams) / protein)
+            if gap:
+                if gap < nearest:
+                    nearest, fallback = gap, list(items)
+                continue
 
             repetition_penalty = (
                 0.015 * sum(
@@ -271,8 +265,7 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
             variation = rng.random() * 0.012
 
             cost = (
-                calorie_gap
-                + 0.30 * protein_gap
+                balance_cost(totals_for(items), calories, protein, previous["fibre"])
                 + repetition_penalty
                 + variation
                 - 0.025 * sum(item["food_id"] in favorites for item in items)
@@ -289,6 +282,8 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
         # ==================================
 
         if best is None:
+            best = fallback
+        if best is None:
 
             raise ValueError(
                 f"No suitable alternative found "
@@ -303,26 +298,20 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
         # UPDATE MEALS AND NUTRITION
         # ==================================
 
-        counts.update(
-            food_key(item)
-            for item in best
-        )
-
+        counts.update(food_key(item) for item in best)
+        # Unchanged meals were already counted before the candidate search.
+        if meal:
+            counts.subtract(food_key(m) for m in best if m["meal"] != meal)
+        original_meals = entry["meals"]
         entry["meals"] = best
-
-        entry["totals"] = {
-
-            nutrient: round(
-                sum(
-                    item["nutrition"][nutrient]
-                    for item in best
-                ),
-                1
-            )
-
-            for nutrient in NUTRIENTS
-        }
-
+        refine_day(entry, catalog, counts, favorites, calories, protein,
+                   replaced=original_meals, slot=meal,
+                   limits=(energy_limit, protein_floor))
+        totals = entry["totals"]
+        if (abs(totals["calories"] - calories) > energy_limit
+                or totals["protein"] < protein_floor):
+            raise ValueError(f"No suitable replacement for {entry['day']}. "
+                             "Your original plan remains unchanged.")
 
     # ======================================
     # FINAL WEEKLY PLAN VALIDATION

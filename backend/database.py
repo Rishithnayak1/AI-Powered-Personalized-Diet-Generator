@@ -74,6 +74,15 @@ def init_db():
                     ON DELETE CASCADE
             );
 
+            CREATE TABLE IF NOT EXISTS intake (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                day TEXT NOT NULL, food_id TEXT NOT NULL, name TEXT NOT NULL,
+                grams REAL NOT NULL CHECK(grams > 0), nutrients TEXT NOT NULL,
+                snapshot TEXT NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS intake_owner_day ON intake(user_id, day);
+
             CREATE INDEX IF NOT EXISTS history_owner
             ON meal_history(user_id, id);
 

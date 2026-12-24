@@ -1,0 +1,14 @@
+.diary {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;color:#193e38}
+.diary header,.diary article:first-of-type {grid-column:1/-1}
+.diary article {background:white;border:1px solid #dce8e3;padding:clamp(14px,2vw,26px);border-radius:20px;min-width:0}
+.diary :is(header,form,.diary-row) {display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:12px 0 6px}
+.diary form {align-items:end;justify-content:start;padding:14px 0}
+.diary label {display:grid;gap:5px;max-width:100%;font-size:14px}
+.diary :is(input,select,button) {font:inherit;color:inherit;padding:9px 12px;border:1px solid #cbded7;background:white;border-radius:10px;max-width:100%;min-width:0}
+.diary button {cursor:pointer;background:#eff8f4;font-size:14px}
+.diary button:is(:hover,[type=submit]) {background:#086858;color:white}
+.diary strong,.diary select {text-transform:capitalize}
+.diary p {color:#49645d;font-size:14px;line-height:1.55;margin:10px 0}
+.diary h3 {margin:14px 0}
+.diary-bar {height:9px;background:#e8efec;border-radius:6px;overflow:hidden}
+.diary-bar div {height:100%;border-radius:6px}

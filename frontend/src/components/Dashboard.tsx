@@ -52,6 +52,7 @@ import {
 } from "../services/foods";
 
 import RecipeDialog from "./RecipeDialog";
+import Progress from "./Progress";
 import MealHistory from "./MealHistory";
 import AccountSettings from "./AccountSettings";
 
@@ -72,6 +73,7 @@ type DashboardTab =
   | "overview"
   | "weekly"
   | "history"
+  | "progress"
   | "settings";
 
 
@@ -665,6 +667,11 @@ async function changePlan(
     }
 
 
+    if (item === "Progress") {
+      setActiveTab("progress");
+      window.scrollTo(0, 0);
+      return;
+    }
     if (item === "Meal History") {
 
       setActiveTab("history");
@@ -713,13 +720,13 @@ async function changePlan(
         | "Dashboard"
         | "Diet Plan"
         | "Meal History"
+        | "Progress"
         | "Settings"
         | "Chatbot"
       >,
       string
     > = {
       "Nutrition Calculator": "nutrition-calculator",
-      Progress: "nutrition-progress",
     };
 
     window.requestAnimationFrame(() => {
@@ -2147,6 +2154,8 @@ async function changePlan(
         {/* ======================================
             MEAL PLAN HISTORY
         ====================================== */}
+
+        {activeTab === "progress" && <Progress />}
 
         {activeTab === "history" && (
 

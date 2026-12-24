@@ -210,6 +210,8 @@ from auth_routes import router as auth_router
 
 init_db()
 app.include_router(auth_router)
+from progress import router as progress_router
+app.include_router(progress_router)
 from fastapi import HTTPException
 from food_loader import load_foods
 from food_preferences import Preferences, initialize, read_preferences, save_preferences, clean, matcher
