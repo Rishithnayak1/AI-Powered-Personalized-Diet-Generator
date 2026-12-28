@@ -28,6 +28,7 @@ TAG_PATTERNS = {
         r"\bsoya\b",
         r"\btofu\b",
     ],
+    "milk": [r"\bmilk\b"],
     "dairy": [
         r"\bmilk\b",
         r"\bcurd\b",
@@ -103,7 +104,7 @@ def filter_foods(
     food_category=None,
 ):
     """
-    Filter foods using existing guidance CSVs.
+    Filter foods using the consolidated evidence registry.
 
     EXCLUDE_DEFAULT: exclude matching food.
     Other actions: retain food and attach guidance.
@@ -150,6 +151,7 @@ def filter_foods(
                     "action": action,
                     "reason": reason,
                     "rule_id": rule.get("rule_id", ""),
+                    "source_url": rule.get("source_url", ""),
                 })
 
             # ALLOW and NO_AUTO_EXCLUSION do not ban foods.

@@ -1,0 +1,1331 @@
+{
+  "schema_version": 2,
+  "release": "2026-12-27",
+  "research_only": true,
+  "production_enabled": false,
+  "source": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy (2019).",
+  "retrieval_date": "2026-12-27",
+  "source_api": "https://api.nal.usda.gov/fdc/v1/foods",
+  "api_guide": "https://fdc.nal.usda.gov/api-guide/",
+  "requested_fdc_ids": [
+    169759,
+    174257,
+    172421,
+    173757,
+    173759,
+    174271,
+    175194
+  ],
+  "raw_api_response_sha256": "15d5ef3402c385a05801ea192a3447b11d367cfd14f7045b6c81a02b73243f8c",
+  "original_pilot_sha256": "ecf50235c995dcc52619bfe814b630012f6739796070255e733c6dc1382e2540",
+  "carbohydrate_method": "Available carbohydrate by difference estimate = USDA total carbohydrate by difference minus total dietary fibre; no energy recalculation.",
+  "carbohydrate_method_reference": "https://www.fao.org/fileadmin/templates/food_composition/images/Fenergymethods.pdf#page=19",
+  "added_sugar_method": "Zero added sugar is derived from the explicit specified plain ingredient list and water-only preparation, not a separately measured USDA added-sugar value. Any recipe addition invalidates this assumption.",
+  "limitations": [
+    "USDA SR Legacy refers to matching prepared foods, not locally weighed or analysed batches. Rice description lacks an explicit without-salt qualifier; only the specified plain preparation is modelled.",
+    "Total sugars are not free sugars. No free-sugar quantity is inferred. Trans-fat source records, where reported, are retained but not used to declare plan compliance.",
+    "All pilot foods remain disabled in the original catalogue and this evidence register. Research selection is explicit only."
+  ],
+  "records": [
+    {
+      "food_id": "PLAIN001",
+      "fdc_id": 169759,
+      "ndb_number": 20447,
+      "description": "Rice, white, long-grain, parboiled, unenriched, cooked",
+      "data_type": "SR Legacy",
+      "publication_date": "4/1/2019",
+      "source_url": "https://fdc.nal.usda.gov/food-details/169759/nutrients",
+      "source_cup": {
+        "id": 85464,
+        "dataPoints": 4,
+        "gramWeight": 158.0,
+        "sequenceNumber": 1,
+        "amount": 1.0,
+        "modifier": "cup",
+        "measureUnit": {
+          "id": 9999,
+          "name": "undetermined",
+          "abbreviation": "undetermined"
+        }
+      },
+      "food_nutrients": [
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1008,
+            "number": "208",
+            "name": "Energy",
+            "rank": 300,
+            "unitName": "kcal"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1467489,
+          "amount": 123.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1003,
+            "number": "203",
+            "name": "Protein",
+            "rank": 600,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 1,
+            "code": "A",
+            "description": "Analytical",
+            "foodNutrientSource": {
+              "id": 1,
+              "code": "1",
+              "description": "Analytical or derived from analytical"
+            }
+          },
+          "id": 1467529,
+          "amount": 2.91,
+          "dataPoints": 3,
+          "max": 3.25,
+          "min": 2.41
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1004,
+            "number": "204",
+            "name": "Total lipid (fat)",
+            "rank": 800,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 1,
+            "code": "A",
+            "description": "Analytical",
+            "foodNutrientSource": {
+              "id": 1,
+              "code": "1",
+              "description": "Analytical or derived from analytical"
+            }
+          },
+          "id": 1467491,
+          "amount": 0.37,
+          "dataPoints": 3,
+          "max": 0.48,
+          "min": 0.3
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1005,
+            "number": "205",
+            "name": "Carbohydrate, by difference",
+            "rank": 1110,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1467488,
+          "amount": 26.05,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1079,
+            "number": "291",
+            "name": "Fiber, total dietary",
+            "rank": 1200,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 1,
+            "code": "A",
+            "description": "Analytical",
+            "foodNutrientSource": {
+              "id": 1,
+              "code": "1",
+              "description": "Analytical or derived from analytical"
+            }
+          },
+          "id": 1467533,
+          "amount": 0.9,
+          "dataPoints": 3,
+          "max": 1.5,
+          "min": 0.4
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 2000,
+            "number": "269",
+            "name": "Total Sugars",
+            "rank": 1510,
+            "unitName": "g"
+          },
+          "id": 1467487,
+          "amount": 0.11,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1093,
+            "number": "307",
+            "name": "Sodium, Na",
+            "rank": 5800,
+            "unitName": "mg"
+          },
+          "foodNutrientDerivation": {
+            "id": 1,
+            "code": "A",
+            "description": "Analytical",
+            "foodNutrientSource": {
+              "id": 1,
+              "code": "1",
+              "description": "Analytical or derived from analytical"
+            }
+          },
+          "id": 1467536,
+          "amount": 2.0,
+          "dataPoints": 3,
+          "max": 2.0,
+          "min": 1.0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1258,
+            "number": "606",
+            "name": "Fatty acids, total saturated",
+            "rank": 9700,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1467550,
+          "amount": 0.074,
+          "dataPoints": 0
+        }
+      ],
+      "approved_recipe_ingredients": "Long-grain parboiled white rice (unenriched) and water only",
+      "approved_preparation": "Use fully cooked plain long-grain parboiled white rice (unenriched). Weigh the edible portion without free cooking liquid. Exclude oil, salt, spices and gravy."
+    },
+    {
+      "food_id": "PLAIN002",
+      "fdc_id": 174257,
+      "ndb_number": 16081,
+      "description": "Mung beans, mature seeds, cooked, boiled, without salt",
+      "data_type": "SR Legacy",
+      "publication_date": "4/1/2019",
+      "source_url": "https://fdc.nal.usda.gov/food-details/174257/nutrients",
+      "source_cup": {
+        "id": 94032,
+        "gramWeight": 202.0,
+        "sequenceNumber": 1,
+        "amount": 1.0,
+        "modifier": "cup",
+        "measureUnit": {
+          "id": 9999,
+          "name": "undetermined",
+          "abbreviation": "undetermined"
+        }
+      },
+      "food_nutrients": [
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1008,
+            "number": "208",
+            "name": "Energy",
+            "rank": 300,
+            "unitName": "kcal"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1843954,
+          "amount": 105.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1003,
+            "number": "203",
+            "name": "Protein",
+            "rank": 600,
+            "unitName": "g"
+          },
+          "id": 1843986,
+          "amount": 7.02,
+          "dataPoints": 9
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1004,
+            "number": "204",
+            "name": "Total lipid (fat)",
+            "rank": 800,
+            "unitName": "g"
+          },
+          "id": 1843962,
+          "amount": 0.38,
+          "dataPoints": 9
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1005,
+            "number": "205",
+            "name": "Carbohydrate, by difference",
+            "rank": 1110,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1843953,
+          "amount": 19.15,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1079,
+            "number": "291",
+            "name": "Fiber, total dietary",
+            "rank": 1200,
+            "unitName": "g"
+          },
+          "id": 1843988,
+          "amount": 7.6,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 2000,
+            "number": "269",
+            "name": "Total Sugars",
+            "rank": 1510,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 67,
+            "code": "T",
+            "description": "Taken from another source--other tables of food composition",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1843940,
+          "amount": 2.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1093,
+            "number": "307",
+            "name": "Sodium, Na",
+            "rank": 5800,
+            "unitName": "mg"
+          },
+          "id": 1843992,
+          "amount": 2.0,
+          "dataPoints": 5
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1258,
+            "number": "606",
+            "name": "Fatty acids, total saturated",
+            "rank": 9700,
+            "unitName": "g"
+          },
+          "id": 1843996,
+          "amount": 0.116,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1257,
+            "number": "605",
+            "name": "Fatty acids, total trans",
+            "rank": 15400,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 68,
+            "code": "Z",
+            "description": "Assumed zero (Insignificant amount or not naturally occurring in a food, such as fiber in meat)",
+            "foodNutrientSource": {
+              "id": 5,
+              "code": "7",
+              "description": "Assumed zero"
+            }
+          },
+          "id": 1843958,
+          "amount": 0.0,
+          "dataPoints": 0
+        }
+      ],
+      "approved_recipe_ingredients": "Whole mung beans (moong) and water only",
+      "approved_preparation": "Use fully cooked plain whole mung beans (moong). Weigh the edible portion without free cooking liquid. Exclude oil, salt, spices and gravy."
+    },
+    {
+      "food_id": "PLAIN003",
+      "fdc_id": 172421,
+      "ndb_number": 16070,
+      "description": "Lentils, mature seeds, cooked, boiled, without salt",
+      "data_type": "SR Legacy",
+      "publication_date": "4/1/2019",
+      "source_url": "https://fdc.nal.usda.gov/food-details/172421/nutrients",
+      "source_cup": {
+        "id": 90596,
+        "gramWeight": 198.0,
+        "sequenceNumber": 1,
+        "amount": 1.0,
+        "modifier": "cup",
+        "measureUnit": {
+          "id": 9999,
+          "name": "undetermined",
+          "abbreviation": "undetermined"
+        }
+      },
+      "food_nutrients": [
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1008,
+            "number": "208",
+            "name": "Energy",
+            "rank": 300,
+            "unitName": "kcal"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1693800,
+          "amount": 116.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1003,
+            "number": "203",
+            "name": "Protein",
+            "rank": 600,
+            "unitName": "g"
+          },
+          "id": 1693807,
+          "amount": 9.02,
+          "dataPoints": 23
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1004,
+            "number": "204",
+            "name": "Total lipid (fat)",
+            "rank": 800,
+            "unitName": "g"
+          },
+          "id": 1693834,
+          "amount": 0.38,
+          "dataPoints": 22
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1005,
+            "number": "205",
+            "name": "Carbohydrate, by difference",
+            "rank": 1110,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1693799,
+          "amount": 20.13,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1079,
+            "number": "291",
+            "name": "Fiber, total dietary",
+            "rank": 1200,
+            "unitName": "g"
+          },
+          "id": 1693809,
+          "amount": 7.9,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 2000,
+            "number": "269",
+            "name": "Total Sugars",
+            "rank": 1510,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 67,
+            "code": "T",
+            "description": "Taken from another source--other tables of food composition",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1693791,
+          "amount": 1.8,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1093,
+            "number": "307",
+            "name": "Sodium, Na",
+            "rank": 5800,
+            "unitName": "mg"
+          },
+          "id": 1693813,
+          "amount": 2.0,
+          "dataPoints": 16
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1258,
+            "number": "606",
+            "name": "Fatty acids, total saturated",
+            "rank": 9700,
+            "unitName": "g"
+          },
+          "id": 1693832,
+          "amount": 0.053,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1257,
+            "number": "605",
+            "name": "Fatty acids, total trans",
+            "rank": 15400,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 68,
+            "code": "Z",
+            "description": "Assumed zero (Insignificant amount or not naturally occurring in a food, such as fiber in meat)",
+            "foodNutrientSource": {
+              "id": 5,
+              "code": "7",
+              "description": "Assumed zero"
+            }
+          },
+          "id": 1693803,
+          "amount": 0.0,
+          "dataPoints": 0
+        }
+      ],
+      "approved_recipe_ingredients": "Lentils (masoor) and water only",
+      "approved_preparation": "Use fully cooked plain lentils (masoor). Weigh the edible portion without free cooking liquid. Exclude oil, salt, spices and gravy."
+    },
+    {
+      "food_id": "PLAIN004",
+      "fdc_id": 173757,
+      "ndb_number": 16057,
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "data_type": "SR Legacy",
+      "publication_date": "4/1/2019",
+      "source_url": "https://fdc.nal.usda.gov/food-details/173757/nutrients",
+      "source_cup": {
+        "id": 93226,
+        "gramWeight": 164.0,
+        "sequenceNumber": 1,
+        "amount": 1.0,
+        "modifier": "cup",
+        "measureUnit": {
+          "id": 9999,
+          "name": "undetermined",
+          "abbreviation": "undetermined"
+        }
+      },
+      "food_nutrients": [
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1008,
+            "number": "208",
+            "name": "Energy",
+            "rank": 300,
+            "unitName": "kcal"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1804150,
+          "amount": 164.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1003,
+            "number": "203",
+            "name": "Protein",
+            "rank": 600,
+            "unitName": "g"
+          },
+          "id": 1804186,
+          "amount": 8.86,
+          "dataPoints": 23
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1004,
+            "number": "204",
+            "name": "Total lipid (fat)",
+            "rank": 800,
+            "unitName": "g"
+          },
+          "id": 1804172,
+          "amount": 2.59,
+          "dataPoints": 24
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1005,
+            "number": "205",
+            "name": "Carbohydrate, by difference",
+            "rank": 1110,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1804149,
+          "amount": 27.42,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1079,
+            "number": "291",
+            "name": "Fiber, total dietary",
+            "rank": 1200,
+            "unitName": "g"
+          },
+          "id": 1804118,
+          "amount": 7.6,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 2000,
+            "number": "269",
+            "name": "Total Sugars",
+            "rank": 1510,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 67,
+            "code": "T",
+            "description": "Taken from another source--other tables of food composition",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1804134,
+          "amount": 4.8,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1093,
+            "number": "307",
+            "name": "Sodium, Na",
+            "rank": 5800,
+            "unitName": "mg"
+          },
+          "id": 1804183,
+          "amount": 7.0,
+          "dataPoints": 17
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1258,
+            "number": "606",
+            "name": "Fatty acids, total saturated",
+            "rank": 9700,
+            "unitName": "g"
+          },
+          "id": 1804203,
+          "amount": 0.269,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1257,
+            "number": "605",
+            "name": "Fatty acids, total trans",
+            "rank": 15400,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 68,
+            "code": "Z",
+            "description": "Assumed zero (Insignificant amount or not naturally occurring in a food, such as fiber in meat)",
+            "foodNutrientSource": {
+              "id": 5,
+              "code": "7",
+              "description": "Assumed zero"
+            }
+          },
+          "id": 1804152,
+          "amount": 0.0,
+          "dataPoints": 0
+        }
+      ],
+      "approved_recipe_ingredients": "Chickpeas (kabuli chana) and water only",
+      "approved_preparation": "Use fully cooked plain chickpeas (kabuli chana). Weigh the edible portion without free cooking liquid. Exclude oil, salt, spices and gravy."
+    },
+    {
+      "food_id": "PLAIN005",
+      "fdc_id": 173759,
+      "ndb_number": 16063,
+      "description": "Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt",
+      "data_type": "SR Legacy",
+      "publication_date": "4/1/2019",
+      "source_url": "https://fdc.nal.usda.gov/food-details/173759/nutrients",
+      "source_cup": {
+        "id": 93229,
+        "gramWeight": 171.0,
+        "sequenceNumber": 1,
+        "amount": 1.0,
+        "modifier": "cup",
+        "measureUnit": {
+          "id": 9999,
+          "name": "undetermined",
+          "abbreviation": "undetermined"
+        }
+      },
+      "food_nutrients": [
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1008,
+            "number": "208",
+            "name": "Energy",
+            "rank": 300,
+            "unitName": "kcal"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1804321,
+          "amount": 116.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1003,
+            "number": "203",
+            "name": "Protein",
+            "rank": 600,
+            "unitName": "g"
+          },
+          "id": 1804358,
+          "amount": 7.73,
+          "dataPoints": 24
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1004,
+            "number": "204",
+            "name": "Total lipid (fat)",
+            "rank": 800,
+            "unitName": "g"
+          },
+          "id": 1804332,
+          "amount": 0.53,
+          "dataPoints": 24
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1005,
+            "number": "205",
+            "name": "Carbohydrate, by difference",
+            "rank": 1110,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1804318,
+          "amount": 20.76,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1079,
+            "number": "291",
+            "name": "Fiber, total dietary",
+            "rank": 1200,
+            "unitName": "g"
+          },
+          "id": 1804379,
+          "amount": 6.5,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 2000,
+            "number": "269",
+            "name": "Total Sugars",
+            "rank": 1510,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 67,
+            "code": "T",
+            "description": "Taken from another source--other tables of food composition",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1804313,
+          "amount": 3.3,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1093,
+            "number": "307",
+            "name": "Sodium, Na",
+            "rank": 5800,
+            "unitName": "mg"
+          },
+          "id": 1804383,
+          "amount": 4.0,
+          "dataPoints": 24
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1258,
+            "number": "606",
+            "name": "Fatty acids, total saturated",
+            "rank": 9700,
+            "unitName": "g"
+          },
+          "id": 1804361,
+          "amount": 0.138,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1257,
+            "number": "605",
+            "name": "Fatty acids, total trans",
+            "rank": 15400,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 68,
+            "code": "Z",
+            "description": "Assumed zero (Insignificant amount or not naturally occurring in a food, such as fiber in meat)",
+            "foodNutrientSource": {
+              "id": 5,
+              "code": "7",
+              "description": "Assumed zero"
+            }
+          },
+          "id": 1804328,
+          "amount": 0.0,
+          "dataPoints": 0
+        }
+      ],
+      "approved_recipe_ingredients": "Common cowpeas (lobia) and water only",
+      "approved_preparation": "Use fully cooked plain common cowpeas (lobia). Weigh the edible portion without free cooking liquid. Exclude oil, salt, spices and gravy."
+    },
+    {
+      "food_id": "PLAIN006",
+      "fdc_id": 174271,
+      "ndb_number": 16109,
+      "description": "Soybeans, mature cooked, boiled, without salt",
+      "data_type": "SR Legacy",
+      "publication_date": "4/1/2019",
+      "source_url": "https://fdc.nal.usda.gov/food-details/174271/nutrients",
+      "source_cup": {
+        "id": 94059,
+        "gramWeight": 172.0,
+        "sequenceNumber": 1,
+        "amount": 1.0,
+        "modifier": "cup",
+        "measureUnit": {
+          "id": 9999,
+          "name": "undetermined",
+          "abbreviation": "undetermined"
+        }
+      },
+      "food_nutrients": [
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1008,
+            "number": "208",
+            "name": "Energy",
+            "rank": 300,
+            "unitName": "kcal"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1845242,
+          "amount": 172.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1003,
+            "number": "203",
+            "name": "Protein",
+            "rank": 600,
+            "unitName": "g"
+          },
+          "id": 1845243,
+          "amount": 18.21,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1004,
+            "number": "204",
+            "name": "Total lipid (fat)",
+            "rank": 800,
+            "unitName": "g"
+          },
+          "id": 1845259,
+          "amount": 8.97,
+          "dataPoints": 69
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1005,
+            "number": "205",
+            "name": "Carbohydrate, by difference",
+            "rank": 1110,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1845241,
+          "amount": 8.36,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1079,
+            "number": "291",
+            "name": "Fiber, total dietary",
+            "rank": 1200,
+            "unitName": "g"
+          },
+          "id": 1845292,
+          "amount": 6.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 2000,
+            "number": "269",
+            "name": "Total Sugars",
+            "rank": 1510,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 67,
+            "code": "T",
+            "description": "Taken from another source--other tables of food composition",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1845231,
+          "amount": 3.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1093,
+            "number": "307",
+            "name": "Sodium, Na",
+            "rank": 5800,
+            "unitName": "mg"
+          },
+          "id": 1845296,
+          "amount": 1.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1258,
+            "number": "606",
+            "name": "Fatty acids, total saturated",
+            "rank": 9700,
+            "unitName": "g"
+          },
+          "id": 1845275,
+          "amount": 1.297,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1257,
+            "number": "605",
+            "name": "Fatty acids, total trans",
+            "rank": 15400,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 68,
+            "code": "Z",
+            "description": "Assumed zero (Insignificant amount or not naturally occurring in a food, such as fiber in meat)",
+            "foodNutrientSource": {
+              "id": 5,
+              "code": "7",
+              "description": "Assumed zero"
+            }
+          },
+          "id": 1845240,
+          "amount": 0.0,
+          "dataPoints": 0
+        }
+      ],
+      "approved_recipe_ingredients": "Mature soybeans and water only",
+      "approved_preparation": "Use fully cooked plain mature soybeans. Weigh the edible portion without free cooking liquid. Exclude oil, salt, spices and gravy."
+    },
+    {
+      "food_id": "PLAIN007",
+      "fdc_id": 175194,
+      "ndb_number": 16033,
+      "description": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+      "data_type": "SR Legacy",
+      "publication_date": "4/1/2019",
+      "source_url": "https://fdc.nal.usda.gov/food-details/175194/nutrients",
+      "source_cup": {
+        "id": 95822,
+        "gramWeight": 177.0,
+        "sequenceNumber": 1,
+        "amount": 1.0,
+        "modifier": "cup",
+        "measureUnit": {
+          "id": 9999,
+          "name": "undetermined",
+          "abbreviation": "undetermined"
+        }
+      },
+      "food_nutrients": [
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1008,
+            "number": "208",
+            "name": "Energy",
+            "rank": 300,
+            "unitName": "kcal"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1920404,
+          "amount": 127.0,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1003,
+            "number": "203",
+            "name": "Protein",
+            "rank": 600,
+            "unitName": "g"
+          },
+          "id": 1920438,
+          "amount": 8.67,
+          "dataPoints": 23
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1004,
+            "number": "204",
+            "name": "Total lipid (fat)",
+            "rank": 800,
+            "unitName": "g"
+          },
+          "id": 1920414,
+          "amount": 0.5,
+          "dataPoints": 23
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1005,
+            "number": "205",
+            "name": "Carbohydrate, by difference",
+            "rank": 1110,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 49,
+            "code": "NC",
+            "description": "Calculated",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1920403,
+          "amount": 22.8,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1079,
+            "number": "291",
+            "name": "Fiber, total dietary",
+            "rank": 1200,
+            "unitName": "g"
+          },
+          "id": 1920440,
+          "amount": 7.4,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 2000,
+            "number": "269",
+            "name": "Total Sugars",
+            "rank": 1510,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 16,
+            "code": "BFSN",
+            "description": "Based on another form of the food or similar food; Concentration adjustment; Solids; Retention factors not used",
+            "foodNutrientSource": {
+              "id": 2,
+              "code": "4",
+              "description": "Calculated or imputed"
+            }
+          },
+          "id": 1920391,
+          "amount": 0.32,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1093,
+            "number": "307",
+            "name": "Sodium, Na",
+            "rank": 5800,
+            "unitName": "mg"
+          },
+          "id": 1920444,
+          "amount": 2.0,
+          "dataPoints": 21
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1258,
+            "number": "606",
+            "name": "Fatty acids, total saturated",
+            "rank": 9700,
+            "unitName": "g"
+          },
+          "id": 1920448,
+          "amount": 0.072,
+          "dataPoints": 0
+        },
+        {
+          "type": "FoodNutrient",
+          "nutrient": {
+            "id": 1257,
+            "number": "605",
+            "name": "Fatty acids, total trans",
+            "rank": 15400,
+            "unitName": "g"
+          },
+          "foodNutrientDerivation": {
+            "id": 68,
+            "code": "Z",
+            "description": "Assumed zero (Insignificant amount or not naturally occurring in a food, such as fiber in meat)",
+            "foodNutrientSource": {
+              "id": 5,
+              "code": "7",
+              "description": "Assumed zero"
+            }
+          },
+          "id": 1920409,
+          "amount": 0.0,
+          "dataPoints": 0
+        }
+      ],
+      "approved_recipe_ingredients": "Red kidney beans (rajma) and water only",
+      "approved_preparation": "Use fully cooked plain red kidney beans (rajma). Weigh the edible portion without free cooking liquid. Exclude oil, salt, spices and gravy."
+    }
+  ]
+}

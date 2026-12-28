@@ -23,7 +23,19 @@ REQUIRED_COLUMNS = {
 
 
 def load_foods():
-    """Load all eight food CSVs into one reusable catalog."""
+    """Use only the 270 refined main foods. Never append archived rows."""
+    from catalogue import refined
+    return refined(DATASET_DIR)
+
+
+def load_supplementary_foods():
+    """Explicit access for offline evaluation only."""
+    from catalogue import pilot
+    return pilot(DATASET_DIR)
+
+
+def _load_legacy_foods():
+    """Original eight files for migration checks only."""
     foods = []
     seen_ids = set()
 
@@ -106,30 +118,9 @@ def get_foods(food_category=None, diet_type=None):
 
 
 def load_health_rules(condition):
-    """Read guidance rules; do not automatically ban foods."""
-    filenames = {
-        "diabetes": "diabetes_guidance.csv",
-        "thyroid": "thyroid_guidance.csv",
-        "pcos": "pcos_guidance.csv",
-        "pcod": "pcos_guidance.csv",
-    }
-
-    condition = condition.lower().strip()
-
-    if condition == "healthy":
-        return []
-
-    if condition not in filenames:
-        raise ValueError("Unknown health condition")
-
-    filename = filenames[condition]
-    path = DATASET_DIR / "guidance_datasets" / filename
-
-    if not path.is_file():
-        path = DATASET_DIR / filename
-
-    with path.open(encoding="utf-8-sig", newline="") as file:
-        return list(csv.DictReader(file))
+    """Read the consolidated evidence registry; legacy guidance CSVs are retired."""
+    from nutrition_constraints import rules_for
+    return rules_for(condition, DATASET_DIR)
 
 
 if __name__ == "__main__":

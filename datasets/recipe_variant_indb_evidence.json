@@ -1,0 +1,2339 @@
+{
+  "schema_version": 1,
+  "research_only": true,
+  "production_enabled": false,
+  "source_review_date": "2026-12-27",
+  "catalogue_sha256": "33054921c7e39a2fad00b76b2c8d450442360c46d63c38e33b329a944e88af2b",
+  "candidate_csv_sha256": "f51bf729de1c3d5dfdf5f4e53a192f3d2bd5bb4e7ef36560d23f1b67de83a85b",
+  "source_file_sha256": {
+    "recipes_servingsize.xlsx": "779a1ecccd07dcf82537c2888bbd58b35f925107894d9f4d26f125da958e125e",
+    "INDB.do": "1d341668c5b146457c8d5e0e159987acae644ca828a3d14c00c446c6b9187a62",
+    "recipes.xlsx": "5cc0e914c2660b165f25b539e12e7cfba092379a76504d8f068c0f23f7b64aff",
+    "Units.xlsx": "d5b67731b5453584f8c77a5ee1a7613476872b82375b6a1c952dcd7fb36cda34"
+  },
+  "source_urls": {
+    "paper": "https://doi.org/10.1016/j.cdnut.2024.103790",
+    "recipe_table": "https://github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-/blob/main/recipes.xlsx",
+    "servings_table": "https://github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-/blob/main/recipes_servingsize.xlsx",
+    "unit_table": "https://github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-/blob/main/Units.xlsx",
+    "conversion_code": "https://github.com/lindsayjaacks/Indian-Nutrient-Databank-INDB-/blob/main/INDB.do"
+  },
+  "conversion_limitation": "INDB code uses 2 g per dry teaspoon for G-series ingredient codes (salt G528 included). Modeled raw input amounts, not physically measured salt mass, actual cooked yield, or comparable serving weight. No source cooked yield and no full preparation steps in these tables; published article explicitly states yield correction remains future work. Do not calculate or impute candidate nutrient rates.",
+  "source_recipes": [
+    {
+      "component_id": "C170",
+      "original_component_name": "Egg bhurji",
+      "original_component_cooked_yield_g": 145,
+      "original_component_yield_evidence": "Project yield estimate",
+      "original_recipe_comparator": "BFP052 — BFP052 Indian style egg bhujia (Anda bhujia (Indian style))",
+      "original_component_salt_g": 0.7,
+      "original_ingredient_records": [
+        {
+          "ingredient": "egg",
+          "input_g": 100,
+          "consumed_fraction": 1,
+          "retention_code": 103,
+          "composition_code": "M001"
+        },
+        {
+          "ingredient": "onion",
+          "input_g": 25,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G017"
+        },
+        {
+          "ingredient": "tomato",
+          "input_g": 25,
+          "consumed_fraction": 1,
+          "retention_code": 3752,
+          "composition_code": "D076"
+        },
+        {
+          "ingredient": "green chilli",
+          "input_g": 2,
+          "consumed_fraction": 1,
+          "retention_code": 3785,
+          "composition_code": "G008"
+        },
+        {
+          "ingredient": "ginger",
+          "input_g": 2,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G014"
+        },
+        {
+          "ingredient": "turmeric",
+          "input_g": 0.3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G033"
+        },
+        {
+          "ingredient": "coriander leaves",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G009"
+        },
+        {
+          "ingredient": "curry leaves",
+          "input_g": 1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G010"
+        },
+        {
+          "ingredient": "oil",
+          "input_g": 6,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "T005"
+        },
+        {
+          "ingredient": "salt",
+          "input_g": 0.7,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "SALT"
+        }
+      ],
+      "source_recipe_code": "BFP052",
+      "source_recipe_name": "Indian style egg bhujia (Anda bhujia (Indian style))",
+      "source_recipe_code_original": "42",
+      "source_manual": "bfp_manual",
+      "source_servings": 1.0,
+      "source_serving_size": 1,
+      "source_serving_unit": "small bowl",
+      "source_salt_tsp_batch": 0.25,
+      "source_modeled_salt_g_batch": 0.5,
+      "source_modeled_salt_g_per_declared_serving": 0.5,
+      "source_modeled_input_mass_g": 125.96,
+      "unmapped_ingredients": [],
+      "ingredients": [
+        {
+          "ingredient_original": "Tomato",
+          "amount_original": "30",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Tomato, ripe, hybrid (Solanum lycopersicum)",
+          "food_code": "D075",
+          "standardized_amount": 30.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 30.0
+        },
+        {
+          "ingredient_original": "Green chilli",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Chillies, green - all varieties (Capsicum annum)",
+          "food_code": "G008",
+          "standardized_amount": 3.33,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 3.33
+        },
+        {
+          "ingredient_original": "Coriander leaves",
+          "amount_original": "1",
+          "unit_original": "Sprig",
+          "mapped_ingredient_name": "Coriander leaves (Coriandrum sativum)",
+          "food_code": "G009",
+          "standardized_amount": 1.0,
+          "standardized_unit": "sprig",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 2.0
+        },
+        {
+          "ingredient_original": "Garlic",
+          "amount_original": "1",
+          "unit_original": "clove",
+          "mapped_ingredient_name": "Garlic, small clove (Allium sativum)",
+          "food_code": "G012",
+          "standardized_amount": 0.63,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 0.63
+        },
+        {
+          "ingredient_original": "Ginger",
+          "amount_original": "1",
+          "unit_original": "cm",
+          "mapped_ingredient_name": "Ginger, fresh (Zingiber officinale)",
+          "food_code": "G014",
+          "standardized_amount": 5.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 5.0
+        },
+        {
+          "ingredient_original": "Onion/Spring Onion",
+          "amount_original": "30",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Onion, big (Allium cepa)",
+          "food_code": "G017",
+          "standardized_amount": 30.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 30.0
+        },
+        {
+          "ingredient_original": "Black pepper powder",
+          "amount_original": ".125",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Pepper, black (Piper nigrum)",
+          "food_code": "G031",
+          "standardized_amount": 0.125,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.25
+        },
+        {
+          "ingredient_original": "Egg",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Egg, poultry, whole, raw",
+          "food_code": "M001",
+          "standardized_amount": 50.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 50.0
+        },
+        {
+          "ingredient_original": "Red chilli powder",
+          "amount_original": ".125",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Chilli powder",
+          "food_code": "G516",
+          "standardized_amount": 0.125,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.25
+        },
+        {
+          "ingredient_original": "Oil",
+          "amount_original": "1",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Oil, sunflower",
+          "food_code": "T508",
+          "standardized_amount": 1.0,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 4.0,
+          "indb_modeled_input_g": 4.0
+        },
+        {
+          "ingredient_original": "Salt",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Salt",
+          "food_code": "G528",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        }
+      ],
+      "review_status": "priority_review",
+      "identity_and_preparation_review": "Egg remains primary protein; source quantity is one egg versus original two; different seasoning and oil.",
+      "blockers": [
+        "unverified_actual_cooked_yield",
+        "source_preparation_steps_not_present_in_downloaded_table",
+        "quantity_conversion_and_retention_review",
+        "full_composition_and_allergen_review",
+        "all_candidate_nutrients_pending"
+      ],
+      "parent_food_ids": [
+        "NV004"
+      ]
+    },
+    {
+      "component_id": "C185",
+      "original_component_name": "Tomato chicken curry",
+      "original_component_cooked_yield_g": 258,
+      "original_component_yield_evidence": "Project yield estimate",
+      "original_recipe_comparator": "BFP216 — BFP216 Tomato chicken",
+      "original_component_salt_g": 1.1,
+      "original_ingredient_records": [
+        {
+          "ingredient": "chicken thigh",
+          "input_g": 115,
+          "consumed_fraction": 1,
+          "retention_code": 856,
+          "composition_code": "N002"
+        },
+        {
+          "ingredient": "onion",
+          "input_g": 35,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G017"
+        },
+        {
+          "ingredient": "tomato",
+          "input_g": 80,
+          "consumed_fraction": 1,
+          "retention_code": 3751,
+          "composition_code": "D076"
+        },
+        {
+          "ingredient": "ginger",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G014"
+        },
+        {
+          "ingredient": "garlic",
+          "input_g": 5,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G011"
+        },
+        {
+          "ingredient": "green chilli",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 3776,
+          "composition_code": "G008"
+        },
+        {
+          "ingredient": "red chilli",
+          "input_g": 1.5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G022"
+        },
+        {
+          "ingredient": "turmeric",
+          "input_g": 0.5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G033"
+        },
+        {
+          "ingredient": "coriander seed",
+          "input_g": 2,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G024"
+        },
+        {
+          "ingredient": "cumin",
+          "input_g": 0.7,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G025"
+        },
+        {
+          "ingredient": "curry leaves",
+          "input_g": 1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G010"
+        },
+        {
+          "ingredient": "coriander leaves",
+          "input_g": 4,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G009"
+        },
+        {
+          "ingredient": "water",
+          "input_g": 75,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "WATER"
+        },
+        {
+          "ingredient": "salt",
+          "input_g": 1.1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "SALT"
+        },
+        {
+          "ingredient": "oil",
+          "input_g": 8,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "T005"
+        }
+      ],
+      "source_recipe_code": "BFP216",
+      "source_recipe_name": "Tomato chicken",
+      "source_recipe_code_original": "200",
+      "source_manual": "bfp_manual",
+      "source_servings": 1.0,
+      "source_serving_size": 1,
+      "source_serving_unit": "bowl",
+      "source_salt_tsp_batch": 0.17,
+      "source_modeled_salt_g_batch": 0.34,
+      "source_modeled_salt_g_per_declared_serving": 0.34,
+      "source_modeled_input_mass_g": 176.255,
+      "unmapped_ingredients": [],
+      "ingredients": [
+        {
+          "ingredient_original": "Dry fenugreek leaves",
+          "amount_original": ".167",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Fenugreek leaves (Trigonella foenum graecum)",
+          "food_code": "C020",
+          "standardized_amount": 0.17,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 0.5,
+          "indb_modeled_input_g": 0.085
+        },
+        {
+          "ingredient_original": "Tomato",
+          "amount_original": "80",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Tomato, ripe, hybrid (Solanum lycopersicum)",
+          "food_code": "D075",
+          "standardized_amount": 80.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 80.0
+        },
+        {
+          "ingredient_original": "Green chilli",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Chillies, green - all varieties (Capsicum annum)",
+          "food_code": "G008",
+          "standardized_amount": 3.33,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 3.33
+        },
+        {
+          "ingredient_original": "Coriander leaves",
+          "amount_original": "1",
+          "unit_original": "sprig",
+          "mapped_ingredient_name": "Coriander leaves (Coriandrum sativum)",
+          "food_code": "G009",
+          "standardized_amount": 1.0,
+          "standardized_unit": "sprig",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 2.0
+        },
+        {
+          "ingredient_original": "Garlic",
+          "amount_original": "2",
+          "unit_original": "cloves",
+          "mapped_ingredient_name": "Garlic, small clove (Allium sativum)",
+          "food_code": "G012",
+          "standardized_amount": 1.25,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 1.25
+        },
+        {
+          "ingredient_original": "Ginger",
+          "amount_original": "3",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Ginger, fresh (Zingiber officinale)",
+          "food_code": "G014",
+          "standardized_amount": 3.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 3.0
+        },
+        {
+          "ingredient_original": "Coriander powder",
+          "amount_original": ".75",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Coriander seeds (Coriandrum sativum)",
+          "food_code": "G024",
+          "standardized_amount": 0.75,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 1.5
+        },
+        {
+          "ingredient_original": "Chicken",
+          "amount_original": "80",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Chicken, poultry, breast, skinless",
+          "food_code": "N003",
+          "standardized_amount": 80.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 80.0
+        },
+        {
+          "ingredient_original": "Garam masala",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Garam masala",
+          "food_code": "G523",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Red chilli powder",
+          "amount_original": ".125",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Chilli powder",
+          "food_code": "G516",
+          "standardized_amount": 0.125,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.25
+        },
+        {
+          "ingredient_original": "Oil",
+          "amount_original": "1",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Oil, sunflower",
+          "food_code": "T508",
+          "standardized_amount": 1.0,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 4.0,
+          "indb_modeled_input_g": 4.0
+        },
+        {
+          "ingredient_original": "Salt",
+          "amount_original": ".167",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Salt",
+          "food_code": "G528",
+          "standardized_amount": 0.17,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.34
+        }
+      ],
+      "review_status": "priority_review",
+      "identity_and_preparation_review": "Chicken remains primary protein; published skinless breast replaces thigh, source uses less raw chicken by recorded amount; compare seasoning and oil after yield is documented.",
+      "blockers": [
+        "unverified_actual_cooked_yield",
+        "source_preparation_steps_not_present_in_downloaded_table",
+        "quantity_conversion_and_retention_review",
+        "full_composition_and_allergen_review",
+        "all_candidate_nutrients_pending"
+      ],
+      "parent_food_ids": [
+        "NV017",
+        "NV118"
+      ]
+    },
+    {
+      "component_id": "C255",
+      "original_component_name": "Chicken korma",
+      "original_component_cooked_yield_g": 219,
+      "original_component_yield_evidence": "Project yield estimate",
+      "original_recipe_comparator": "BFP222; UOU p.8 — BFP222 Chicken korma",
+      "original_component_salt_g": 1.1,
+      "original_ingredient_records": [
+        {
+          "ingredient": "chicken thigh",
+          "input_g": 115,
+          "consumed_fraction": 1,
+          "retention_code": 856,
+          "composition_code": "N002"
+        },
+        {
+          "ingredient": "onion",
+          "input_g": 38,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G017"
+        },
+        {
+          "ingredient": "curd",
+          "input_g": 32,
+          "consumed_fraction": 1,
+          "retention_code": 2151,
+          "composition_code": "L520"
+        },
+        {
+          "ingredient": "ginger",
+          "input_g": 4,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G014"
+        },
+        {
+          "ingredient": "garlic",
+          "input_g": 5,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G011"
+        },
+        {
+          "ingredient": "green chilli",
+          "input_g": 2,
+          "consumed_fraction": 1,
+          "retention_code": 3776,
+          "composition_code": "G008"
+        },
+        {
+          "ingredient": "red chilli",
+          "input_g": 0.8,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G022"
+        },
+        {
+          "ingredient": "turmeric",
+          "input_g": 0.3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G033"
+        },
+        {
+          "ingredient": "coriander seed",
+          "input_g": 1.5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G024"
+        },
+        {
+          "ingredient": "cumin",
+          "input_g": 0.5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G025"
+        },
+        {
+          "ingredient": "cardamom",
+          "input_g": 0.3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G020"
+        },
+        {
+          "ingredient": "clove",
+          "input_g": 0.3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G023"
+        },
+        {
+          "ingredient": "cashew",
+          "input_g": 7,
+          "consumed_fraction": 1,
+          "retention_code": 2203,
+          "composition_code": "H005"
+        },
+        {
+          "ingredient": "mint",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G016"
+        },
+        {
+          "ingredient": "coriander leaves",
+          "input_g": 4,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G009"
+        },
+        {
+          "ingredient": "water",
+          "input_g": 60,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "WATER"
+        },
+        {
+          "ingredient": "salt",
+          "input_g": 1.1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "SALT"
+        },
+        {
+          "ingredient": "oil",
+          "input_g": 9,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "T005"
+        }
+      ],
+      "source_recipe_code": "BFP222",
+      "source_recipe_name": "Chicken korma",
+      "source_recipe_code_original": "206",
+      "source_manual": "bfp_manual",
+      "source_servings": 1.0,
+      "source_serving_size": 1,
+      "source_serving_unit": "bowl",
+      "source_salt_tsp_batch": 0.34,
+      "source_modeled_salt_g_batch": 0.68,
+      "source_modeled_salt_g_per_declared_serving": 0.68,
+      "source_modeled_input_mass_g": 347.03,
+      "unmapped_ingredients": [],
+      "ingredients": [
+        {
+          "ingredient_original": "Green chilli",
+          "amount_original": ".5",
+          "unit_original": "",
+          "mapped_ingredient_name": "Chillies, green - all varieties (Capsicum annum)",
+          "food_code": "G008",
+          "standardized_amount": 1.67,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 1.67
+        },
+        {
+          "ingredient_original": "Coriander leaves",
+          "amount_original": "a few",
+          "unit_original": "",
+          "mapped_ingredient_name": "Coriander leaves (Coriandrum sativum)",
+          "food_code": "G009",
+          "standardized_amount": 1.0,
+          "standardized_unit": "sprig",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 2.0
+        },
+        {
+          "ingredient_original": "Garlic",
+          "amount_original": "2",
+          "unit_original": "cloves",
+          "mapped_ingredient_name": "Garlic, small clove (Allium sativum)",
+          "food_code": "G012",
+          "standardized_amount": 1.25,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 1.25
+        },
+        {
+          "ingredient_original": "Garlic",
+          "amount_original": "3",
+          "unit_original": "cloves",
+          "mapped_ingredient_name": "Garlic, small clove (Allium sativum)",
+          "food_code": "G012",
+          "standardized_amount": 1.87,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 1.87
+        },
+        {
+          "ingredient_original": "Ginger",
+          "amount_original": "10",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Ginger, fresh (Zingiber officinale)",
+          "food_code": "G014",
+          "standardized_amount": 10.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 10.0
+        },
+        {
+          "ingredient_original": "Ginger",
+          "amount_original": "10",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Ginger, fresh (Zingiber officinale)",
+          "food_code": "G014",
+          "standardized_amount": 10.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 10.0
+        },
+        {
+          "ingredient_original": "Onion",
+          "amount_original": "40",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Onion, big (Allium cepa)",
+          "food_code": "G017",
+          "standardized_amount": 40.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 40.0
+        },
+        {
+          "ingredient_original": "Sliced onion",
+          "amount_original": "40",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Onion, big (Allium cepa)",
+          "food_code": "G017",
+          "standardized_amount": 40.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 40.0
+        },
+        {
+          "ingredient_original": "Green cardamom",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Cardamom, green (Elettaria cardamomum)",
+          "food_code": "G020",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Clove",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Cloves (Syzygium aromaticum)",
+          "food_code": "G023",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Coriander seeds",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Coriander seeds (Coriandrum sativum)",
+          "food_code": "G024",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Coriander seeds",
+          "amount_original": ".33",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Coriander seeds (Coriandrum sativum)",
+          "food_code": "G024",
+          "standardized_amount": 0.33,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.66
+        },
+        {
+          "ingredient_original": "Cumin powder",
+          "amount_original": ".33",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Cumin seeds (Cuminum cyminum)",
+          "food_code": "G025",
+          "standardized_amount": 0.33,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.66
+        },
+        {
+          "ingredient_original": "Cumin seeds",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Cumin seeds (Cuminum cyminum)",
+          "food_code": "G025",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Blade of mace",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Mace (Myristica fragrans)",
+          "food_code": "G027",
+          "standardized_amount": 1.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 1.0
+        },
+        {
+          "ingredient_original": "Poppy seeds",
+          "amount_original": ".33",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Poppy seeds (Papaver somniferum)",
+          "food_code": "G032",
+          "standardized_amount": 0.33,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.66
+        },
+        {
+          "ingredient_original": "Turmeric powder",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Turmeric powder (Curcuma domestica)",
+          "food_code": "G033",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Cashewnuts",
+          "amount_original": "2",
+          "unit_original": "",
+          "mapped_ingredient_name": "Cashew nut (Anacardium occidentale)",
+          "food_code": "H005",
+          "standardized_amount": 3.33,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 3.33
+        },
+        {
+          "ingredient_original": "Coconut",
+          "amount_original": "2",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Coconut, kernal, dry (Cocos nucifera)",
+          "food_code": "H006",
+          "standardized_amount": 2.0,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 4.0
+        },
+        {
+          "ingredient_original": "Chicken",
+          "amount_original": "120",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Chicken, poultry, breast, skinless",
+          "food_code": "N003",
+          "standardized_amount": 120.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 120.0
+        },
+        {
+          "ingredient_original": "Curd",
+          "amount_original": "75",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Yogurt, whole milk, plain",
+          "food_code": "L520",
+          "standardized_amount": 75.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 75.0
+        },
+        {
+          "ingredient_original": "Garam masala",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Garam masala",
+          "food_code": "G523",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Red chilli powder",
+          "amount_original": ".125",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Chilli powder",
+          "food_code": "G516",
+          "standardized_amount": 0.125,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.25
+        },
+        {
+          "ingredient_original": "Red chilli powder",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Chilli powder",
+          "food_code": "G516",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Cinnamon",
+          "amount_original": "1",
+          "unit_original": "cm",
+          "mapped_ingredient_name": "Cinnamon, ground",
+          "food_code": "G518",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Oil",
+          "amount_original": "15",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Oil, sunflower",
+          "food_code": "T508",
+          "standardized_amount": 15.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 15.0
+        },
+        {
+          "ingredient_original": "Salt",
+          "amount_original": ".167",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Salt",
+          "food_code": "G528",
+          "standardized_amount": 0.17,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.34
+        },
+        {
+          "ingredient_original": "Salt",
+          "amount_original": ".167",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Salt",
+          "food_code": "G528",
+          "standardized_amount": 0.17,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.34
+        },
+        {
+          "ingredient_original": "Hot water",
+          "amount_original": "15",
+          "unit_original": "ml",
+          "mapped_ingredient_name": "Water, distilled",
+          "food_code": "K505",
+          "standardized_amount": 15.0,
+          "standardized_unit": "ml",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 15.0
+        }
+      ],
+      "review_status": "priority_review",
+      "identity_and_preparation_review": "Chicken remains primary protein; breast replaces thigh; source adds dry coconut/poppy and uses more curd and oil by recorded amounts. Review dairy/nut and saturated-fat contributions.",
+      "blockers": [
+        "unverified_actual_cooked_yield",
+        "source_preparation_steps_not_present_in_downloaded_table",
+        "quantity_conversion_and_retention_review",
+        "full_composition_and_allergen_review",
+        "all_candidate_nutrients_pending"
+      ],
+      "parent_food_ids": [
+        "NV086"
+      ]
+    },
+    {
+      "component_id": "C195",
+      "original_component_name": "Palak mutton",
+      "original_component_cooked_yield_g": 208,
+      "original_component_yield_evidence": "Project yield estimate",
+      "original_recipe_comparator": "ASC228 — ASC228 Spinach mutton (Palak mutton)",
+      "original_component_salt_g": 1.0,
+      "original_ingredient_records": [
+        {
+          "ingredient": "goat",
+          "input_g": 105,
+          "consumed_fraction": 1,
+          "retention_code": 1056,
+          "composition_code": "O001"
+        },
+        {
+          "ingredient": "onion",
+          "input_g": 30,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G017"
+        },
+        {
+          "ingredient": "ginger",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G014"
+        },
+        {
+          "ingredient": "garlic",
+          "input_g": 5,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G011"
+        },
+        {
+          "ingredient": "green chilli",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 3776,
+          "composition_code": "G008"
+        },
+        {
+          "ingredient": "red chilli",
+          "input_g": 1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G022"
+        },
+        {
+          "ingredient": "turmeric",
+          "input_g": 0.4,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G033"
+        },
+        {
+          "ingredient": "coriander seed",
+          "input_g": 1.5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G024"
+        },
+        {
+          "ingredient": "cumin",
+          "input_g": 0.5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G025"
+        },
+        {
+          "ingredient": "curry leaves",
+          "input_g": 1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G010"
+        },
+        {
+          "ingredient": "water",
+          "input_g": 45,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "WATER"
+        },
+        {
+          "ingredient": "salt",
+          "input_g": 1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "SALT"
+        },
+        {
+          "ingredient": "oil",
+          "input_g": 9,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "T005"
+        },
+        {
+          "ingredient": "spinach",
+          "input_g": 65,
+          "consumed_fraction": 1,
+          "retention_code": 3006,
+          "composition_code": "C033"
+        }
+      ],
+      "source_recipe_code": "ASC228",
+      "source_recipe_name": "Spinach mutton (Palak mutton)",
+      "source_recipe_code_original": "12.2",
+      "source_manual": "asc_manual",
+      "source_servings": 1.0,
+      "source_serving_size": 1,
+      "source_serving_unit": "bowl",
+      "source_salt_tsp_batch": 0.5,
+      "source_modeled_salt_g_batch": 1.0,
+      "source_modeled_salt_g_per_declared_serving": 1.0,
+      "source_modeled_input_mass_g": 486.01,
+      "unmapped_ingredients": [],
+      "ingredients": [
+        {
+          "ingredient_original": "Spinach",
+          "amount_original": "250",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Spinach (Spinacia oleracea)",
+          "food_code": "C033",
+          "standardized_amount": 250.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 250.0
+        },
+        {
+          "ingredient_original": "Tomato",
+          "amount_original": "30",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Tomato, ripe, hybrid (Solanum lycopersicum)",
+          "food_code": "D075",
+          "standardized_amount": 30.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 30.0
+        },
+        {
+          "ingredient_original": "Coriander leaves",
+          "amount_original": "a few",
+          "unit_original": "",
+          "mapped_ingredient_name": "Coriander leaves (Coriandrum sativum)",
+          "food_code": "G009",
+          "standardized_amount": 1.0,
+          "standardized_unit": "sprig",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 2.0
+        },
+        {
+          "ingredient_original": "Garlic",
+          "amount_original": "2 to 3",
+          "unit_original": "cloves",
+          "mapped_ingredient_name": "Garlic, small clove (Allium sativum)",
+          "food_code": "G012",
+          "standardized_amount": 1.6,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 1.6
+        },
+        {
+          "ingredient_original": "Ginger",
+          "amount_original": ".5",
+          "unit_original": "inch",
+          "mapped_ingredient_name": "Ginger, fresh (Zingiber officinale)",
+          "food_code": "G014",
+          "standardized_amount": 6.33,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 6.33
+        },
+        {
+          "ingredient_original": "Onion",
+          "amount_original": "50",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Onion, big (Allium cepa)",
+          "food_code": "G017",
+          "standardized_amount": 50.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 50.0
+        },
+        {
+          "ingredient_original": "Green cardamom",
+          "amount_original": "2",
+          "unit_original": "",
+          "mapped_ingredient_name": "Cardamom, green (Elettaria cardamomum)",
+          "food_code": "G020",
+          "standardized_amount": 0.5,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 1.0
+        },
+        {
+          "ingredient_original": "Kashmiri mirch",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Chillies, red (Capsicum annum)",
+          "food_code": "G022",
+          "standardized_amount": 3.33,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 3.33
+        },
+        {
+          "ingredient_original": "Cloves",
+          "amount_original": "2",
+          "unit_original": "",
+          "mapped_ingredient_name": "Cloves (Syzygium aromaticum)",
+          "food_code": "G023",
+          "standardized_amount": 0.5,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 1.0
+        },
+        {
+          "ingredient_original": "Coriander seeds",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Coriander seeds (Coriandrum sativum)",
+          "food_code": "G024",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Cumin seeds",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Cumin seeds (Cuminum cyminum)",
+          "food_code": "G025",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Pepper corns",
+          "amount_original": "2",
+          "unit_original": "",
+          "mapped_ingredient_name": "Pepper, black (Piper nigrum)",
+          "food_code": "G031",
+          "standardized_amount": 0.5,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 1.0
+        },
+        {
+          "ingredient_original": "Khuskhus seeds",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Poppy seeds (Papaver somniferum)",
+          "food_code": "G032",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Turmeric powder",
+          "amount_original": ".125",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Turmeric powder (Curcuma domestica)",
+          "food_code": "G033",
+          "standardized_amount": 0.125,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.25
+        },
+        {
+          "ingredient_original": "Mutton",
+          "amount_original": "100",
+          "unit_original": "g",
+          "mapped_ingredient_name": "MUTTON, muscle",
+          "food_code": "O064",
+          "standardized_amount": 100.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 100.0
+        },
+        {
+          "ingredient_original": "Curds",
+          "amount_original": "30",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Yogurt, whole milk, plain",
+          "food_code": "L520",
+          "standardized_amount": 30.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 30.0
+        },
+        {
+          "ingredient_original": "Garam masala",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Garam masala",
+          "food_code": "G523",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Red chilli powder",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Chilli powder",
+          "food_code": "G516",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Fat",
+          "amount_original": "1.5",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Oil, sunflower",
+          "food_code": "T508",
+          "standardized_amount": 1.5,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 4.0,
+          "indb_modeled_input_g": 6.0
+        },
+        {
+          "ingredient_original": "Salt",
+          "amount_original": ".5",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Salt",
+          "food_code": "G528",
+          "standardized_amount": 0.5,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 1.0
+        }
+      ],
+      "review_status": "identity_review_required",
+      "identity_and_preparation_review": "Original goat; source MUTTON muscle (species unresolved). Includes yogurt and poppy seeds; cannot infer equivalence.",
+      "blockers": [
+        "unverified_actual_cooked_yield",
+        "source_preparation_steps_not_present_in_downloaded_table",
+        "quantity_conversion_and_retention_review",
+        "full_composition_and_allergen_review",
+        "all_candidate_nutrients_pending",
+        "primary_protein_species_or_mapping_review"
+      ],
+      "parent_food_ids": [
+        "NV027"
+      ]
+    },
+    {
+      "component_id": "C262",
+      "original_component_name": "Mutton korma",
+      "original_component_cooked_yield_g": 219,
+      "original_component_yield_evidence": "Project yield estimate",
+      "original_recipe_comparator": "BFP194; UOU p.8 — BFP194 Mutton korma",
+      "original_component_salt_g": 1.1,
+      "original_ingredient_records": [
+        {
+          "ingredient": "goat",
+          "input_g": 115,
+          "consumed_fraction": 1,
+          "retention_code": 1056,
+          "composition_code": "O001"
+        },
+        {
+          "ingredient": "onion",
+          "input_g": 38,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G017"
+        },
+        {
+          "ingredient": "curd",
+          "input_g": 32,
+          "consumed_fraction": 1,
+          "retention_code": 2151,
+          "composition_code": "L520"
+        },
+        {
+          "ingredient": "ginger",
+          "input_g": 4,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G014"
+        },
+        {
+          "ingredient": "garlic",
+          "input_g": 5,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G011"
+        },
+        {
+          "ingredient": "green chilli",
+          "input_g": 2,
+          "consumed_fraction": 1,
+          "retention_code": 3776,
+          "composition_code": "G008"
+        },
+        {
+          "ingredient": "red chilli",
+          "input_g": 0.8,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G022"
+        },
+        {
+          "ingredient": "turmeric",
+          "input_g": 0.3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G033"
+        },
+        {
+          "ingredient": "coriander seed",
+          "input_g": 1.5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G024"
+        },
+        {
+          "ingredient": "cumin",
+          "input_g": 0.5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G025"
+        },
+        {
+          "ingredient": "cardamom",
+          "input_g": 0.3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G020"
+        },
+        {
+          "ingredient": "clove",
+          "input_g": 0.3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G023"
+        },
+        {
+          "ingredient": "cashew",
+          "input_g": 7,
+          "consumed_fraction": 1,
+          "retention_code": 2203,
+          "composition_code": "H005"
+        },
+        {
+          "ingredient": "mint",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G016"
+        },
+        {
+          "ingredient": "coriander leaves",
+          "input_g": 4,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G009"
+        },
+        {
+          "ingredient": "water",
+          "input_g": 60,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "WATER"
+        },
+        {
+          "ingredient": "salt",
+          "input_g": 1.1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "SALT"
+        },
+        {
+          "ingredient": "oil",
+          "input_g": 10,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "T005"
+        }
+      ],
+      "source_recipe_code": "BFP194",
+      "source_recipe_name": "Mutton korma",
+      "source_recipe_code_original": "178",
+      "source_manual": "bfp_manual",
+      "source_servings": 1.0,
+      "source_serving_size": 1,
+      "source_serving_unit": "bowl",
+      "source_salt_tsp_batch": 0.17,
+      "source_modeled_salt_g_batch": 0.34,
+      "source_modeled_salt_g_per_declared_serving": 0.34,
+      "source_modeled_input_mass_g": 366.465,
+      "unmapped_ingredients": [],
+      "ingredients": [
+        {
+          "ingredient_original": "Coriander leaves",
+          "amount_original": "1",
+          "unit_original": "sprig",
+          "mapped_ingredient_name": "Coriander leaves (Coriandrum sativum)",
+          "food_code": "G009",
+          "standardized_amount": 1.0,
+          "standardized_unit": "sprig",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 2.0
+        },
+        {
+          "ingredient_original": "Garlic",
+          "amount_original": "3",
+          "unit_original": "cloves",
+          "mapped_ingredient_name": "Garlic, small clove (Allium sativum)",
+          "food_code": "G012",
+          "standardized_amount": 1.87,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 1.87
+        },
+        {
+          "ingredient_original": "Ginger",
+          "amount_original": "10",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Ginger, fresh (Zingiber officinale)",
+          "food_code": "G014",
+          "standardized_amount": 10.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 10.0
+        },
+        {
+          "ingredient_original": "Onion",
+          "amount_original": "20",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Onion, big (Allium cepa)",
+          "food_code": "G017",
+          "standardized_amount": 20.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 20.0
+        },
+        {
+          "ingredient_original": "Onion",
+          "amount_original": "30",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Onion, big (Allium cepa)",
+          "food_code": "G017",
+          "standardized_amount": 30.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 30.0
+        },
+        {
+          "ingredient_original": "Coriander seeds",
+          "amount_original": "1",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Coriander seeds (Coriandrum sativum)",
+          "food_code": "G024",
+          "standardized_amount": 1.0,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 2.0
+        },
+        {
+          "ingredient_original": "Mutton",
+          "amount_original": "120",
+          "unit_original": "g",
+          "mapped_ingredient_name": "MUTTON, muscle",
+          "food_code": "O064",
+          "standardized_amount": 120.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 120.0
+        },
+        {
+          "ingredient_original": "Curd",
+          "amount_original": "30",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Yogurt, whole milk, plain",
+          "food_code": "L520",
+          "standardized_amount": 30.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 30.0
+        },
+        {
+          "ingredient_original": "Cream",
+          "amount_original": "20",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Cream, fresh, single",
+          "food_code": "L519",
+          "standardized_amount": 20.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 20.0
+        },
+        {
+          "ingredient_original": "Garam masala",
+          "amount_original": ".125",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Garam masala",
+          "food_code": "G523",
+          "standardized_amount": 0.125,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.25
+        },
+        {
+          "ingredient_original": "Saffron strands",
+          "amount_original": "2",
+          "unit_original": "",
+          "mapped_ingredient_name": "Saffron",
+          "food_code": "G529",
+          "standardized_amount": 0.005,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 0.005
+        },
+        {
+          "ingredient_original": "Oil",
+          "amount_original": "10",
+          "unit_original": "ml",
+          "mapped_ingredient_name": "Oil, sunflower",
+          "food_code": "T508",
+          "standardized_amount": 10.0,
+          "standardized_unit": "ml",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 10.0
+        },
+        {
+          "ingredient_original": "Salt",
+          "amount_original": ".167",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Salt",
+          "food_code": "G528",
+          "standardized_amount": 0.17,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.34
+        },
+        {
+          "ingredient_original": "Water",
+          "amount_original": ".5",
+          "unit_original": "cup",
+          "mapped_ingredient_name": "Water, distilled",
+          "food_code": "K505",
+          "standardized_amount": 0.5,
+          "standardized_unit": "C",
+          "indb_model_grams_factor": 240.0,
+          "indb_modeled_input_g": 120.0
+        }
+      ],
+      "review_status": "identity_review_required",
+      "identity_and_preparation_review": "Original goat; source MUTTON muscle (species unresolved). Includes cream and yogurt; cannot infer lower saturated fat.",
+      "blockers": [
+        "unverified_actual_cooked_yield",
+        "source_preparation_steps_not_present_in_downloaded_table",
+        "quantity_conversion_and_retention_review",
+        "full_composition_and_allergen_review",
+        "all_candidate_nutrients_pending",
+        "primary_protein_species_or_mapping_review"
+      ],
+      "parent_food_ids": [
+        "NV095"
+      ]
+    },
+    {
+      "component_id": "C263",
+      "original_component_name": "Matar keema",
+      "original_component_cooked_yield_g": 258,
+      "original_component_yield_evidence": "Project yield estimate",
+      "original_recipe_comparator": "ASC229 — ASC229 Pea keema curry (Matar keema ki sabzi)",
+      "original_component_salt_g": 1.1,
+      "original_ingredient_records": [
+        {
+          "ingredient": "goat",
+          "input_g": 100,
+          "consumed_fraction": 1,
+          "retention_code": 1056,
+          "composition_code": "O001"
+        },
+        {
+          "ingredient": "onion",
+          "input_g": 35,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G017"
+        },
+        {
+          "ingredient": "tomato",
+          "input_g": 35,
+          "consumed_fraction": 1,
+          "retention_code": 3751,
+          "composition_code": "D076"
+        },
+        {
+          "ingredient": "ginger",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G014"
+        },
+        {
+          "ingredient": "garlic",
+          "input_g": 5,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G011"
+        },
+        {
+          "ingredient": "green chilli",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 3776,
+          "composition_code": "G008"
+        },
+        {
+          "ingredient": "red chilli",
+          "input_g": 1.5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G022"
+        },
+        {
+          "ingredient": "turmeric",
+          "input_g": 0.5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G033"
+        },
+        {
+          "ingredient": "coriander seed",
+          "input_g": 2,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G024"
+        },
+        {
+          "ingredient": "cumin",
+          "input_g": 0.7,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G025"
+        },
+        {
+          "ingredient": "curry leaves",
+          "input_g": 1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G010"
+        },
+        {
+          "ingredient": "coriander leaves",
+          "input_g": 4,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G009"
+        },
+        {
+          "ingredient": "water",
+          "input_g": 75,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "WATER"
+        },
+        {
+          "ingredient": "salt",
+          "input_g": 1.1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "SALT"
+        },
+        {
+          "ingredient": "oil",
+          "input_g": 8,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "T005"
+        },
+        {
+          "ingredient": "peas",
+          "input_g": 60,
+          "consumed_fraction": 1,
+          "retention_code": 3776,
+          "composition_code": "D061"
+        }
+      ],
+      "source_recipe_code": "ASC229",
+      "source_recipe_name": "Pea keema curry (Matar keema ki sabzi)",
+      "source_recipe_code_original": "12.3",
+      "source_manual": "asc_manual",
+      "source_servings": 1.0,
+      "source_serving_size": 1,
+      "source_serving_unit": "bowl",
+      "source_salt_tsp_batch": 0.5,
+      "source_modeled_salt_g_batch": 1.0,
+      "source_modeled_salt_g_per_declared_serving": 1.0,
+      "source_modeled_input_mass_g": 343.83,
+      "unmapped_ingredients": [],
+      "ingredients": [
+        {
+          "ingredient_original": "Peas",
+          "amount_original": "100",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Peas, fresh (Pisum sativum)",
+          "food_code": "D061",
+          "standardized_amount": 100.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 100.0
+        },
+        {
+          "ingredient_original": "Tomatoes",
+          "amount_original": "50",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Tomato, ripe, hybrid (Solanum lycopersicum)",
+          "food_code": "D075",
+          "standardized_amount": 50.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 50.0
+        },
+        {
+          "ingredient_original": "Green corinder leaves",
+          "amount_original": "few",
+          "unit_original": "",
+          "mapped_ingredient_name": "Coriander leaves (Coriandrum sativum)",
+          "food_code": "G009",
+          "standardized_amount": 1.0,
+          "standardized_unit": "sprig",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 2.0
+        },
+        {
+          "ingredient_original": "Garlic",
+          "amount_original": "2 to 3",
+          "unit_original": "cloves",
+          "mapped_ingredient_name": "Garlic, small clove (Allium sativum)",
+          "food_code": "G012",
+          "standardized_amount": 1.6,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 1.6
+        },
+        {
+          "ingredient_original": "Ginger",
+          "amount_original": ".5",
+          "unit_original": "inch",
+          "mapped_ingredient_name": "Ginger, fresh (Zingiber officinale)",
+          "food_code": "G014",
+          "standardized_amount": 6.33,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 6.33
+        },
+        {
+          "ingredient_original": "Onion",
+          "amount_original": "50",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Onion, big (Allium cepa)",
+          "food_code": "G017",
+          "standardized_amount": 50.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 50.0
+        },
+        {
+          "ingredient_original": "Black cardamom",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Cardamom, black (Elettaria cardamomum)",
+          "food_code": "G021",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Cloves",
+          "amount_original": "1 to 2",
+          "unit_original": "",
+          "mapped_ingredient_name": "Cloves (Syzygium aromaticum)",
+          "food_code": "G023",
+          "standardized_amount": 0.375,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.75
+        },
+        {
+          "ingredient_original": "Haldi powder",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Turmeric powder (Curcuma domestica)",
+          "food_code": "G033",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Curds",
+          "amount_original": "1",
+          "unit_original": "tbsp",
+          "mapped_ingredient_name": "Yogurt, whole milk, plain",
+          "food_code": "L520",
+          "standardized_amount": 1.0,
+          "standardized_unit": "tbsp",
+          "indb_model_grams_factor": 15.0,
+          "indb_modeled_input_g": 15.0
+        },
+        {
+          "ingredient_original": "Bay leaf",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Bay leaf, dried",
+          "food_code": "G512",
+          "standardized_amount": 0.4,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 0.4
+        },
+        {
+          "ingredient_original": "Garam masala",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Garam masala",
+          "food_code": "G523",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Red chilli powder",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Chilli powder",
+          "food_code": "G516",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Cinnamon",
+          "amount_original": ".5",
+          "unit_original": "inch",
+          "mapped_ingredient_name": "Cinnamon, ground",
+          "food_code": "G518",
+          "standardized_amount": 1.25,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 1.25
+        },
+        {
+          "ingredient_original": "Fat",
+          "amount_original": "1",
+          "unit_original": "tbsp",
+          "mapped_ingredient_name": "Oil, sunflower",
+          "food_code": "T508",
+          "standardized_amount": 1.0,
+          "standardized_unit": "tbsp",
+          "indb_model_grams_factor": 13.5,
+          "indb_modeled_input_g": 13.5
+        },
+        {
+          "ingredient_original": "Salt",
+          "amount_original": ".5",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Salt",
+          "food_code": "G528",
+          "standardized_amount": 0.5,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 1.0
+        },
+        {
+          "ingredient_original": "Minced meat (keema)",
+          "amount_original": "100",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Lamb, mince, raw",
+          "food_code": "O502",
+          "standardized_amount": 100.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 100.0
+        }
+      ],
+      "review_status": "identity_review_required",
+      "identity_and_preparation_review": "Original goat; published composition mapping is raw lamb mince. Do not substitute under an unchanged goat identity; contains yogurt.",
+      "blockers": [
+        "unverified_actual_cooked_yield",
+        "source_preparation_steps_not_present_in_downloaded_table",
+        "quantity_conversion_and_retention_review",
+        "full_composition_and_allergen_review",
+        "all_candidate_nutrients_pending",
+        "primary_protein_species_or_mapping_review"
+      ],
+      "parent_food_ids": [
+        "NV096"
+      ]
+    },
+    {
+      "component_id": "C237",
+      "original_component_name": "Mutton seekh kebab",
+      "original_component_cooked_yield_g": 108,
+      "original_component_yield_evidence": "Project yield estimate",
+      "original_recipe_comparator": "BFP199; UOU p.8 — BFP199 Mutton seekh kebab",
+      "original_component_salt_g": 0.8,
+      "original_ingredient_records": [
+        {
+          "ingredient": "goat",
+          "input_g": 90,
+          "consumed_fraction": 1,
+          "retention_code": 1001,
+          "composition_code": "O001"
+        },
+        {
+          "ingredient": "onion",
+          "input_g": 15,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G017"
+        },
+        {
+          "ingredient": "ginger",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G014"
+        },
+        {
+          "ingredient": "garlic",
+          "input_g": 4,
+          "consumed_fraction": 1,
+          "retention_code": 3460,
+          "composition_code": "G011"
+        },
+        {
+          "ingredient": "red chilli",
+          "input_g": 1,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G022"
+        },
+        {
+          "ingredient": "green chilli",
+          "input_g": 2,
+          "consumed_fraction": 1,
+          "retention_code": 3785,
+          "composition_code": "G008"
+        },
+        {
+          "ingredient": "pepper",
+          "input_g": 0.4,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G031"
+        },
+        {
+          "ingredient": "cumin",
+          "input_g": 0.7,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G025"
+        },
+        {
+          "ingredient": "coriander seed",
+          "input_g": 0.8,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G024"
+        },
+        {
+          "ingredient": "mint",
+          "input_g": 4,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G016"
+        },
+        {
+          "ingredient": "coriander leaves",
+          "input_g": 3,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "G009"
+        },
+        {
+          "ingredient": "lemon",
+          "input_g": 4,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "E033"
+        },
+        {
+          "ingredient": "salt",
+          "input_g": 0.8,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "SALT"
+        },
+        {
+          "ingredient": "oil",
+          "input_g": 5,
+          "consumed_fraction": 1,
+          "retention_code": 0,
+          "composition_code": "T005"
+        }
+      ],
+      "source_recipe_code": "BFP199",
+      "source_recipe_name": "Mutton seekh kebab",
+      "source_recipe_code_original": "183",
+      "source_manual": "bfp_manual",
+      "source_servings": 1.0,
+      "source_serving_size": 4,
+      "source_serving_unit": "kebab",
+      "source_salt_tsp_batch": 0.17,
+      "source_modeled_salt_g_batch": 0.34,
+      "source_modeled_salt_g_per_declared_serving": 0.34,
+      "source_modeled_input_mass_g": null,
+      "unmapped_ingredients": [
+        "Tomato color"
+      ],
+      "ingredients": [
+        {
+          "ingredient_original": "Tomato color",
+          "amount_original": "a few grains",
+          "unit_original": "",
+          "mapped_ingredient_name": "TOMATO COLOUR",
+          "food_code": "",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": null,
+          "indb_modeled_input_g": null
+        },
+        {
+          "ingredient_original": "Lime juice",
+          "amount_original": "1",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Lemon, juice (Citrus limon)",
+          "food_code": "E033",
+          "standardized_amount": 1.0,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 5.0,
+          "indb_modeled_input_g": 5.0
+        },
+        {
+          "ingredient_original": "Coriander leaves",
+          "amount_original": "1",
+          "unit_original": "sprig",
+          "mapped_ingredient_name": "Coriander leaves (Coriandrum sativum)",
+          "food_code": "G009",
+          "standardized_amount": 1.0,
+          "standardized_unit": "sprig",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 2.0
+        },
+        {
+          "ingredient_original": "Ginger",
+          "amount_original": "5",
+          "unit_original": "g",
+          "mapped_ingredient_name": "Ginger, fresh (Zingiber officinale)",
+          "food_code": "G014",
+          "standardized_amount": 5.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 5.0
+        },
+        {
+          "ingredient_original": "Onion slice",
+          "amount_original": "1",
+          "unit_original": "nos",
+          "mapped_ingredient_name": "Onion, big (Allium cepa)",
+          "food_code": "G017",
+          "standardized_amount": 30.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 30.0
+        },
+        {
+          "ingredient_original": "Clove",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Cloves (Syzygium aromaticum)",
+          "food_code": "G023",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Coriander seeds",
+          "amount_original": "1",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Coriander seeds (Coriandrum sativum)",
+          "food_code": "G024",
+          "standardized_amount": 1.0,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 2.0
+        },
+        {
+          "ingredient_original": "Cumin seeds",
+          "amount_original": ".5",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Cumin seeds (Cuminum cyminum)",
+          "food_code": "G025",
+          "standardized_amount": 0.5,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 1.0
+        },
+        {
+          "ingredient_original": "Nutmeg powder",
+          "amount_original": "1",
+          "unit_original": "pinch",
+          "mapped_ingredient_name": "Nutmeg (Myristica fragrans)",
+          "food_code": "G028",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Pepper corns",
+          "amount_original": "3",
+          "unit_original": "",
+          "mapped_ingredient_name": "Pepper, black (Piper nigrum)",
+          "food_code": "G031",
+          "standardized_amount": 0.75,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 1.5
+        },
+        {
+          "ingredient_original": "Poppy seeds",
+          "amount_original": ".25",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Poppy seeds (Papaver somniferum)",
+          "food_code": "G032",
+          "standardized_amount": 0.25,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.5
+        },
+        {
+          "ingredient_original": "Almonds",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Almond (Prunus amygdalus)",
+          "food_code": "H001",
+          "standardized_amount": 1.1,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 1.1
+        },
+        {
+          "ingredient_original": "Mutton mince",
+          "amount_original": "100",
+          "unit_original": "g",
+          "mapped_ingredient_name": "MUTTON, muscle",
+          "food_code": "O064",
+          "standardized_amount": 100.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 100.0
+        },
+        {
+          "ingredient_original": "Garam masala",
+          "amount_original": ".125",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Garam masala",
+          "food_code": "G523",
+          "standardized_amount": 0.125,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.25
+        },
+        {
+          "ingredient_original": "Red chilli powder",
+          "amount_original": ".125",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Chilli powder",
+          "food_code": "G516",
+          "standardized_amount": 0.125,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.25
+        },
+        {
+          "ingredient_original": "Lemon",
+          "amount_original": "1",
+          "unit_original": "",
+          "mapped_ingredient_name": "Lemons, flesh only, raw, weighed with peel and pips",
+          "food_code": "E520",
+          "standardized_amount": 30.0,
+          "standardized_unit": "g",
+          "indb_model_grams_factor": 1.0,
+          "indb_modeled_input_g": 30.0
+        },
+        {
+          "ingredient_original": "Salt",
+          "amount_original": ".167",
+          "unit_original": "tsp",
+          "mapped_ingredient_name": "Salt",
+          "food_code": "G528",
+          "standardized_amount": 0.17,
+          "standardized_unit": "tsp",
+          "indb_model_grams_factor": 2.0,
+          "indb_modeled_input_g": 0.34
+        }
+      ],
+      "review_status": "identity_review_required",
+      "identity_and_preparation_review": "Original goat; source MUTTON muscle (species unresolved), adds almond and tomato colour with missing composition code.",
+      "blockers": [
+        "unverified_actual_cooked_yield",
+        "source_preparation_steps_not_present_in_downloaded_table",
+        "quantity_conversion_and_retention_review",
+        "full_composition_and_allergen_review",
+        "all_candidate_nutrients_pending",
+        "primary_protein_species_or_mapping_review",
+        "unmapped_ingredient_or_unit"
+      ],
+      "parent_food_ids": [
+        "NV068"
+      ]
+    }
+  ]
+}

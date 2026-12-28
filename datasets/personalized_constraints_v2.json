@@ -1,0 +1,449 @@
+{
+  "schema_version": 2,
+  "release": "2026-12-27",
+  "status": "offline_research_only",
+  "production_enabled": false,
+  "scope": {
+    "app_profile_age_range": [
+      8,
+      60
+    ],
+    "research_comparison_age_range": [
+      19,
+      60
+    ],
+    "note": "Conservative project test scope; adult references are not individualized prescriptions. No automatic targets for under-19, pregnancy/lactation, known medical nutrition needs, eating-disorder risk, or unsupported age/physiological or exercise contexts. Route to appropriate professional review. Clinical conditions currently stored as broad single labels; no multi-condition therapeutic inference."
+  },
+  "principles": [
+    "Preserve catalogue recipes and food diversity. Optimize selection and portion quantities rather than banning ingredients by nutrient presence.",
+    "Allergy and user exclusions operate separately: require dependable ingredient/allergen and cross-contact evidence; unknown safety is not a safe result.",
+    "Reference status is about evidence and data readiness, not clinical validation. Numeric checks compare estimates, not promised health outcomes.",
+    "No unknown-as-zero substitution. No silent relaxation; if reference cannot be evaluated or no feasible plan exists, report that explicitly.",
+    "Do not infer an individual physiological limit from a fitness goal, personality or activity unless an applicable evidence-supported rule exists."
+  ],
+  "personalization_inputs": [
+    {
+      "inputs": [
+        "age",
+        "sex",
+        "height_cm",
+        "weight_kg"
+      ],
+      "role": "resting energy estimation and supported age screening",
+      "source_ids": [
+        "MIFFLIN_1990",
+        "NIN_DGI_2024"
+      ],
+      "status": "existing_estimator_requires_reconciliation"
+    },
+    {
+      "inputs": [
+        "activity_level"
+      ],
+      "role": "energy expenditure estimate; not automatic sodium escalation",
+      "source_ids": [
+        "NIN_DGI_2024"
+      ],
+      "status": "existing_factors_require_validation"
+    },
+    {
+      "inputs": [
+        "goal"
+      ],
+      "role": "planning preference; any goal-related energy target requires safety and evidence review",
+      "source_ids": [
+        "NIN_DGI_2024"
+      ],
+      "status": "existing_goal_factors_inconsistent_review_required"
+    },
+    {
+      "inputs": [
+        "diet_type",
+        "liked_foods",
+        "disliked_foods",
+        "preferred_ingredients",
+        "personality_or_lifestyle"
+      ],
+      "role": "eligibility and ranking/preferences, not physiological limits",
+      "source_ids": [
+        "PCOS_2023",
+        "ADA_2026"
+      ],
+      "status": "existing_preferences_plus_optional_lifestyle"
+    },
+    {
+      "inputs": [
+        "condition",
+        "medications",
+        "clinical_context",
+        "clinician_nutrition_targets"
+      ],
+      "role": "review applicability or use verified clinician-directed constraints only in future validated workflow",
+      "source_ids": [
+        "ADA_2026",
+        "PCOS_2023",
+        "ETA_2025"
+      ],
+      "status": "clinical_context_missing"
+    },
+    {
+      "inputs": [
+        "allergies"
+      ],
+      "role": "hard user-safety exclusion; missing ingredient or cross-contact evidence must not be presented as safe",
+      "source_ids": [],
+      "status": "project_safety_policy_not_clinical_validation"
+    }
+  ],
+  "evaluation_contract": {
+    "daily_total": "sum of portion_g * nutrient_per_100g / 100",
+    "energy_fraction_4kcal_per_g": "4 * daily nutrient grams / total planned energy kcal",
+    "energy_fraction_9kcal_per_g": "9 * daily nutrient grams / total planned energy kcal",
+    "density_g_per_1000_kcal": "1000 * daily fibre grams / total planned energy kcal",
+    "denominator": "Actual summed plan energy; not the desired target. A future optimization model may use algebraically equivalent constraints; no empty plan or nonpositive denominator.",
+    "missing": "If required field absent from selected meal, report missing and not evaluable. Known nonnegative subtotal can signal possible excess but never establish compliance. Do not use free-sugar proxy as if measured.",
+    "portion_scope": "A complete planned day, all selected portions. Food and drinks not recorded are outside model. Pilot foods remain auto_use=false.",
+    "default": "All benchmarks advisory/offline; no optimizer or API integration in this release."
+  },
+  "data_snapshot": {
+    "POSHIKA_270_Refined.csv": {
+      "rows": 270,
+      "columns": 81,
+      "sha256": "33054921c7e39a2fad00b76b2c8d450442360c46d63c38e33b329a944e88af2b",
+      "nonblank_values": {
+        "added_sugars_g_per_100g": 261,
+        "calories_per_100g": 270,
+        "carbs_per_100g": 270,
+        "fats_per_100g": 270,
+        "fibre_per_100g": 270,
+        "free_sugars_g_per_100g": 0,
+        "protein_per_100g": 270,
+        "saturated_fat_g_per_100g": 270,
+        "sodium_mg_per_100g": 270,
+        "total_sugars_g_per_100g": 270,
+        "trans_fat_g_per_100g": 0
+      }
+    },
+    "supplementary_foods_pilot.csv": {
+      "rows": 7,
+      "columns": 34,
+      "sha256": "ecf50235c995dcc52619bfe814b630012f6739796070255e733c6dc1382e2540",
+      "nonblank_values": {
+        "added_sugars_g_per_100g": 0,
+        "calories_per_100g": 7,
+        "carbs_per_100g": 7,
+        "fats_per_100g": 7,
+        "fibre_per_100g": 7,
+        "free_sugars_g_per_100g": 0,
+        "protein_per_100g": 7,
+        "saturated_fat_g_per_100g": 0,
+        "sodium_mg_per_100g": 0,
+        "total_sugars_g_per_100g": 0,
+        "trans_fat_g_per_100g": 0
+      }
+    }
+  },
+  "sources": {
+    "WHO_SODIUM_2012": {
+      "title": "Guideline: sodium intake for adults and children",
+      "organization": "WHO",
+      "year": 2012,
+      "url": "https://www.who.int/publications/i/item/9789241504836",
+      "reference_location": "Recommendations; adult population reference also summarized at https://www.who.int/news-room/fact-sheets/detail/sodium-reduction"
+    },
+    "WHO_SUGAR_2015": {
+      "title": "Guideline: sugars intake for adults and children",
+      "organization": "WHO",
+      "year": 2015,
+      "url": "https://www.who.int/publications/i/item/9789241549028",
+      "reference_location": "Recommendations; definition of free sugars"
+    },
+    "NIN_DGI_2024": {
+      "title": "Dietary Guidelines for Indians 2024",
+      "organization": "ICMR-NIN",
+      "year": 2024,
+      "url": "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf",
+      "reference_location": "Table 1.6 (printed p. 11); adult sample menus and guidance on added sugar; see also guideline on minimizing HFSS foods"
+    },
+    "WHO_SFA_2023": {
+      "title": "Saturated fatty acid and trans-fatty acid intake for adults and children",
+      "organization": "WHO",
+      "year": 2023,
+      "url": "https://www.who.int/publications/i/item/9789240073630",
+      "reference_location": "Recommendations; summary https://www.who.int/news/item/17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates"
+    },
+    "WHO_CARB_2023": {
+      "title": "Carbohydrate intake for adults and children",
+      "organization": "WHO",
+      "year": 2023,
+      "url": "https://www.who.int/publications/i/item/9789240073593",
+      "reference_location": "Recommendations 1 and 4; adult naturally occurring dietary fibre, executive summary p. viii"
+    },
+    "WHO_FAT_2023": {
+      "title": "Total fat intake for the prevention of unhealthy weight gain in adults and children",
+      "organization": "WHO",
+      "year": 2023,
+      "url": "https://www.who.int/publications/i/item/9789240073654",
+      "reference_location": "Recommendation 1 (conditional); https://www.ncbi.nlm.nih.gov/sites/books/NBK594740/"
+    },
+    "ADA_2026": {
+      "title": "5. Facilitating Positive Health Behaviors and Well-being to Improve Health Outcomes: Standards of Care in Diabetes—2026",
+      "organization": "American Diabetes Association Professional Practice Committee",
+      "year": 2026,
+      "url": "https://doi.org/10.2337/dc26-S005",
+      "reference_location": "Recommendations 5.10, 5.13, 5.20, 5.24, 5.25, 5.27–5.28, 5.31; meal planning section"
+    },
+    "PCOS_2023": {
+      "title": "Recommendations from the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome",
+      "organization": "International PCOS Guideline Group",
+      "year": 2023,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10477934/",
+      "reference_location": "Recommendations 3.3.1–3.3.3"
+    },
+    "ETA_2025": {
+      "title": "ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism",
+      "organization": "European Thyroid Association",
+      "year": 2025,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323320/",
+      "reference_location": "Table 1 and food interactions section"
+    },
+    "MIFFLIN_1990": {
+      "title": "A new predictive equation for resting energy expenditure in healthy individuals",
+      "organization": "Mifflin et al.",
+      "year": 1990,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2305711/",
+      "reference_location": "Original study: healthy participants aged 19–78; resting energy expenditure only, not a goal adjustment or disease-specific prescription"
+    }
+  },
+  "numeric_references": [
+    {
+      "rule_id": "REF_SODIUM",
+      "condition": "all",
+      "metric": "sodium_mg",
+      "operator": "<",
+      "threshold": 2000,
+      "unit": "mg/day",
+      "required_columns": [
+        "sodium_mg_per_100g"
+      ],
+      "basis": "daily_total",
+      "status": "estimate_ready",
+      "mode": "advisory_research_only",
+      "source_id": "WHO_SODIUM_2012",
+      "evidence": "General adult population reference.",
+      "limitations": "Recipe-derived sodium amounts; do not scale upward for activity or goals by default. Therapeutic, medication, sweat-loss and special population needs require review.",
+      "legacy_rule_ids": [
+        "GEN_002"
+      ]
+    },
+    {
+      "rule_id": "REF_FREE_SUGAR",
+      "condition": "all",
+      "metric": "free_sugars_energy_fraction",
+      "operator": "<",
+      "threshold": 0.1,
+      "unit": "fraction",
+      "required_columns": [
+        "free_sugars_g_per_100g",
+        "calories_per_100g"
+      ],
+      "basis": "energy_fraction_4kcal_per_g",
+      "status": "data_blocked",
+      "mode": "advisory_research_only",
+      "source_id": "WHO_SUGAR_2015",
+      "evidence": "Strong recommendation for free sugars below 10% of energy.",
+      "limitations": "Free sugars include added sugars and sugars in honey, syrups, juices and concentrates. Added sugars only provide a partial lower-bound signal; never infer free-sugar compliance.",
+      "legacy_rule_ids": [
+        "GEN_001"
+      ]
+    },
+    {
+      "rule_id": "REF_ADDED_SUGAR",
+      "condition": "all",
+      "metric": "added_sugars_energy_fraction",
+      "operator": "<",
+      "threshold": 0.05,
+      "unit": "fraction",
+      "required_columns": [
+        "added_sugars_g_per_100g",
+        "calories_per_100g"
+      ],
+      "basis": "energy_fraction_4kcal_per_g",
+      "status": "partial_data",
+      "mode": "advisory_research_only",
+      "source_id": "NIN_DGI_2024",
+      "evidence": "Indian dietary guidance uses an added-sugar energy reference below 5% in adult sample menus.",
+      "limitations": "Not total or free sugars. Nine catalogue entries lack a complete value; if selected, report not evaluable rather than zero. Reference only, not a therapeutic prescription.",
+      "legacy_rule_ids": []
+    },
+    {
+      "rule_id": "REF_SAT_FAT",
+      "condition": "all",
+      "metric": "saturated_fat_energy_fraction",
+      "operator": "<=",
+      "threshold": 0.1,
+      "unit": "fraction",
+      "required_columns": [
+        "saturated_fat_g_per_100g",
+        "calories_per_100g"
+      ],
+      "basis": "energy_fraction_9kcal_per_g",
+      "status": "estimate_ready",
+      "mode": "advisory_research_only",
+      "source_id": "WHO_SFA_2023",
+      "evidence": "Population reference for saturated fatty acids at most 10% of energy.",
+      "limitations": "Estimated values; replacement with appropriate unsaturated fat or fibre-rich foods matters. Do not restrict all fats.",
+      "legacy_rule_ids": []
+    },
+    {
+      "rule_id": "REF_FIBRE",
+      "condition": "all",
+      "metric": "fibre_g",
+      "operator": ">=",
+      "threshold": 25,
+      "unit": "g/day",
+      "required_columns": [
+        "fibre_per_100g"
+      ],
+      "basis": "daily_total",
+      "status": "proxy_only",
+      "mode": "advisory_research_only",
+      "source_id": "WHO_CARB_2023",
+      "evidence": "Adult reference for naturally occurring dietary fibre in food.",
+      "limitations": "Catalogue total dietary fibre is a proxy unless naturally occurring fibre is confirmed; gastrointestinal or clinical needs may differ.",
+      "legacy_rule_ids": []
+    },
+    {
+      "rule_id": "REF_TOTAL_FAT",
+      "condition": "all",
+      "metric": "total_fat_energy_fraction",
+      "operator": "<=",
+      "threshold": 0.3,
+      "unit": "fraction",
+      "required_columns": [
+        "fats_per_100g",
+        "calories_per_100g"
+      ],
+      "basis": "energy_fraction_9kcal_per_g",
+      "status": "conditional_review",
+      "mode": "advisory_research_only",
+      "source_id": "WHO_FAT_2023",
+      "evidence": "Conditional adult population suggestion for prevention of unhealthy weight gain.",
+      "limitations": "Do not enforce as universal hard cap or override an appropriate medical or nutritional plan; energy and nutrient adequacy take priority.",
+      "legacy_rule_ids": []
+    },
+    {
+      "rule_id": "REF_TRANS_FAT",
+      "condition": "all",
+      "metric": "trans_fat_energy_fraction",
+      "operator": "<=",
+      "threshold": 0.01,
+      "unit": "fraction",
+      "required_columns": [
+        "trans_fat_g_per_100g",
+        "calories_per_100g"
+      ],
+      "basis": "energy_fraction_9kcal_per_g",
+      "status": "data_blocked",
+      "mode": "advisory_research_only",
+      "source_id": "WHO_SFA_2023",
+      "evidence": "Population reference for trans fatty acids at most 1% of energy.",
+      "limitations": "No trans-fat column. Do not infer from oil type or saturated fat.",
+      "legacy_rule_ids": []
+    },
+    {
+      "rule_id": "REF_DIAB_FIBRE",
+      "condition": "diabetes",
+      "metric": "fibre_density",
+      "operator": ">=",
+      "threshold": 14,
+      "unit": "g/1000 kcal",
+      "required_columns": [
+        "fibre_per_100g",
+        "calories_per_100g"
+      ],
+      "basis": "density_g_per_1000_kcal",
+      "status": "clinical_review",
+      "mode": "advisory_research_only",
+      "source_id": "ADA_2026",
+      "evidence": "Recommendation 5.24 provides a fibre density reference.",
+      "limitations": "Diabetes type, treatment, tolerance and clinical targets unknown. Display only as a research comparison after explicit review, never an automatic disease prescription.",
+      "legacy_rule_ids": [
+        "DIAB_001"
+      ]
+    }
+  ],
+  "context_reviews": [
+    {
+      "rule_id": "DIAB_CONTEXT",
+      "condition": "diabetes",
+      "source_id": "ADA_2026",
+      "legacy_rule_ids": [
+        "DIAB_002",
+        "DIAB_003"
+      ],
+      "action": "clinical_review_required",
+      "required_context": [
+        "diabetes_type",
+        "medications",
+        "clinician_nutrition_targets"
+      ],
+      "evidence": "Individual nutrition care and carbohydrate distribution; no universal macro split.",
+      "limitations": "No new carbohydrate, sugar, insulin, meal timing or calorie restriction. Existing WHO sodium benchmark is not a diabetes-specific limit; ADA 5.20 gives a distinct clinically appropriate reference, not a replacement inferred by activity."
+    },
+    {
+      "rule_id": "PCOS_CONTEXT",
+      "condition": "pcos",
+      "source_id": "PCOS_2023",
+      "legacy_rule_ids": [
+        "PCOS_001",
+        "PCOS_002"
+      ],
+      "action": "clinical_review_required",
+      "required_context": [
+        "clinical_context",
+        "clinician_nutrition_targets"
+      ],
+      "evidence": "Flexible healthful eating tailored to preference; no single superior diet composition.",
+      "limitations": "Do not ban carbohydrate, dairy, gluten or sugar-containing foods solely due to PCOS."
+    },
+    {
+      "rule_id": "THYROID_CONTEXT",
+      "condition": "thyroid",
+      "source_id": "ETA_2025",
+      "legacy_rule_ids": [
+        "THYR_001",
+        "THYR_002",
+        "THYR_003"
+      ],
+      "action": "clinical_review_required",
+      "required_context": [
+        "diagnosis_subtype",
+        "medications",
+        "clinician_nutrition_targets"
+      ],
+      "evidence": "Food and medication interactions may matter for levothyroxine users.",
+      "limitations": "Do not infer levothyroxine use or automatically exclude soy or milk; no medication instructions or iodine limits."
+    },
+    {
+      "rule_id": "CARB_QUALITY",
+      "condition": "all",
+      "source_id": "WHO_CARB_2023",
+      "legacy_rule_ids": [],
+      "action": "quality_review",
+      "required_context": [
+        "recipe_ingredient_quantities"
+      ],
+      "evidence": "Prefer fibre-rich food sources such as whole grains, pulses, vegetables and fruits.",
+      "limitations": "No blanket carbohydrate gram cap; available carbohydrate in mains and carbohydrate by difference in pilot are not directly interchangeable."
+    }
+  ],
+  "integration_blockers": [
+    "Two assessment routes disagree on energy/weight-goal logic; reconcile and validate existing target calculation before deriving personalized references.",
+    "Individualized macro targets and especially goal-related changes need independent evidence and safety review; no new deficit/surplus or protein factor in this registry.",
+    "Free sugar and trans fat absent; nine added sugar records incomplete; all seven pilot foods lack sodium, sugar and saturated fat.",
+    "Sodium audit established arithmetic, not actual salt weights; exact portion and recipe yields remain estimates.",
+    "No clinician-specific target or medication context fields in current profile.",
+    "No certified allergy cross-contact data; ingredient tags alone do not establish safety."
+  ]
+}

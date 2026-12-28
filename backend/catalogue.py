@@ -1,0 +1,106 @@
+"""Read POSHIKA catalogue releases. Pilot sides never enter the meal pool."""
+import csv
+import math
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / "datasets"
+BASE = "POSHIKA_270_Refined.csv"
+PILOT = "supplementary_foods_pilot.csv"
+MACROS = ("calories", "protein", "carbs", "fats", "fibre")
+EXTRA = ("total_sugars_g", "added_sugars_g", "saturated_fat_g", "sodium_mg",
+         "potassium_mg", "calcium_mg", "iron_mg", "vitamin_b12_ug", "folate_ug",
+         "soluble_fibre_g", "insoluble_fibre_g")
+OPTIONAL = {"added_sugars_g", "soluble_fibre_g", "insoluble_fibre_g"}
+SLOTS = ("breakfast", "lunch", "snacks", "dinner")
+COUNTS = {(diet, slot): count for diet, counts in
+          [("veg", (37,43,34,36)), ("nonveg", (12,45,28,35))]
+          for slot, count in zip(SLOTS, counts)}
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read_table(path, size, width, required):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        fields = reader.fieldnames or []
+        require(len(fields) == len(set(fields)) == width and required <= set(fields),
+                f"{path.name}: invalid column schema")
+        rows = list(reader)
+    require(len(rows) == size, f"{path.name}: expected {size} rows")
+    seen = set()
+    for n, row in enumerate(rows, 2):
+        require(None not in row and None not in row.values(), f"{path.name}:{n}: bad row")
+        key = row["food_id"]
+        require(key and key.strip() == key and key not in seen and all(row[k].strip()
+                for k in ("food_item", "ingredients", "preparation_method")),
+                f"{path.name}:{n}: missing fields or duplicate ID")
+        seen.add(key)
+    return rows
+
+
+def number(row, key, optional=False):
+    raw = row.get(key)
+    if optional and raw == "":
+        return None
+    require(raw is not None, f"Missing column {key}")
+    value = float(raw)
+    require(math.isfinite(value) and value >= 0, f"{row['food_id']}: invalid {key}")
+    return value
+
+
+COMMON = {"food_id", "food_item", "food_category", "diet_type", "ingredients",
+          "preparation_method", "validation_status", "carb_basis"}
+
+
+def refined(root=ROOT):
+    rows = read_table(root / BASE, 270, 81, COMMON | {"serving_size_g"})
+    require(Counter((r["diet_type"], r["food_category"]) for r in rows) == COUNTS,
+            "Unexpected diet or meal split")
+    result = []
+    for r in rows:
+        require(r["carb_basis"] == "Available carbohydrate estimate" and
+                not r["food_id"].startswith("PLAIN"), "Invalid main food basis or ID")
+        g = number(r, "serving_size_g")
+        require(g > 0, "Invalid serving weight")
+        item = {k:r[k] for k in sorted(COMMON)}
+        item["serving_size_g"] = g
+        for name, label in zip(MACROS + EXTRA, ("kcal", "protein_g", "available_carbs_g",
+                                               "fat_g", "fibre_g") + EXTRA):
+            k, s = name+"_per_100g", label+"_per_serving"
+            v, w = number(r,k,name in OPTIONAL), number(r,s,name in OPTIONAL)
+            require((v is None and w is None) or (v is not None and w is not None and
+                    abs(v*g/100-w) < .002), f"{r['food_id']}: serving mismatch for {k}")
+            item[k], item[s] = v, w
+        result.append(item)
+    return result
+
+
+def pilot(root=ROOT):
+    rows = read_table(root / PILOT, 7, 34, COMMON |
+                      {"auto_use", "eligible_meals", "source_cup_g", "serving_g"})
+    require({r["food_id"] for r in rows} == {f"PLAIN{n:03}" for n in range(1,8)},
+            "Unknown pilot IDs")
+    for r in rows:
+        g = number(r, "serving_g")
+        require(r["auto_use"] == "false" and r["validation_status"] == "prepared_reference_only"
+                and r["food_category"] == "supplementary" and r["diet_type"] == "veg"
+                and r["carb_basis"] == "Carbohydrate by difference includes fibre"
+                and set(r["eligible_meals"].split("|")) <= set(SLOTS)
+                and 0 < 2*g == number(r, "source_cup_g"), "Invalid pilot metadata")
+        r.update(auto_use=False, serving_g=g, source_cup_g=2*g)
+        for name in MACROS:
+            k = name+"_per_100g"
+            s = name+("_per_serving" if name=="calories" else "_g_per_serving")
+            v,w = number(r,k),number(r,s)
+            require(abs(v*g/100-w)<.000001, "Incorrect pilot serving nutrient")
+            r[k],r[s] = v,w
+    return rows
+
+
+if __name__ == "__main__":
+    mains, sides = refined(), pilot()
+    print(f"{len(mains)} main meals | {len(sides)} pilot sides | automatic sides disabled")
