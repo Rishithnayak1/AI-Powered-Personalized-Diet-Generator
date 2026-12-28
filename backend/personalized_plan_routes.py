@@ -20,37 +20,14 @@ from typing import Literal
 router = APIRouter()
 
 
-# Predefined activity multipliers
-ACTIVITY_FACTORS = {
-    "basic": 1.20,
-    "medium": 1.55,
-    "intense": 1.725,
-}
-
-# Adult goal adjustments relative to estimated TDEE
-GOAL_ADJUSTMENTS = {
-    "weight_loss": -0.15,
-    "weight_gain": 0.10,
-    "muscle_gain": 0.05,
-    "muscle_gain_fat_loss": 0.00,
-    "muscle_gain_weight_gain": 0.10,
-}
-
-# Initial adult protein targets (g per kg of body weight)
-PROTEIN_FACTORS = {
-    "weight_loss": 1.2,
-    "weight_gain": 1.2,
-    "muscle_gain": 1.6,
-    "muscle_gain_fat_loss": 1.6,
-    "muscle_gain_weight_gain": 1.6,
-}
+from nutrition_assessment import estimate, normalize as normalize_value
 
 
 class UserProfile(BaseModel):
     age: int = Field(ge=8, le=60)
     sex: str
-    height_cm: float = Field(gt=0, le=250)
-    weight_kg: float = Field(gt=0, le=350)
+    height_cm: float = Field(ge=80, le=250)
+    weight_kg: float = Field(ge=15, le=300)
 
     activity_level: str
     goal: str
@@ -58,72 +35,24 @@ class UserProfile(BaseModel):
     condition: str = "healthy"
 
 
-def normalize_value(value):
-    return value.strip().lower().replace("-", "_").replace(" ", "_")
-
-
 def calculate_nutrition(profile):
-    age = profile.age
-    sex = normalize_value(profile.sex)
-    activity = normalize_value(profile.activity_level)
-    goal = normalize_value(profile.goal)
-
-    if sex not in ("male", "female"):
-        raise ValueError("Sex must be male or female")
-
-    if activity not in ACTIVITY_FACTORS:
-        raise ValueError("Invalid activity level")
-
-    if goal not in GOAL_ADJUSTMENTS:
-        raise ValueError("Invalid fitness goal")
-
-    if age < 18:
-        raise ValueError(
-            "Users under 18 need age-specific nutrition "
-            "assessment. Adult calorie cutting or surplus "
-            "rules cannot be applied."
-        )
-
-    # Mifflin-St Jeor equation for adults
-    bmr = (
-        10 * profile.weight_kg
-        + 6.25 * profile.height_cm
-        - 5 * age
-        + (5 if sex == "male" else -161)
-    )
-
-    # Activity-adjusted maintenance calories
-    tdee = bmr * ACTIVITY_FACTORS[activity]
-
-    # Apply goal adjustment
-    adjustment = GOAL_ADJUSTMENTS[goal]
-    daily_calories = round(tdee * (1 + adjustment))
-
-    # Initial protein target
-    daily_protein = round(
-        profile.weight_kg * PROTEIN_FACTORS[goal], 1
-    )
-
-    # Guard against unusually low or high targets.
-    # These bounds are software safety checks,
-    # not individualized clinical prescriptions.
-    if daily_calories < 1200 or daily_calories > 6000:
-        raise ValueError(
-            "Calculated calorie target is outside "
-            "the supported range and needs review."
-        )
-
+    result = estimate(age=profile.age, sex=profile.sex,
+                      height_cm=profile.height_cm, weight_kg=profile.weight_kg,
+                      activity=profile.activity_level, goal=profile.goal,
+                      condition=profile.condition)
+    if result["calculationStatus"] != "estimated":
+        raise ValueError(" ".join(result["notes"]))
     return {
-        "bmr": round(bmr),
-        "tdee": round(tdee),
-        "activity_level": activity,
-        "activity_factor": ACTIVITY_FACTORS[activity],
-        "goal": goal,
-        "goal_adjustment_percent": round(
-            adjustment * 100, 1
-        ),
-        "target_calories": daily_calories,
-        "target_protein": daily_protein,
+        "bmr": result["bmr"], "tdee": result["tdee"],
+        "activity_level": result["activity_level"],
+        "activity_factor": result["activity_factor"],
+        "goal": result["goal"],
+        "goal_adjustment_percent": result["goal_adjustment_percent"],
+        "target_calories": result["dailyCalories"],
+        "target_protein": result["proteinGrams"],
+        "target_carbs": result["carbsGrams"],
+        "target_fats": result["fatsGrams"],
+        "policy_version": result["policy_version"],
     }
 
 
@@ -313,14 +242,26 @@ def generate_personalized_plan(
 
                     and saved["plan"].get("diet_type")
                     == result["plan"]["diet_type"]
+                    and saved["plan"].get("nutrition_audit", {}).get("audit_version")
+                    == result["plan"]["nutrition_audit"]["audit_version"]
                     and saved.get("preference_version", 0) == version
                     and compatible(saved["plan"], prefs)
                 ):
 
-                    return {
-                        **saved,
-                        "history_id": row["id"]
-                    }
+                    from food_loader import load_foods
+                    from plan_nutrient_audit import audit_week
+                    try:
+                        saved["plan"]["nutrition_audit"] = audit_week(
+                            saved["plan"]["days"], load_foods(),
+                            saved["plan"]["target_calories"], saved["plan"]["target_protein"],
+                        )
+                    except (ValueError, KeyError):
+                        saved = None
+                    if saved is not None:
+                        return {
+                            **saved,
+                            "history_id": row["id"]
+                        }
 
         # Automatically save newly generated plan
 
@@ -397,7 +338,13 @@ def get_saved_meal_plan(
             detail="Meal plan not found"
         )
 
-    return json.loads(row["payload"])
+    saved = json.loads(row["payload"])
+    if saved.get("plan", {}).get("condition", "healthy") != "healthy":
+        saved["notices"] = list(saved.get("notices", [])) + [
+            "Historical unvalidated record only. Do not use as a therapeutic plan."
+        ]
+        saved["clinical_status"] = "review_required"
+    return saved
 
 
 # ==========================================

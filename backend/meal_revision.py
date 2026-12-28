@@ -1,4 +1,6 @@
 from food_preferences import select_foods
+from nutrition_assessment import require_nonclinical
+from plan_nutrient_audit import audit_week
 import random
 
 from collections import Counter
@@ -93,6 +95,7 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
     rng = rng or random.Random()
 
     # Preserve the original meal plan
+    require_nonclinical(original["condition"])
     plan = deepcopy(original)
 
     days = plan["days"]
@@ -322,4 +325,5 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
         plan["diet_type"]
     )
 
+    plan["nutrition_audit"] = audit_week(days, catalog, calories, protein)
     return plan

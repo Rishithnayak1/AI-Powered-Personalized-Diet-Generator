@@ -1,0 +1,64 @@
+import unittest
+from unittest.mock import patch
+
+from constraint_readiness import constraint_readiness
+from nutrition_assessment import estimate, require_nonclinical
+from personalized_plan_routes import UserProfile, calculate_nutrition, build_personalized_response
+from meal_planner import build_weekly_plan
+from meal_revision import revise
+from fastapi import HTTPException
+
+
+FIXTURE = dict(age=30, sex="male", height_cm=175, weight_kg=75,
+               activity_level="medium", goal="weight_loss",
+               diet_type="veg", condition="healthy")
+
+
+class BackendIntegrationTests(unittest.TestCase):
+    def test_assessment_and_plan_share_policy(self):
+        p = UserProfile(**FIXTURE)
+        a = estimate(age=p.age, sex=p.sex, height_cm=p.height_cm, weight_kg=p.weight_kg,
+                     activity=p.activity_level, goal=p.goal, condition=p.condition)
+        b = calculate_nutrition(p)
+        for field, key in (("dailyCalories", "target_calories"),
+                           ("proteinGrams", "target_protein"),
+                           ("carbsGrams", "target_carbs"), ("fatsGrams", "target_fats")):
+            self.assertEqual(a[field], b[key])
+        self.assertEqual(a["policy_version"], b["policy_version"])
+
+    def test_clinical_gate_all_paths(self):
+        for condition in ("diabetes", "pcos", "thyroid"):
+            p = UserProfile(**dict(FIXTURE, condition=condition))
+            with patch("personalized_plan_routes.build_weekly_plan") as generate:
+                with self.assertRaises(HTTPException) as failure:
+                    build_personalized_response(p)
+                self.assertEqual(failure.exception.status_code, 422)
+                generate.assert_not_called()
+            with self.assertRaises(ValueError):
+                build_weekly_plan(condition=condition)
+            with self.assertRaises(ValueError):
+                revise({"condition": condition})
+
+    def test_age_and_underweight_review(self):
+        for changes in ({"age": 17}, {"age": 18}, {"weight_kg": 45}):
+            with self.assertRaises(ValueError):
+                calculate_nutrition(UserProfile(**dict(FIXTURE, **changes)))
+
+    def test_actual_catalogue_coverage_not_clinical_pass(self):
+        report = constraint_readiness("diabetes")
+        self.assertEqual(report["catalogue_count"], 270)
+        self.assertEqual(report["coverage"]["added_sugars_g_per_100g"], {"present": 261, "missing": 9})
+        self.assertEqual(report["coverage"]["free_sugars_g_per_100g"], {"present": 0, "missing": 270})
+        self.assertEqual(report["coverage"]["trans_fat_g_per_100g"]["missing"], 270)
+        self.assertEqual(report["status"], "clinical_review_required")
+        self.assertIs(report["production_enabled"], False)
+
+    def test_healthy_planner_remains_operational(self):
+        data = build_personalized_response(UserProfile(**FIXTURE))
+        self.assertEqual(len(data["plan"]["days"]), 7)
+        self.assertEqual(data["plan"]["summary"]["total_meals"], 28)
+        self.assertEqual(data["assessment"]["target_calories"], data["plan"]["target_calories"])
+
+
+if __name__ == "__main__":
+    unittest.main()

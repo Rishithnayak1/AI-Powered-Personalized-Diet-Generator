@@ -79,7 +79,11 @@ def audit_day(day, condition, foods, root=ROOT):
         threshold = rule["threshold"]
         if metric == "known_added_sugars_energy_fraction":
             missing = unknown["calories"] + unknown["added_sugars_g"]
-            observed = 4 * totals["added_sugars_g"] / energy if energy_ok else None
+            # If every sugar value is missing there is no known subtotal.
+            # A known zero differs from an entirely unknown nutrient.
+            known_sugar_exists = len(unknown["added_sugars_g"]) < len(meals)
+            observed = (4 * totals["added_sugars_g"] / energy
+                        if energy_ok and known_sugar_exists else None)
             # Even with complete added sugar, free sugar is not measured.
             status = ("review_possible_exceedance" if observed is not None and
                       observed >= threshold else "free_sugars_not_evaluable")

@@ -1,4 +1,6 @@
 from food_preferences import select_foods
+from nutrition_assessment import require_nonclinical
+from plan_nutrient_audit import audit_week
 
 import random
 import re
@@ -248,6 +250,7 @@ def build_weekly_plan(
 
     diet_type = diet_type.lower().strip()
     condition = condition.lower().strip()
+    require_nonclinical(condition)
 
     if diet_type not in ("veg", "nonveg", "omnivore"):
         raise ValueError("Invalid dietary preference")
@@ -440,6 +443,7 @@ def build_weekly_plan(
         "target_protein": target_protein,
         "days": weekly_plan,
         "summary": summary,
+        "nutrition_audit": audit_week(weekly_plan, catalog, target_calories, target_protein),
         "disclaimer": (
             "Development meal plan using estimated "
             "nutritional values. Not a medically "

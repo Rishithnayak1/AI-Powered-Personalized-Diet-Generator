@@ -77,116 +77,14 @@ def health():
     ]
 )
 def assess_nutrition(profile: UserProfile):
-    bmi = profile.weightKg / ((profile.heightCm / 100) ** 2)
+    from nutrition_assessment import estimate
 
-    if profile.age < 18:
-        return {
-            "bmi": round(bmi, 1),
-            "bmiCategory": "Age-specific assessment required",
-            "bmr": None,
-            "tdee": None,
-            "dailyCalories": None,
-            "proteinGrams": None,
-            "carbsGrams": None,
-            "fatsGrams": None,
-            "calculationStatus": "age_specific_review_required",
-            "notes": [
-                "BMI requires age- and sex-specific interpretation.",
-                "Adult calorie formulas are not applied below age 18."
-            ]
-        }
+    return estimate(age=profile.age, sex=profile.sex,
+                    height_cm=profile.heightCm, weight_kg=profile.weightKg,
+                    activity=profile.activityLevel, goal=profile.fitnessGoal,
+                    condition=profile.healthCondition)
 
-    if profile.age < 20:
-        category = "Age-specific assessment required"
-    elif bmi < 18.5:
-        category = "Underweight"
-    elif bmi < 25:
-        category = "Healthy range"
-    elif bmi < 30:
-        category = "Overweight"
-    else:
-        category = "Obesity range"
 
-    bmr = (
-        10 * profile.weightKg
-        + 6.25 * profile.heightCm
-        - 5 * profile.age
-        + (5 if profile.sex == "male" else -161)
-    )
-
-    activity_factors = {
-        "basic": 1.2,
-        "medium": 1.55,
-        "intense": 1.725
-    }
-
-    goal_factors = {
-        "weight_loss": 0.90,
-        "weight_gain": 1.10,
-        "muscle_gain": 1.05,
-        "muscle_gain_fat_loss": 1.00,
-        "muscle_gain_weight_gain": 1.10
-    }
-
-    tdee = bmr * activity_factors[profile.activityLevel]
-    goal_factor = goal_factors[profile.fitnessGoal]
-
-    notes = [
-        "These values are preliminary estimates, not medical advice.",
-        "Activity and goal factors are initial planning assumptions."
-    ]
-
-    if profile.fitnessGoal == "weight_loss" and bmi < 18.5:
-        goal_factor = 1.0
-        notes.append("No calorie deficit assigned at BMI below 18.5.")
-
-    calories = round(tdee * goal_factor)
-
-    muscle_goals = {
-        "muscle_gain",
-        "muscle_gain_fat_loss",
-        "muscle_gain_weight_gain"
-    }
-
-    protein = round(
-        profile.weightKg
-        * (1.6 if profile.fitnessGoal in muscle_goals else 1.2)
-    )
-
-    fats = round(calories * 0.25 / 9)
-    remaining = calories - protein * 4 - fats * 9
-
-    if remaining < 0:
-        return {
-            "bmi": round(bmi, 1),
-            "bmiCategory": category,
-            "bmr": round(bmr, 1),
-            "tdee": round(tdee, 1),
-            "dailyCalories": None,
-            "proteinGrams": None,
-            "carbsGrams": None,
-            "fatsGrams": None,
-            "calculationStatus": "review_required",
-            "notes": notes + ["Macronutrient allocation requires review."]
-        }
-
-    if profile.healthCondition != "healthy":
-        notes.append(
-            "Condition-specific nutritional adjustments are not yet implemented."
-        )
-
-    return {
-        "bmi": round(bmi, 1),
-        "bmiCategory": category,
-        "bmr": round(bmr, 1),
-        "tdee": round(tdee, 1),
-        "dailyCalories": calories,
-        "proteinGrams": protein,
-        "carbsGrams": round(remaining / 4),
-        "fatsGrams": fats,
-        "calculationStatus": "estimated",
-        "notes": notes
-    }
 from food_routes import router as food_router
 app.include_router(food_router)
 from meal_plan_routes import router as meal_plan_router
@@ -300,3 +198,16 @@ def save_profile(
         "message": "Profile saved successfully",
         "profile": profile
     }
+
+
+@app.get("/api/nutrition/constraint-readiness")
+def nutrition_constraint_readiness(response: Response, condition: str = "healthy",
+                                   user: dict = Depends(get_current_user)):
+    from constraint_readiness import constraint_readiness
+    response.headers["Cache-Control"] = "private, no-store"
+    try:
+        return constraint_readiness(condition)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+    except OSError as error:
+        raise HTTPException(status_code=503, detail="Constraint data unavailable") from error
