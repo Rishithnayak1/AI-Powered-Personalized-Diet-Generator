@@ -147,6 +147,7 @@ def review_condition(request, foods=None):
     totals = {}
     exact_totals = {}
     missing_by_metric = {}
+    proxy_sugar = []
     if request.foods:
         catalogue = load_foods() if foods is None else foods
         lookup = {f["food_id"]: f for f in catalogue}
@@ -165,8 +166,20 @@ def review_condition(request, foods=None):
             unknown = set()
             for food, grams in selected:
                 raw = food.get(key + "_per_100g")
-                if key in BLOCKED or raw is None or raw == "":
+                if key == "carbs" and food.get("carb_basis") != "Available carbohydrate estimate":
                     unknown.add(food["food_id"])
+                elif key in BLOCKED or raw is None or raw == "":
+                    unknown.add(food["food_id"])
+                elif key == "added_sugars_g" and food.get("added_sugar_proxy"):
+                    # An alternative AFCD reference is not the actual sugar
+                    # content of the original generic recipe. Do not let its
+                    # zero/low point value prove a supplied limit was met.
+                    unknown.add(food["food_id"])
+                    upper = food.get("total_sugars_g_per_100g")
+                    proxy_sugar.append((food["food_id"],
+                        decimal_value(raw, key) * grams / Decimal(100),
+                        None if upper is None or upper == "" else
+                        decimal_value(upper, "total sugar") * grams / Decimal(100)))
                 else:
                     values.append(decimal_value(raw, key) * grams / Decimal(100))
             exact_totals[key] = sum(values, Decimal(0)) if values else None
@@ -177,6 +190,29 @@ def review_condition(request, foods=None):
                 "known_subtotal": round(subtotal, 4) if subtotal is not None else None,
                 "missing_food_ids": sorted(unknown), "complete": not unknown,
             }
+
+    if proxy_sugar:
+        metric = "added_sugars_g"
+        ids = {entry[0] for entry in proxy_sugar}
+        unavailable = set(missing_by_metric[metric]) - ids
+        # A genuinely missing value must never be hidden by proxy accounting.
+        unavailable.update(food["food_id"] for food, _ in selected
+                           if food.get(metric + "_per_100g") in (None, ""))
+        known = exact_totals[metric] or Decimal(0)
+        upper = (known + sum((p[2] for p in proxy_sugar), Decimal(0))
+                 if not unavailable and all(p[2] is not None for p in proxy_sugar)
+                 else None)
+        point = (known + sum((p[1] for p in proxy_sugar), Decimal(0))
+                 if not unavailable else None)
+        totals[metric].update(
+            data_status="reference_proxy_present",
+            proxy_food_ids=sorted(ids),
+            unavailable_food_ids=sorted(unavailable),
+            alternative_reference_estimate_g=float(point) if point is not None else None,
+            model_lower_g=float(known),
+            model_upper_g=float(upper) if upper is not None else None,
+            model_range_basis="catalogue_total_sugar_for_proxy_foods_not_measured_bounds",
+        )
 
     comparisons = (compare_bounds(request.targets, exact_totals, missing_by_metric,
                                   request.target_origin) if request.targets else None)
@@ -195,6 +231,25 @@ def review_condition(request, foods=None):
         evidence_comparisons.extend(population_comparisons(
             registry, exact_totals, missing_by_metric,
             complete_day=request.selection_scope == "declared_complete_day"))
+        sugar_check = next(c for c in evidence_comparisons if c["rule_id"] == "REF_ADDED_SUGAR")
+        if proxy_sugar:
+            sugar_check["proxy_food_ids"] = sorted(ids)
+            sugar_check["model_range_basis"] = totals["added_sugars_g"]["model_range_basis"]
+            sugar_check["model_upper_fraction"] = None
+            energy = exact_totals.get("calories")
+            if (request.selection_scope == "declared_complete_day" and upper is not None
+                    and energy is not None and energy > 0 and not missing_by_metric.get("calories")):
+                fraction = upper * Decimal(4) / energy
+                sugar_check["model_upper_fraction"] = float(fraction)
+                threshold = decimal_value(sugar_check["reference_threshold"], "sugar reference")
+                lower_exceeds = known * Decimal(4) >= threshold * energy
+                upper_below = upper * Decimal(4) < threshold * energy
+                sugar_check["status"] = (
+                    "known_subtotal_outside_upper_reference" if lower_exceeds else
+                    "model_upper_below_reference" if upper_below else
+                    "proxy_range_crosses_reference")
+            # observed_fraction remains absent for an uncertain recipe composition.
+            sugar_check["observed_fraction"] = None
 
     timing_comparison = None
     if condition == "thyroid":

@@ -56,6 +56,16 @@ COMMON = {"food_id", "food_item", "food_category", "diet_type", "ingredients",
           "preparation_method", "validation_status", "carb_basis"}
 
 
+PROXY_PREFIX = "Official generic food proxy"
+
+def added_sugar_reference_rate(food):
+    """Conservative bound within the estimated catalogue, not measured composition."""
+    point = food.get("added_sugars_g_per_100g")
+    if point in (None, ""):
+        return None
+    return food.get("total_sugars_g_per_100g") if food.get("added_sugar_proxy") else point
+
+
 def refined(root=ROOT):
     rows = read_table(root / BASE, 270, 81, COMMON | {"serving_size_g"})
     require(Counter((r["diet_type"], r["food_category"]) for r in rows) == COUNTS,
@@ -75,6 +85,12 @@ def refined(root=ROOT):
             require((v is None and w is None) or (v is not None and w is not None and
                     abs(v*g/100-w) < .002), f"{r['food_id']}: serving mismatch for {k}")
             item[k], item[s] = v, w
+        item["added_sugar_basis"] = r.get("added_sugar_basis", "")
+        item["added_sugar_proxy"] = item["added_sugar_basis"].startswith(PROXY_PREFIX)
+        if item["added_sugar_proxy"]:
+            require(item["added_sugars_g_per_100g"] is not None and
+                    item["added_sugars_g_per_100g"] <= item["total_sugars_g_per_100g"],
+                    f"{r['food_id']}: invalid sugar proxy")
         result.append(item)
     return result
 

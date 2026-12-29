@@ -48,7 +48,8 @@ class ConditionReviewTests(unittest.TestCase):
 
     def test_missing_added_sugar_not_zero(self):
         catalogue = load_foods()
-        food = next(f for f in catalogue if f["added_sugars_g_per_100g"] is None)
+        food = next(f for f in catalogue if f["added_sugar_proxy"])
+        food["added_sugars_g_per_100g"] = None
         out = review_condition(ConditionReviewRequest(
             condition="diabetes", foods=[{"food_id": food["food_id"], "portion_g": 100}]),
             catalogue)

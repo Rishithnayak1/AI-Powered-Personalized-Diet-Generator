@@ -8,6 +8,7 @@ from decimal import Decimal, InvalidOperation
 import json
 import math
 from pathlib import Path
+from catalogue import added_sugar_reference_rate
 
 ROOT = Path(__file__).resolve().parents[1] / "datasets"
 REGISTRY = "personalized_constraints_v2.json"
@@ -233,6 +234,8 @@ def _totals(meals, columns, registry):
     for _, key, grams, food in meals:
         for field in columns:
             value = None if food is None else food.get(field)
+            if food is not None and field == "added_sugars_g_per_100g":
+                value = added_sugar_reference_rate(food)
             coverage = pilot_cov if key.startswith("PLAIN") else main_cov
             if not coverage.get(field, 0):
                 value = None
@@ -313,6 +316,9 @@ def evaluate_day(profile, day, foods, preferences=None, root=ROOT):
 
     columns = {col for r in rules for col in r["required_columns"]} | {ENERGY}
     totals, missing = _totals(meals, columns, registry)
+    proxy_ids = sorted({key for _, key, _, food in meals if food and food.get("added_sugar_proxy")})
+    if proxy_ids:
+        result["notes"].append("For official generic-food added-sugar proxies, the offline reference comparison uses estimated whole-dish total sugar as a conservative model bound, not an intake estimate.")
     energy = totals[ENERGY]
     energy_ok = not missing[ENERGY] and energy > 0
     all_ids = {key for _, key, _, _ in meals}
@@ -328,6 +334,9 @@ def evaluate_day(profile, day, foods, preferences=None, root=ROOT):
         result["plan_status"] = "plan_energy_not_evaluable"
 
     for rule, check in zip(rules, checks):
+        if rule["rule_id"] == "REF_ADDED_SUGAR":
+            check["proxy_food_ids"] = proxy_ids
+            check["comparison_basis"] = "estimated_total_sugar_bound_for_proxy_rows" if proxy_ids else "catalogue_added_sugar_estimate"
         fields = rule["required_columns"]
         metric_field = fields[0]
         missed = set().union(*(missing[x] for x in fields))

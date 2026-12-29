@@ -53,7 +53,7 @@ class SyntheticMealCarbExperiment(BaseModel):
 
 # Only reviewed existing registry rules, with explicit population scope.
 POPULATION_RULES = {
-    "REF_ADDED_SUGAR": ("added_sugars_g", 4, Decimal("0.05"), "<", "NIN_DGI_2024", "partial_data"),
+    "REF_ADDED_SUGAR": ("added_sugars_g", 4, Decimal("0.05"), "<", "NIN_DGI_2024", "estimate_ready"),
     "REF_SAT_FAT": ("saturated_fat_g", 9, Decimal("0.1"), "<=", "WHO_SFA_2023", "estimate_ready"),
     "REF_FREE_SUGAR": ("free_sugars_g", 4, Decimal("0.1"), "<", "WHO_SUGAR_2015", "data_blocked"),
 }

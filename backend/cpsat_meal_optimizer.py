@@ -10,7 +10,7 @@ import math
 
 from ortools.sat.python import cp_model
 
-from catalogue import refined
+from catalogue import refined, added_sugar_reference_rate
 from food_preferences import Preferences, select_foods
 from meal_planner import MEALS, PORTIONS, MEAL_SHARES, food_key
 from personalized_constraint_engine import (
@@ -29,7 +29,7 @@ COLUMNS.update(sodium="sodium_mg_per_100g",
                saturated_fat="saturated_fat_g_per_100g")
 ACTIVE_RULES = {
     "REF_SODIUM": ("sodium", "daily_total", "estimate_ready"),
-    "REF_ADDED_SUGAR": ("added_sugar", "energy_fraction_4kcal_per_g", "partial_data"),
+    "REF_ADDED_SUGAR": ("added_sugar", "energy_fraction_4kcal_per_g", "estimate_ready"),
     "REF_SAT_FAT": ("saturated_fat", "energy_fraction_9kcal_per_g", "estimate_ready"),
 }
 MODES = {"macro_only", "reference_constrained"}
@@ -123,7 +123,7 @@ def _candidates(foods, diet, prefs, mode):
         if absent:
             missing_data[food["food_id"]] = absent
             continue
-        rates = {k: _exact_int(food[COLUMNS[k]], SCALE * GRID_G // 100, COLUMNS[k])
+        rates = {k: _exact_int(added_sugar_reference_rate(food) if k == "added_sugar" else food[COLUMNS[k]], SCALE * GRID_G // 100, COLUMNS[k])
                  for k in required}
         if rates["calories"] <= 0:
             raise ValueError("Nonpositive energy rate")

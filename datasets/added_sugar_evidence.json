@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-29",
+  "method": "AFCD release 3 generic reference added sugar divided by reference mass, multiplied by the standardized recipe ingredient mass, plus explicit recipe added sugar. The original generic composition and total sugar are retained; these added-sugar values represent an alternative reference-food scenario, not an analytically verified estimate for the original composition. The soy sauce source has substantially lower total sugar than the original UK source. Offline reference enforcement uses the existing whole-dish total sugar as a conservative model bound for proxy rows. Free sugar is not inferred.",
+  "workbook": "POSHIKA_270_Refined.xlsx (Rates and Ledger sheets, original release)",
+  "sources": {
+    "bread": {
+      "food_id": "F001463",
+      "food_name": "Bread, from white flour",
+      "url": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F001463",
+      "reference_quantity": "100 g",
+      "reference_mass_g": "100",
+      "reference_total_sugar_g": "3.1",
+      "reference_added_sugar_g": "0",
+      "reference_free_sugar_g": "0",
+      "original_ingredient_total_sugar_g_per_100g": "3",
+      "workbook_rates_row": 88
+    },
+    "soy_sauce": {
+      "food_id": "F008065",
+      "food_name": "Sauce, soy, commercial",
+      "url": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/search/food/F008065",
+      "reference_quantity": "100 mL",
+      "reference_mass_g": "105",
+      "specific_gravity": "1.05",
+      "reference_total_sugar_g": "2.3",
+      "reference_added_sugar_g": "1.4",
+      "reference_free_sugar_g": "1.4",
+      "original_ingredient_total_sugar_g_per_100g": "16.4",
+      "workbook_rates_row": 83
+    }
+  },
+  "foods": [
+    {
+      "food_id": "V021",
+      "food_item": "Tofu vegetable fried rice + Onion-cucumber raita",
+      "ingredient": "soy_sauce",
+      "component_id": "C156",
+      "workbook_ledger_row": 1701,
+      "ingredient_g": 4,
+      "serving_size_g": "406.7",
+      "explicit_added_sugars_g_per_serving": "0",
+      "estimate_g_per_serving": "0.0533",
+      "estimate_g_per_100g": "0.0131"
+    },
+    {
+      "food_id": "NV003",
+      "food_item": "2 bread slices + Onion chilli omelette",
+      "ingredient": "bread",
+      "component_id": "C168",
+      "workbook_ledger_row": 1835,
+      "ingredient_g": 60,
+      "serving_size_g": "155.0",
+      "explicit_added_sugars_g_per_serving": "0",
+      "estimate_g_per_serving": "0.0000",
+      "estimate_g_per_100g": "0.0000"
+    },
+    {
+      "food_id": "NV010",
+      "food_item": "Egg sandwich",
+      "ingredient": "bread",
+      "component_id": "C178",
+      "workbook_ledger_row": 1910,
+      "ingredient_g": 60,
+      "serving_size_g": "133.6",
+      "explicit_added_sugars_g_per_serving": "0",
+      "estimate_g_per_serving": "0.0000",
+      "estimate_g_per_100g": "0.0000"
+    },
+    {
+      "food_id": "NV011",
+      "food_item": "Chicken sandwich",
+      "ingredient": "bread",
+      "component_id": "C179",
+      "workbook_ledger_row": 1918,
+      "ingredient_g": 60,
+      "serving_size_g": "155.0",
+      "explicit_added_sugars_g_per_serving": "0",
+      "estimate_g_per_serving": "0.0000",
+      "estimate_g_per_100g": "0.0000"
+    },
+    {
+      "food_id": "NV062",
+      "food_item": "Chicken Manchurian",
+      "ingredient": "soy_sauce",
+      "component_id": "C231",
+      "workbook_ledger_row": 2848,
+      "ingredient_g": 7,
+      "serving_size_g": "169.0",
+      "explicit_added_sugars_g_per_serving": "0",
+      "estimate_g_per_serving": "0.0933",
+      "estimate_g_per_100g": "0.0552"
+    },
+    {
+      "food_id": "NV067",
+      "food_item": "Chicken cutlet + Mint-coriander chutney",
+      "ingredient": "bread",
+      "component_id": "C236",
+      "workbook_ledger_row": 2906,
+      "ingredient_g": 15,
+      "serving_size_g": "161.3",
+      "explicit_added_sugars_g_per_serving": "0",
+      "estimate_g_per_serving": "0.0000",
+      "estimate_g_per_100g": "0.0000"
+    },
+    {
+      "food_id": "NV075",
+      "food_item": "Egg Manchurian",
+      "ingredient": "soy_sauce",
+      "component_id": "C244",
+      "workbook_ledger_row": 3030,
+      "ingredient_g": 7,
+      "serving_size_g": "177.0",
+      "explicit_added_sugars_g_per_serving": "0",
+      "estimate_g_per_serving": "0.0933",
+      "estimate_g_per_100g": "0.0527"
+    },
+    {
+      "food_id": "NV076",
+      "food_item": "Egg cutlet + Mint-coriander chutney",
+      "ingredient": "bread",
+      "component_id": "C245",
+      "workbook_ledger_row": 3038,
+      "ingredient_g": 15,
+      "serving_size_g": "169.3",
+      "explicit_added_sugars_g_per_serving": "0",
+      "estimate_g_per_serving": "0.0000",
+      "estimate_g_per_100g": "0.0000"
+    },
+    {
+      "food_id": "NV078",
+      "food_item": "Fish cutlet + Mint-coriander chutney",
+      "ingredient": "bread",
+      "component_id": "C247",
+      "workbook_ledger_row": 3067,
+      "ingredient_g": 15,
+      "serving_size_g": "169.3",
+      "explicit_added_sugars_g_per_serving": "0",
+      "estimate_g_per_serving": "0.0000",
+      "estimate_g_per_100g": "0.0000"
+    }
+  ],
+  "reference_database": "Food Standards Australia New Zealand, Australian Food Composition Database Release 3",
+  "methodology_url": "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/about-afcd",
+  "limitations": "Both records are generic Australian food references. Zero added sugar for reference bread is not a universal statement about bread. AFCD added and free sugar amounts are estimates, not separately measured sugars. Reference quantities and conversion use published specific gravity. No direct manufacturer data used."
+}

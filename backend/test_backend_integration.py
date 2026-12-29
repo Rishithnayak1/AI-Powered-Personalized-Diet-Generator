@@ -47,7 +47,7 @@ class BackendIntegrationTests(unittest.TestCase):
     def test_actual_catalogue_coverage_not_clinical_pass(self):
         report = constraint_readiness("diabetes")
         self.assertEqual(report["catalogue_count"], 270)
-        self.assertEqual(report["coverage"]["added_sugars_g_per_100g"], {"present": 261, "missing": 9})
+        self.assertEqual(report["coverage"]["added_sugars_g_per_100g"], {"present": 270, "missing": 0})
         self.assertEqual(report["coverage"]["free_sugars_g_per_100g"], {"present": 0, "missing": 270})
         self.assertEqual(report["coverage"]["trans_fat_g_per_100g"]["missing"], 270)
         self.assertEqual(report["status"], "clinical_review_required")

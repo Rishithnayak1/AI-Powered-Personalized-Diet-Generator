@@ -56,7 +56,8 @@ class ConstraintTests(unittest.TestCase):
 
     def test_refined_foods(self):
         foods = refined()
-        example = next(f for f in foods if f["added_sugars_g_per_100g"] is None)
+        example = next(f for f in foods if f["added_sugar_proxy"])
+        example["added_sugars_g_per_100g"] = None
         r = audit_day({"meals": [{"food_id": example["food_id"], "portion_g": 200}]},
                       "healthy", foods)
         self.assertTrue(r["advisory_only"])

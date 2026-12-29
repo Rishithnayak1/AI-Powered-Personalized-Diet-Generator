@@ -109,9 +109,9 @@
     "POSHIKA_270_Refined.csv": {
       "rows": 270,
       "columns": 81,
-      "sha256": "33054921c7e39a2fad00b76b2c8d450442360c46d63c38e33b329a944e88af2b",
+      "sha256": "7f471b153301d6374464ae882872759166360c9de3864e4258c450775da51175",
       "nonblank_values": {
-        "added_sugars_g_per_100g": 261,
+        "added_sugars_g_per_100g": 270,
         "calories_per_100g": 270,
         "carbs_per_100g": 270,
         "fats_per_100g": 270,
@@ -269,11 +269,11 @@
         "calories_per_100g"
       ],
       "basis": "energy_fraction_4kcal_per_g",
-      "status": "partial_data",
+      "status": "estimate_ready",
       "mode": "advisory_research_only",
       "source_id": "NIN_DGI_2024",
       "evidence": "Indian dietary guidance uses an added-sugar energy reference below 5% in adult sample menus.",
-      "limitations": "Not total or free sugars. Nine catalogue entries lack a complete value; if selected, report not evaluable rather than zero. Reference only, not a therapeutic prescription.",
+      "limitations": "Not total or free sugars. Nine entries have official generic-food proxy estimates; the offline optimizer and evaluator use their whole-dish estimated total sugar as a conservative model bound. Actual composition remains uncertain; missing values are never zero. Reference only, not a therapeutic prescription.",
       "legacy_rule_ids": []
     },
     {
@@ -441,7 +441,7 @@
   "integration_blockers": [
     "Two assessment routes disagree on energy/weight-goal logic; reconcile and validate existing target calculation before deriving personalized references.",
     "Individualized macro targets and especially goal-related changes need independent evidence and safety review; no new deficit/surplus or protein factor in this registry.",
-    "Free sugar and trans fat absent; nine added sugar records incomplete; all seven pilot foods lack sodium, sugar and saturated fat.",
+    "Free sugar and trans fat absent; nine added sugar records contain official generic-food proxies; all seven pilot foods lack sodium, sugar and saturated fat.",
     "Sodium audit established arithmetic, not actual salt weights; exact portion and recipe yields remain estimates.",
     "No clinician-specific target or medication context fields in current profile.",
     "No certified allergy cross-contact data; ingredient tags alone do not establish safety."

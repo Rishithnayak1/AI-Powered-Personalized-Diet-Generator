@@ -53,7 +53,6 @@ import {
 } from "../services/foods";
 
 import RecipeDialog from "./RecipeDialog";
-import ConditionReviewPanel from "./ConditionReviewPanel";
 import RecordedTimetable from "./RecordedTimetable";
 import Progress from "./Progress";
 import MealHistory from "./MealHistory";
@@ -213,6 +212,302 @@ function getMealArt(meal: string): string {
 // DASHBOARD COMPONENT
 // ==========================================
 
+type ReferenceMenu = {
+  energy_context?: {
+    resting_kcal_estimate: number;
+    expenditure_kcal_estimate: number;
+    activity_factor: number;
+    is_intake_target: false;
+  } | null;
+
+  days: Array<{
+    day: string;
+    meals: Array<{
+      meal: string;
+      food_id: string;
+      food_item: string;
+      diet_type: string;
+      reference_serving_g: number;
+      nutrition: Record<string, number | null>;
+      added_sugar_proxy_g: number | null;
+      ingredients: string;
+      preparation_method: string;
+    }>;
+  }>;
+};
+
+
+function ReferenceMenuView({
+  profile,
+  refreshKey,
+  onSignInRequired,
+}: {
+  profile: UserProfile;
+  refreshKey: number;
+  onSignInRequired: (message: string) => void;
+}) {
+
+  const [menu, setMenu] =
+    useState<ReferenceMenu | null>(null);
+
+  const [selectedDay, setSelectedDay] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [generation, setGeneration] = useState(0);
+
+  const signIn = useRef(onSignInRequired);
+
+  useEffect(() => {
+    signIn.current = onSignInRequired;
+  }, [onSignInRequired]);
+
+  useEffect(() => {
+
+    const controller = new AbortController();
+
+    setMenu(null);
+    setError("");
+    setLoading(true);
+
+    const base = import.meta.env.DEV
+      ? ""
+      : (import.meta.env.VITE_API_BASE_URL || "")
+          .replace(/\/$/, "");
+
+    async function load() {
+
+      try {
+
+        const response = await fetch(
+          base +
+          "/api/personalized-plan/generate?mode=reference_menu",
+          {
+            method: "POST",
+            credentials: "include",
+            signal: controller.signal,
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              age: Number(profile.age),
+              sex: profile.sex,
+              height_cm: Number(profile.heightCm),
+              weight_kg: Number(profile.weightKg),
+              activity_level: profile.activityLevel,
+              goal: profile.fitnessGoal,
+              diet_type: profile.dietPreference,
+              condition: profile.healthCondition,
+            }),
+          }
+        );
+
+        if (response.status === 401) {
+          signIn.current(
+            "Your session expired. Please sign in again."
+          );
+
+          throw new Error("Sign in to continue.");
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            typeof data.detail === "string"
+              ? data.detail
+              : "Unable to generate weekly timetable."
+          );
+        }
+
+        if (
+          data.mode !== "reference_menu" ||
+          data.plan?.days?.length !== 7 ||
+          data.plan.days.some(
+            (d: { meals: unknown[] }) =>
+              d.meals.length !== 4
+          )
+        ) {
+          throw new Error(
+            "Incomplete timetable received."
+          );
+        }
+
+        if (!controller.signal.aborted) {
+          setMenu(data.plan as ReferenceMenu);
+          setSelectedDay(0);
+        }
+
+      } catch (e) {
+
+        if (!controller.signal.aborted) {
+          setError(
+            e instanceof Error
+              ? e.message
+              : "Unable to generate timetable."
+          );
+        }
+
+      } finally {
+
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+
+      }
+    }
+
+    void load();
+
+    return () => controller.abort();
+
+  }, [profile, refreshKey, generation]);
+
+  const day = menu?.days[selectedDay];
+
+  const metrics = [
+    ["calories", "Calories", "kcal"],
+    ["protein", "Protein", "g"],
+    ["carbs", "Carbs", "g"],
+    ["fats", "Fats", "g"],
+    ["fibre", "Fibre", "g"],
+    ["total_sugars_g", "Total sugar", "g"],
+    ["added_sugars_g", "Added sugar", "g"],
+    ["sodium_mg", "Sodium", "mg"],
+  ];
+
+  return (
+    <section className="weekly-view">
+
+      <header className="weekly-header">
+
+        <div>
+          <h1>Weekly Meal Timetable</h1>
+          <p>Meal ideas · catalogue reference servings</p>
+
+        {menu?.energy_context && (
+  <p>ee
+    Estimated resting energy:{" "}
+    {number(
+      menu.energy_context.resting_kcal_estimate
+    )} kcal/day
+
+    {" · "}
+
+    Estimated energy expenditure:{" "}
+    {number(
+      menu.energy_context.expenditure_kcal_estimate
+    )} kcal/day (not an intake target)
+  </p>
+)}
+
+        </div>
+
+        <button
+          type="button"
+          className="secondary-button"
+          disabled={loading}
+          onClick={() => setGeneration(g => g + 1)}
+        >
+          Regenerate Week
+        </button>
+
+      </header>
+
+      {loading && (
+        <div className="status-card" role="status">
+          Generating your timetable…
+        </div>
+      )}
+
+      {error && (
+        <div className="error-card" role="alert">
+          {error}
+        </div>
+      )}
+
+      {menu && (
+        <div className="day-selector">
+
+          {menu.days.map((d, i) => (
+            <button
+              key={d.day}
+              type="button"
+              className={
+                "day-button" +
+                (selectedDay === i ? " selected" : "")
+              }
+              aria-pressed={selectedDay === i}
+              onClick={() => setSelectedDay(i)}
+            >
+              {d.day}
+            </button>
+          ))}
+
+        </div>
+      )}
+
+      {day && (
+        <div className="weekly-meal-grid">
+
+          {day.meals.map(meal => (
+            <article
+              className="weekly-meal-card"
+              key={day.day + meal.meal + meal.food_id}
+            >
+
+              <span className="meal-tag">
+                {label(meal.meal)}
+              </span>
+
+              <h3>{meal.food_item}</h3>
+
+              <p>
+                {label(meal.diet_type)} · Reference serving{" "}
+                {number(meal.reference_serving_g, 1)} g
+              </p>
+
+              <div className="daily-total-grid">
+
+                {metrics.map(([key, caption, unit]) => (
+                  <div key={key}>
+
+                    <span>{caption}</span>
+
+                    <strong>
+                      {meal.nutrition[key] == null
+                        ? "Not available"
+                        : number(meal.nutrition[key], 2)
+                          + " " + unit}
+                    </strong>
+
+                    {key === "added_sugars_g" &&
+                      meal.added_sugar_proxy_g != null && (
+                        <small>
+                          Reference-food estimate:{" "}
+                          {number(meal.added_sugar_proxy_g, 2)} g
+                        </small>
+                      )}
+
+                  </div>
+                ))}
+
+              </div>
+
+              <details>
+                <summary>View recipe</summary>
+                <p>{meal.ingredients}</p>
+                <p>{meal.preparation_method}</p>
+              </details>
+
+            </article>
+          ))}
+
+        </div>
+      )}
+
+    </section>
+  );
+}
 export default function Dashboard({
   profile,
   user,
@@ -905,30 +1200,15 @@ async function changePlan(
       <main className="dashboard-main">
         <FoodPreferences onSaved={retry} busy={changing} />
 
-        
-        {profile.healthCondition !== "healthy" &&
-          activeTab === "settings" && (
-          <details className="dashboard-panel">
-            <summary>Health information</summary>
-            <ConditionReviewPanel
-              key={profile.healthCondition}
-              condition={profile.healthCondition}
-              onSignInRequired={onSignInRequired}
-            />
-          </details>
-        )}
 
-        {profile.healthCondition !== "healthy" &&
-          activeTab === "weekly" && (
+
+
+       {profile.healthCondition !== "healthy" &&
+  profile.healthCondition !== "diabetes" &&
+  activeTab === "weekly" && (
           <div className="status-card">
             <span>Plan status: Nutrition review required</span>
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() => navigateTo("Settings")}
-            >
-              Health information
-            </button>
+
           </div>
         )}
 
@@ -1636,10 +1916,25 @@ async function changePlan(
 
         {/* WEEKLY MEAL TIMETABLE */}
 
-        {activeTab === "weekly" && profile.healthCondition !== "healthy" && (
-          <RecordedTimetable key={profile.healthCondition} condition={profile.healthCondition}
-            onSignInRequired={onSignInRequired} />
-        )}
+
+        {activeTab === "weekly" &&
+  profile.healthCondition === "diabetes" && (
+    <ReferenceMenuView
+      profile={profile}
+      refreshKey={retryCount}
+      onSignInRequired={onSignInRequired}
+    />
+)}
+
+{activeTab === "weekly" &&
+  profile.healthCondition !== "healthy" &&
+  profile.healthCondition !== "diabetes" && (
+    <RecordedTimetable
+      key={profile.healthCondition}
+      condition={profile.healthCondition}
+      onSignInRequired={onSignInRequired}
+    />
+)}
 
         {activeTab === "weekly" && profile.healthCondition === "healthy" && (
 

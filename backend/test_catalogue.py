@@ -50,7 +50,7 @@ class CatalogueTest(unittest.TestCase):
         )
 
         for key, n in [
-            ("added_sugars_g", 9),
+            ("added_sugars_g", 0),
             ("soluble_fibre_g", 3),
             ("insoluble_fibre_g", 3)
         ]:

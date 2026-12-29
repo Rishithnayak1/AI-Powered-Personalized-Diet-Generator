@@ -14,7 +14,7 @@
       "source_author": "WHO",
       "source_year": 2015,
       "evidence": "Strong recommendation for free sugars below 10% of total energy.",
-      "limitations": "Added sugars are only a subset of free sugars; nine added-sugar records are incomplete. Never infer compliance.",
+      "limitations": "Added sugars are only a subset of free sugars; nine main-food added-sugar records are official generic-food proxy estimates. Never infer compliance.",
       "mode": "advisory",
       "metric": "known_added_sugars_energy_fraction",
       "threshold": 0.1,

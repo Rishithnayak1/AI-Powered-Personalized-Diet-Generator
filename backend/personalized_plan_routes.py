@@ -204,10 +204,85 @@ def save_meal_history(user_id, result):
 def generate_personalized_plan(
     profile: UserProfile,
     user: dict = Depends(get_current_user),
-    resume: bool = False
+    resume: bool = False,
+    mode: Literal[
+        "personalized", "reference_menu"
+    ] = "personalized",
 ):
 
     prefs, version = read_preferences(user["id"])
+    if mode == "reference_menu":
+
+        with get_db() as conn:
+            row = conn.execute(
+                "SELECT profile_json FROM user_profiles WHERE user_id = ?",
+                (user["id"],),
+            ).fetchone()
+
+        saved = json.loads(row["profile_json"]) if row else {}
+
+        if (
+            saved.get("healthCondition") != "diabetes"
+            or normalize_value(profile.condition) != "diabetes"
+        ):
+            raise HTTPException(
+                409,
+                "Save a diabetes profile first"
+            )
+
+        if not 19 <= saved.get("age", 0) <= 60:
+            raise HTTPException(
+                422,
+                "Reference menu is available for the adult profile scope only"
+            )
+
+        diet = {
+            "vegetarian": "veg",
+            "non_vegetarian": "nonveg",
+            "omnivore": "omnivore",
+        }.get(saved.get("dietPreference"))
+
+        if diet is None:
+            raise HTTPException(
+                422,
+                "Save a valid dietary preference first"
+            )
+
+        try:
+            plan = build_weekly_plan(
+                diet_type=diet,
+                condition="diabetes",
+                target_calories=None,
+                target_protein=None,
+                preferences=prefs,
+                seed=None,
+                mode="reference_menu",
+            )
+
+        except ValueError as exc:
+            raise HTTPException(
+                422, str(exc)
+            ) from exc
+
+            assessment = estimate(
+            age=saved["age"],
+            sex=saved["sex"],
+            height_cm=saved["heightCm"],
+            weight_kg=saved["weightKg"],
+            activity=saved["activityLevel"],
+            goal=saved["fitnessGoal"],
+            condition="diabetes",
+        )
+
+        plan["energy_context"] = assessment.get(
+            "energy_context"
+        )
+
+        return {
+            "success": True,
+            "mode": "reference_menu",
+            "plan": plan,
+        }
     result = build_personalized_response(profile, prefs)
     result["preference_version"] = version
 
@@ -381,7 +456,7 @@ def delete_meal_plan(
         "success": True,
         "message": "Meal plan deleted successfully"
     }
-    
+
     # ==========================================
 # MEAL REGENERATION REQUEST MODEL
 # ==========================================
