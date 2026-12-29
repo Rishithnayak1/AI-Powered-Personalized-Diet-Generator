@@ -1,4 +1,5 @@
 import FoodPreferences from "./FoodPreferences";
+import NutritionAuditPanel from "./NutritionAuditPanel";
 import {
   useEffect,
   useState,
@@ -52,6 +53,8 @@ import {
 } from "../services/foods";
 
 import RecipeDialog from "./RecipeDialog";
+import ConditionReviewPanel from "./ConditionReviewPanel";
+import RecordedTimetable from "./RecordedTimetable";
 import Progress from "./Progress";
 import MealHistory from "./MealHistory";
 import AccountSettings from "./AccountSettings";
@@ -302,67 +305,54 @@ const [changingMeal, setChangingMeal] =
 
     const controller = new AbortController();
 
-    assessNutrition(profile, controller.signal)
-      .then((data) => {
+    // Assessment must authorize a nonclinical estimate before the plan request.
+    // Clear stale plans when a new profile is assessed.
+    setAssessment(null);
+    setPersonalized(null);
+    setAssessmentError(null);
+    setPlanError(null);
+    setAssessmentLoading(true);
+    setPlanLoading(true);
 
+    async function loadNutrition() {
+      let assessmentResult: NutritionAssessment;
+      try {
+        assessmentResult = await assessNutrition(profile, controller.signal);
+        if (controller.signal.aborted) return;
+        setAssessment(assessmentResult);
+      } catch (error: unknown) {
         if (!controller.signal.aborted) {
-          setAssessment(data);
-        }
-
-      })
-      .catch((error: unknown) => {
-
-        if (!controller.signal.aborted) {
-
-          setAssessmentError(
-            error instanceof Error
-              ? error.message
-              : "Unable to calculate nutrition assessment."
-          );
-
-        }
-
-      })
-      .finally(() => {
-
-        if (!controller.signal.aborted) {
-          setAssessmentLoading(false);
-        }
-
-      });
-
-
-    generatePersonalizedPlan(profile, controller.signal)
-      .then((data) => {
-
-        if (!controller.signal.aborted) {
-
-          setPersonalized(data);
-          setSelectedDay(0);
-
-        }
-
-      })
-      .catch((error: unknown) => {
-
-        if (!controller.signal.aborted) {
-
-          setPlanError(
-            error instanceof Error
-              ? error.message
-              : "Unable to generate weekly meal plan."
-          );
-
-        }
-
-      })
-      .finally(() => {
-
-        if (!controller.signal.aborted) {
+          setAssessmentError(error instanceof Error
+            ? error.message : "Unable to calculate nutrition assessment.");
           setPlanLoading(false);
         }
+        return;
+      } finally {
+        if (!controller.signal.aborted) setAssessmentLoading(false);
+      }
 
-      });
+      if (profile.healthCondition !== "healthy" || assessmentResult.calculationStatus !== "estimated") {
+        setPlanLoading(false);
+        return;
+      }
+
+      try {
+        const data = await generatePersonalizedPlan(profile, controller.signal);
+        if (!controller.signal.aborted) {
+          setPersonalized(data);
+          setSelectedDay(0);
+        }
+      } catch (error: unknown) {
+        if (!controller.signal.aborted) {
+          setPlanError(error instanceof Error
+            ? error.message : "Unable to generate weekly meal plan.");
+        }
+      } finally {
+        if (!controller.signal.aborted) setPlanLoading(false);
+      }
+    }
+
+    void loadNutrition();
 
     setChanging(false);
 setChangingMeal(null);
@@ -914,6 +904,44 @@ async function changePlan(
 
       <main className="dashboard-main">
         <FoodPreferences onSaved={retry} busy={changing} />
+
+        
+        {profile.healthCondition !== "healthy" &&
+          activeTab === "settings" && (
+          <details className="dashboard-panel">
+            <summary>Health information</summary>
+            <ConditionReviewPanel
+              key={profile.healthCondition}
+              condition={profile.healthCondition}
+              onSignInRequired={onSignInRequired}
+            />
+          </details>
+        )}
+
+        {profile.healthCondition !== "healthy" &&
+          activeTab === "weekly" && (
+          <div className="status-card">
+            <span>Plan status: Nutrition review required</span>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => navigateTo("Settings")}
+            >
+              Health information
+            </button>
+          </div>
+        )}
+
+
+        {profile.healthCondition === "healthy" &&
+          assessment && assessment.calculationStatus !== "estimated" &&
+          (activeTab === "overview" || activeTab === "weekly") && (
+          <section className="nutrition-clinical-review" role="status">
+            <h2>Nutrition review required</h2>
+            <p>{assessment.notes.filter((note) => !note.includes("Development estimates")).join(" ") || "Automatic meal planning is unavailable for this profile. Please seek an individualized nutrition assessment."}</p>
+          </section>
+        )}
+
 
         {/* HISTORY STORAGE WARNING */}
 
@@ -1608,7 +1636,12 @@ async function changePlan(
 
         {/* WEEKLY MEAL TIMETABLE */}
 
-        {activeTab === "weekly" && (
+        {activeTab === "weekly" && profile.healthCondition !== "healthy" && (
+          <RecordedTimetable key={profile.healthCondition} condition={profile.healthCondition}
+            onSignInRequired={onSignInRequired} />
+        )}
+
+        {activeTab === "weekly" && profile.healthCondition === "healthy" && (
 
           <section className="weekly-view">
 
@@ -2042,6 +2075,11 @@ async function changePlan(
 
                     </div>
 
+
+                    <NutritionAuditPanel
+                      audit={personalized.plan.nutrition_audit}
+                      day={activeDay.day}
+                    />
 
                     {/* DAILY NUTRITION TOTALS */}
 

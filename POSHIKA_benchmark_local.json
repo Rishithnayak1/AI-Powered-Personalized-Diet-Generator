@@ -1,0 +1,6637 @@
+{
+  "synthetic_research_only": true,
+  "clinical_compliance": "not_assessed",
+  "benchmark_protocol": "one-day common complete-data pool, fixed omnivore pattern, 25 g grid",
+  "dataset_sha256": "33054921c7e39a2fad00b76b2c8d450442360c46d63c38e33b329a944e88af2b",
+  "ortools_version": "9.14.6206",
+  "python_version": "3.13.14",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "solver_time_limit_seconds": 5,
+  "seed": 42,
+  "cases": [
+    {
+      "case_id": "veg-A-none",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "veg-A-preference_test",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "veg-B-none",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "veg-B-preference_test",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "veg-C-none",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "veg-C-preference_test",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "nonveg-A-none",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "nonveg-A-preference_test",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "nonveg-B-none",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "nonveg-B-preference_test",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "nonveg-C-none",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "nonveg-C-preference_test",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "omnivore-A-none",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "omnivore-A-preference_test",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "omnivore-B-none",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "omnivore-C-none",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "omnivore-C-preference_test",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    }
+  ],
+  "records": [
+    {
+      "case_id": "veg-A-none",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "none",
+      "method": "greedy_daily",
+      "candidate_count": 149,
+      "candidate_pool_sha256": "58e390d735dc148ae7c44680a13b0820758cb96c738cd0be0a1bbda7e78228e5",
+      "slot_candidates": {
+        "breakfast": 37,
+        "lunch": 42,
+        "dinner": 36,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.014542916000209516,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "a05b8590a9956efaa9a50cee632a19d5945f8ad70d5db493557fd8fdde0f8b2b",
+        "totals": {
+          "calories": 1804.77275,
+          "protein": 77.713,
+          "carbs": 252.203775,
+          "fats": 49.93815,
+          "fibre": 50.313225
+        },
+        "absolute_errors": {
+          "calories": 4.77275,
+          "protein": 2.287,
+          "carbs": 5.796225,
+          "fats": 0.06185,
+          "fibre": 25.313225
+        },
+        "relative_errors_pct": {
+          "calories": 0.2651527777777778,
+          "protein": 2.8587499999999997,
+          "carbs": 2.246598837209302,
+          "fats": 0.1237,
+          "fibre": 101.2529
+        },
+        "mean_absolute_relative_error_pct": 21.349420322997414,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": false
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3191.19555,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.07009264739840515
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-A-none",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "none",
+      "method": "cpsat_macro_only",
+      "candidate_count": 149,
+      "candidate_pool_sha256": "58e390d735dc148ae7c44680a13b0820758cb96c738cd0be0a1bbda7e78228e5",
+      "slot_candidates": {
+        "breakfast": 37,
+        "lunch": 42,
+        "dinner": 36,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.1068319160003739,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.09938300000000001,
+      "solver_objective": 1963031690.0,
+      "solver_best_bound": 1963031690.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "d68fd53c5f1ebf8eea1bdcf455c2e441497f4cd3b00e6312994dca635a33f174",
+        "totals": {
+          "calories": 1785.336525,
+          "protein": 78.280775,
+          "carbs": 239.2299,
+          "fats": 56.065875,
+          "fibre": 30.708475
+        },
+        "absolute_errors": {
+          "calories": 14.663475,
+          "protein": 1.719225,
+          "carbs": 18.7701,
+          "fats": 6.065875,
+          "fibre": 5.708475
+        },
+        "relative_errors_pct": {
+          "calories": 0.8146375,
+          "protein": 2.14903125,
+          "carbs": 7.2752325581395345,
+          "fats": 12.13175,
+          "fibre": 22.8339
+        },
+        "mean_absolute_relative_error_pct": 9.040910261627907,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 2244.193325,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09859922627192091
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-A-none",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "none",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 149,
+      "candidate_pool_sha256": "58e390d735dc148ae7c44680a13b0820758cb96c738cd0be0a1bbda7e78228e5",
+      "slot_candidates": {
+        "breakfast": 37,
+        "lunch": 42,
+        "dinner": 36,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.10454787500020757,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.09746200000000001,
+      "solver_objective": 2394844307.0,
+      "solver_best_bound": 2394844307.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "993e63fb531595de243b676be060f19f330caefa7f6b105f62fefd72728b2480",
+        "totals": {
+          "calories": 1622.337625,
+          "protein": 70.7362,
+          "carbs": 218.209775,
+          "fats": 50.925475,
+          "fibre": 27.858525
+        },
+        "absolute_errors": {
+          "calories": 177.662375,
+          "protein": 9.2638,
+          "carbs": 39.790225,
+          "fats": 0.925475,
+          "fibre": 2.858525
+        },
+        "relative_errors_pct": {
+          "calories": 9.870131944444443,
+          "protein": 11.57975,
+          "carbs": 15.422567829457364,
+          "fats": 1.85095,
+          "fibre": 11.4341
+        },
+        "mean_absolute_relative_error_pct": 10.031499954780362,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "within_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 1994.825275,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09969835964323394
+        },
+        "reference_met": {
+          "REF_SODIUM": true,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": true,
+        "joint_experimental_success": true
+      }
+    },
+    {
+      "case_id": "veg-A-preference_test",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "method": "greedy_daily",
+      "candidate_count": 124,
+      "candidate_pool_sha256": "00bc24b384a8a227d80e2038a5ae2f2fc6c85fe946edb1cddb9f821d05f16de9",
+      "slot_candidates": {
+        "breakfast": 19,
+        "lunch": 40,
+        "dinner": 36,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.011946624999836786,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "a05b8590a9956efaa9a50cee632a19d5945f8ad70d5db493557fd8fdde0f8b2b",
+        "totals": {
+          "calories": 1804.77275,
+          "protein": 77.713,
+          "carbs": 252.203775,
+          "fats": 49.93815,
+          "fibre": 50.313225
+        },
+        "absolute_errors": {
+          "calories": 4.77275,
+          "protein": 2.287,
+          "carbs": 5.796225,
+          "fats": 0.06185,
+          "fibre": 25.313225
+        },
+        "relative_errors_pct": {
+          "calories": 0.2651527777777778,
+          "protein": 2.8587499999999997,
+          "carbs": 2.246598837209302,
+          "fats": 0.1237,
+          "fibre": 101.2529
+        },
+        "mean_absolute_relative_error_pct": 21.349420322997414,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": false
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3191.19555,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.07009264739840515
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-A-preference_test",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "method": "cpsat_macro_only",
+      "candidate_count": 124,
+      "candidate_pool_sha256": "00bc24b384a8a227d80e2038a5ae2f2fc6c85fe946edb1cddb9f821d05f16de9",
+      "slot_candidates": {
+        "breakfast": 19,
+        "lunch": 40,
+        "dinner": 36,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.07798629200078722,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.072579,
+      "solver_objective": 1963031690.0,
+      "solver_best_bound": 1963031690.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "d68fd53c5f1ebf8eea1bdcf455c2e441497f4cd3b00e6312994dca635a33f174",
+        "totals": {
+          "calories": 1785.336525,
+          "protein": 78.280775,
+          "carbs": 239.2299,
+          "fats": 56.065875,
+          "fibre": 30.708475
+        },
+        "absolute_errors": {
+          "calories": 14.663475,
+          "protein": 1.719225,
+          "carbs": 18.7701,
+          "fats": 6.065875,
+          "fibre": 5.708475
+        },
+        "relative_errors_pct": {
+          "calories": 0.8146375,
+          "protein": 2.14903125,
+          "carbs": 7.2752325581395345,
+          "fats": 12.13175,
+          "fibre": 22.8339
+        },
+        "mean_absolute_relative_error_pct": 9.040910261627907,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 2244.193325,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09859922627192091
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-A-preference_test",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 124,
+      "candidate_pool_sha256": "00bc24b384a8a227d80e2038a5ae2f2fc6c85fe946edb1cddb9f821d05f16de9",
+      "slot_candidates": {
+        "breakfast": 19,
+        "lunch": 40,
+        "dinner": 36,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.08156083399990166,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.075367,
+      "solver_objective": 2394844307.0,
+      "solver_best_bound": 2394844307.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "993e63fb531595de243b676be060f19f330caefa7f6b105f62fefd72728b2480",
+        "totals": {
+          "calories": 1622.337625,
+          "protein": 70.7362,
+          "carbs": 218.209775,
+          "fats": 50.925475,
+          "fibre": 27.858525
+        },
+        "absolute_errors": {
+          "calories": 177.662375,
+          "protein": 9.2638,
+          "carbs": 39.790225,
+          "fats": 0.925475,
+          "fibre": 2.858525
+        },
+        "relative_errors_pct": {
+          "calories": 9.870131944444443,
+          "protein": 11.57975,
+          "carbs": 15.422567829457364,
+          "fats": 1.85095,
+          "fibre": 11.4341
+        },
+        "mean_absolute_relative_error_pct": 10.031499954780362,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "within_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 1994.825275,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09969835964323394
+        },
+        "reference_met": {
+          "REF_SODIUM": true,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": true,
+        "joint_experimental_success": true
+      }
+    },
+    {
+      "case_id": "veg-B-none",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "none",
+      "method": "greedy_daily",
+      "candidate_count": 149,
+      "candidate_pool_sha256": "58e390d735dc148ae7c44680a13b0820758cb96c738cd0be0a1bbda7e78228e5",
+      "slot_candidates": {
+        "breakfast": 37,
+        "lunch": 42,
+        "dinner": 36,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.013946000000032654,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "19def75a037c3050dd8b7a3d3a817e141bb736614c878b8319381a37dc6fbb3b",
+        "totals": {
+          "calories": 2001.0742,
+          "protein": 96.13545,
+          "carbs": 265.11925,
+          "fats": 56.2109,
+          "fibre": 45.5123
+        },
+        "absolute_errors": {
+          "calories": 1.0742,
+          "protein": 3.86455,
+          "carbs": 8.88075,
+          "fats": 0.2109,
+          "fibre": 17.5123
+        },
+        "relative_errors_pct": {
+          "calories": 0.05371,
+          "protein": 3.86455,
+          "carbs": 3.2411496350364963,
+          "fats": 0.37660714285714286,
+          "fibre": 62.54392857142857
+        },
+        "mean_absolute_relative_error_pct": 14.015989069864442,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": false
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3019.17505,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.07259775774431552
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-B-none",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "none",
+      "method": "cpsat_macro_only",
+      "candidate_count": 149,
+      "candidate_pool_sha256": "58e390d735dc148ae7c44680a13b0820758cb96c738cd0be0a1bbda7e78228e5",
+      "slot_candidates": {
+        "breakfast": 37,
+        "lunch": 42,
+        "dinner": 36,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.0856575409998186,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.079845,
+      "solver_objective": 2311513192.0,
+      "solver_best_bound": 2311513192.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "9ada3b9bfda1710e9c444c00b1bc3e9195c57e799754b29107903262f08cea46",
+        "totals": {
+          "calories": 1948.335425,
+          "protein": 85.82535,
+          "carbs": 260.250025,
+          "fats": 61.206275,
+          "fibre": 33.558425
+        },
+        "absolute_errors": {
+          "calories": 51.664575,
+          "protein": 14.17465,
+          "carbs": 13.749975,
+          "fats": 5.206275,
+          "fibre": 5.558425
+        },
+        "relative_errors_pct": {
+          "calories": 2.58322875,
+          "protein": 14.17465,
+          "carbs": 5.01823905109489,
+          "fats": 9.296919642857143,
+          "fibre": 19.851517857142856
+        },
+        "mean_absolute_relative_error_pct": 10.184911060218978,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 2493.561375,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09768400120323224
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-B-none",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "none",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 149,
+      "candidate_pool_sha256": "58e390d735dc148ae7c44680a13b0820758cb96c738cd0be0a1bbda7e78228e5",
+      "slot_candidates": {
+        "breakfast": 37,
+        "lunch": 42,
+        "dinner": 36,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.0305744160004906,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.024281,
+      "solver_objective": 2976840972.0,
+      "solver_best_bound": 2976840972.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "417d1d7ec747ca7eeae38b8aac57833d0c05289a9c451227aad65b94466743a7",
+        "totals": {
+          "calories": 1803.6154,
+          "protein": 89.85505,
+          "carbs": 226.23605,
+          "fats": 57.0664,
+          "fibre": 34.6428
+        },
+        "absolute_errors": {
+          "calories": 196.3846,
+          "protein": 10.14495,
+          "carbs": 47.76395,
+          "fats": 1.0664,
+          "fibre": 6.6428
+        },
+        "relative_errors_pct": {
+          "calories": 9.81923,
+          "protein": 10.14495,
+          "carbs": 17.432098540145986,
+          "fats": 1.9042857142857144,
+          "fibre": 23.724285714285713
+        },
+        "mean_absolute_relative_error_pct": 12.604969993743483,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "within_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 1972.89985,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09250544766916495
+        },
+        "reference_met": {
+          "REF_SODIUM": true,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": true,
+        "joint_experimental_success": true
+      }
+    },
+    {
+      "case_id": "veg-B-preference_test",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "method": "greedy_daily",
+      "candidate_count": 124,
+      "candidate_pool_sha256": "00bc24b384a8a227d80e2038a5ae2f2fc6c85fe946edb1cddb9f821d05f16de9",
+      "slot_candidates": {
+        "breakfast": 19,
+        "lunch": 40,
+        "dinner": 36,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.011644083000646788,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "19def75a037c3050dd8b7a3d3a817e141bb736614c878b8319381a37dc6fbb3b",
+        "totals": {
+          "calories": 2001.0742,
+          "protein": 96.13545,
+          "carbs": 265.11925,
+          "fats": 56.2109,
+          "fibre": 45.5123
+        },
+        "absolute_errors": {
+          "calories": 1.0742,
+          "protein": 3.86455,
+          "carbs": 8.88075,
+          "fats": 0.2109,
+          "fibre": 17.5123
+        },
+        "relative_errors_pct": {
+          "calories": 0.05371,
+          "protein": 3.86455,
+          "carbs": 3.2411496350364963,
+          "fats": 0.37660714285714286,
+          "fibre": 62.54392857142857
+        },
+        "mean_absolute_relative_error_pct": 14.015989069864442,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": false
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3019.17505,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.07259775774431552
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-B-preference_test",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "method": "cpsat_macro_only",
+      "candidate_count": 124,
+      "candidate_pool_sha256": "00bc24b384a8a227d80e2038a5ae2f2fc6c85fe946edb1cddb9f821d05f16de9",
+      "slot_candidates": {
+        "breakfast": 19,
+        "lunch": 40,
+        "dinner": 36,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.07019845800004987,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.064782,
+      "solver_objective": 2311513192.0,
+      "solver_best_bound": 2311513192.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "9ada3b9bfda1710e9c444c00b1bc3e9195c57e799754b29107903262f08cea46",
+        "totals": {
+          "calories": 1948.335425,
+          "protein": 85.82535,
+          "carbs": 260.250025,
+          "fats": 61.206275,
+          "fibre": 33.558425
+        },
+        "absolute_errors": {
+          "calories": 51.664575,
+          "protein": 14.17465,
+          "carbs": 13.749975,
+          "fats": 5.206275,
+          "fibre": 5.558425
+        },
+        "relative_errors_pct": {
+          "calories": 2.58322875,
+          "protein": 14.17465,
+          "carbs": 5.01823905109489,
+          "fats": 9.296919642857143,
+          "fibre": 19.851517857142856
+        },
+        "mean_absolute_relative_error_pct": 10.184911060218978,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 2493.561375,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09768400120323224
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-B-preference_test",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 124,
+      "candidate_pool_sha256": "00bc24b384a8a227d80e2038a5ae2f2fc6c85fe946edb1cddb9f821d05f16de9",
+      "slot_candidates": {
+        "breakfast": 19,
+        "lunch": 40,
+        "dinner": 36,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.07691966699985642,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.070915,
+      "solver_objective": 2976840972.0,
+      "solver_best_bound": 2976840972.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "417d1d7ec747ca7eeae38b8aac57833d0c05289a9c451227aad65b94466743a7",
+        "totals": {
+          "calories": 1803.6154,
+          "protein": 89.85505,
+          "carbs": 226.23605,
+          "fats": 57.0664,
+          "fibre": 34.6428
+        },
+        "absolute_errors": {
+          "calories": 196.3846,
+          "protein": 10.14495,
+          "carbs": 47.76395,
+          "fats": 1.0664,
+          "fibre": 6.6428
+        },
+        "relative_errors_pct": {
+          "calories": 9.81923,
+          "protein": 10.14495,
+          "carbs": 17.432098540145986,
+          "fats": 1.9042857142857144,
+          "fibre": 23.724285714285713
+        },
+        "mean_absolute_relative_error_pct": 12.604969993743483,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "within_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 1972.89985,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09250544766916495
+        },
+        "reference_met": {
+          "REF_SODIUM": true,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": true,
+        "joint_experimental_success": true
+      }
+    },
+    {
+      "case_id": "veg-C-none",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "none",
+      "method": "greedy_daily",
+      "candidate_count": 149,
+      "candidate_pool_sha256": "58e390d735dc148ae7c44680a13b0820758cb96c738cd0be0a1bbda7e78228e5",
+      "slot_candidates": {
+        "breakfast": 37,
+        "lunch": 42,
+        "dinner": 36,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.02065929199943639,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "debf19b9d966ff9721c01d536777b61a0415801d05f5e964fa8009d715ac15ed",
+        "totals": {
+          "calories": 2379.28035,
+          "protein": 120.99965,
+          "carbs": 304.42085,
+          "fats": 68.0892,
+          "fibre": 61.65095
+        },
+        "absolute_errors": {
+          "calories": 20.71965,
+          "protein": 0.99965,
+          "carbs": 24.57915,
+          "fats": 1.0892,
+          "fibre": 29.65095
+        },
+        "relative_errors_pct": {
+          "calories": 0.86331875,
+          "protein": 0.8330416666666667,
+          "carbs": 7.470866261398176,
+          "fats": 1.6256716417910446,
+          "fibre": 92.65921875000001
+        },
+        "mean_absolute_relative_error_pct": 20.69042341397118,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": false
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4180.698,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.06807552123901667
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-C-none",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "none",
+      "method": "cpsat_macro_only",
+      "candidate_count": 149,
+      "candidate_pool_sha256": "58e390d735dc148ae7c44680a13b0820758cb96c738cd0be0a1bbda7e78228e5",
+      "slot_candidates": {
+        "breakfast": 37,
+        "lunch": 42,
+        "dinner": 36,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.08254683300037868,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.07678800000000001,
+      "solver_objective": 2704920673.0,
+      "solver_best_bound": 2704920673.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "22a8a2cd9258c644ffa6411807f84e3a4fd0546528a1ca174a5a055b85ea7353",
+        "totals": {
+          "calories": 2318.155825,
+          "protein": 99.87575,
+          "carbs": 314.847275,
+          "fats": 68.925625,
+          "fibre": 43.730725
+        },
+        "absolute_errors": {
+          "calories": 81.844175,
+          "protein": 20.12425,
+          "carbs": 14.152725,
+          "fats": 1.925625,
+          "fibre": 11.730725
+        },
+        "relative_errors_pct": {
+          "calories": 3.4101739583333335,
+          "protein": 16.770208333333333,
+          "carbs": 4.301740121580547,
+          "fats": 2.8740671641791047,
+          "fibre": 36.658515625
+        },
+        "mean_absolute_relative_error_pct": 12.802941040485264,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3675.79855,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.072477742086212
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-C-none",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "none",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 149,
+      "candidate_pool_sha256": "58e390d735dc148ae7c44680a13b0820758cb96c738cd0be0a1bbda7e78228e5",
+      "slot_candidates": {
+        "breakfast": 37,
+        "lunch": 42,
+        "dinner": 36,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.02295116599998437,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.016295,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "veg-C-preference_test",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "method": "greedy_daily",
+      "candidate_count": 124,
+      "candidate_pool_sha256": "00bc24b384a8a227d80e2038a5ae2f2fc6c85fe946edb1cddb9f821d05f16de9",
+      "slot_candidates": {
+        "breakfast": 19,
+        "lunch": 40,
+        "dinner": 36,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.016802125000140222,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "debf19b9d966ff9721c01d536777b61a0415801d05f5e964fa8009d715ac15ed",
+        "totals": {
+          "calories": 2379.28035,
+          "protein": 120.99965,
+          "carbs": 304.42085,
+          "fats": 68.0892,
+          "fibre": 61.65095
+        },
+        "absolute_errors": {
+          "calories": 20.71965,
+          "protein": 0.99965,
+          "carbs": 24.57915,
+          "fats": 1.0892,
+          "fibre": 29.65095
+        },
+        "relative_errors_pct": {
+          "calories": 0.86331875,
+          "protein": 0.8330416666666667,
+          "carbs": 7.470866261398176,
+          "fats": 1.6256716417910446,
+          "fibre": 92.65921875000001
+        },
+        "mean_absolute_relative_error_pct": 20.69042341397118,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": false
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4180.698,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.06807552123901667
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-C-preference_test",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "method": "cpsat_macro_only",
+      "candidate_count": 124,
+      "candidate_pool_sha256": "00bc24b384a8a227d80e2038a5ae2f2fc6c85fe946edb1cddb9f821d05f16de9",
+      "slot_candidates": {
+        "breakfast": 19,
+        "lunch": 40,
+        "dinner": 36,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.05514620800022385,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.049785,
+      "solver_objective": 2893854676.0,
+      "solver_best_bound": 2893854676.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "96343310a58c44b438c38ae25cc411dde5a27023cb1aec473416ca9fa6a7b89d",
+        "totals": {
+          "calories": 2330.202075,
+          "protein": 100.64075,
+          "carbs": 320.744625,
+          "fats": 67.2082,
+          "fibre": 47.160275
+        },
+        "absolute_errors": {
+          "calories": 69.797925,
+          "protein": 19.35925,
+          "carbs": 8.255375,
+          "fats": 0.2082,
+          "fibre": 15.160275
+        },
+        "relative_errors_pct": {
+          "calories": 2.908246875,
+          "protein": 16.132708333333333,
+          "carbs": 2.509232522796353,
+          "fats": 0.3107462686567164,
+          "fibre": 47.375859375000005
+        },
+        "mean_absolute_relative_error_pct": 13.847358674957281,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3965.262575,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.08882596587680062
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "veg-C-preference_test",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 124,
+      "candidate_pool_sha256": "00bc24b384a8a227d80e2038a5ae2f2fc6c85fe946edb1cddb9f821d05f16de9",
+      "slot_candidates": {
+        "breakfast": 19,
+        "lunch": 40,
+        "dinner": 36,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.018052249999527703,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.012388000000000001,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "nonveg-A-none",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "none",
+      "method": "greedy_daily",
+      "candidate_count": 112,
+      "candidate_pool_sha256": "7a92010ee19807109fa7bf01de4b6b4d69c5edc5720ec2fc534d1f4bd6215550",
+      "slot_candidates": {
+        "breakfast": 9,
+        "lunch": 45,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.01563887500014971,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "3b9898210bb35eb08e61a4a6196889463ad0dbb13905cf62c3b80fd299856166",
+        "totals": {
+          "calories": 1767.865525,
+          "protein": 81.338975,
+          "carbs": 204.102425,
+          "fats": 65.3138,
+          "fibre": 22.298
+        },
+        "absolute_errors": {
+          "calories": 32.134475,
+          "protein": 1.338975,
+          "carbs": 53.897575,
+          "fats": 15.3138,
+          "fibre": 2.702
+        },
+        "relative_errors_pct": {
+          "calories": 1.7852486111111112,
+          "protein": 1.6737187500000001,
+          "carbs": 20.890532945736435,
+          "fats": 30.6276,
+          "fibre": 10.808
+        },
+        "mean_absolute_relative_error_pct": 13.15702006136951,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": false,
+          "fats": false,
+          "fibre": true
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3027.27605,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09088247817944184
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-A-none",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "none",
+      "method": "cpsat_macro_only",
+      "candidate_count": 112,
+      "candidate_pool_sha256": "7a92010ee19807109fa7bf01de4b6b4d69c5edc5720ec2fc534d1f4bd6215550",
+      "slot_candidates": {
+        "breakfast": 9,
+        "lunch": 45,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.09204229100032535,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.087324,
+      "solver_objective": 2657936730.0,
+      "solver_best_bound": 2657936730.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "6c7e166b27b5746445825ea25a28ac9a4b4db907031c1fcf13412b029d22f764",
+        "totals": {
+          "calories": 1793.90055,
+          "protein": 92.5137,
+          "carbs": 210.0882,
+          "fats": 60.036,
+          "fibre": 25.0351
+        },
+        "absolute_errors": {
+          "calories": 6.09945,
+          "protein": 12.5137,
+          "carbs": 47.9118,
+          "fats": 10.036,
+          "fibre": 0.0351
+        },
+        "relative_errors_pct": {
+          "calories": 0.3388583333333334,
+          "protein": 15.642124999999998,
+          "carbs": 18.57046511627907,
+          "fats": 20.072,
+          "fibre": 0.1404
+        },
+        "mean_absolute_relative_error_pct": 10.95276968992248,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3569.5998,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.08565725675261095
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-A-none",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "none",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 112,
+      "candidate_pool_sha256": "7a92010ee19807109fa7bf01de4b6b4d69c5edc5720ec2fc534d1f4bd6215550",
+      "slot_candidates": {
+        "breakfast": 9,
+        "lunch": 45,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.010520333000386017,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.0056430000000000004,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "nonveg-A-preference_test",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "method": "greedy_daily",
+      "candidate_count": 100,
+      "candidate_pool_sha256": "fe69a7b85a9f02595451c984ed52bbb4d49c2f4f8e993354dcce161d13a9178b",
+      "slot_candidates": {
+        "breakfast": 5,
+        "lunch": 37,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.013724166999963927,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "66ed842ab832886735185a69cbe9755246c1d6f2024511ff9e058e1cb8898947",
+        "totals": {
+          "calories": 1791.95815,
+          "protein": 94.6639,
+          "carbs": 204.3667,
+          "fats": 60.0799,
+          "fibre": 19.5794
+        },
+        "absolute_errors": {
+          "calories": 8.04185,
+          "protein": 14.6639,
+          "carbs": 53.6333,
+          "fats": 10.0799,
+          "fibre": 5.4206
+        },
+        "relative_errors_pct": {
+          "calories": 0.4467694444444445,
+          "protein": 18.329875,
+          "carbs": 20.788100775193797,
+          "fats": 20.1598,
+          "fibre": 21.6824
+        },
+        "mean_absolute_relative_error_pct": 16.28138904392765,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": false,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3693.4081,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.08556527952396656
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-A-preference_test",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "method": "cpsat_macro_only",
+      "candidate_count": 100,
+      "candidate_pool_sha256": "fe69a7b85a9f02595451c984ed52bbb4d49c2f4f8e993354dcce161d13a9178b",
+      "slot_candidates": {
+        "breakfast": 5,
+        "lunch": 37,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.03673862499999814,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.032002,
+      "solver_objective": 3401141243.0,
+      "solver_best_bound": 3401141243.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "45c72fdaf0d1406b0241daac8cd3623f9a077f6aa1b1ead19018132d524bd167",
+        "totals": {
+          "calories": 1803.142775,
+          "protein": 93.921275,
+          "carbs": 206.812825,
+          "fats": 61.790025,
+          "fibre": 21.41515
+        },
+        "absolute_errors": {
+          "calories": 3.142775,
+          "protein": 13.921275,
+          "carbs": 51.187175,
+          "fats": 11.790025,
+          "fibre": 3.58485
+        },
+        "relative_errors_pct": {
+          "calories": 0.1745986111111111,
+          "protein": 17.40159375,
+          "carbs": 19.83999031007752,
+          "fats": 23.58005,
+          "fibre": 14.339400000000001
+        },
+        "mean_absolute_relative_error_pct": 15.067126534237726,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3262.371275,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09468243578215818
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-A-preference_test",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 100,
+      "candidate_pool_sha256": "fe69a7b85a9f02595451c984ed52bbb4d49c2f4f8e993354dcce161d13a9178b",
+      "slot_candidates": {
+        "breakfast": 5,
+        "lunch": 37,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.00979166700017231,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.004829,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "nonveg-B-none",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "none",
+      "method": "greedy_daily",
+      "candidate_count": 112,
+      "candidate_pool_sha256": "7a92010ee19807109fa7bf01de4b6b4d69c5edc5720ec2fc534d1f4bd6215550",
+      "slot_candidates": {
+        "breakfast": 9,
+        "lunch": 45,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.010675708000235318,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "e352b6532121a1e8b1cd4e373b16f6fb749c92cd791cdf8725b78f53c53f6e68",
+        "totals": {
+          "calories": 1990.396325,
+          "protein": 102.350575,
+          "carbs": 227.199575,
+          "fats": 70.921875,
+          "fibre": 26.5743
+        },
+        "absolute_errors": {
+          "calories": 9.603675,
+          "protein": 2.350575,
+          "carbs": 46.800425,
+          "fats": 14.921875,
+          "fibre": 1.4257
+        },
+        "relative_errors_pct": {
+          "calories": 0.48018375,
+          "protein": 2.350575,
+          "carbs": 17.080447080291968,
+          "fats": 26.646205357142858,
+          "fibre": 5.091785714285714
+        },
+        "mean_absolute_relative_error_pct": 10.329839380344108,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": false,
+          "fibre": true
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3608.283675,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.10458947164706003
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-B-none",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "none",
+      "method": "cpsat_macro_only",
+      "candidate_count": 112,
+      "candidate_pool_sha256": "7a92010ee19807109fa7bf01de4b6b4d69c5edc5720ec2fc534d1f4bd6215550",
+      "slot_candidates": {
+        "breakfast": 9,
+        "lunch": 45,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.11156612499962648,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.106977,
+      "solver_objective": 2187139190.0,
+      "solver_best_bound": 2187139190.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "bea9bcac3fdceeafbfd96038945a4d78e862be5bce481c6304be6128f3c5c12b",
+        "totals": {
+          "calories": 1970.1709,
+          "protein": 101.079125,
+          "carbs": 227.102325,
+          "fats": 69.301125,
+          "fibre": 26.783625
+        },
+        "absolute_errors": {
+          "calories": 29.8291,
+          "protein": 1.079125,
+          "carbs": 46.897675,
+          "fats": 13.301125,
+          "fibre": 1.216375
+        },
+        "relative_errors_pct": {
+          "calories": 1.491455,
+          "protein": 1.079125,
+          "carbs": 17.115939781021897,
+          "fats": 23.75200892857143,
+          "fibre": 4.344196428571428
+        },
+        "mean_absolute_relative_error_pct": 9.556545027632952,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3598.422375,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.10499348051481219
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-B-none",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "none",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 112,
+      "candidate_pool_sha256": "7a92010ee19807109fa7bf01de4b6b4d69c5edc5720ec2fc534d1f4bd6215550",
+      "slot_candidates": {
+        "breakfast": 9,
+        "lunch": 45,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.008817249999992782,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.0038900000000000002,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "nonveg-B-preference_test",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "method": "greedy_daily",
+      "candidate_count": 100,
+      "candidate_pool_sha256": "fe69a7b85a9f02595451c984ed52bbb4d49c2f4f8e993354dcce161d13a9178b",
+      "slot_candidates": {
+        "breakfast": 5,
+        "lunch": 37,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.00944354100010969,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "7951d78f9d3662b202155aa4f00695b4a2661b4f0029a17653534c9bc8bb94ba",
+        "totals": {
+          "calories": 1988.1828,
+          "protein": 103.1342,
+          "carbs": 222.8899,
+          "fats": 72.1623,
+          "fibre": 23.0922
+        },
+        "absolute_errors": {
+          "calories": 11.8172,
+          "protein": 3.1342,
+          "carbs": 51.1101,
+          "fats": 16.1623,
+          "fibre": 4.9078
+        },
+        "relative_errors_pct": {
+          "calories": 0.59086,
+          "protein": 3.1341999999999994,
+          "carbs": 18.653321167883213,
+          "fats": 28.861249999999995,
+          "fibre": 17.52785714285714
+        },
+        "mean_absolute_relative_error_pct": 13.75349766214807,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": false,
+          "fibre": true
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3311.55025,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.11212276356077519
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-B-preference_test",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "method": "cpsat_macro_only",
+      "candidate_count": 100,
+      "candidate_pool_sha256": "fe69a7b85a9f02595451c984ed52bbb4d49c2f4f8e993354dcce161d13a9178b",
+      "slot_candidates": {
+        "breakfast": 5,
+        "lunch": 37,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.0667459169999347,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.062043,
+      "solver_objective": 2408299107.0,
+      "solver_best_bound": 2408299107.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "192c8034b0ce9e3f695d1fb92ea1f97eee036aec0e0b580574533b90931eea79",
+        "totals": {
+          "calories": 1986.13705,
+          "protein": 112.115375,
+          "carbs": 219.723,
+          "fats": 68.30655,
+          "fibre": 27.03055
+        },
+        "absolute_errors": {
+          "calories": 13.86295,
+          "protein": 12.115375,
+          "carbs": 54.277,
+          "fats": 12.30655,
+          "fibre": 0.96945
+        },
+        "relative_errors_pct": {
+          "calories": 0.6931475,
+          "protein": 12.115374999999998,
+          "carbs": 19.80912408759124,
+          "fats": 21.97598214285714,
+          "fibre": 3.4623214285714288
+        },
+        "mean_absolute_relative_error_pct": 11.611190031803961,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4146.7162,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.11350183513267627
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-B-preference_test",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 100,
+      "candidate_pool_sha256": "fe69a7b85a9f02595451c984ed52bbb4d49c2f4f8e993354dcce161d13a9178b",
+      "slot_candidates": {
+        "breakfast": 5,
+        "lunch": 37,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.008324374999574502,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.0034560000000000003,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "nonveg-C-none",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "none",
+      "method": "greedy_daily",
+      "candidate_count": 112,
+      "candidate_pool_sha256": "7a92010ee19807109fa7bf01de4b6b4d69c5edc5720ec2fc534d1f4bd6215550",
+      "slot_candidates": {
+        "breakfast": 9,
+        "lunch": 45,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.010719792000600137,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "48a993c6a94dd45b45af16db5e8b15dc3dfa72f169194cd884653a619b6416bf",
+        "totals": {
+          "calories": 2388.9049,
+          "protein": 122.280625,
+          "carbs": 269.239125,
+          "fats": 87.171725,
+          "fibre": 31.771975
+        },
+        "absolute_errors": {
+          "calories": 11.0951,
+          "protein": 2.280625,
+          "carbs": 59.760875,
+          "fats": 20.171725,
+          "fibre": 0.228025
+        },
+        "relative_errors_pct": {
+          "calories": 0.46229583333333335,
+          "protein": 1.9005208333333334,
+          "carbs": 18.16439969604863,
+          "fats": 30.10705223880597,
+          "fibre": 0.7125781250000001
+        },
+        "mean_absolute_relative_error_pct": 10.269369345304254,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": false,
+          "fibre": true
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4132.273825,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.10271578830953045
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-C-none",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "none",
+      "method": "cpsat_macro_only",
+      "candidate_count": 112,
+      "candidate_pool_sha256": "7a92010ee19807109fa7bf01de4b6b4d69c5edc5720ec2fc534d1f4bd6215550",
+      "slot_candidates": {
+        "breakfast": 9,
+        "lunch": 45,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.0449407500000234,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.040388,
+      "solver_objective": 2398996502.0,
+      "solver_best_bound": 2398996502.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "7b0f39de947bd65b2c3a8bb451eb7b4af65a3c1b38e961867409e4d3494e4c16",
+        "totals": {
+          "calories": 2315.74785,
+          "protein": 118.21435,
+          "carbs": 266.73715,
+          "fats": 82.01035,
+          "fibre": 31.9148
+        },
+        "absolute_errors": {
+          "calories": 84.25215,
+          "protein": 1.78565,
+          "carbs": 62.26285,
+          "fats": 15.01035,
+          "fibre": 0.0852
+        },
+        "relative_errors_pct": {
+          "calories": 3.51050625,
+          "protein": 1.4880416666666667,
+          "carbs": 18.924878419452888,
+          "fats": 22.40350746268657,
+          "fibre": 0.26625
+        },
+        "mean_absolute_relative_error_pct": 9.318636759761224,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4021.7489,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.10766489538142074
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-C-none",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "none",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 112,
+      "candidate_pool_sha256": "7a92010ee19807109fa7bf01de4b6b4d69c5edc5720ec2fc534d1f4bd6215550",
+      "slot_candidates": {
+        "breakfast": 9,
+        "lunch": 45,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.008816624999781197,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.0039700000000000004,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "nonveg-C-preference_test",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "method": "greedy_daily",
+      "candidate_count": 100,
+      "candidate_pool_sha256": "fe69a7b85a9f02595451c984ed52bbb4d49c2f4f8e993354dcce161d13a9178b",
+      "slot_candidates": {
+        "breakfast": 5,
+        "lunch": 37,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.013727958999879775,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "b06e87c4578c4ee81fe73163ca84312024a153ac34f94bb10e1487021978a758",
+        "totals": {
+          "calories": 2398.281,
+          "protein": 123.3124,
+          "carbs": 271.4489,
+          "fats": 86.6037,
+          "fibre": 28.5825
+        },
+        "absolute_errors": {
+          "calories": 1.719,
+          "protein": 3.3124,
+          "carbs": 57.5511,
+          "fats": 19.6037,
+          "fibre": 3.4175
+        },
+        "relative_errors_pct": {
+          "calories": 0.07162500000000001,
+          "protein": 2.760333333333333,
+          "carbs": 17.49273556231003,
+          "fats": 29.259253731343282,
+          "fibre": 10.6796875
+        },
+        "mean_absolute_relative_error_pct": 12.05272702539733,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": false,
+          "fibre": true
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3746.96255,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.11515066416320689
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-C-preference_test",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "method": "cpsat_macro_only",
+      "candidate_count": 100,
+      "candidate_pool_sha256": "fe69a7b85a9f02595451c984ed52bbb4d49c2f4f8e993354dcce161d13a9178b",
+      "slot_candidates": {
+        "breakfast": 5,
+        "lunch": 37,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.1062947919999715,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.101583,
+      "solver_objective": 2685676132.0,
+      "solver_best_bound": 2685676132.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "04ee3f74351a6f49eb3224fe495743dc382f609441081310644e0e64222b8ec7",
+        "totals": {
+          "calories": 2383.5164,
+          "protein": 132.93275,
+          "carbs": 264.38405,
+          "fats": 82.67205,
+          "fibre": 32.0885
+        },
+        "absolute_errors": {
+          "calories": 16.4836,
+          "protein": 12.93275,
+          "carbs": 64.61595,
+          "fats": 15.67205,
+          "fibre": 0.0885
+        },
+        "relative_errors_pct": {
+          "calories": 0.6868166666666666,
+          "protein": 10.777291666666667,
+          "carbs": 19.640106382978722,
+          "fats": 23.391119402985076,
+          "fibre": 0.2765625
+        },
+        "mean_absolute_relative_error_pct": 10.954379323859426,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4697.37085,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.11208255164512398
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "nonveg-C-preference_test",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 100,
+      "candidate_pool_sha256": "fe69a7b85a9f02595451c984ed52bbb4d49c2f4f8e993354dcce161d13a9178b",
+      "slot_candidates": {
+        "breakfast": 5,
+        "lunch": 37,
+        "snacks": 23,
+        "dinner": 35
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.008267125000202213,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.003415,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "omnivore-A-none",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "none",
+      "method": "greedy_daily",
+      "candidate_count": 151,
+      "candidate_pool_sha256": "f6998ac8a3cfd69123cad1ad78993841c4dcb35b9b92690f15c856860b2c5626",
+      "slot_candidates": {
+        "lunch": 45,
+        "dinner": 35,
+        "breakfast": 37,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.014147457999570179,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "1c73736ce57f5cb1cc69120c8e541a14831d7b8c2a2e26e96e9f990113b87a2f",
+        "totals": {
+          "calories": 1800.67705,
+          "protein": 83.1204,
+          "carbs": 243.059,
+          "fats": 51.04375,
+          "fibre": 44.1599
+        },
+        "absolute_errors": {
+          "calories": 0.67705,
+          "protein": 3.1204,
+          "carbs": 14.941,
+          "fats": 1.04375,
+          "fibre": 19.1599
+        },
+        "relative_errors_pct": {
+          "calories": 0.03761388888888889,
+          "protein": 3.9005,
+          "carbs": 5.79108527131783,
+          "fats": 2.0875,
+          "fibre": 76.6396
+        },
+        "mean_absolute_relative_error_pct": 17.691259832041343,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": false
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4323.5396,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.07267891263455599
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-A-none",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "none",
+      "method": "cpsat_macro_only",
+      "candidate_count": 151,
+      "candidate_pool_sha256": "f6998ac8a3cfd69123cad1ad78993841c4dcb35b9b92690f15c856860b2c5626",
+      "slot_candidates": {
+        "lunch": 45,
+        "dinner": 35,
+        "breakfast": 37,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.04214549999960582,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.036057000000000006,
+      "solver_objective": 774590936.0,
+      "solver_best_bound": 774590936.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "9ea43ab505fd7f50cdb5332f2dcfa6fa5f5c8b3dfa9c45eb7c70a2ee1b73bf6c",
+        "totals": {
+          "calories": 1755.5248,
+          "protein": 81.42595,
+          "carbs": 234.7322,
+          "fats": 49.36655,
+          "fibre": 25.180225
+        },
+        "absolute_errors": {
+          "calories": 44.4752,
+          "protein": 1.42595,
+          "carbs": 23.2678,
+          "fats": 0.63345,
+          "fibre": 0.180225
+        },
+        "relative_errors_pct": {
+          "calories": 2.470844444444445,
+          "protein": 1.7824375,
+          "carbs": 9.018527131782946,
+          "fats": 1.2669,
+          "fibre": 0.7209
+        },
+        "mean_absolute_relative_error_pct": 3.0519218152454783,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 5075.099375,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.07702030184933872
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-A-none",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "none",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 151,
+      "candidate_pool_sha256": "f6998ac8a3cfd69123cad1ad78993841c4dcb35b9b92690f15c856860b2c5626",
+      "slot_candidates": {
+        "lunch": 45,
+        "dinner": 35,
+        "breakfast": 37,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.21463683300044067,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.20792500000000003,
+      "solver_objective": 2118584232.0,
+      "solver_best_bound": 2118584232.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "399971eae7ae4ee75bc78de0885f6779f37e3ffea9045504c8819671f97ea0bf",
+        "totals": {
+          "calories": 1641.2757,
+          "protein": 77.2732,
+          "carbs": 211.581625,
+          "fats": 53.024775,
+          "fibre": 24.341875
+        },
+        "absolute_errors": {
+          "calories": 158.7243,
+          "protein": 2.7268,
+          "carbs": 46.418375,
+          "fats": 3.024775,
+          "fibre": 0.658125
+        },
+        "relative_errors_pct": {
+          "calories": 8.818016666666667,
+          "protein": 3.4085,
+          "carbs": 17.991618217054263,
+          "fats": 6.04955,
+          "fibre": 2.6325
+        },
+        "mean_absolute_relative_error_pct": 7.780036976744186,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "within_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 1989.343925,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.08893492117137906
+        },
+        "reference_met": {
+          "REF_SODIUM": true,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": true,
+        "joint_experimental_success": true
+      }
+    },
+    {
+      "case_id": "omnivore-A-preference_test",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "method": "greedy_daily",
+      "candidate_count": 120,
+      "candidate_pool_sha256": "c79c5cd11b15afe7ed87cb0d25b474ae68683d52ba5387960951bf57229298c4",
+      "slot_candidates": {
+        "lunch": 37,
+        "dinner": 35,
+        "breakfast": 19,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.016246666999904846,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "8c2064250bdb34f31e8f971002fd9c43f493f95fe0154963a3c6eb1b469f2419",
+        "totals": {
+          "calories": 1794.9736,
+          "protein": 80.12245,
+          "carbs": 243.766,
+          "fats": 50.1433,
+          "fibre": 37.6169
+        },
+        "absolute_errors": {
+          "calories": 5.0264,
+          "protein": 0.12245,
+          "carbs": 14.234,
+          "fats": 0.1433,
+          "fibre": 12.6169
+        },
+        "relative_errors_pct": {
+          "calories": 0.27924444444444446,
+          "protein": 0.15306250000000002,
+          "carbs": 5.517054263565892,
+          "fats": 0.2866,
+          "fibre": 50.46759999999999
+        },
+        "mean_absolute_relative_error_pct": 11.340712241602064,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 3656.54685,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.0742428189473093
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-A-preference_test",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "method": "cpsat_macro_only",
+      "candidate_count": 120,
+      "candidate_pool_sha256": "c79c5cd11b15afe7ed87cb0d25b474ae68683d52ba5387960951bf57229298c4",
+      "slot_candidates": {
+        "lunch": 37,
+        "dinner": 35,
+        "breakfast": 19,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.02362854199964204,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.018227,
+      "solver_objective": 774590936.0,
+      "solver_best_bound": 774590936.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "9ea43ab505fd7f50cdb5332f2dcfa6fa5f5c8b3dfa9c45eb7c70a2ee1b73bf6c",
+        "totals": {
+          "calories": 1755.5248,
+          "protein": 81.42595,
+          "carbs": 234.7322,
+          "fats": 49.36655,
+          "fibre": 25.180225
+        },
+        "absolute_errors": {
+          "calories": 44.4752,
+          "protein": 1.42595,
+          "carbs": 23.2678,
+          "fats": 0.63345,
+          "fibre": 0.180225
+        },
+        "relative_errors_pct": {
+          "calories": 2.470844444444445,
+          "protein": 1.7824375,
+          "carbs": 9.018527131782946,
+          "fats": 1.2669,
+          "fibre": 0.7209
+        },
+        "mean_absolute_relative_error_pct": 3.0519218152454783,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 5075.099375,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.07702030184933872
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-A-preference_test",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 120,
+      "candidate_pool_sha256": "c79c5cd11b15afe7ed87cb0d25b474ae68683d52ba5387960951bf57229298c4",
+      "slot_candidates": {
+        "lunch": 37,
+        "dinner": 35,
+        "breakfast": 19,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.23685679099980916,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.23081100000000002,
+      "solver_objective": 2118584232.0,
+      "solver_best_bound": 2118584232.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "399971eae7ae4ee75bc78de0885f6779f37e3ffea9045504c8819671f97ea0bf",
+        "totals": {
+          "calories": 1641.2757,
+          "protein": 77.2732,
+          "carbs": 211.581625,
+          "fats": 53.024775,
+          "fibre": 24.341875
+        },
+        "absolute_errors": {
+          "calories": 158.7243,
+          "protein": 2.7268,
+          "carbs": 46.418375,
+          "fats": 3.024775,
+          "fibre": 0.658125
+        },
+        "relative_errors_pct": {
+          "calories": 8.818016666666667,
+          "protein": 3.4085,
+          "carbs": 17.991618217054263,
+          "fats": 6.04955,
+          "fibre": 2.6325
+        },
+        "mean_absolute_relative_error_pct": 7.780036976744186,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "within_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 1989.343925,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.08893492117137906
+        },
+        "reference_met": {
+          "REF_SODIUM": true,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": true,
+        "joint_experimental_success": true
+      }
+    },
+    {
+      "case_id": "omnivore-B-none",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "none",
+      "method": "greedy_daily",
+      "candidate_count": 151,
+      "candidate_pool_sha256": "f6998ac8a3cfd69123cad1ad78993841c4dcb35b9b92690f15c856860b2c5626",
+      "slot_candidates": {
+        "lunch": 45,
+        "dinner": 35,
+        "breakfast": 37,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.014262957999562786,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "c3f367facdb65478805642ff70be2d3b8264095e68a0291c0903e557c8a4ba87",
+        "totals": {
+          "calories": 2008.63935,
+          "protein": 100.069175,
+          "carbs": 265.559425,
+          "fats": 55.8753,
+          "fibre": 47.5061
+        },
+        "absolute_errors": {
+          "calories": 8.63935,
+          "protein": 0.069175,
+          "carbs": 8.440575,
+          "fats": 0.1247,
+          "fibre": 19.5061
+        },
+        "relative_errors_pct": {
+          "calories": 0.4319675,
+          "protein": 0.069175,
+          "carbs": 3.0805018248175187,
+          "fats": 0.22267857142857145,
+          "fibre": 69.66464285714285
+        },
+        "mean_absolute_relative_error_pct": 14.693793150677788,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": false
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4666.166925,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.0696869126854455
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-B-none",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "none",
+      "method": "cpsat_macro_only",
+      "candidate_count": 151,
+      "candidate_pool_sha256": "f6998ac8a3cfd69123cad1ad78993841c4dcb35b9b92690f15c856860b2c5626",
+      "slot_candidates": {
+        "lunch": 45,
+        "dinner": 35,
+        "breakfast": 37,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.24358329200003936,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.23766800000000002,
+      "solver_objective": 1070821149.0,
+      "solver_best_bound": 1070821149.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "ddd2e23a4d6c19c2e59bd4fad6a3e00ad3b6edf6d5dc15ddb01ff106e0b64ba3",
+        "totals": {
+          "calories": 1975.58055,
+          "protein": 102.025525,
+          "carbs": 254.81305,
+          "fats": 56.04585,
+          "fibre": 29.607525
+        },
+        "absolute_errors": {
+          "calories": 24.41945,
+          "protein": 2.025525,
+          "carbs": 19.18695,
+          "fats": 0.04585,
+          "fibre": 1.607525
+        },
+        "relative_errors_pct": {
+          "calories": 1.2209725,
+          "protein": 2.025525,
+          "carbs": 7.0025364963503645,
+          "fats": 0.081875,
+          "fibre": 5.741160714285714
+        },
+        "mean_absolute_relative_error_pct": 3.2144139421272158,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4118.921125,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.07445413956925219
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-B-none",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "none",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 151,
+      "candidate_pool_sha256": "f6998ac8a3cfd69123cad1ad78993841c4dcb35b9b92690f15c856860b2c5626",
+      "slot_candidates": {
+        "lunch": 45,
+        "dinner": 35,
+        "breakfast": 37,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.034238374999404186,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.027969,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "method": "greedy_daily",
+      "candidate_count": 120,
+      "candidate_pool_sha256": "c79c5cd11b15afe7ed87cb0d25b474ae68683d52ba5387960951bf57229298c4",
+      "slot_candidates": {
+        "lunch": 37,
+        "dinner": 35,
+        "breakfast": 19,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.011284375000286673,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "c3f367facdb65478805642ff70be2d3b8264095e68a0291c0903e557c8a4ba87",
+        "totals": {
+          "calories": 2008.63935,
+          "protein": 100.069175,
+          "carbs": 265.559425,
+          "fats": 55.8753,
+          "fibre": 47.5061
+        },
+        "absolute_errors": {
+          "calories": 8.63935,
+          "protein": 0.069175,
+          "carbs": 8.440575,
+          "fats": 0.1247,
+          "fibre": 19.5061
+        },
+        "relative_errors_pct": {
+          "calories": 0.4319675,
+          "protein": 0.069175,
+          "carbs": 3.0805018248175187,
+          "fats": 0.22267857142857145,
+          "fibre": 69.66464285714285
+        },
+        "mean_absolute_relative_error_pct": 14.693793150677788,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": false
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4666.166925,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.0696869126854455
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "method": "cpsat_macro_only",
+      "candidate_count": 120,
+      "candidate_pool_sha256": "c79c5cd11b15afe7ed87cb0d25b474ae68683d52ba5387960951bf57229298c4",
+      "slot_candidates": {
+        "lunch": 37,
+        "dinner": 35,
+        "breakfast": 19,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.21206141699985892,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.206552,
+      "solver_objective": 1108011354.0,
+      "solver_best_bound": 1108011354.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "d8734efb323f7e37731b0f05c72e3c9fa191cd497dc136701bf78d86285bee6f",
+        "totals": {
+          "calories": 1910.7905,
+          "protein": 99.27315,
+          "carbs": 239.41945,
+          "fats": 57.47075,
+          "fibre": 28.2315
+        },
+        "absolute_errors": {
+          "calories": 89.2095,
+          "protein": 0.72685,
+          "carbs": 34.58055,
+          "fats": 1.47075,
+          "fibre": 0.2315
+        },
+        "relative_errors_pct": {
+          "calories": 4.460475000000001,
+          "protein": 0.72685,
+          "carbs": 12.620638686131388,
+          "fats": 2.6263392857142853,
+          "fibre": 0.8267857142857143
+        },
+        "mean_absolute_relative_error_pct": 4.252217737226277,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4090.76845,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.11269037605116836
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 120,
+      "candidate_pool_sha256": "c79c5cd11b15afe7ed87cb0d25b474ae68683d52ba5387960951bf57229298c4",
+      "slot_candidates": {
+        "lunch": 37,
+        "dinner": 35,
+        "breakfast": 19,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.02782529100022657,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.022075,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "omnivore-C-none",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "none",
+      "method": "greedy_daily",
+      "candidate_count": 151,
+      "candidate_pool_sha256": "f6998ac8a3cfd69123cad1ad78993841c4dcb35b9b92690f15c856860b2c5626",
+      "slot_candidates": {
+        "lunch": 45,
+        "dinner": 35,
+        "breakfast": 37,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.014144708999992872,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "14f9a0b5a1ec32d944129aca2b5e00ad9925254de9ce4d29383c00bc32bdc2c4",
+        "totals": {
+          "calories": 2395.10285,
+          "protein": 122.6384,
+          "carbs": 310.4662,
+          "fats": 67.866,
+          "fibre": 52.7797
+        },
+        "absolute_errors": {
+          "calories": 4.89715,
+          "protein": 2.6384,
+          "carbs": 18.5338,
+          "fats": 0.866,
+          "fibre": 20.7797
+        },
+        "relative_errors_pct": {
+          "calories": 0.20404791666666666,
+          "protein": 2.1986666666666665,
+          "carbs": 5.63337386018237,
+          "fats": 1.2925373134328357,
+          "fibre": 64.9365625
+        },
+        "mean_absolute_relative_error_pct": 14.853037651389707,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": false
+        },
+        "all_bands_met": false,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 5295.5676,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.06519553012097164
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-C-none",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "none",
+      "method": "cpsat_macro_only",
+      "candidate_count": 151,
+      "candidate_pool_sha256": "f6998ac8a3cfd69123cad1ad78993841c4dcb35b9b92690f15c856860b2c5626",
+      "slot_candidates": {
+        "lunch": 45,
+        "dinner": 35,
+        "breakfast": 37,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.06662108399996214,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.060604000000000005,
+      "solver_objective": 1490333924.0,
+      "solver_best_bound": 1490333924.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "f7cd13c5c50d69161ac811d56e0168e931b08ff8201f48851402e42b945831c2",
+        "totals": {
+          "calories": 2220.438425,
+          "protein": 117.789375,
+          "carbs": 273.0456,
+          "fats": 68.2081,
+          "fibre": 31.95655
+        },
+        "absolute_errors": {
+          "calories": 179.561575,
+          "protein": 2.210625,
+          "carbs": 55.9544,
+          "fats": 1.2081,
+          "fibre": 0.04345
+        },
+        "relative_errors_pct": {
+          "calories": 7.481732291666667,
+          "protein": 1.8421874999999999,
+          "carbs": 17.00741641337386,
+          "fats": 1.803134328358209,
+          "fibre": 0.13578125000000002
+        },
+        "mean_absolute_relative_error_pct": 5.654050356679747,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "within_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4444.186225,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.09553032302618344
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": true
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-C-none",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "none",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 151,
+      "candidate_pool_sha256": "f6998ac8a3cfd69123cad1ad78993841c4dcb35b9b92690f15c856860b2c5626",
+      "slot_candidates": {
+        "lunch": 45,
+        "dinner": 35,
+        "breakfast": 37,
+        "snacks": 34
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.01169970800037845,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.005387,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    },
+    {
+      "case_id": "omnivore-C-preference_test",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "method": "greedy_daily",
+      "candidate_count": 120,
+      "candidate_pool_sha256": "c79c5cd11b15afe7ed87cb0d25b474ae68683d52ba5387960951bf57229298c4",
+      "slot_candidates": {
+        "lunch": 37,
+        "dinner": 35,
+        "breakfast": 19,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "greedy_returned",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.016455875000247033,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "07febe2cb21115f91b26a89bacf2337166ae0d34e1105f9b3ff85839d85169ff",
+        "totals": {
+          "calories": 2407.459825,
+          "protein": 117.675,
+          "carbs": 317.137925,
+          "fats": 68.861275,
+          "fibre": 45.88995
+        },
+        "absolute_errors": {
+          "calories": 7.459825,
+          "protein": 2.325,
+          "carbs": 11.862075,
+          "fats": 1.861275,
+          "fibre": 13.88995
+        },
+        "relative_errors_pct": {
+          "calories": 0.3108260416666667,
+          "protein": 1.9375000000000002,
+          "carbs": 3.6054939209726444,
+          "fats": 2.7780223880597013,
+          "fibre": 43.406093750000004
+        },
+        "mean_absolute_relative_error_pct": 10.407587220139803,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4750.696475,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.1135518948898763
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-C-preference_test",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "method": "cpsat_macro_only",
+      "candidate_count": 120,
+      "candidate_pool_sha256": "c79c5cd11b15afe7ed87cb0d25b474ae68683d52ba5387960951bf57229298c4",
+      "slot_candidates": {
+        "lunch": 37,
+        "dinner": 35,
+        "breakfast": 19,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "end_to_end_seconds": 0.04758966700046585,
+      "solver_status": "OPTIMAL",
+      "solver_wall_time_s": 0.042093000000000005,
+      "solver_objective": 1623478730.0,
+      "solver_best_bound": 1623478730.0,
+      "relative_objective_gap_pct": 0.0,
+      "metrics": {
+        "meal_structure_valid": true,
+        "clinical_compliance": "not_assessed",
+        "menu_signature": "a26533c61b85440312b11bc37192056646b525c6f75db84087c9e628f73182d7",
+        "totals": {
+          "calories": 2238.821175,
+          "protein": 115.8061,
+          "carbs": 279.596825,
+          "fats": 68.19355,
+          "fibre": 33.087325
+        },
+        "absolute_errors": {
+          "calories": 161.178825,
+          "protein": 4.1939,
+          "carbs": 49.403175,
+          "fats": 1.19355,
+          "fibre": 1.087325
+        },
+        "relative_errors_pct": {
+          "calories": 6.715784375,
+          "protein": 3.494916666666667,
+          "carbs": 15.016162613981763,
+          "fats": 1.7814179104477614,
+          "fibre": 3.3978906250000005
+        },
+        "mean_absolute_relative_error_pct": 6.081234438219238,
+        "bands_met": {
+          "calories": true,
+          "protein": true,
+          "carbs": true,
+          "fats": true,
+          "fibre": true
+        },
+        "all_bands_met": true,
+        "reference_status": {
+          "REF_SODIUM": "outside_reference_estimate",
+          "REF_ADDED_SUGAR": "within_reference_estimate",
+          "REF_SAT_FAT": "outside_reference_estimate"
+        },
+        "reference_value": {
+          "REF_SODIUM": 4642.789625,
+          "REF_ADDED_SUGAR": 0.0,
+          "REF_SAT_FAT": 0.11557441607635321
+        },
+        "reference_met": {
+          "REF_SODIUM": false,
+          "REF_ADDED_SUGAR": true,
+          "REF_SAT_FAT": false
+        },
+        "all_three_references_met": false,
+        "joint_experimental_success": false
+      }
+    },
+    {
+      "case_id": "omnivore-C-preference_test",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "method": "cpsat_reference_constrained",
+      "candidate_count": 120,
+      "candidate_pool_sha256": "c79c5cd11b15afe7ed87cb0d25b474ae68683d52ba5387960951bf57229298c4",
+      "slot_candidates": {
+        "lunch": 37,
+        "dinner": 35,
+        "breakfast": 19,
+        "snacks": 29
+      },
+      "exclusion_report": {
+        "pilot_not_in_pool": [],
+        "preference_excluded_ids": [
+          "NV001",
+          "NV007",
+          "NV008",
+          "NV009",
+          "NV045",
+          "NV046",
+          "NV047",
+          "NV048",
+          "NV049",
+          "NV050",
+          "NV051",
+          "NV052",
+          "P001",
+          "P002",
+          "P003",
+          "P004",
+          "P005",
+          "P006",
+          "P008",
+          "P014",
+          "P015",
+          "P016",
+          "P017",
+          "P019",
+          "P022",
+          "P023",
+          "P026",
+          "P028",
+          "P035",
+          "P062",
+          "P070",
+          "P074",
+          "P076",
+          "P084",
+          "P110",
+          "V019",
+          "V027"
+        ],
+        "missing_required_fields": {
+          "NV003": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV010": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV011": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV062": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV067": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV075": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV076": [
+            "added_sugars_g_per_100g"
+          ],
+          "NV078": [
+            "added_sugars_g_per_100g"
+          ],
+          "V021": [
+            "added_sugars_g_per_100g"
+          ]
+        }
+      },
+      "status": "infeasible",
+      "returned_plan": false,
+      "end_to_end_seconds": 0.00987912500022503,
+      "solver_status": "INFEASIBLE",
+      "solver_wall_time_s": 0.0042380000000000004,
+      "solver_objective": null,
+      "solver_best_bound": null,
+      "relative_objective_gap_pct": null,
+      "metrics": null
+    }
+  ],
+  "sodium_floor_diagnostics": [
+    {
+      "case_id": "veg-C-none",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2400.87305,
+      "best_bound_mg": 2400.87305,
+      "sodium_alone_incompatible_proven": true,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.076047
+    },
+    {
+      "case_id": "veg-C-preference_test",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2400.87305,
+      "best_bound_mg": 2400.87305,
+      "sodium_alone_incompatible_proven": true,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.07309600000000001
+    },
+    {
+      "case_id": "nonveg-A-none",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2023.1574,
+      "best_bound_mg": 2023.1574,
+      "sodium_alone_incompatible_proven": true,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.014950000000000001
+    },
+    {
+      "case_id": "nonveg-A-preference_test",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2023.1574,
+      "best_bound_mg": 2023.1574,
+      "sodium_alone_incompatible_proven": true,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.009451000000000001
+    },
+    {
+      "case_id": "nonveg-B-none",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2108.897975,
+      "best_bound_mg": 2108.897975,
+      "sodium_alone_incompatible_proven": true,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.028337
+    },
+    {
+      "case_id": "nonveg-B-preference_test",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2108.897975,
+      "best_bound_mg": 2108.897975,
+      "sodium_alone_incompatible_proven": true,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.040496000000000004
+    },
+    {
+      "case_id": "nonveg-C-none",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2607.163225,
+      "best_bound_mg": 2607.163225,
+      "sodium_alone_incompatible_proven": true,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.017568
+    },
+    {
+      "case_id": "nonveg-C-preference_test",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2607.163225,
+      "best_bound_mg": 2607.163225,
+      "sodium_alone_incompatible_proven": true,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.017671000000000003
+    },
+    {
+      "case_id": "omnivore-B-none",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 1712.5301,
+      "best_bound_mg": 1712.5301,
+      "sodium_alone_incompatible_proven": false,
+      "sodium_plus_enforced_refs_incompatible_proven": false,
+      "solver_wall_time_s": 0.036898
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 1712.5301,
+      "best_bound_mg": 1712.5301,
+      "sodium_alone_incompatible_proven": false,
+      "sodium_plus_enforced_refs_incompatible_proven": false,
+      "solver_wall_time_s": 0.017912
+    },
+    {
+      "case_id": "omnivore-C-none",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2285.2577,
+      "best_bound_mg": 2285.2577,
+      "sodium_alone_incompatible_proven": true,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.029220000000000003
+    },
+    {
+      "case_id": "omnivore-C-preference_test",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2285.2577,
+      "best_bound_mg": 2285.2577,
+      "sodium_alone_incompatible_proven": true,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.021497000000000002
+    }
+  ],
+  "additional_reference_diagnostics": [
+    {
+      "case_id": "omnivore-B-none",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [
+        "REF_ADDED_SUGAR"
+      ],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 1712.5301,
+      "best_bound_mg": 1712.5301,
+      "sodium_alone_incompatible_proven": false,
+      "sodium_plus_enforced_refs_incompatible_proven": false,
+      "solver_wall_time_s": 0.019525
+    },
+    {
+      "case_id": "omnivore-B-none",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [
+        "REF_SAT_FAT"
+      ],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2010.944425,
+      "best_bound_mg": 2010.944425,
+      "sodium_alone_incompatible_proven": false,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.01618
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [
+        "REF_ADDED_SUGAR"
+      ],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 1712.5301,
+      "best_bound_mg": 1712.5301,
+      "sodium_alone_incompatible_proven": false,
+      "sodium_plus_enforced_refs_incompatible_proven": false,
+      "solver_wall_time_s": 0.019378000000000003
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "solver_status": "OPTIMAL",
+      "model": "minimize_estimated_sodium_with_five_bands_and_common_pool",
+      "additional_enforced_reference_ids": [
+        "REF_SAT_FAT"
+      ],
+      "reference_mg": 2000.0,
+      "minimum_sodium_mg": 2010.944425,
+      "best_bound_mg": 2010.944425,
+      "sodium_alone_incompatible_proven": false,
+      "sodium_plus_enforced_refs_incompatible_proven": true,
+      "solver_wall_time_s": 0.025752
+    }
+  ],
+  "summary": {
+    "methods": {
+      "greedy_daily": {
+        "attempts": 18,
+        "returned": 18,
+        "status_counts": {
+          "greedy_returned": 18
+        },
+        "all_bands_met": 2,
+        "all_three_references_met": 0,
+        "joint_experimental_success": 0,
+        "references_met_by_id": {
+          "REF_SODIUM": 0,
+          "REF_ADDED_SUGAR": 18,
+          "REF_SAT_FAT": 13
+        },
+        "mean_absolute_relative_error_pct_returned": 15.090871743260305,
+        "mean_absolute_error_returned": {
+          "calories": 9.049090277777777,
+          "protein": 2.762648611111111,
+          "carbs": 26.539869444444445,
+          "fats": 5.730051388888889,
+          "fibre": 14.917401388888889
+        },
+        "mean_sodium_mg_returned": 3870.032001388889,
+        "median_end_to_end_s_all_attempts": 0.014045354500012763,
+        "max_end_to_end_s_all_attempts": 0.02065929199943639,
+        "median_end_to_end_s_returned": 0.014045354500012763,
+        "distinct_returned_menu_signatures": 14
+      },
+      "cpsat_macro_only": {
+        "attempts": 18,
+        "returned": 18,
+        "status_counts": {
+          "optimal_research_solution": 18
+        },
+        "all_bands_met": 18,
+        "all_three_references_met": 0,
+        "joint_experimental_success": 0,
+        "references_met_by_id": {
+          "REF_SODIUM": 0,
+          "REF_ADDED_SUGAR": 18,
+          "REF_SAT_FAT": 12
+        },
+        "mean_absolute_relative_error_pct_returned": 8.770463879505417,
+        "mean_absolute_error_returned": {
+          "calories": 54.515998611111115,
+          "protein": 7.645995833333333,
+          "carbs": 34.45896527777778,
+          "fats": 5.998854166666667,
+          "fibre": 3.2630291666666666
+        },
+        "mean_sodium_mg_returned": 3769.981338888889,
+        "median_end_to_end_s_all_attempts": 0.07409237500041854,
+        "max_end_to_end_s_all_attempts": 0.24358329200003936,
+        "median_end_to_end_s_returned": 0.07409237500041854,
+        "distinct_returned_menu_signatures": 15
+      },
+      "cpsat_reference_constrained": {
+        "attempts": 18,
+        "returned": 6,
+        "status_counts": {
+          "optimal_research_solution": 6,
+          "infeasible": 12
+        },
+        "all_bands_met": 6,
+        "all_three_references_met": 6,
+        "joint_experimental_success": 6,
+        "references_met_by_id": {
+          "REF_SODIUM": 6,
+          "REF_ADDED_SUGAR": 6,
+          "REF_SAT_FAT": 6
+        },
+        "mean_absolute_relative_error_pct_returned": 10.13883564175601,
+        "mean_absolute_error_returned": {
+          "calories": 177.590425,
+          "protein": 7.378516666666666,
+          "carbs": 44.657516666666666,
+          "fats": 1.6722166666666667,
+          "fibre": 3.3864833333333335
+        },
+        "mean_sodium_mg_returned": 1985.6896833333333,
+        "median_end_to_end_s_all_attempts": 0.020501707999756036,
+        "max_end_to_end_s_all_attempts": 0.23685679099980916,
+        "median_end_to_end_s_returned": 0.09305435450005461,
+        "distinct_returned_menu_signatures": 3
+      }
+    },
+    "paired_vs_greedy": {
+      "cpsat_macro_only": {
+        "paired_cases": 18,
+        "mean_relative_error_greedy_pct": 15.090871743260305,
+        "mean_relative_error_cpsat_pct": 8.770463879505417,
+        "mean_sodium_greedy_mg": 3870.032001388889,
+        "mean_sodium_cpsat_mg": 3769.981338888889,
+        "cpsat_lower_relative_error": 18,
+        "cpsat_lower_sodium": 13
+      },
+      "cpsat_reference_constrained": {
+        "paired_cases": 6,
+        "mean_relative_error_greedy_pct": 16.62713180989452,
+        "mean_relative_error_cpsat_pct": 10.13883564175601,
+        "mean_sodium_greedy_mg": 3400.137941666667,
+        "mean_sodium_cpsat_mg": 1985.6896833333333,
+        "cpsat_lower_relative_error": 6,
+        "cpsat_lower_sodium": 6
+      }
+    }
+  }
+}

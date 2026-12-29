@@ -25,8 +25,42 @@ export interface PlannedMeal {
   }>;
 }
 
+export interface NutrientEstimate {
+  estimated_total: number | null;
+  known_subtotal: number | null;
+  complete: boolean;
+  missing_food_ids: string[];
+}
+
+export interface PopulationReferenceCheck {
+  rule_id: string;
+  metric: string;
+  status: string;
+  observed: number | null;
+  threshold: number;
+  unit: string;
+  missing_food_ids: string[];
+  source_url: string;
+  limitations: string;
+}
+
+export interface PlanNutritionAudit {
+  audit_version: number;
+  clinical_compliance: string;
+  constraint_compliance: string;
+  days: Array<{
+    day: string;
+    estimated_nutrients: Record<string, NutrientEstimate>;
+    population_reference_review?: {
+      advisory_only: boolean;
+      checks: PopulationReferenceCheck[];
+    };
+  }>;
+}
+
 export interface PersonalizedPlanResponse {
   history_id?: number;
+  clinical_status?: string;
   success: boolean;
   message: string;
 
@@ -58,6 +92,7 @@ export interface PersonalizedPlanResponse {
     };
 
     disclaimer?: string;
+    nutrition_audit?: PlanNutritionAudit;
   };
 
   notices: string[];

@@ -15,7 +15,10 @@ from weekly_cpsat_optimizer import MAX_REPETITIONS, MODES, REFERENCE_IDS, _diet
 
 def solve_joint_week(profile, scenario, preferences, *, foods=None,
                      mode="reference_constrained", max_time_seconds=30,
-                     root=ROOT):
+                     root=ROOT, condition_experiment=None, condition_experiments=None,
+                     evidence_condition=None, meal_carb_experiment=None):
+    if evidence_condition not in (None, "diabetes"):
+        raise ValueError("Unsupported evidence condition for this research solver")
     if mode not in MODES:
         raise ValueError("Unknown experimental mode")
     if not isinstance(scenario, dict) or scenario.get("synthetic") is not True:
@@ -41,6 +44,63 @@ def solve_joint_week(profile, scenario, preferences, *, foods=None,
     if scope["scope_status"] != "research_comparison_only":
         return result
 
+    # Condition labels select a test metric group, not a patient's diagnosis.
+    # The existing clinical profile guard above remains mandatory.
+    experiment = None
+    if condition_experiment is not None and condition_experiments is not None:
+        raise ValueError("Use either single or multiple condition experiments")
+    if condition_experiments is not None:
+        from condition_weekly_research import ConditionExperiment
+        from condition_conflict_engine import (
+            CombinedExperiment, ConditionConflictRequest, intersect_groups,
+        )
+        if not isinstance(condition_experiments, list) or not 2 <= len(condition_experiments) <= 3:
+            raise ValueError("Supply two or three distinct synthetic condition experiments")
+        groups = [ConditionExperiment.model_validate(g) for g in condition_experiments]
+        validated = ConditionConflictRequest.model_validate({
+            "target_origin": "synthetic_research",
+            "groups": [{"condition": g.condition, "targets": g.targets} for g in groups],
+        })
+        report, merged = intersect_groups(validated.groups, validated.target_origin)
+        result["condition_conflict_review"] = report
+        if report["status"] != "no_direct_interval_conflict":
+            result["status"] = report["status"]
+            return result
+        experiment = CombinedExperiment(merged)
+    if condition_experiment is not None:
+        from condition_weekly_research import ConditionExperiment
+        from condition_review import BLOCKED
+        experiment = ConditionExperiment.model_validate(condition_experiment)
+        result["condition_experiment"] = {
+            "condition_label": experiment.condition,
+            "target_origin": "synthetic_research",
+            "clinical_targets_verified": False,
+            "bounds": [b.model_dump(mode="json") for b in experiment.targets],
+        }
+        blocked = sorted({b.nutrient for b in experiment.targets} & BLOCKED)
+        if blocked:
+            result["status"] = "condition_nutrient_data_blocked"
+            result["blocked_nutrients"] = blocked
+            return result
+
+    evidence_rule = None
+    if evidence_condition == "diabetes":
+        from diabetes_reference import (
+            SOURCE_ID, diabetes_rule, enforce_diabetes_fibre, audit_diabetes_selection,
+        )
+        evidence_rule = diabetes_rule(registry)
+        result["evidence_condition"] = "diabetes"
+        result["evidence_reference_ids"] = [evidence_rule["rule_id"]]
+
+    meal_experiment = None
+    if meal_carb_experiment is not None:
+        if evidence_condition != "diabetes":
+            raise ValueError("Enable the diabetes evidence experiment for meal carbohydrate bounds")
+        from diabetes_carb_sugar import (SyntheticMealCarbExperiment, enforce_meal_carbs,
+                                         compare_meal_carbs)
+        meal_experiment = SyntheticMealCarbExperiment.model_validate(meal_carb_experiment)
+        result["meal_carb_experiment"] = meal_experiment.model_dump(mode="json")
+
     # Import OR-Tools only for the offline experiment.
     from ortools.sat.python import cp_model
     from food_preferences import Preferences
@@ -53,8 +113,16 @@ def solve_joint_week(profile, scenario, preferences, *, foods=None,
     prefs = Preferences.model_validate(preferences)
     source = list(refined(root) if foods is None else foods)
     candidates, _, exclusions = _candidates(source, diet, prefs, mode)
+    extra_metrics = []
+    if experiment is not None:
+        from condition_weekly_research import extend_candidates, add_bounds, audit_selection
+        from cpsat_meal_optimizer import _exact_int
+        candidates, missing, extra_metrics = extend_candidates(
+            candidates, experiment, _exact_int, SCALE, GRID_G)
+        exclusions["missing_condition_fields"] = missing
     result.update(candidate_count=len(candidates), exclusion_report=exclusions,
-                  enforced_reference_ids=list(refs) if reference_mode else [])
+                  enforced_reference_ids=(list(refs) if reference_mode else []) +
+                  ([evidence_rule["rule_id"]] if evidence_rule else []))
     by_slot = {slot: [(i, row, rates) for i, (row, rates) in enumerate(candidates)
                       if row["food_category"] == slot] for slot in MEALS}
     result["candidates_per_slot"] = {slot: len(items) for slot, items in by_slot.items()}
@@ -67,6 +135,7 @@ def solve_joint_week(profile, scenario, preferences, *, foods=None,
     weekly_equiv = defaultdict(list)
     breakfasts = []
     metrics = list(CORE) + ([v[0] for v in ACTIVE_RULES.values()] if reference_mode else [])
+    metrics += extra_metrics
     for day_index in range(len(DAYS)):
         vars_ = []
         slot_vars = defaultdict(list)
@@ -110,6 +179,13 @@ def solve_joint_week(profile, scenario, preferences, *, foods=None,
             for key, rule in refs.items():
                 _add_reference(model, totals, rule, ACTIVE_RULES[key][0])
 
+        if experiment is not None:
+            add_bounds(model, totals, experiment, SCALE)
+        if evidence_rule is not None:
+            enforce_diabetes_fibre(model, totals, evidence_rule)
+        if meal_experiment is not None:
+            enforce_meal_carbs(model, vars_, meal_experiment, SCALE)
+
         # Days have identical hard constraints; ordering breakfast IDs removes
         # some day permutation symmetry without removing any feasible week.
         breakfasts.append(sum((i + 1) * x for i, (food, _, x, _) in enumerate(vars_)
@@ -143,6 +219,7 @@ def solve_joint_week(profile, scenario, preferences, *, foods=None,
         return result
 
     days = []
+    source_by_id = {food["food_id"]: food for food in source}
     weekly_counts = Counter()
     for day, vars_, totals in zip(DAYS, all_day_vars, all_totals):
         selected = []
@@ -179,6 +256,23 @@ def solve_joint_week(profile, scenario, preferences, *, foods=None,
             if any(statuses.get(k) != "within_reference_estimate" for k in REFERENCE_IDS):
                 raise AssertionError("Independent evaluator rejected reference comparison")
         entry["audit"] = audit
+        if experiment is not None:
+            comparison = audit_selection(selected, source_by_id, experiment)
+            if comparison["comparison_status"] != "within_all_supplied_bounds_estimate":
+                raise AssertionError("Independent evaluator rejected synthetic condition bounds")
+            entry["condition_target_comparison"] = comparison
+        if evidence_rule is not None:
+            comparison = audit_diabetes_selection(
+                selected, source_by_id, evidence_rule, registry["sources"][SOURCE_ID])
+            if comparison["status"] != "within_reference_estimate":
+                raise AssertionError("Independent evaluator rejected the evidence density comparison")
+            entry["evidence_comparisons"] = [comparison]
+        if meal_experiment is not None:
+            comparison = compare_meal_carbs(selected, source_by_id, meal_experiment.targets,
+                                             "synthetic_research")
+            if comparison["comparison_status"] != "within_all_supplied_bounds_estimate":
+                raise AssertionError("Independent evaluator rejected synthetic meal carbohydrate bounds")
+            entry["meal_carbohydrate_comparison"] = comparison
         weekly_counts.update(food_key(m) for m in selected)
         days.append(entry)
     if max(weekly_counts.values()) > MAX_REPETITIONS:

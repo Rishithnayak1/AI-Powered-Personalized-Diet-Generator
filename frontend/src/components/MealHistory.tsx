@@ -24,6 +24,7 @@ import type {
 } from "../services/personalizedPlan";
 
 import "./MealHistory.css";
+import NutritionAuditPanel from "./NutritionAuditPanel";
 
 
 interface MealHistoryProps {
@@ -490,6 +491,14 @@ export default function MealHistory({
           </p>
 
 
+          {(selectedPlan.clinical_status === "review_required" ||
+            selectedPlan.plan.condition !== "healthy") && (
+            <section className="nutrition-clinical-review" role="status">
+              <h2>Historical record only</h2>
+              <p>This saved plan is not clinically validated and should not be used as a therapeutic meal plan.</p>
+            </section>
+          )}
+
           {/* Saved nutritional targets */}
 
           <div className="history-targets">
@@ -633,6 +642,11 @@ export default function MealHistory({
 
               </div>
 
+
+              <NutritionAuditPanel
+                audit={selectedPlan.plan.nutrition_audit}
+                day={activeDay.day}
+              />
 
               {/* Individual meals */}
 

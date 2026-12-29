@@ -1,0 +1,2708 @@
+{
+  "synthetic_research_only": true,
+  "production_enabled": false,
+  "research_design": "same 18 Step 4E.4 fixtures; four mains unchanged; optional sides within original meal slot maximums; verified reference-rate overlay",
+  "dataset_sha256": "33054921c7e39a2fad00b76b2c8d450442360c46d63c38e33b329a944e88af2b",
+  "evidence_sha256": "82d8070efefb0bc7457e9372139e477533ee58e14bfe4390a80bc65f5c8d0a13",
+  "source_cup_fraction": "up to half source cup rounded down to 25 g grid",
+  "cases": [
+    {
+      "case_id": "veg-A-none",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "veg-A-preference_test",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "veg-B-none",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "veg-B-preference_test",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "veg-C-none",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "veg-C-preference_test",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "veg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "nonveg-A-none",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "nonveg-A-preference_test",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "nonveg-B-none",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "nonveg-B-preference_test",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "nonveg-C-none",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "nonveg-C-preference_test",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "nonveg",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "omnivore-A-none",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "omnivore-A-preference_test",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1620,
+            "target": 1800,
+            "max": 1981
+          },
+          "protein": {
+            "min": 64,
+            "target": 80,
+            "max": 96
+          },
+          "carbs": {
+            "min": 206,
+            "target": 258,
+            "max": 310
+          },
+          "fats": {
+            "min": 37,
+            "target": 50,
+            "max": 63
+          },
+          "fibre": {
+            "min": 17,
+            "target": 25,
+            "max": 40
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "omnivore-B-none",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 1800,
+            "target": 2000,
+            "max": 2200
+          },
+          "protein": {
+            "min": 80,
+            "target": 100,
+            "max": 120
+          },
+          "carbs": {
+            "min": 219,
+            "target": 274,
+            "max": 329
+          },
+          "fats": {
+            "min": 42,
+            "target": 56,
+            "max": 70
+          },
+          "fibre": {
+            "min": 19,
+            "target": 28,
+            "max": 45
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    },
+    {
+      "case_id": "omnivore-C-none",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "none",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [],
+        "preferred": []
+      }
+    },
+    {
+      "case_id": "omnivore-C-preference_test",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "profile": {
+        "age": 35,
+        "condition": "healthy",
+        "diet_type": "omnivore",
+        "research_context": {
+          "pregnant_or_lactating": false,
+          "medical_nutrition_needs": false,
+          "eating_disorder_risk": false,
+          "special_activity_context": false
+        }
+      },
+      "scenario": {
+        "synthetic": true,
+        "bands": {
+          "calories": {
+            "min": 2160,
+            "target": 2400,
+            "max": 2640
+          },
+          "protein": {
+            "min": 96,
+            "target": 120,
+            "max": 144
+          },
+          "carbs": {
+            "min": 263,
+            "target": 329,
+            "max": 395
+          },
+          "fats": {
+            "min": 50,
+            "target": 67,
+            "max": 84
+          },
+          "fibre": {
+            "min": 22,
+            "target": 32,
+            "max": 52
+          }
+        }
+      },
+      "preferences": {
+        "allergies": [],
+        "excluded": [
+          "peanut"
+        ],
+        "preferred": [
+          "moong"
+        ]
+      }
+    }
+  ],
+  "records": [
+    {
+      "case_id": "veg-A-none",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "none",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "optimal_research_solution",
+      "solver_status": "OPTIMAL",
+      "returned_plan": true,
+      "side_count": 0,
+      "macro_totals": {
+        "calories": 1622.337625,
+        "protein": 70.7362,
+        "carbs": 218.209775,
+        "fats": 50.925475,
+        "fibre": 27.858525
+      },
+      "reference_values": {
+        "REF_SODIUM": 1994.825275,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09969835964323394
+      },
+      "solver_seconds": 0.09343800000000001,
+      "main_candidates": 149,
+      "side_candidates": 0,
+      "elapsed_s": 0.10287733299992396
+    },
+    {
+      "case_id": "veg-A-none",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "none",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1966.7783,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09782874002867775
+      },
+      "macro_totals": {
+        "calories": 1720.11415,
+        "protein": 73.260325,
+        "carbs": 234.243275,
+        "fats": 52.99965,
+        "fibre": 27.61575
+      },
+      "solver_seconds": 0.08889100000000001,
+      "menu_signature": "3fb5ca89c1d27e225fcdfd2146eb8d8c1f2054c7cec99ebb5c77884ee86d6586",
+      "objective": 1791691851.0,
+      "best_bound": 1791691851.0,
+      "main_candidates": 149,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.10033391600063624
+    },
+    {
+      "case_id": "veg-A-none",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "none",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1966.7783,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09782874002867775
+      },
+      "macro_totals": {
+        "calories": 1720.11415,
+        "protein": 73.260325,
+        "carbs": 234.243275,
+        "fats": 52.99965,
+        "fibre": 27.61575
+      },
+      "solver_seconds": 0.08876500000000001,
+      "menu_signature": "3fb5ca89c1d27e225fcdfd2146eb8d8c1f2054c7cec99ebb5c77884ee86d6586",
+      "objective": 1791691851.0,
+      "best_bound": 1791691851.0,
+      "main_candidates": 149,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.09987349999937578
+    },
+    {
+      "case_id": "veg-A-preference_test",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "optimal_research_solution",
+      "solver_status": "OPTIMAL",
+      "returned_plan": true,
+      "side_count": 0,
+      "macro_totals": {
+        "calories": 1622.337625,
+        "protein": 70.7362,
+        "carbs": 218.209775,
+        "fats": 50.925475,
+        "fibre": 27.858525
+      },
+      "reference_values": {
+        "REF_SODIUM": 1994.825275,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09969835964323394
+      },
+      "solver_seconds": 0.07506900000000001,
+      "main_candidates": 124,
+      "side_candidates": 0,
+      "elapsed_s": 0.08341183299944532
+    },
+    {
+      "case_id": "veg-A-preference_test",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1966.7783,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09782874002867775
+      },
+      "macro_totals": {
+        "calories": 1720.11415,
+        "protein": 73.260325,
+        "carbs": 234.243275,
+        "fats": 52.99965,
+        "fibre": 27.61575
+      },
+      "solver_seconds": 0.09155600000000001,
+      "menu_signature": "3fb5ca89c1d27e225fcdfd2146eb8d8c1f2054c7cec99ebb5c77884ee86d6586",
+      "objective": 1791691851.0,
+      "best_bound": 1791691851.0,
+      "main_candidates": 124,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.10204216700003599
+    },
+    {
+      "case_id": "veg-A-preference_test",
+      "diet": "veg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1966.7783,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09782874002867775
+      },
+      "macro_totals": {
+        "calories": 1720.11415,
+        "protein": 73.260325,
+        "carbs": 234.243275,
+        "fats": 52.99965,
+        "fibre": 27.61575
+      },
+      "solver_seconds": 0.08336,
+      "menu_signature": "3fb5ca89c1d27e225fcdfd2146eb8d8c1f2054c7cec99ebb5c77884ee86d6586",
+      "objective": 1791691851.0,
+      "best_bound": 1791691851.0,
+      "main_candidates": 124,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.09423416600020573
+    },
+    {
+      "case_id": "veg-B-none",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "none",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "optimal_research_solution",
+      "solver_status": "OPTIMAL",
+      "returned_plan": true,
+      "side_count": 0,
+      "macro_totals": {
+        "calories": 1803.6154,
+        "protein": 89.85505,
+        "carbs": 226.23605,
+        "fats": 57.0664,
+        "fibre": 34.6428
+      },
+      "reference_values": {
+        "REF_SODIUM": 1972.89985,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09250544766916495
+      },
+      "solver_seconds": 0.024763,
+      "main_candidates": 149,
+      "side_candidates": 0,
+      "elapsed_s": 0.033199334000528324
+    },
+    {
+      "case_id": "veg-B-none",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "none",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1974.39985,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.08826773778349455
+      },
+      "macro_totals": {
+        "calories": 1895.8654,
+        "protein": 92.03755,
+        "carbs": 245.09855,
+        "fats": 57.3439,
+        "fibre": 35.3178
+      },
+      "solver_seconds": 0.259431,
+      "menu_signature": "3e849f18643534562bcd088f7e3c2e7b4b5223dd1fb1b3c5fdaab825d4082788",
+      "objective": 2770390072.0,
+      "best_bound": 2770390072.0,
+      "main_candidates": 149,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.27046429199981503
+    },
+    {
+      "case_id": "veg-B-none",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "none",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "FEASIBLE",
+      "side_count": 2,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "feasible_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1946.048575,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09934133516573905
+      },
+      "macro_totals": {
+        "calories": 1815.282125,
+        "protein": 84.0242,
+        "carbs": 232.52985,
+        "fats": 59.150775,
+        "fibre": 30.03575
+      },
+      "solver_seconds": 0.354835,
+      "menu_signature": "6e73774c049b7325342c17056e5e80354dc7e00108ed80a1ddc5663f5bb8f812",
+      "objective": 2652216010.0,
+      "best_bound": 2218072313.0,
+      "main_candidates": 149,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001",
+        "PLAIN006"
+      ],
+      "elapsed_s": 0.3659591249997902
+    },
+    {
+      "case_id": "veg-B-preference_test",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "optimal_research_solution",
+      "solver_status": "OPTIMAL",
+      "returned_plan": true,
+      "side_count": 0,
+      "macro_totals": {
+        "calories": 1803.6154,
+        "protein": 89.85505,
+        "carbs": 226.23605,
+        "fats": 57.0664,
+        "fibre": 34.6428
+      },
+      "reference_values": {
+        "REF_SODIUM": 1972.89985,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09250544766916495
+      },
+      "solver_seconds": 0.069894,
+      "main_candidates": 124,
+      "side_candidates": 0,
+      "elapsed_s": 0.07826841699989018
+    },
+    {
+      "case_id": "veg-B-preference_test",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1974.39985,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.08826773778349455
+      },
+      "macro_totals": {
+        "calories": 1895.8654,
+        "protein": 92.03755,
+        "carbs": 245.09855,
+        "fats": 57.3439,
+        "fibre": 35.3178
+      },
+      "solver_seconds": 0.30762,
+      "menu_signature": "3e849f18643534562bcd088f7e3c2e7b4b5223dd1fb1b3c5fdaab825d4082788",
+      "objective": 2770390072.0,
+      "best_bound": 2770390072.0,
+      "main_candidates": 124,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.3180084589994294
+    },
+    {
+      "case_id": "veg-B-preference_test",
+      "diet": "veg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 2,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1993.129325,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09632243965657748
+      },
+      "macro_totals": {
+        "calories": 1818.5412,
+        "protein": 84.410875,
+        "carbs": 235.929525,
+        "fats": 57.7436,
+        "fibre": 30.88275
+      },
+      "solver_seconds": 0.400222,
+      "menu_signature": "46dd555d7a4976092a03b9d7a969122f47dd5dc583a90b073781e3d7329e5a8e",
+      "objective": 2573462443.0,
+      "best_bound": 2573462443.0,
+      "main_candidates": 124,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001",
+        "PLAIN006"
+      ],
+      "elapsed_s": 0.4107711249998829
+    },
+    {
+      "case_id": "veg-C-none",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "none",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.01627,
+      "main_candidates": 149,
+      "side_candidates": 0,
+      "elapsed_s": 0.02455245799956174
+    },
+    {
+      "case_id": "veg-C-none",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "none",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.016873000000000003,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 149,
+      "side_candidates": 7,
+      "elapsed_s": 0.027955499999734457
+    },
+    {
+      "case_id": "veg-C-none",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "none",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.085204,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 149,
+      "side_candidates": 7,
+      "elapsed_s": 0.09617445899948507
+    },
+    {
+      "case_id": "veg-C-preference_test",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.012281,
+      "main_candidates": 124,
+      "side_candidates": 0,
+      "elapsed_s": 0.020623000000341563
+    },
+    {
+      "case_id": "veg-C-preference_test",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.016636,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 124,
+      "side_candidates": 7,
+      "elapsed_s": 0.027051125000070897
+    },
+    {
+      "case_id": "veg-C-preference_test",
+      "diet": "veg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.140272,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 124,
+      "side_candidates": 7,
+      "elapsed_s": 0.15069687499999418
+    },
+    {
+      "case_id": "nonveg-A-none",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "none",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.005822000000000001,
+      "main_candidates": 112,
+      "side_candidates": 0,
+      "elapsed_s": 0.012396332999742299
+    },
+    {
+      "case_id": "nonveg-A-none",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "none",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1990.641175,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09681880771389262
+      },
+      "macro_totals": {
+        "calories": 1767.303575,
+        "protein": 91.9537,
+        "carbs": 206.4323,
+        "fats": 60.502925,
+        "fibre": 23.99095
+      },
+      "solver_seconds": 0.050796,
+      "menu_signature": "2fcf940fc638921f02bcfcf4df5493b2aeef80716d1daee6090da63c27b2dbd8",
+      "objective": 4151447971.0,
+      "best_bound": 4151447971.0,
+      "main_candidates": 112,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.06112937499983673
+    },
+    {
+      "case_id": "nonveg-A-none",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "none",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 2,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1803.208725,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09932217715585678
+      },
+      "macro_totals": {
+        "calories": 1748.42145,
+        "protein": 89.11935,
+        "carbs": 206.3204,
+        "fats": 57.87705,
+        "fibre": 25.116075
+      },
+      "solver_seconds": 0.13825400000000002,
+      "menu_signature": "8fbdd1f4c3148f69e475b377952ddea5045622d4fec68a1d7d0ad2e6f5fcd4a9",
+      "objective": 2553900904.0,
+      "best_bound": 2553900904.0,
+      "main_candidates": 112,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001",
+        "PLAIN004"
+      ],
+      "elapsed_s": 0.14878795799995714
+    },
+    {
+      "case_id": "nonveg-A-preference_test",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.004711,
+      "main_candidates": 100,
+      "side_candidates": 0,
+      "elapsed_s": 0.01198516699969332
+    },
+    {
+      "case_id": "nonveg-A-preference_test",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1990.641175,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09681880771389262
+      },
+      "macro_totals": {
+        "calories": 1767.303575,
+        "protein": 91.9537,
+        "carbs": 206.4323,
+        "fats": 60.502925,
+        "fibre": 23.99095
+      },
+      "solver_seconds": 0.046119,
+      "menu_signature": "2fcf940fc638921f02bcfcf4df5493b2aeef80716d1daee6090da63c27b2dbd8",
+      "objective": 4051447971.0,
+      "best_bound": 4051447971.0,
+      "main_candidates": 100,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.05612712499987538
+    },
+    {
+      "case_id": "nonveg-A-preference_test",
+      "diet": "nonveg",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 2,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1803.208725,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09932217715585678
+      },
+      "macro_totals": {
+        "calories": 1748.42145,
+        "protein": 89.11935,
+        "carbs": 206.3204,
+        "fats": 57.87705,
+        "fibre": 25.116075
+      },
+      "solver_seconds": 0.114682,
+      "menu_signature": "8fbdd1f4c3148f69e475b377952ddea5045622d4fec68a1d7d0ad2e6f5fcd4a9",
+      "objective": 2353900904.0,
+      "best_bound": 2353900904.0,
+      "main_candidates": 100,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001",
+        "PLAIN004"
+      ],
+      "elapsed_s": 0.12476941699969757
+    },
+    {
+      "case_id": "nonveg-B-none",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "none",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.004033,
+      "main_candidates": 112,
+      "side_candidates": 0,
+      "elapsed_s": 0.010737667000285
+    },
+    {
+      "case_id": "nonveg-B-none",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "none",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.016189000000000002,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 112,
+      "side_candidates": 7,
+      "elapsed_s": 0.026464916999429988
+    },
+    {
+      "case_id": "nonveg-B-none",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "none",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 2,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1963.50585,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09952931329916463
+      },
+      "macro_totals": {
+        "calories": 1899.559725,
+        "protein": 96.447075,
+        "carbs": 224.075975,
+        "fats": 63.313425,
+        "fibre": 26.806125
+      },
+      "solver_seconds": 0.070259,
+      "menu_signature": "03299aef3803dd97d1eea97423e341ccad64d52f51a1d58c63baab4e24438339",
+      "objective": 2381155467.0,
+      "best_bound": 2381155467.0,
+      "main_candidates": 112,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001",
+        "PLAIN004"
+      ],
+      "elapsed_s": 0.0808833749997575
+    },
+    {
+      "case_id": "nonveg-B-preference_test",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.003393,
+      "main_candidates": 100,
+      "side_candidates": 0,
+      "elapsed_s": 0.010603208000247832
+    },
+    {
+      "case_id": "nonveg-B-preference_test",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.014392,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 100,
+      "side_candidates": 7,
+      "elapsed_s": 0.02461708299961174
+    },
+    {
+      "case_id": "nonveg-B-preference_test",
+      "diet": "nonveg",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 2,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1999.070975,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09993671407986916
+      },
+      "macro_totals": {
+        "calories": 1919.976825,
+        "protein": 100.6489,
+        "carbs": 222.17485,
+        "fats": 63.7392,
+        "fibre": 27.9451
+      },
+      "solver_seconds": 0.057266000000000004,
+      "menu_signature": "6e1451f72c6bf911fd0b08023885d04b4b30b9999b04ced3c141818011fc5056",
+      "objective": 2127282094.0,
+      "best_bound": 2127282094.0,
+      "main_candidates": 100,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001",
+        "PLAIN002"
+      ],
+      "elapsed_s": 0.06732408300013049
+    },
+    {
+      "case_id": "nonveg-C-none",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "none",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.004124,
+      "main_candidates": 112,
+      "side_candidates": 0,
+      "elapsed_s": 0.010606750000079046
+    },
+    {
+      "case_id": "nonveg-C-none",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "none",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.006018000000000001,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 112,
+      "side_candidates": 7,
+      "elapsed_s": 0.01622750000024098
+    },
+    {
+      "case_id": "nonveg-C-none",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "none",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.010123,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 112,
+      "side_candidates": 7,
+      "elapsed_s": 0.020254916999874695
+    },
+    {
+      "case_id": "nonveg-C-preference_test",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.003373,
+      "main_candidates": 100,
+      "side_candidates": 0,
+      "elapsed_s": 0.010461292000400135
+    },
+    {
+      "case_id": "nonveg-C-preference_test",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.008834,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 100,
+      "side_candidates": 7,
+      "elapsed_s": 0.018636666999555018
+    },
+    {
+      "case_id": "nonveg-C-preference_test",
+      "diet": "nonveg",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.0071920000000000005,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 100,
+      "side_candidates": 7,
+      "elapsed_s": 0.01708858300025895
+    },
+    {
+      "case_id": "omnivore-A-none",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "none",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "optimal_research_solution",
+      "solver_status": "OPTIMAL",
+      "returned_plan": true,
+      "side_count": 0,
+      "macro_totals": {
+        "calories": 1641.2757,
+        "protein": 77.2732,
+        "carbs": 211.581625,
+        "fats": 53.024775,
+        "fibre": 24.341875
+      },
+      "reference_values": {
+        "REF_SODIUM": 1989.343925,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.08893492117137906
+      },
+      "solver_seconds": 0.20711700000000002,
+      "main_candidates": 151,
+      "side_candidates": 0,
+      "elapsed_s": 0.21737408300032257
+    },
+    {
+      "case_id": "omnivore-A-none",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "none",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "FEASIBLE",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "feasible_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1871.074975,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.0991749394885142
+      },
+      "macro_totals": {
+        "calories": 1620.962925,
+        "protein": 80.320125,
+        "carbs": 212.184625,
+        "fats": 49.068025,
+        "fibre": 24.739
+      },
+      "solver_seconds": 0.410671,
+      "menu_signature": "cb84a6ea90f6e6a407f61129aa2d16dab8b0fb2dad0147e7950f092e90d08860",
+      "objective": 1724943142.0,
+      "best_bound": 944771431.0,
+      "main_candidates": 151,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.4264941669998734
+    },
+    {
+      "case_id": "omnivore-A-none",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "none",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "FEASIBLE",
+      "side_count": 2,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "feasible_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1971.680225,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09138635653425768
+      },
+      "macro_totals": {
+        "calories": 1660.839,
+        "protein": 80.100725,
+        "carbs": 217.814475,
+        "fats": 48.90345,
+        "fibre": 25.67455
+      },
+      "solver_seconds": 0.49283000000000005,
+      "menu_signature": "57d49d6ce5a9c35bb1df20172cc760ea6bc778bf92165306411a19c668c877a8",
+      "objective": 1582406193.0,
+      "best_bound": 916771309.0,
+      "main_candidates": 151,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001",
+        "PLAIN004"
+      ],
+      "elapsed_s": 0.5089310829998794
+    },
+    {
+      "case_id": "omnivore-A-preference_test",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "optimal_research_solution",
+      "solver_status": "OPTIMAL",
+      "returned_plan": true,
+      "side_count": 0,
+      "macro_totals": {
+        "calories": 1641.2757,
+        "protein": 77.2732,
+        "carbs": 211.581625,
+        "fats": 53.024775,
+        "fibre": 24.341875
+      },
+      "reference_values": {
+        "REF_SODIUM": 1989.343925,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.08893492117137906
+      },
+      "solver_seconds": 0.23237500000000003,
+      "main_candidates": 120,
+      "side_candidates": 0,
+      "elapsed_s": 0.24336462499923073
+    },
+    {
+      "case_id": "omnivore-A-preference_test",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "FEASIBLE",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "feasible_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1871.074975,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.0991749394885142
+      },
+      "macro_totals": {
+        "calories": 1620.962925,
+        "protein": 80.320125,
+        "carbs": 212.184625,
+        "fats": 49.068025,
+        "fibre": 24.739
+      },
+      "solver_seconds": 0.31447,
+      "menu_signature": "cb84a6ea90f6e6a407f61129aa2d16dab8b0fb2dad0147e7950f092e90d08860",
+      "objective": 1724943142.0,
+      "best_bound": 915955800.0,
+      "main_candidates": 120,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.32771362499988754
+    },
+    {
+      "case_id": "omnivore-A-preference_test",
+      "diet": "omnivore",
+      "fixture": "A",
+      "preference_case": "preference_test",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 2,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1971.225375,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.09874004161724056
+      },
+      "macro_totals": {
+        "calories": 1699.12755,
+        "protein": 80.833025,
+        "carbs": 221.36875,
+        "fats": 51.05945,
+        "fibre": 25.8696
+      },
+      "solver_seconds": 0.151726,
+      "menu_signature": "a7bb1655f36fc8c2ba4bbd5989476f85d142ee52f6693bee33ff82ff2564cc59",
+      "objective": 1386067222.0,
+      "best_bound": 1386067222.0,
+      "main_candidates": 120,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001",
+        "PLAIN004"
+      ],
+      "elapsed_s": 0.16474795799967978
+    },
+    {
+      "case_id": "omnivore-B-none",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "none",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.028223,
+      "main_candidates": 151,
+      "side_candidates": 0,
+      "elapsed_s": 0.038132333000248764
+    },
+    {
+      "case_id": "omnivore-B-none",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "none",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1997.204625,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.08934090228470057
+      },
+      "macro_totals": {
+        "calories": 1845.323875,
+        "protein": 93.910475,
+        "carbs": 222.966025,
+        "fats": 62.766475,
+        "fibre": 28.1386
+      },
+      "solver_seconds": 0.24094900000000002,
+      "menu_signature": "120addb307c1ef829c0ffee7ac1d8b47dd964e9bf9a9acf215c0b9f5542054f5",
+      "objective": 2440663472.0,
+      "best_bound": 2440663472.0,
+      "main_candidates": 151,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.25447170799998275
+    },
+    {
+      "case_id": "omnivore-B-none",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "none",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "FEASIBLE",
+      "side_count": 2,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "feasible_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1995.776025,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.08793249240814169
+      },
+      "macro_totals": {
+        "calories": 1810.96965,
+        "protein": 88.671875,
+        "carbs": 222.914775,
+        "fats": 58.1168,
+        "fibre": 28.4904
+      },
+      "solver_seconds": 0.414173,
+      "menu_signature": "ab1254dbbc6c1736c8eeda788c4cf52d955306b825aae1998eb84ce371bcb29d",
+      "objective": 2254307812.0,
+      "best_bound": 1459550564.0,
+      "main_candidates": 151,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001",
+        "PLAIN002"
+      ],
+      "elapsed_s": 0.4279230419997475
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.022247000000000003,
+      "main_candidates": 120,
+      "side_candidates": 0,
+      "elapsed_s": 0.0325362089997725
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 1,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1997.204625,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.08934090228470057
+      },
+      "macro_totals": {
+        "calories": 1845.323875,
+        "protein": 93.910475,
+        "carbs": 222.966025,
+        "fats": 62.766475,
+        "fibre": 28.1386
+      },
+      "solver_seconds": 0.27391000000000004,
+      "menu_signature": "120addb307c1ef829c0ffee7ac1d8b47dd964e9bf9a9acf215c0b9f5542054f5",
+      "objective": 2440663472.0,
+      "best_bound": 2440663472.0,
+      "main_candidates": 120,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001"
+      ],
+      "elapsed_s": 0.28695020800023485
+    },
+    {
+      "case_id": "omnivore-B-preference_test",
+      "diet": "omnivore",
+      "fixture": "B",
+      "preference_case": "preference_test",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "OPTIMAL",
+      "side_count": 2,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "optimal_research_solution",
+      "returned_plan": true,
+      "reference_values": {
+        "REF_SODIUM": 1988.23135,
+        "REF_ADDED_SUGAR": 0.0,
+        "REF_SAT_FAT": 0.07878134171507382
+      },
+      "macro_totals": {
+        "calories": 1827.4327,
+        "protein": 90.638825,
+        "carbs": 230.01545,
+        "fats": 56.519725,
+        "fibre": 28.619125
+      },
+      "solver_seconds": 0.39402600000000004,
+      "menu_signature": "716d92bd0bed6b6d700563081bffe5c9abf3fe39491ef8074a25cf98f5cc3159",
+      "objective": 2153416238.0,
+      "best_bound": 2153416238.0,
+      "main_candidates": 120,
+      "side_candidates": 7,
+      "enforced_reference_ids": [
+        "REF_SODIUM",
+        "REF_ADDED_SUGAR",
+        "REF_SAT_FAT"
+      ],
+      "side_ids": [
+        "PLAIN001",
+        "PLAIN004"
+      ],
+      "elapsed_s": 0.4069788749993677
+    },
+    {
+      "case_id": "omnivore-C-none",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "none",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.005418,
+      "main_candidates": 151,
+      "side_candidates": 0,
+      "elapsed_s": 0.015490374999899359
+    },
+    {
+      "case_id": "omnivore-C-none",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "none",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.020242,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 151,
+      "side_candidates": 7,
+      "elapsed_s": 0.03376750000006723
+    },
+    {
+      "case_id": "omnivore-C-none",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "none",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.023459,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 151,
+      "side_candidates": 7,
+      "elapsed_s": 0.036849957999947947
+    },
+    {
+      "case_id": "omnivore-C-preference_test",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "max_sides": 0,
+      "research_only": true,
+      "clinical_compliance": "not_assessed",
+      "production_enabled": false,
+      "status": "infeasible",
+      "solver_status": "INFEASIBLE",
+      "returned_plan": false,
+      "side_count": null,
+      "macro_totals": null,
+      "reference_values": null,
+      "solver_seconds": 0.004302,
+      "main_candidates": 120,
+      "side_candidates": 0,
+      "elapsed_s": 0.014420875000723754
+    },
+    {
+      "case_id": "omnivore-C-preference_test",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "max_sides": 1,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.014348000000000001,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 120,
+      "side_candidates": 7,
+      "elapsed_s": 0.027157125000485394
+    },
+    {
+      "case_id": "omnivore-C-preference_test",
+      "diet": "omnivore",
+      "fixture": "C",
+      "preference_case": "preference_test",
+      "max_sides": 2,
+      "research_only": true,
+      "production_enabled": false,
+      "clinical_compliance": "not_assessed",
+      "solver_status": "INFEASIBLE",
+      "side_count": null,
+      "source_rates": "USDA SR Legacy exact pilot reference and refined main estimates",
+      "status": "infeasible",
+      "returned_plan": false,
+      "reference_values": null,
+      "macro_totals": null,
+      "solver_seconds": 0.014912000000000002,
+      "menu_signature": null,
+      "objective": null,
+      "best_bound": null,
+      "main_candidates": 120,
+      "side_candidates": 7,
+      "elapsed_s": 0.027588415999161953
+    }
+  ],
+  "summary": {
+    "0": {
+      "attempts": 18,
+      "returned": 6,
+      "optimal": 6,
+      "feasible_only": 0,
+      "infeasible": 12,
+      "unknown": 0,
+      "returned_with_side": 0,
+      "mean_sodium_mg_returned": 1985.6896833333333
+    },
+    "1": {
+      "attempts": 18,
+      "returned": 10,
+      "optimal": 8,
+      "feasible_only": 2,
+      "infeasible": 8,
+      "unknown": 0,
+      "returned_with_side": 10,
+      "mean_sodium_mg_returned": 1960.019785
+    },
+    "2": {
+      "attempts": 18,
+      "returned": 12,
+      "optimal": 9,
+      "feasible_only": 3,
+      "infeasible": 6,
+      "unknown": 0,
+      "returned_with_side": 12,
+      "mean_sodium_mg_returned": 1947.3868125
+    }
+  },
+  "solver_time_limit_seconds": 5,
+  "clinical_compliance": "not_assessed"
+}

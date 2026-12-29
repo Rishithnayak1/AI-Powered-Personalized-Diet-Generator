@@ -116,6 +116,11 @@ from food_preferences import Preferences, initialize, read_preferences, save_pre
 
 initialize()
 
+from recorded_timetable import initialize_recorded_timetables
+from recorded_timetable_routes import router as recorded_timetable_router
+initialize_recorded_timetables()
+app.include_router(recorded_timetable_router)
+
 
 @app.get("/api/profile/food-preferences")
 def get_preferences(response: Response, user: dict = Depends(get_current_user)):
@@ -200,6 +205,29 @@ def save_profile(
     }
 
 
+from condition_review import ConditionReviewRequest, review_condition
+from condition_conflict_engine import ConditionConflictRequest, review_conflicts
+
+
+@app.post("/api/nutrition/condition-review",
+          dependencies=[Depends(get_current_user), Depends(check_origin)])
+def nutrition_condition_review(request: ConditionReviewRequest, response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
+    try:
+        return review_condition(request)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+    except OSError as error:
+        raise HTTPException(status_code=503, detail="Condition review data unavailable") from error
+
+
+@app.post("/api/nutrition/condition-conflicts",
+          dependencies=[Depends(get_current_user), Depends(check_origin)])
+def nutrition_condition_conflicts(request: ConditionConflictRequest, response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
+    return review_conflicts(request)
+
+
 @app.get("/api/nutrition/constraint-readiness")
 def nutrition_constraint_readiness(response: Response, condition: str = "healthy",
                                    user: dict = Depends(get_current_user)):
@@ -211,3 +239,25 @@ def nutrition_constraint_readiness(response: Response, condition: str = "healthy
         raise HTTPException(status_code=422, detail=str(error))
     except OSError as error:
         raise HTTPException(status_code=503, detail="Constraint data unavailable") from error
+
+
+from diabetes_demo import DemoRequest, run_demo
+from threading import Lock
+
+_run_lock = Lock()
+@app.post("/api/nutrition/diabetes-demo",
+             dependencies=[Depends(get_current_user), Depends(check_origin)])
+def nutrition_diabetes_demo(request: DemoRequest, response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
+    if not _run_lock.acquire(blocking=False):
+        raise HTTPException(429, "A demonstration is already running. Try again shortly.")
+    try:
+        return run_demo(request.scenario)
+    except ModuleNotFoundError as exc:
+        if exc.name and exc.name.startswith("ortools"):
+            raise HTTPException(503, "Demonstration solver is not installed.") from exc
+        raise
+    except (OSError, ValueError, AssertionError, KeyError) as exc:
+        raise HTTPException(503, "Demonstration verification unavailable.") from exc
+    finally:
+        _run_lock.release()
