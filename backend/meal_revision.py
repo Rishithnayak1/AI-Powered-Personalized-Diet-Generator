@@ -321,7 +321,7 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
                 "Your original plan remains unchanged."
             )
 
-        # Sodium-aware second optimization pass
+        # Daily nutrient second optimization pass
         refine_day(
             entry,
             catalog,
@@ -335,7 +335,7 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
                 energy_limit,
                 protein_floor
             ),
-            sodium_aware=True,
+            enforce_limits=True,
         )
 
         # Verify nutritional tolerances after refinement
@@ -357,6 +357,10 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
     # FINAL WEEKLY PLAN VALIDATION
     # ======================================
 
+    from daily_limits import verify
+    index = {f["food_id"]: f for f in catalog}
+    for entry in days:
+        verify(entry["meals"], index, calories)
     plan["summary"] = validate_plan(
         days,
         plan["diet_type"]

@@ -1,5 +1,6 @@
 """Independent catalogue-based, nonclinical nutrient accounting for live plans."""
 import math
+from daily_limits import targets as daily_limits
 from nutrition_constraints import audit_day
 
 CORE = ("calories", "protein", "carbs", "fats", "fibre")
@@ -113,6 +114,7 @@ def audit_week(days, foods, target_calories, target_protein=None):
                        "target_deviations": deviations,
                        "population_reference_review": advisory})
     return {"audit_version": AUDIT_VERSION,
+            "daily_limits": daily_limits(target_calories),
             "clinical_compliance": "not_assessed",
             "constraint_compliance": "not_assessed",
             "status": "estimated_nutrient_accounting",

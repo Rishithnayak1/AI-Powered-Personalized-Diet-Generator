@@ -288,7 +288,114 @@ def balance_cost(
 # ==========================================
 # LOCAL SEARCH AND SODIUM-AWARE REFINEMENT
 # ==========================================
+def adult_check(catalog, calories):
 
+    from decimal import Decimal
+
+    energy = Decimal(str(calories))
+
+    fields = (
+        "sodium_mg",
+        "added_sugars_g",
+        "saturated_fat_g",
+        "fibre",
+        "fats",
+    )
+
+    rates = {}
+
+    for food in catalog:
+
+        if food.get("added_sugar_proxy"):
+            continue
+
+        values = [
+            food.get(key + "_per_100g")
+            for key in fields
+        ]
+
+        if all(
+            type(value) in (int, float, Decimal)
+            and Decimal(str(value)).is_finite()
+            and value >= 0
+            for value in values
+        ):
+
+            rates[food["food_id"]] = tuple(
+                Decimal(str(value))
+                for value in values
+            )
+
+    def check(items):
+
+        totals = [Decimal(0)] * 5
+
+        for item in items:
+
+            row = rates.get(item["food_id"])
+
+            if row is None:
+
+                return 1000000, [
+                    "Missing or unverified nutrient data"
+                ]
+
+            factor = (
+                Decimal(str(item["portion_g"]))
+                / Decimal(100)
+            )
+
+            for i, value in enumerate(row):
+
+                totals[i] += value * factor
+
+        sodium, sugar, sat, fibre, fat = totals
+
+        tests = [
+
+            # Sodium below 2000 mg
+            ("Sodium", sodium, 2000, True),
+
+            # Added sugar below 5% energy
+            ("Added sugar", sugar * 80, energy, True),
+
+            # Saturated fat at most 10% energy
+            ("Saturated fat", sat * 90, energy, False),
+
+            # Fibre at least 25 grams
+            ("Low fibre", 25 - fibre, 0, False),
+
+            # Total fat at least 15% energy
+            ("Low fat", energy - fat * 60, 0, False),
+
+            # Total fat at most 30% energy
+            ("High fat", fat * 30, energy, False),
+        ]
+
+        errors = []
+
+        cost = 0.0
+
+        for name, value, limit, strict in tests:
+
+            if value > limit or (
+                strict and value == limit
+            ):
+
+                errors.append(name)
+
+                scale = limit or (
+                    25 if name == "Low fibre"
+                    else energy
+                )
+
+                cost += 100 + 100 * float(
+                    (value - limit) / scale
+                )
+
+        return cost, errors
+
+    return check
 def refine_day(
     entry,
     catalog,
@@ -300,80 +407,15 @@ def refine_day(
     replaced=None,
     slot=None,
     limits=None,
-    sodium_aware=False
+    enforce_limits=False
 ):
 
-    from math import isfinite
-    from nutrition_constraints import rules_for
+    if enforce_limits:
+        from daily_limits import solve
+        return solve(entry, catalog, counts, favorites, calories, limits, replaced, slot)
 
     meals = entry["meals"]
-
     reference = entry["totals"]["fibre"]
-
-    sodium_reference = next(
-        float(rule["threshold"])
-        for rule in rules_for("healthy")
-        if rule.get("metric") == "sodium_mg"
-        and rule.get("action") == "DAY_REVIEW"
-    )
-
-    sodium_rates = {}
-
-    for food in catalog:
-
-        value = food.get(
-            "sodium_mg_per_100g"
-        )
-
-        if (
-            isinstance(value, (int, float))
-            and isfinite(value)
-            and value >= 0
-        ):
-            sodium_rates[
-                food["food_id"]
-            ] = float(value)
-
-    # ======================================
-    # SODIUM PENALTY
-    # ======================================
-
-    def sodium_penalty(items):
-
-        known_total = 0.0
-        unknown_count = 0
-
-        for item in items:
-
-            rate = sodium_rates.get(
-                item["food_id"]
-            )
-
-            if rate is None:
-
-                unknown_count += 1
-
-            else:
-
-                known_total += (
-                    rate
-                    * float(item["portion_g"])
-                    / 100
-                )
-
-        # General advisory comparison.
-        # Missing sodium is not assumed to be zero.
-
-        excess = max(
-            0.0,
-            known_total / sodium_reference - 1.0
-        )
-
-        return excess + unknown_count
-
-    # ======================================
-    # COMBINED OPTIMIZATION SCORE
-    # ======================================
 
     def score(items):
 
@@ -400,8 +442,6 @@ def refine_day(
                 or deficit > 1e-8
             ):
 
-                if sodium_aware:
-                    return float("inf")
 
                 penalty = 100 + 100 * (
                     excess / calories
@@ -427,10 +467,6 @@ def refine_day(
                 calories,
                 protein,
                 reference
-            )
-            + (
-                sodium_penalty(items)
-                if sodium_aware else 0
             )
             + 0.35 * share_error
             - 0.025 * sum(
@@ -1185,7 +1221,7 @@ def build_weekly_plan(
         )
 
     # ======================================
-    # GUARDED SODIUM OPTIMIZATION
+    # DAILY NUTRIENT LIMITS
     # ======================================
 
     for entry in weekly_plan:
@@ -1227,7 +1263,7 @@ def build_weekly_plan(
                 protein_floor
             ),
 
-            sodium_aware=True,
+            enforce_limits=True,
         )
 
     # ======================================

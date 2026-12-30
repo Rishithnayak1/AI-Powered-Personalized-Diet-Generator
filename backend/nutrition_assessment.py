@@ -4,6 +4,7 @@ This consolidates the existing UI assessment factors; it does not establish
 medical targets or activate the offline CP-SAT model.
 """
 import math
+from daily_limits import targets as daily_limits
 
 from personalized_constraint_engine import CONDITION_ALIASES
 
@@ -194,6 +195,7 @@ def estimate(*, age, sex, height_cm, weight_kg,
         bmr=round(bmr, 1),
         tdee=round(tdee, 1),
         dailyCalories=calories,
+        dailyLimits=daily_limits(calories),
         proteinGrams=protein,
         carbsGrams=round(remaining / 4),
         fatsGrams=fats,
