@@ -1,19 +1,33 @@
 from food_preferences import select_foods
 from nutrition_assessment import require_nonclinical
 from plan_nutrient_audit import audit_week
+from health_filter import filter_foods
 
 import random
 import re
 from collections import Counter
-from health_filter import filter_foods
 
+
+# ==========================================
+# CONSTANTS
+# ==========================================
 
 DAYS = [
-    "Monday", "Tuesday", "Wednesday",
-    "Thursday", "Friday", "Saturday", "Sunday"
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
 ]
 
-MEALS = ("breakfast", "lunch", "snacks", "dinner")
+MEALS = (
+    "breakfast",
+    "lunch",
+    "snacks",
+    "dinner"
+)
 
 MEAL_SHARES = {
     "breakfast": 0.25,
@@ -38,26 +52,39 @@ PORTIONS = {
     "dinner": (150, 400),
 }
 
-# Equivalent dishes must share one repetition count.
 FOOD_ALIASES = {
     "puttu with kadala curry": "kadala curry with puttu",
     "kadala curry with puttu": "kadala curry with puttu",
 }
 
 
+# ==========================================
+# FOOD IDENTIFICATION
+# ==========================================
+
 def food_key(food):
     """
     Return a consistent identity for equivalent dishes.
     Used for daily and weekly repetition checks.
     """
+
     name = food["food_item"].lower().strip()
-    name = re.sub(r"[^a-z0-9]+", " ", name).strip()
+
+    name = re.sub(
+        r"[^a-z0-9]+",
+        " ",
+        name
+    ).strip()
 
     return FOOD_ALIASES.get(name, name)
 
 
+# ==========================================
+# PORTION NUTRITION CALCULATION
+# ==========================================
+
 def nutrients_for_portion(food, grams):
-    """Calculate estimated nutrients for a serving."""
+
     factor = grams / 100.0
 
     return {
@@ -66,8 +93,12 @@ def nutrients_for_portion(food, grams):
     }
 
 
+# ==========================================
+# PORTION SELECTION
+# ==========================================
+
 def choose_portion(food, meal, target_calories):
-    """Choose an approximate portion for the meal target."""
+
     energy = float(food["calories_per_100g"])
 
     if energy <= 0:
@@ -77,25 +108,31 @@ def choose_portion(food, meal, target_calories):
 
     minimum, maximum = PORTIONS[meal]
 
-    proposed = (target_calories / energy) * 100
+    proposed = (
+        target_calories / energy
+    ) * 100
+
     grams = round(proposed / 25) * 25
 
-    return max(minimum, min(maximum, grams))
+    return max(
+        minimum,
+        min(maximum, grams)
+    )
 
+
+# ==========================================
+# WEEKLY PLAN VALIDATION
+# ==========================================
 
 def validate_plan(weekly_plan, diet_type):
-    """
-    Enforce:
-    1. Four meals every day.
-    2. No equivalent dish twice in one day.
-    3. No equivalent dish more than 3 times weekly.
-    4. Omnivore balance: 2 veg + 2 nonveg daily.
-    """
+
     weekly_counts = Counter()
+
     veg_total = 0
     nonveg_total = 0
 
     for day in weekly_plan:
+
         meals = day["meals"]
 
         if len(meals) != 4:
@@ -103,7 +140,10 @@ def validate_plan(weekly_plan, diet_type):
                 f"{day['day']} must have 4 meals"
             )
 
-        keys = [food_key(food) for food in meals]
+        keys = [
+            food_key(food)
+            for food in meals
+        ]
 
         if len(keys) != len(set(keys)):
             raise AssertionError(
@@ -126,17 +166,23 @@ def validate_plan(weekly_plan, diet_type):
         nonveg_total += nonveg_today
 
         if diet_type == "omnivore":
+
             if veg_today != 2 or nonveg_today != 2:
                 raise AssertionError(
-                    f"Omnivore balance failed on {day['day']}"
+                    f"Omnivore balance failed "
+                    f"on {day['day']}"
                 )
 
-    if any(count > 3 for count in weekly_counts.values()):
+    if any(
+        count > 3
+        for count in weekly_counts.values()
+    ):
         raise AssertionError(
             "A food exceeded 3 appearances per week"
         )
 
     if diet_type == "omnivore":
+
         if veg_total != 14 or nonveg_total != 14:
             raise AssertionError(
                 "Weekly omnivore balance failed"
@@ -144,94 +190,372 @@ def validate_plan(weekly_plan, diet_type):
 
     return {
         "total_meals": sum(
-            len(day["meals"]) for day in weekly_plan
+            len(day["meals"])
+            for day in weekly_plan
         ),
         "vegetarian_meals": veg_total,
         "nonvegetarian_meals": nonveg_total,
         "maximum_food_repetitions": max(
-            weekly_counts.values(), default=0
+            weekly_counts.values(),
+            default=0
         ),
     }
 
 
+# ==========================================
+# NUTRITIONAL TOTALS
+# ==========================================
+
 def totals_for(items):
-    return {k: round(sum(m["nutrition"][k] for m in items), 1) for k in NUTRIENTS}
+
+    return {
+        key: round(
+            sum(
+                meal["nutrition"][key]
+                for meal in items
+            ),
+            1
+        )
+        for key in NUTRIENTS
+    }
 
 
-def balance_cost(values, calories, protein, fibre_reference):
-    """Relative errors. Weights are tuning parameters, not clinical limits."""
-    cost = 3 * abs(values["calories"] / calories - 1)
+# ==========================================
+# NUTRITIONAL BALANCE COST FUNCTION
+# ==========================================
+
+def balance_cost(
+    values,
+    calories,
+    protein,
+    fibre_reference
+):
+    """
+    Relative-error scoring.
+
+    Weights are engineering tuning parameters,
+    not clinical nutrient limits.
+    """
+
+    cost = 3 * abs(
+        values["calories"] / calories - 1
+    )
+
     if protein:
-        fat = round(calories * .25 / 9)
-        carbs = round((calories - 4 * protein - 9 * fat) / 4)
-        for key, target, weight in (("protein", protein, 1.2),
-                                    ("carbs", carbs, 1), ("fats", fat, 1)):
+
+        fat = round(
+            calories * 0.25 / 9
+        )
+
+        carbs = round(
+            (
+                calories
+                - 4 * protein
+                - 9 * fat
+            ) / 4
+        )
+
+        targets = (
+            ("protein", protein, 1.2),
+            ("carbs", carbs, 1),
+            ("fats", fat, 1),
+        )
+
+        for key, target, weight in targets:
+
             if target > 0:
-                delta = values[key] / target - 1
-                cost += weight * abs(delta) + .5 * max(0, delta) ** 2
-    # Discourage fibre losses relative to the starting plan.
+
+                delta = (
+                    values[key] / target - 1
+                )
+
+                cost += (
+                    weight * abs(delta)
+                    + 0.5 * max(0, delta) ** 2
+                )
+
+    # Discourage fibre losses during refinement.
     if fibre_reference > 0:
-        cost += .25 * max(0, 1 - values["fibre"] / fibre_reference)
+
+        cost += 0.25 * max(
+            0,
+            1 - values["fibre"] / fibre_reference
+        )
+
     return cost
 
 
-def refine_day(entry, catalog, counts, favorites, calories, protein,
-               *, replaced=None, slot=None, limits=None):
-    """Greedy local search. Counts include the whole current week."""
+# ==========================================
+# LOCAL SEARCH AND SODIUM-AWARE REFINEMENT
+# ==========================================
+
+def refine_day(
+    entry,
+    catalog,
+    counts,
+    favorites,
+    calories,
+    protein,
+    *,
+    replaced=None,
+    slot=None,
+    limits=None,
+    sodium_aware=False
+):
+
+    from math import isfinite
+    from nutrition_constraints import rules_for
+
     meals = entry["meals"]
+
     reference = entry["totals"]["fibre"]
 
+    sodium_reference = next(
+        float(rule["threshold"])
+        for rule in rules_for("healthy")
+        if rule.get("metric") == "sodium_mg"
+        and rule.get("action") == "DAY_REVIEW"
+    )
+
+    sodium_rates = {}
+
+    for food in catalog:
+
+        value = food.get(
+            "sodium_mg_per_100g"
+        )
+
+        if (
+            isinstance(value, (int, float))
+            and isfinite(value)
+            and value >= 0
+        ):
+            sodium_rates[
+                food["food_id"]
+            ] = float(value)
+
+    # ======================================
+    # SODIUM PENALTY
+    # ======================================
+
+    def sodium_penalty(items):
+
+        known_total = 0.0
+        unknown_count = 0
+
+        for item in items:
+
+            rate = sodium_rates.get(
+                item["food_id"]
+            )
+
+            if rate is None:
+
+                unknown_count += 1
+
+            else:
+
+                known_total += (
+                    rate
+                    * float(item["portion_g"])
+                    / 100
+                )
+
+        # General advisory comparison.
+        # Missing sodium is not assumed to be zero.
+
+        excess = max(
+            0.0,
+            known_total / sodium_reference - 1.0
+        )
+
+        return excess + unknown_count
+
+    # ======================================
+    # COMBINED OPTIMIZATION SCORE
+    # ======================================
+
     def score(items):
+
         totals = totals_for(items)
+
         penalty = 0
+
         if limits:
-            excess = max(0, abs(totals["calories"] - calories) - limits[0])
-            deficit = max(0, limits[1] - totals["protein"])
-            if excess or deficit:
-                penalty = 100 + 100 * (excess / calories + deficit / protein)
-        share_error = sum(abs(m["nutrition"]["calories"] / calories
-                              - MEAL_SHARES[m["meal"]]) for m in items)
-        return (penalty + balance_cost(totals, calories, protein, reference)
-                + .35 * share_error
-                - .025 * sum(m["food_id"] in favorites for m in items))
+
+            excess = max(
+                0,
+                abs(
+                    totals["calories"] - calories
+                ) - limits[0]
+            )
+
+            deficit = max(
+                0,
+                limits[1] - totals["protein"]
+            )
+
+            if (
+                excess > 1e-8
+                or deficit > 1e-8
+            ):
+
+                if sodium_aware:
+                    return float("inf")
+
+                penalty = 100 + 100 * (
+                    excess / calories
+                    + (
+                        deficit / protein
+                        if protein else 0
+                    )
+                )
+
+        share_error = sum(
+            abs(
+                m["nutrition"]["calories"]
+                / calories
+                - MEAL_SHARES[m["meal"]]
+            )
+            for m in items
+        )
+
+        return (
+            penalty
+            + balance_cost(
+                totals,
+                calories,
+                protein,
+                reference
+            )
+            + (
+                sodium_penalty(items)
+                if sodium_aware else 0
+            )
+            + 0.35 * share_error
+            - 0.025 * sum(
+                m["food_id"] in favorites
+                for m in items
+            )
+        )
+
+    # ======================================
+    # GREEDY LOCAL SEARCH
+    # ======================================
 
     for _ in range(3):
+
         changed = False
+
         for i, old in enumerate(meals):
+
             category = old["meal"]
+
             if slot and category != slot:
                 continue
+
             counts[food_key(old)] -= 1
-            used = {food_key(m) for j, m in enumerate(meals) if j != i}
+
+            used = {
+                food_key(m)
+                for j, m in enumerate(meals)
+                if j != i
+            }
+
             if replaced:
-                used.add(food_key(replaced[i]))
+                used.add(
+                    food_key(replaced[i])
+                )
+
             best = old
-            best_cost = score(meals) + .035 * counts[food_key(old)]
+
+            best_cost = (
+                score(meals)
+                + 0.035 * counts[food_key(old)]
+            )
+
             low, high = PORTIONS[category]
+
             for food in catalog:
-                if (food["food_category"] != category or food["diet_type"] != old["diet_type"]
-                        or float(food["calories_per_100g"]) <= 0):
+
+                if (
+                    food["food_category"] != category
+                    or food["diet_type"] != old["diet_type"]
+                    or float(food["calories_per_100g"]) <= 0
+                ):
                     continue
+
                 key = food_key(food)
-                if key in used or counts[key] >= 3:
+
+                if (
+                    key in used
+                    or counts[key] >= 3
+                ):
                     continue
-                candidate = {k: food[k] for k in ("food_id", "food_item", "diet_type",
-                                                   "ingredients", "preparation_method")}
-                candidate.update(meal=category, health_warnings=food.get("health_warnings", []))
-                for grams in range(low, high + 1, 25):
-                    option = dict(candidate, portion_g=grams,
-                                  nutrition=nutrients_for_portion(food, grams))
+
+                candidate = {
+                    k: food[k]
+                    for k in (
+                        "food_id",
+                        "food_item",
+                        "diet_type",
+                        "ingredients",
+                        "preparation_method"
+                    )
+                }
+
+                candidate.update(
+                    meal=category,
+                    health_warnings=food.get(
+                        "health_warnings",
+                        []
+                    )
+                )
+
+                for grams in range(
+                    low,
+                    high + 1,
+                    25
+                ):
+
+                    option = dict(
+                        candidate,
+                        portion_g=grams,
+                        nutrition=nutrients_for_portion(
+                            food,
+                            grams
+                        )
+                    )
+
                     meals[i] = option
-                    cost = score(meals) + .035 * counts[key]
+
+                    cost = (
+                        score(meals)
+                        + 0.035 * counts[key]
+                    )
+
                     if cost < best_cost:
-                        best, best_cost = option, cost
+
+                        best = option
+                        best_cost = cost
+
             meals[i] = best
-            counts[food_key(best)] += 1
+
+            counts[
+                food_key(best)
+            ] += 1
+
             changed |= best is not old
+
         if not changed:
             break
+
     entry["totals"] = totals_for(meals)
 
+
+# ==========================================
+# WEEKLY MEAL GENERATION ENGINE
+# ==========================================
 
 def build_weekly_plan(
     diet_type="omnivore",
@@ -242,38 +566,78 @@ def build_weekly_plan(
     preferences=None,
     mode="personalized",
 ):
-    from math import isfinite
-    from catalogue import added_sugar_reference_rate
+
+    from math import isfinite, fsum
 
     diet_type = diet_type.lower().strip()
+
     condition = condition.lower().strip()
 
-    reference_menu = mode == "reference_menu"
+    reference_menu = (
+        mode == "reference_menu"
+    )
 
-    if mode not in ("personalized", "reference_menu"):
-        raise ValueError("Invalid planning mode")
+    if mode not in (
+        "personalized",
+        "reference_menu"
+    ):
+        raise ValueError(
+            "Invalid planning mode"
+        )
+
+    # ======================================
+    # PLANNING MODE VALIDATION
+    # ======================================
 
     if reference_menu:
+
         if condition != "diabetes":
             raise ValueError(
-                "Reference menu currently supports diabetes profiles"
+                "Reference menu currently "
+                "supports diabetes profiles"
             )
 
-        if target_calories is not None or target_protein is not None:
+        if (
+            target_calories is not None
+            or target_protein is not None
+        ):
             raise ValueError(
-                "Reference menu does not accept personal intake targets"
+                "Reference menu does not accept "
+                "personal intake targets"
             )
+
     else:
+
         require_nonclinical(condition)
 
-        if target_calories is None or target_calories <= 0:
-            raise ValueError("Calories must be positive")
+        if (
+            target_calories is None
+            or target_calories <= 0
+        ):
+            raise ValueError(
+                "Calories must be positive"
+            )
 
-        if target_protein is not None and target_protein <= 0:
-            raise ValueError("Protein target must be positive")
+        if (
+            target_protein is not None
+            and target_protein <= 0
+        ):
+            raise ValueError(
+                "Protein target must be positive"
+            )
 
-    if diet_type not in ("veg", "nonveg", "omnivore"):
-        raise ValueError("Invalid dietary preference")
+    if diet_type not in (
+        "veg",
+        "nonveg",
+        "omnivore"
+    ):
+        raise ValueError(
+            "Invalid dietary preference"
+        )
+
+    # ======================================
+    # HEALTH AND PREFERENCE FILTERING
+    # ======================================
 
     result = filter_foods(
         condition=condition,
@@ -293,6 +657,7 @@ def build_weekly_plan(
     )
 
     def valid_number(value):
+
         return (
             isinstance(value, (int, float))
             and not isinstance(value, bool)
@@ -300,25 +665,43 @@ def build_weekly_plan(
             and value >= 0
         )
 
-        # Diabetes reference-menu data requirements
+    # ======================================
+    # DIABETES DATA ELIGIBILITY CONSTRAINTS
+    # ======================================
+
     if reference_menu:
+
         required = list(NUTRIENTS.values()) + [
-            k + "_per_100g" for k in extra
+            k + "_per_100g"
+            for k in extra
         ]
 
         catalog = [
-            food for food in catalog
+            food
+            for food in catalog
+
             if all(
                 valid_number(food.get(k))
                 for k in required
             )
+
             and not food.get("added_sugar_proxy")
+
             and food["calories_per_100g"] > 0
-            and valid_number(food.get("serving_size_g"))
+
+            and valid_number(
+                food.get("serving_size_g")
+            )
+
             and food["serving_size_g"] > 0
+
             and food["added_sugars_g_per_100g"]
                 <= food["total_sugars_g_per_100g"]
         ]
+
+    # ======================================
+    # FOOD CATEGORY GROUPING
+    # ======================================
 
     food_groups = {
         (meal, diet): []
@@ -327,48 +710,109 @@ def build_weekly_plan(
     }
 
     for food in catalog:
-        key = food["food_category"], food["diet_type"]
+
+        key = (
+            food["food_category"],
+            food["diet_type"]
+        )
 
         if key in food_groups:
+
             food_groups[key].append(food)
 
     rng = random.Random(seed)
+
     weekly_counts = Counter()
+
     weekly_plan = []
+
+    # ======================================
+    # SEVEN-DAY TIMETABLE GENERATION
+    # ======================================
 
     for day_index, day_name in enumerate(DAYS):
 
         today_used = set()
+
         day_meals = []
-        daily_totals = dict.fromkeys(NUTRIENTS, 0.0)
+
+        daily_totals = dict.fromkeys(
+            NUTRIENTS,
+            0.0
+        )
+
+        # ==================================
+        # DIETARY PATTERN
+        # ==================================
 
         if diet_type == "omnivore":
+
             patterns = [
-                ("veg", "nonveg", "veg", "nonveg"),
-                ("nonveg", "veg", "nonveg", "veg"),
-                ("veg", "nonveg", "nonveg", "veg"),
-                ("nonveg", "veg", "veg", "nonveg"),
+                (
+                    "veg",
+                    "nonveg",
+                    "veg",
+                    "nonveg"
+                ),
+                (
+                    "nonveg",
+                    "veg",
+                    "nonveg",
+                    "veg"
+                ),
+                (
+                    "veg",
+                    "nonveg",
+                    "nonveg",
+                    "veg"
+                ),
+                (
+                    "nonveg",
+                    "veg",
+                    "veg",
+                    "nonveg"
+                ),
             ]
 
             daily_diets = patterns[
                 day_index % len(patterns)
             ]
+
         else:
-            daily_diets = (diet_type,) * 4
+
+            daily_diets = (
+                diet_type,
+            ) * 4
+
+        # ==================================
+        # INDIVIDUAL MEAL SELECTION
+        # ==================================
 
         for meal, required_diet in zip(
-            MEALS, daily_diets
+            MEALS,
+            daily_diets
         ):
 
             available = [
                 food
-                for food in food_groups[(meal, required_diet)]
-                if food_key(food) not in today_used
-                and weekly_counts[food_key(food)] < 3
-                and float(food["calories_per_100g"]) > 0
+                for food in food_groups[
+                    (meal, required_diet)
+                ]
+
+                if food_key(food)
+                    not in today_used
+
+                and weekly_counts[
+                    food_key(food)
+                ] < 3
+
+                and float(
+                    food["calories_per_100g"]
+                ) > 0
             ]
 
             if not available:
+
                 raise ValueError(
                     f"No eligible {required_diet} food "
                     f"for {meal} on {day_name}. "
@@ -377,180 +821,360 @@ def build_weekly_plan(
                 )
 
             rng.shuffle(available)
+
             scored = []
 
             for food in available:
 
+                # ==========================
+                # DIABETES-AWARE RANKING
+                # ==========================
+
                 if reference_menu:
 
-                    grams = food["serving_size_g"]
+                    grams = food[
+                        "serving_size_g"
+                    ]
 
                     nutrition = nutrients_for_portion(
-                        food, grams
-                        
+                        food,
+                        grams
                     )
+
                     fibre_density = (
-                        1000 * food["fibre_per_100g"]
+                        1000
+                        * food["fibre_per_100g"]
                         / food["calories_per_100g"]
                     )
 
                     sugar_density = (
-                        1000 * food["added_sugars_g_per_100g"]
+                        1000
+                        * food["added_sugars_g_per_100g"]
                         / food["calories_per_100g"]
                     )
 
-                    sugar_rate = added_sugar_reference_rate(food)
-
                     fibre_rank = sum(
-                        f["fibre_per_100g"]
-                        < food["fibre_per_100g"]
+                        1000 * f["fibre_per_100g"]
+                        / f["calories_per_100g"]
+                        < fibre_density
+
                         for f in available
+
                     ) / len(available)
 
                     sugar_rank = sum(
-                        added_sugar_reference_rate(f) > sugar_rate
+                        1000 * f["added_sugars_g_per_100g"]
+                        / f["calories_per_100g"]
+                        > sugar_density
+
                         for f in available
+
                     ) / len(available)
 
-                    # Relative food-quality ranking.
-                    # These weights are engineering priorities,
-                    # not medical nutrient limits.
+                    # Engineering ranking weights,
+                    # not clinical nutrient limits.
+
                     score = (
-                        2 * weekly_counts[food_key(food)]
+                        2 * weekly_counts[
+                            food_key(food)
+                        ]
+
                         - 0.45 * fibre_rank
+
                         - 0.45 * sugar_rank
+
                         - 0.20 * (
-                            food["food_id"] in favorites
+                            food["food_id"]
+                            in favorites
                         )
+
                         - 0.60 * rng.random()
                     )
 
+                # ==========================
+                # HEALTHY PROFILE OPTIMIZATION
+                # ==========================
+
                 else:
 
-                    # Original healthy-user optimization
                     meal_target = (
-                        target_calories * MEAL_SHARES[meal]
+                        target_calories
+                        * MEAL_SHARES[meal]
                     )
 
                     grams = choose_portion(
-                        food, meal, meal_target
+                        food,
+                        meal,
+                        meal_target
                     )
 
                     nutrition = nutrients_for_portion(
-                        food, grams
+                        food,
+                        grams
                     )
 
                     calorie_gap = (
                         abs(
-                            nutrition["calories"] - meal_target
+                            nutrition["calories"]
+                            - meal_target
                         ) / meal_target
                     )
 
                     protein_gap = 0.0
 
                     if target_protein is not None:
+
                         protein_target = (
-                            target_protein * MEAL_SHARES[meal]
+                            target_protein
+                            * MEAL_SHARES[meal]
                         )
 
                         protein_gap = max(
                             0,
-                            protein_target - nutrition["protein"]
+
+                            protein_target
+                            - nutrition["protein"]
+
                         ) / protein_target
 
                     score = (
                         calorie_gap
+
                         + 0.30 * protein_gap
-                        + weekly_counts[food_key(food)] * 0.15
+
+                        + weekly_counts[
+                            food_key(food)
+                        ] * 0.15
+
                         - (
                             0.025
-                            if food["food_id"] in favorites
+
+                            if food["food_id"]
+                            in favorites
+
                             else 0
                         )
                     )
 
                 scored.append(
-                    (score, food, grams, nutrition)
+                    (
+                        score,
+                        food,
+                        grams,
+                        nutrition
+                    )
                 )
+
+            # ==============================
+            # SELECT BEST CANDIDATE
+            # ==============================
 
             _, selected, grams, nutrition = min(
                 scored,
                 key=lambda item: item[0]
             )
 
-            selected_key = food_key(selected)
+            selected_key = food_key(
+                selected
+            )
 
-            today_used.add(selected_key)
-            weekly_counts[selected_key] += 1
+            today_used.add(
+                selected_key
+            )
+
+            weekly_counts[
+                selected_key
+            ] += 1
 
             entry = {
                 "meal": meal,
-                "food_id": selected["food_id"],
-                "food_item": selected["food_item"],
-                "diet_type": selected["diet_type"],
-                "ingredients": selected["ingredients"],
+
+                "food_id": selected[
+                    "food_id"
+                ],
+
+                "food_item": selected[
+                    "food_item"
+                ],
+
+                "diet_type": selected[
+                    "diet_type"
+                ],
+
+                "ingredients": selected[
+                    "ingredients"
+                ],
+
                 "preparation_method": selected[
                     "preparation_method"
                 ],
+
                 "nutrition": nutrition,
+
                 "health_warnings": selected.get(
-                    "health_warnings", []
+                    "health_warnings",
+                    []
                 ),
             }
 
+            # ==============================
+            # REFERENCE SERVING CALCULATIONS
+            # ==============================
+
             if reference_menu:
-                entry["reference_serving_g"] = grams
+
+                entry[
+                    "reference_serving_g"
+                ] = grams
 
                 for key in extra:
+
                     nutrition[key] = round(
-                        selected[key + "_per_100g"] * grams / 100,
+                        selected[
+                            key + "_per_100g"
+                        ] * grams / 100,
                         3
                     )
 
-                entry["added_sugar_proxy_g"] = None
+                entry[
+                    "added_sugar_proxy_g"
+                ] = None
 
-                if selected.get("added_sugar_proxy"):
-                    entry["added_sugar_proxy_g"] = (
-                        nutrition["added_sugars_g"]
-                    )
-                    nutrition["added_sugars_g"] = None
+                if selected.get(
+                    "added_sugar_proxy"
+                ):
+
+                    entry[
+                        "added_sugar_proxy_g"
+                    ] = nutrition[
+                        "added_sugars_g"
+                    ]
+
+                    nutrition[
+                        "added_sugars_g"
+                    ] = None
 
             else:
-                entry["portion_g"] = grams
+
+                entry[
+                    "portion_g"
+                ] = grams
 
                 for key in NUTRIENTS:
-                    daily_totals[key] += nutrition[key]
+
+                    daily_totals[key] += (
+                        nutrition[key]
+                    )
 
             day_meals.append(entry)
+
+        # ==================================
+        # DAILY NUTRITION SUMMARY
+        # ==================================
 
         day = {
             "day": day_name,
             "meals": day_meals,
         }
 
-        if not reference_menu:
+        if reference_menu:
+
+            keys = (
+                *NUTRIENTS,
+                *extra,
+                "free_sugars_g"
+            )
+
+            totals = {}
+
+            coverage = {}
+
+            for key in keys:
+
+                values = [
+                    meal["nutrition"].get(key)
+                    for meal in day_meals
+                ]
+
+                known = [
+                    value
+                    for value in values
+                    if value is not None
+                ]
+
+                totals[key] = (
+
+                    round(fsum(known), 3)
+
+                    if len(known) == len(day_meals)
+
+                    else None
+                )
+
+                coverage[key] = {
+
+                    "known_meals": len(known),
+
+                    "selected_meals": len(day_meals),
+
+                    "known_subtotal": (
+                        round(fsum(known), 3)
+                        if known
+                        else None
+                    ),
+                }
+
+            day[
+                "selected_meal_totals"
+            ] = totals
+
+            day[
+                "nutrient_coverage"
+            ] = coverage
+
+        else:
+
             day["totals"] = {
+
                 key: round(value, 1)
-                for key, value in daily_totals.items()
+
+                for key, value
+                in daily_totals.items()
             }
 
         weekly_plan.append(day)
 
+    # ======================================
+    # RETURN DIABETES REFERENCE TIMETABLE
+    # ======================================
+
     if reference_menu:
+
         return {
             "mode": "reference_menu",
+
             "diet_type": diet_type,
+
             "condition": condition,
+
             "days": weekly_plan,
+
             "summary": validate_plan(
-                weekly_plan, diet_type
+                weekly_plan,
+                diet_type
             ),
+
             "personal_targets_inferred": False,
+
             "complete_daily_intake": False,
         }
 
-    # Existing healthy-user refinement remains unchanged.
+    # ======================================
+    # ORIGINAL NUTRITIONAL REFINEMENT
+    # ======================================
+
     for entry in weekly_plan:
+
         refine_day(
             entry,
             catalog,
@@ -560,27 +1184,91 @@ def build_weekly_plan(
             target_protein,
         )
 
+    # ======================================
+    # GUARDED SODIUM OPTIMIZATION
+    # ======================================
+
+    for entry in weekly_plan:
+
+        baseline = entry["totals"]
+
+        energy_limit = max(
+
+            0.05 * target_calories,
+
+            abs(
+                baseline["calories"]
+                - target_calories
+            )
+        )
+
+        protein_floor = (
+
+            min(
+                0.95 * target_protein,
+                baseline["protein"]
+            )
+
+            if target_protein
+
+            else baseline["protein"]
+        )
+
+        refine_day(
+            entry,
+            catalog,
+            weekly_counts,
+            favorites,
+            target_calories,
+            target_protein,
+
+            limits=(
+                energy_limit,
+                protein_floor
+            ),
+
+            sodium_aware=True,
+        )
+
+    # ======================================
+    # FINAL HEALTHY USER RESPONSE
+    # ======================================
+
     return {
+
         "diet_type": diet_type,
+
         "condition": condition,
+
         "target_calories": target_calories,
+
         "target_protein": target_protein,
+
         "days": weekly_plan,
+
         "summary": validate_plan(
-            weekly_plan, diet_type
+            weekly_plan,
+            diet_type
         ),
+
         "nutrition_audit": audit_week(
             weekly_plan,
             catalog,
             target_calories,
             target_protein,
         ),
+
         "disclaimer": (
             "Development meal plan using estimated "
             "nutritional values. Not a medically "
             "validated diet prescription."
         ),
     }
+
+
+# ==========================================
+# TARGET-BASED PORTION REVIEW ENGINE
+# ==========================================
 
 def build_target_review_week(
     approved_options,
@@ -593,39 +1281,62 @@ def build_target_review_week(
     foods=None,
 ):
     """
-    Select from externally approved food and portion options
-    against supplied nutritional targets.
+    Arrange externally established food and portion
+    options against supplied nutrition bounds.
 
     Returns a candidate timetable for professional review.
+    Does not infer therapeutic nutrition targets.
     """
 
     from decimal import Decimal
+
     from itertools import product
+
     from math import prod
+
     from time import monotonic
 
     from food_loader import load_foods
+
     from condition_target_comparison import (
         TargetBound,
         compare_bounds,
     )
+
     from diabetes_carb_sugar import (
         MealCarbBound,
         validate_meal_targets,
     )
-    from personalized_constraint_engine import decimal_value
+
+    from personalized_constraint_engine import (
+        decimal_value
+    )
+
+    # ======================================
+    # INPUT VALIDATION
+    # ======================================
 
     if complete_day_confirmed is not True:
+
         raise ValueError(
-            "Supply approved options covering complete days"
+            "Supply approved options "
+            "covering complete days"
         )
 
-    if diet_type not in ("veg", "nonveg", "omnivore"):
-        raise ValueError("Invalid dietary preference")
+    if diet_type not in (
+        "veg",
+        "nonveg",
+        "omnivore"
+    ):
+        raise ValueError(
+            "Invalid dietary preference"
+        )
 
     if set(approved_options) != set(MEALS):
+
         raise ValueError(
-            "Supply approved choices for all four meal slots"
+            "Supply approved choices "
+            "for all four meal slots"
         )
 
     targets = [
@@ -633,19 +1344,32 @@ def build_target_review_week(
         for t in daily_targets
     ]
 
-    if any(t.basis != "daily_total" for t in targets):
+    if any(
+        t.basis != "daily_total"
+        for t in targets
+    ):
         raise ValueError(
-            "Explicit daily-total ranges are required"
+            "Explicit daily-total ranges "
+            "are required"
         )
 
     by_nutrient = {
-        t.nutrient: t for t in targets
+        t.nutrient: t
+        for t in targets
     }
 
     if len(by_nutrient) != len(targets):
-        raise ValueError("Duplicate nutrient target")
 
-    for key in ("calories", "carbs", "protein", "fats"):
+        raise ValueError(
+            "Duplicate nutrient target"
+        )
+
+    for key in (
+        "calories",
+        "carbs",
+        "protein",
+        "fats"
+    ):
 
         bound = by_nutrient.get(key)
 
@@ -655,56 +1379,102 @@ def build_target_review_week(
             or bound.maximum is None
         ):
             raise ValueError(
-                "Supply established energy and macronutrient ranges"
+                "Supply established energy "
+                "and macronutrient ranges"
             )
 
     meal_bounds = [
+
         MealCarbBound.model_validate(t)
+
         for t in meal_carb_targets
     ]
 
-    validate_meal_targets(meal_bounds)
+    validate_meal_targets(
+        meal_bounds
+    )
 
     per_meal = {
-        t.meal: t for t in meal_bounds
+
+        t.meal: t
+
+        for t in meal_bounds
     }
 
-    source = load_foods() if foods is None else foods
+    source = (
+
+        load_foods()
+
+        if foods is None
+
+        else foods
+    )
 
     source_index = {
-        f["food_id"]: f for f in source
+
+        f["food_id"]: f
+
+        for f in source
     }
 
     if len(source_index) != len(source):
-        raise ValueError("Duplicate food ID")
 
-    allowed, _ = select_foods(source, preferences)
+        raise ValueError(
+            "Duplicate food ID"
+        )
+
+    allowed, _ = select_foods(
+        source,
+        preferences
+    )
 
     allowed_ids = {
-        f["food_id"] for f in allowed
+
+        f["food_id"]
+
+        for f in allowed
     }
 
     keys = tuple(by_nutrient)
 
     pools = {
-        slot: [] for slot in MEALS
+
+        slot: []
+
+        for slot in MEALS
     }
 
     excluded_unknown = 0
 
+    # ======================================
+    # STATUS RESPONSE
+    # ======================================
+
     def stop(status):
+
         return {
+
             "status": status,
+
             "days": [],
+
             "summary": None,
+
             "requires_professional_review": True,
+
             "clinical_compliance": "not_assessed",
+
             "personal_targets_inferred": False,
+
             "target_verification": "not_verified",
+
             "excluded_unknown_options": excluded_unknown,
         }
 
-    # Build the eligible portion pool.
+    # ======================================
+    # ELIGIBLE PORTION POOL
+    # ======================================
+
     for slot in MEALS:
 
         seen = set()
@@ -719,25 +1489,36 @@ def build_target_review_week(
             )
 
             if not Decimal(0) < grams <= Decimal(1000):
+
                 raise ValueError(
-                    "Unsupported supplied portion amount"
+                    "Unsupported supplied "
+                    "portion amount"
                 )
 
-            identity = (food_id, grams)
+            identity = (
+                food_id,
+                grams
+            )
 
             if identity in seen:
                 continue
 
             seen.add(identity)
 
-            food = source_index.get(food_id)
+            food = source_index.get(
+                food_id
+            )
 
             if (
                 food is None
-                or food["food_category"] != slot
+
+                or food["food_category"]
+                != slot
             ):
+
                 raise ValueError(
-                    "Approved food ID or meal category mismatch"
+                    "Approved food ID "
+                    "or meal category mismatch"
                 )
 
             if food_id not in allowed_ids:
@@ -745,109 +1526,177 @@ def build_target_review_week(
 
             if (
                 diet_type != "omnivore"
-                and food["diet_type"] != diet_type
+
+                and food["diet_type"]
+                != diet_type
             ):
                 continue
 
             contributions = {}
 
+            # ==============================
+            # EXACT NUTRIENT ACCOUNTING
+            # ==============================
+
             for key in keys:
 
-                raw = food.get(key + "_per_100g")
+                raw = food.get(
+                    key + "_per_100g"
+                )
 
                 if (
                     raw in (None, "")
+
                     or key in (
                         "free_sugars_g",
                         "iodine_ug",
                     )
+
                     or (
                         key == "added_sugars_g"
-                        and food.get("added_sugar_proxy")
+
+                        and food.get(
+                            "added_sugar_proxy"
+                        )
                     )
+
                     or (
                         key == "carbs"
+
                         and food.get("carb_basis")
+
                         != "Available carbohydrate estimate"
                     )
                 ):
+
                     break
 
                 contributions[key] = (
+
                     decimal_value(raw, key)
+
                     * grams
+
                     / Decimal(100)
                 )
 
             if len(contributions) != len(keys):
+
                 excluded_unknown += 1
+
                 continue
+
+            # ==============================
+            # MEAL CARBOHYDRATE BOUNDS
+            # ==============================
 
             if slot in per_meal:
 
                 bound = per_meal[slot]
+
                 carbs = contributions["carbs"]
 
                 if (
                     bound.minimum is not None
+
                     and carbs < bound.minimum
+
                 ) or (
+
                     bound.maximum is not None
+
                     and carbs > bound.maximum
                 ):
+
                     continue
 
             pools[slot].append((
+
                 {
                     "meal": slot,
+
                     "food_id": food_id,
-                    "food_item": food["food_item"],
-                    "diet_type": food["diet_type"],
-                    "approved_portion_g": float(grams),
+
+                    "food_item": food[
+                        "food_item"
+                    ],
+
+                    "diet_type": food[
+                        "diet_type"
+                    ],
+
+                    "approved_portion_g": float(
+                        grams
+                    ),
                 },
+
                 contributions
             ))
 
     if not all(pools.values()):
+
         return stop(
             "no_evaluable_choices_for_slot"
         )
 
-    # Computational search limit.
-    if prod(len(pools[s]) for s in MEALS) > 20000:
-        return stop("daily_search_limit")
+    # ======================================
+    # COMPUTATIONAL SEARCH LIMIT
+    # ======================================
+
+    if prod(
+        len(pools[s])
+        for s in MEALS
+    ) > 20000:
+
+        return stop(
+            "daily_search_limit"
+        )
 
     candidates = []
 
-    # Find daily combinations satisfying the supplied bounds.
+    # ======================================
+    # DAILY CONSTRAINT SEARCH
+    # ======================================
+
     for combination in product(
         *(pools[s] for s in MEALS)
     ):
 
         meals = [
-            entry[0] for entry in combination
+            entry[0]
+            for entry in combination
         ]
 
         identities = [
-            food_key(m) for m in meals
+            food_key(m)
+            for m in meals
         ]
 
         if len(set(identities)) != 4:
             continue
 
         if diet_type == "omnivore" and sum(
-            m["diet_type"] == "veg" for m in meals
+
+            m["diet_type"] == "veg"
+
+            for m in meals
+
         ) != 2:
+
             continue
 
         totals = {
+
             key: sum(
+
                 (
                     entry[1][key]
                     for entry in combination
                 ),
+
                 Decimal(0)
             )
+
             for key in keys
         }
 
@@ -861,90 +1710,148 @@ def build_target_review_week(
         if comparison["comparison_status"] == (
             "within_all_supplied_bounds_estimate"
         ):
+
             candidates.append((
+
                 meals,
+
                 identities,
+
                 totals,
             ))
 
     if not candidates:
+
         return stop(
             "no_matching_day_for_supplied_inputs"
         )
 
+    # ======================================
+    # WEEKLY REPETITION-CONSTRAINED SEARCH
+    # ======================================
+
     used = Counter()
+
     week = []
+
     nodes = 0
+
     exhausted = False
+
     deadline = monotonic() + 2
 
-    # Assemble a complete week with repetition prevention.
     def search(day_index):
 
         nonlocal nodes, exhausted
 
         if day_index == len(DAYS):
+
             return True
 
-        if nodes >= 2000 or monotonic() >= deadline:
+        if (
+            nodes >= 2000
+
+            or monotonic() >= deadline
+        ):
+
             exhausted = True
+
             return False
 
         nodes += 1
 
         ordered = sorted(
+
             candidates,
+
             key=lambda c: sum(
-                used[k] for k in c[1]
+
+                used[k]
+
+                for k in c[1]
             )
         )
 
         for meals, identities, totals in ordered:
 
             if any(
-                used[k] >= 3 for k in identities
+
+                used[k] >= 3
+
+                for k in identities
             ):
+
                 continue
 
-            used.update(identities)
+            used.update(
+                identities
+            )
 
             week.append({
+
                 "day": DAYS[day_index],
+
                 "meals": [
-                    dict(m) for m in meals
+                    dict(m)
+                    for m in meals
                 ],
+
                 "estimated_target_nutrients": {
+
                     k: float(v)
+
                     for k, v in totals.items()
                 },
             })
 
             if search(day_index + 1):
+
                 return True
 
             week.pop()
-            used.subtract(identities)
+
+            used.subtract(
+                identities
+            )
 
             if exhausted:
+
                 return False
 
         return False
 
     if not search(0):
+
         return stop(
+
             "weekly_search_limit"
+
             if exhausted
+
             else "no_matching_week"
         )
 
-    output = stop("matching_week_for_review")
+    # ======================================
+    # TARGET REVIEW RESULT
+    # ======================================
+
+    output = stop(
+        "matching_week_for_review"
+    )
 
     output["days"] = week
+
     output["summary"] = validate_plan(
-        week, diet_type
+        week,
+        diet_type
     )
 
     return output
+
+
+# ==========================================
+# LOCAL SMOKE TEST
+# ==========================================
 
 if __name__ == "__main__":
 
@@ -955,25 +1862,41 @@ if __name__ == "__main__":
         target_protein=100,
     )
 
-    print("NutriAI - Seven-Day Meal Planner")
-    print("--------------------------------")
+    print(
+        "NutriAI - Seven-Day Meal Planner"
+    )
+
+    print(
+        "--------------------------------"
+    )
 
     for day in plan["days"]:
-        print(f"\n{day['day']}")
+
+        print(
+            f"\n{day['day']}"
+        )
 
         for food in day["meals"]:
+
             print(
+
                 f"  {food['meal'].title()}: "
+
                 f"{food['food_item']} "
+
                 f"({food['portion_g']} g)"
             )
 
         print(
+
             "  Daily nutrition:",
+
             day["totals"]
         )
 
     print(
+
         "\nWeekly summary:",
+
         plan["summary"]
     )

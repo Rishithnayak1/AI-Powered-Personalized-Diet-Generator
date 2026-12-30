@@ -311,10 +311,47 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
                    replaced=original_meals, slot=meal,
                    limits=(energy_limit, protein_floor))
         totals = entry["totals"]
-        if (abs(totals["calories"] - calories) > energy_limit
-                or totals["protein"] < protein_floor):
-            raise ValueError(f"No suitable replacement for {entry['day']}. "
-                             "Your original plan remains unchanged.")
+
+        if (
+            abs(totals["calories"] - calories) > energy_limit
+            or totals["protein"] < protein_floor
+        ):
+            raise ValueError(
+                f"No suitable replacement for {entry['day']}. "
+                "Your original plan remains unchanged."
+            )
+
+        # Sodium-aware second optimization pass
+        refine_day(
+            entry,
+            catalog,
+            counts,
+            favorites,
+            calories,
+            protein,
+            replaced=original_meals,
+            slot=meal,
+            limits=(
+                energy_limit,
+                protein_floor
+            ),
+            sodium_aware=True,
+        )
+
+        # Verify nutritional tolerances after refinement
+        totals = entry["totals"]
+
+        if (
+            abs(totals["calories"] - calories)
+            > energy_limit + 1e-8
+
+            or totals["protein"]
+            < protein_floor - 1e-8
+        ):
+            raise ValueError(
+                f"No suitable replacement for {entry['day']}. "
+                "Your original plan remains unchanged."
+            )
 
     # ======================================
     # FINAL WEEKLY PLAN VALIDATION
