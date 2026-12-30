@@ -10,29 +10,23 @@ from condition_target_comparison import SLOTS, TargetBound, compare_bounds
 from diabetes_reference import SOURCE_ID, diabetes_rule, compare_diabetes_fibre
 from diabetes_carb_sugar import (MealCarbBound, validate_meal_targets,
                                  population_comparisons, compare_meal_carbs)
-from thyroid_reference import (ThyroidReferenceContext, ThyroidTimingRecord,
-                               thyroid_nutrient_comparisons, thyroid_timing_comparisons)
 
 Answer = Literal["yes", "no", "unknown"]
 SUBTYPES = {
     "diabetes": {"type_1", "type_2", "prediabetes", "gestational", "other", "unknown"},
-    "thyroid": {"hypothyroidism", "hyperthyroidism", "other", "unknown"},
     "pcos": {"unknown"},
 }
 MEDICATION = {
     "diabetes": {"insulin", "insulin_and_other", "other", "none", "unknown"},
-    "thyroid": {"levothyroxine", "other", "none", "unknown"},
     "pcos": {"prescribed", "none", "unknown"},
 }
 METRICS = {
     "diabetes": ("calories", "carbs", "fibre", "total_sugars_g",
                  "added_sugars_g", "free_sugars_g", "protein", "sodium_mg", "saturated_fat_g"),
-    "thyroid": ("calories", "protein", "fibre", "calcium_mg", "iron_mg",
-                "iodine_ug"),
     "pcos": ("calories", "carbs", "protein", "fibre", "total_sugars_g",
              "added_sugars_g", "saturated_fat_g"),
 }
-BLOCKED = {"free_sugars_g", "iodine_ug"}
+BLOCKED = {"free_sugars_g"}
 CORE = ("calories", "protein", "carbs", "fats", "fibre")
 
 
@@ -45,7 +39,7 @@ class SelectedPortion(BaseModel):
 
 class ConditionReviewRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    condition: Literal["diabetes", "thyroid", "pcos"]
+    condition: Literal["diabetes", "pcos"]
     diagnosis_confirmed: Answer = "unknown"
     subtype: str = "unknown"
     medication: str = "unknown"
@@ -57,8 +51,6 @@ class ConditionReviewRequest(BaseModel):
     target_origin: Literal["reported_clinician", "synthetic_research"] | None = None
     targets: list[TargetBound] = Field(default_factory=list, max_length=20)
     meal_carbohydrate_targets: list[MealCarbBound] = Field(default_factory=list, max_length=4)
-    thyroid_reference_context: ThyroidReferenceContext | None = None
-    thyroid_timing_record: ThyroidTimingRecord | None = None
 
     @model_validator(mode="after")
     def validate_context(self):
@@ -66,13 +58,6 @@ class ConditionReviewRequest(BaseModel):
             raise ValueError("Unsupported diagnosis subtype for selected condition")
         if self.medication not in MEDICATION[self.condition]:
             raise ValueError("Unsupported medication category for selected condition")
-        if self.thyroid_reference_context is not None and self.condition != "thyroid":
-            raise ValueError("Thyroid reference context belongs only to thyroid review")
-        if self.thyroid_timing_record is not None and (
-            self.condition != "thyroid" or self.subtype != "hypothyroidism"
-            or self.medication != "levothyroxine" or self.diagnosis_confirmed != "yes"
-        ):
-            raise ValueError("Recorded timing comparison requires reported hypothyroidism and levothyroxine use")
         if self.selection_scope == "declared_complete_day":
             if {item.meal for item in self.foods} != SLOTS:
                 raise ValueError("All four meal slots must be present for daily comparisons")
@@ -136,10 +121,6 @@ def review_condition(request, foods=None):
         if request.subtype in {"type_1", "gestational"}:
             flags.append("specialist_diabetes_review_required")
         flags.append("personal_carbohydrate_and_sugar_targets_not_inferred")
-    elif condition == "thyroid":
-        if request.medication == "levothyroxine":
-            flags.append("food_medication_interaction_review_required")
-        flags.append("iodine_requirement_not_inferred")
     else:
         flags.append("no_automatic_carb_dairy_or_gluten_exclusion")
 
@@ -251,15 +232,6 @@ def review_condition(request, foods=None):
             # observed_fraction remains absent for an uncertain recipe composition.
             sugar_check["observed_fraction"] = None
 
-    timing_comparison = None
-    if condition == "thyroid":
-        evidence_comparisons.extend(thyroid_nutrient_comparisons(
-            request.thyroid_reference_context, exact_totals, missing_by_metric,
-            complete_day=request.selection_scope == "declared_complete_day",
-            pregnancy=request.pregnant_or_lactating, comorbidity=request.other_medical_conditions))
-        if request.thyroid_timing_record is not None:
-            timing_comparison = thyroid_timing_comparisons(request.thyroid_timing_record, registry)
-
     return {
         "condition": condition,
         "status": "clinical_review_required",
@@ -281,7 +253,6 @@ def review_condition(request, foods=None):
         "target_comparison": comparisons,
         "meal_carbohydrate_comparison": meal_comparison,
         "evidence_comparisons": evidence_comparisons,
-        "thyroid_timing_comparison": timing_comparison,
         "notes": [
             "Self-reported context is not clinical verification.",
             "These estimates describe user-selected foods, not recommended portions.",

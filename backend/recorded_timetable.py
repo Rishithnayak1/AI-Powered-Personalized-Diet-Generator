@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from database import get_db
 from condition_target_comparison import TargetBound
 
-Condition = Literal["diabetes", "thyroid", "pcos"]
+Condition = Literal["diabetes", "pcos"]
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 SLOTS = ("breakfast", "lunch", "snacks", "dinner")
 
@@ -61,7 +61,7 @@ def initialize_recorded_timetables():
     with get_db() as db:
         db.execute("""CREATE TABLE IF NOT EXISTS recorded_condition_timetables (
             user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-            condition TEXT NOT NULL CHECK(condition IN ('diabetes','thyroid','pcos')),
+            condition TEXT NOT NULL CHECK(condition IN ('diabetes','pcos')),
             payload TEXT,
             version INTEGER NOT NULL CHECK(version >= 1),
             updated_at TEXT NOT NULL,

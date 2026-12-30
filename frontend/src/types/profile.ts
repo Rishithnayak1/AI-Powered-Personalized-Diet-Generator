@@ -7,7 +7,6 @@ export type DietPreference =
 export type HealthCondition =
   | "healthy"
   | "diabetes"
-  | "thyroid"
   | "pcos";
 
 export type FitnessGoal =

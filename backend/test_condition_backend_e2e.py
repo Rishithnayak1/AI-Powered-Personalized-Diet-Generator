@@ -20,7 +20,7 @@ READINESS = "/api/nutrition/constraint-readiness"
 ASSESS = "/api/nutrition/assess"
 PERSONAL = "/api/personalized-plan/generate"
 BASIC = "/api/meal-plan/generate"
-CONDITIONS = ("diabetes", "thyroid", "pcos")
+CONDITIONS = ("diabetes", "pcos")
 SLOTS = ("breakfast", "lunch", "snacks", "dinner")
 ASSESS_PROFILE = {"age": 30, "sex": "female", "heightCm": 165, "weightKg": 65,
                   "activityLevel": "medium", "fitnessGoal": "muscle_gain",
@@ -107,7 +107,7 @@ class ConditionBackendE2E(unittest.TestCase):
             "groups": [group("diabetes"), group("pcos")]}).status_code, 401)
 
     def test_02_screening_and_catalogue_coverage(self):
-        rules = {"diabetes": "DIAB_CONTEXT", "thyroid": "THYROID_CONTEXT", "pcos": "PCOS_CONTEXT"}
+        rules = {"diabetes": "DIAB_CONTEXT", "pcos": "PCOS_CONTEXT"}
         for condition in CONDITIONS:
             with self.subTest(condition=condition):
                 r = self.body(self.post(REVIEW, {"condition": condition}))
@@ -121,7 +121,7 @@ class ConditionBackendE2E(unittest.TestCase):
         self.assertEqual(self.history_count(), 0)
 
     def test_03_actual_catalogue_arithmetic(self):
-        for condition, nutrient in (("diabetes", "carbs"), ("thyroid", "calcium_mg"),
+        for condition, nutrient in (("diabetes", "carbs"),
                                     ("pcos", "fibre")):
             with self.subTest(condition=condition):
                 expected = sum((Decimal(str(f[nutrient + "_per_100g"])) for f in self.rows),
@@ -135,7 +135,7 @@ class ConditionBackendE2E(unittest.TestCase):
         self.assertEqual(self.history_count(), 0)
 
     def test_04_unknown_nutrients_and_invalid_day(self):
-        for condition, nutrient in (("diabetes", "free_sugars_g"), ("thyroid", "iodine_ug")):
+        for condition, nutrient in (("diabetes", "free_sugars_g"),):
             r = self.body(self.post(REVIEW, self.review_payload(condition,
                 [{"nutrient": nutrient, "maximum": 1}])))
             self.assertEqual(r["target_comparison"]["comparison_status"], "incomplete_data")
@@ -183,6 +183,23 @@ class ConditionBackendE2E(unittest.TestCase):
         self.assertEqual(self.history_count(), 1)
         saved = self.body(self.client.get("/api/meal-history/" + str(r["history_id"])))
         self.assertEqual(saved["assessment"], r["assessment"])
+
+    def test_retired_profile_requires_new_selection(self):
+        retired = dict(ASSESS_PROFILE, healthCondition="thyroid")
+        self.assertEqual(self.post("/api/profile", retired).status_code, 422)
+        self.assertEqual(self.post(REVIEW, {"condition": "thyroid"}).status_code, 422)
+        with self.db() as db:
+            db.execute("INSERT INTO user_profiles(user_id,profile_json) VALUES(?,?)",
+                       (self.uid, json.dumps(retired)))
+        result = self.body(self.client.get("/api/profile"))
+        self.assertIsNone(result["profile"])
+        self.assertTrue(result["profile_update_required"])
+        with self.db() as db:
+            raw = db.execute("SELECT profile_json FROM user_profiles WHERE user_id=?",
+                             (self.uid,)).fetchone()[0]
+            self.assertEqual(json.loads(raw), retired)
+        self.body(self.post("/api/profile", dict(ASSESS_PROFILE, healthCondition="pcos")))
+        self.assertEqual(self.body(self.client.get("/api/profile"))["profile"]["healthCondition"], "pcos")
 
     def test_08_legacy_clinical_history_not_regenerable(self):
         with self.db() as db:

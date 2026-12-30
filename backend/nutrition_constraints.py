@@ -5,7 +5,7 @@ from pathlib import Path
 
 REGISTRY = "nutritional_constraints.json"
 ROOT = Path(__file__).resolve().parents[1] / "datasets"
-CONDITIONS = {"healthy", "diabetes", "pcos", "thyroid"}
+CONDITIONS = {"healthy", "diabetes", "pcos"}
 METRICS = {
     "known_added_sugars_energy_fraction": "<",
     "sodium_mg": "<",

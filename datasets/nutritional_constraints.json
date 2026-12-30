@@ -118,51 +118,6 @@
       "evidence": "General population guidance on free sugars, also relevant to the PCOS guideline's healthy eating approach.",
       "limitations": "This is a general nutrition cue and does not establish a PCOS-specific threshold.",
       "mode": "advisory"
-    },
-    {
-      "rule_id": "THYR_001",
-      "condition": "thyroid",
-      "food_or_pattern": "soy",
-      "match_tag": "soy",
-      "action": "MEDICATION_TIMING_REVIEW",
-      "reason": "For levothyroxine users, review soy-containing foods with the prescriber or pharmacist.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323320/",
-      "source_title": "ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism",
-      "source_author": "European Thyroid Association",
-      "source_year": 2025,
-      "evidence": "Guideline describes food interactions that can affect levothyroxine absorption.",
-      "limitations": "Medication status and formulation are unknown. No automatic food exclusion or timing prescription.",
-      "mode": "advisory"
-    },
-    {
-      "rule_id": "THYR_002",
-      "condition": "thyroid",
-      "food_or_pattern": "milk",
-      "match_tag": "milk",
-      "action": "MEDICATION_TIMING_REVIEW",
-      "reason": "For levothyroxine users, review milk-related absorption concerns with the prescriber or pharmacist.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323320/",
-      "source_title": "ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism",
-      "source_author": "European Thyroid Association",
-      "source_year": 2025,
-      "evidence": "Guideline describes milk/calcium-related absorption concerns.",
-      "limitations": "Medication status and formulation are unknown. No automatic milk exclusion.",
-      "mode": "advisory"
-    },
-    {
-      "rule_id": "THYR_003",
-      "condition": "thyroid",
-      "food_or_pattern": "individual clinical review",
-      "match_tag": "",
-      "action": "CLINICIAN_REVIEW",
-      "reason": "Confirm thyroid diagnosis, treatment and any clinician-prescribed dietary requirements.",
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323320/",
-      "source_title": "ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism",
-      "source_author": "European Thyroid Association",
-      "source_year": 2025,
-      "evidence": "Guideline addresses levothyroxine treatment for hypothyroidism.",
-      "limitations": "The profile only records a broad thyroid label; no diagnosis subtype, iodine intake or medicine timing is established.",
-      "mode": "advisory"
     }
   ]
 }

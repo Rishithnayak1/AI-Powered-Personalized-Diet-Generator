@@ -15,14 +15,14 @@ def experiment(condition, nutrient, **kwargs):
 
 class ConditionWeeklyGateTests(unittest.TestCase):
     def test_real_condition_gate_unchanged(self):
-        for condition in ("diabetes", "thyroid", "pcos"):
+        for condition in ("diabetes", "pcos"):
             r = solve_joint_week(dict(PROFILE, condition=condition), SCENARIO, PREFS,
                                  condition_experiment=experiment(condition, "protein", minimum=1))
             self.assertEqual(r["status"], "profile_review_required")
             self.assertIsNone(r["plan"])
 
     def test_unavailable_fields_block(self):
-        for condition, nutrient in (("diabetes", "free_sugars_g"), ("thyroid", "iodine_ug")):
+        for condition, nutrient in (("diabetes", "free_sugars_g"),):
             r = solve_joint_week(PROFILE, SCENARIO, PREFS,
                                  condition_experiment=experiment(condition, nutrient, maximum=1))
             self.assertEqual(r["status"], "condition_nutrient_data_blocked")
@@ -35,7 +35,7 @@ class ConditionWeeklyGateTests(unittest.TestCase):
                 experiment("diabetes", "carbs", maximum=1), target_origin="reported_clinician"))
 
     def test_reject_unsupported_and_excess_precision(self):
-        for e in (experiment("thyroid", "total_sugars_g", maximum=1),
+        for e in (experiment("pcos", "sodium_mg", maximum=1),
                   experiment("pcos", "protein", maximum=Decimal("0.00001"))):
             with self.assertRaises(ValueError):
                 ConditionExperiment.model_validate(e)
@@ -55,24 +55,24 @@ class ConditionWeeklyGateTests(unittest.TestCase):
             add_bounds(m, {"protein": protein, "calories": 2000}, e, 1)
             self.assertEqual(m.checks, expected)
         e = ConditionExperiment.model_validate(
-            experiment("thyroid", "calcium_mg", minimum=Decimal("0.1234")))
+            experiment("diabetes", "total_sugars_g", minimum=Decimal("0.1234")))
         for value, expected in ((4936, True), (4935, False)):
             m = Model()
-            add_bounds(m, {"calcium_mg": value}, e, 40000)
+            add_bounds(m, {"total_sugars_g": value}, e, 40000)
             self.assertEqual(m.checks, [expected])
 
     def test_extra_candidate_missing_not_imputed(self):
-        e = ConditionExperiment.model_validate(experiment("thyroid", "calcium_mg", minimum=1))
-        rows = [({"food_id": "a", "calcium_mg_per_100g": 1.2345}, {}),
+        e = ConditionExperiment.model_validate(experiment("diabetes", "total_sugars_g", minimum=1))
+        rows = [({"food_id": "a", "total_sugars_g_per_100g": 1.2345}, {}),
                 ({"food_id": "b"}, {})]
         def exact(value, factor, label):
             n = Decimal(str(value)) * factor
             self.assertEqual(n, n.to_integral_value())
             return int(n)
         candidates, missing, metrics = extend_candidates(rows, e, exact, 40000, 25)
-        self.assertEqual(metrics, ["calcium_mg"])
-        self.assertEqual(missing, {"b": ["calcium_mg"]})
-        self.assertEqual(candidates[0][1]["calcium_mg"], 12345)
+        self.assertEqual(metrics, ["total_sugars_g"])
+        self.assertEqual(missing, {"b": ["total_sugars_g"]})
+        self.assertEqual(candidates[0][1]["total_sugars_g"], 12345)
         self.assertEqual(len(candidates), 1)
 
     def test_independent_audit_and_missing(self):
@@ -87,10 +87,10 @@ class ConditionWeeklyGateTests(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec("ortools"), "requires pinned research OR-Tools")
 class ConditionWeeklySolverTests(unittest.TestCase):
-    def test_all_three_test_groups(self):
-        foods = [dict(f, calcium_mg_per_100g=10) for f in FOODS]
+    def test_supported_experiments(self):
+        foods = [dict(f, total_sugars_g_per_100g=10) for f in FOODS]
         for e in (experiment("diabetes", "added_sugars_g", maximum=0),
-                  experiment("thyroid", "calcium_mg", minimum=1),
+                  experiment("diabetes", "total_sugars_g", minimum=1),
                   experiment("pcos", "protein", basis="energy_fraction",
                              minimum=Decimal("0.2"), maximum=Decimal("0.2"))):
             with self.subTest(condition=e["condition"]):
@@ -111,7 +111,7 @@ class ConditionWeeklySolverTests(unittest.TestCase):
 
     def test_missing_data_no_plan(self):
         r = solve_joint_week(PROFILE, SCENARIO, PREFS, foods=FOODS,
-                             condition_experiment=experiment("thyroid", "calcium_mg", minimum=1))
+                             condition_experiment=experiment("diabetes", "total_sugars_g", minimum=1))
         self.assertEqual(r["status"], "no_eligible_food_for_slot", r)
         self.assertEqual(len(r["exclusion_report"]["missing_condition_fields"]), len(FOODS))
         self.assertIsNone(r["plan"])

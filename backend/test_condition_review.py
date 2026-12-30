@@ -6,9 +6,9 @@ from food_loader import load_foods
 
 
 class ConditionReviewTests(unittest.TestCase):
-    def test_all_three_use_distinct_evidence_context(self):
+    def test_both_conditions_use_distinct_evidence_context(self):
         for condition, rule in (("diabetes", "DIAB_CONTEXT"),
-                                ("thyroid", "THYROID_CONTEXT"), ("pcos", "PCOS_CONTEXT")):
+                                ("pcos", "PCOS_CONTEXT")):
             out = review_condition(ConditionReviewRequest(condition=condition))
             self.assertIn(rule, [r["rule_id"] for r in out["context_rules"]])
             self.assertFalse(out["automated_therapeutic_plan_enabled"])
@@ -24,12 +24,6 @@ class ConditionReviewTests(unittest.TestCase):
                                food["carbs_per_100g"] * 1.5, places=3)
         self.assertIsNone(out["estimated_nutrients"]["free_sugars_g"]["estimated_total"])
 
-    def test_thyroid_levothyroxine_is_contextual_not_a_food_ban(self):
-        out = review_condition(ConditionReviewRequest(
-            condition="thyroid", subtype="hypothyroidism", medication="levothyroxine"))
-        self.assertIn("food_medication_interaction_review_required", out["review_flags"])
-        self.assertFalse(out["automated_therapeutic_plan_enabled"])
-
     def test_reported_complete_pcos_does_not_unlock_treatment(self):
         out = review_condition(ConditionReviewRequest(
             condition="pcos", diagnosis_confirmed="yes", medication="none",
@@ -41,7 +35,7 @@ class ConditionReviewTests(unittest.TestCase):
 
     def test_wrong_subtype_and_unknown_food_rejected(self):
         with self.assertRaises(ValidationError):
-            ConditionReviewRequest(condition="thyroid", subtype="type_1")
+            ConditionReviewRequest(condition="pcos", subtype="type_1")
         with self.assertRaises(ValueError):
             review_condition(ConditionReviewRequest(
                 condition="pcos", foods=[{"food_id": "not-found", "portion_g": 100}]))

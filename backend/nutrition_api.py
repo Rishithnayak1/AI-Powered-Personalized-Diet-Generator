@@ -1,3 +1,4 @@
+import json
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
@@ -51,7 +52,7 @@ class UserProfile(BaseModel):
     heightCm: float = Field(ge=80, le=250)
     weightKg: float = Field(ge=15, le=300)
     dietPreference: Literal["vegetarian", "non_vegetarian", "omnivore"]
-    healthCondition: Literal["healthy", "diabetes", "thyroid", "pcos"]
+    healthCondition: Literal["healthy", "diabetes", "pcos"]
     fitnessGoal: Literal[
         "weight_loss", "weight_gain", "muscle_gain",
         "muscle_gain_fat_loss", "muscle_gain_weight_gain"
@@ -157,15 +158,14 @@ def load_profile(
             WHERE user_id = ?
         """, (user["id"],)).fetchone()
 
-    return {
-        "success": True,
-        "profile": (
-            UserProfile.model_validate_json(
-                record["profile_json"]
-            )
-            if record else None
-        )
-    }
+    if not record:
+        return {"success": True, "profile": None}
+
+    saved = json.loads(record["profile_json"])
+    if saved.get("healthCondition") not in ("healthy", "diabetes", "pcos"):
+        # Reopen onboarding without rewriting a retired condition as healthy.
+        return {"success": True, "profile": None, "profile_update_required": True}
+    return {"success": True, "profile": UserProfile.model_validate(saved)}
 
 
 @app.post("/api/profile")

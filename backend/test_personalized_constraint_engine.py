@@ -139,7 +139,7 @@ class EngineTests(unittest.TestCase):
     def test_condition_review_not_automatic_food_bans(self):
         p, d, f = sample()
         for condition, expected in (("diabetes", "DIAB_CONTEXT"), ("pcod", "PCOS_CONTEXT"),
-                                     ("thyroid", "THYROID_CONTEXT")):
+                                     ("pcos", "PCOS_CONTEXT")):
             p["condition"] = condition
             r = run(p, d, f)
             self.assertEqual(r["plan_status"], "profile_review_required")
@@ -159,7 +159,7 @@ class EngineTests(unittest.TestCase):
         self.assertIn("allergen_safety_requires_review", r["scope"]["review_reasons"])
         r = evaluate_day(p, d, f)
         self.assertIn("allergy_status_not_assessed", r["scope"]["review_reasons"])
-        p["condition"] = "thyroid"
+        p["condition"] = "pcos"
         with self.assertRaises(ValueError):
             run(p, d, f)
 

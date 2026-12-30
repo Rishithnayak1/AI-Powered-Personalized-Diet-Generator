@@ -27,9 +27,9 @@ A missing value cannot be interpreted as zero; selected incomplete data makes a 
 - Age, sex, height, weight and activity influence the supported energy estimation workflow; review the existing equations and factors before applying them.
 - Goal is an input for a reviewed energy assessment, not permission to assign an unsupported dietary restriction. The existing two routes disagree about the weight-loss energy adjustment. Unify their calculations and verify applicability before deriving personalized energy-linked nutrient references. The Mifflin-St Jeor original study estimates resting energy expenditure in healthy adults, not personalized TDEE factors or a weight-loss prescription.
 - Food preference and lifestyle influence ranking; user exclusions and allergies remain separate from nutrient limits. Missing ingredient and cross-contact evidence must not be represented as safe.
-- For condition-specific rules, collect appropriate clinical context only if the application can handle it securely and with clinical oversight. Diabetes type/treatment, thyroid subtype and levothyroxine status, and individual nutrition targets are not provided by current broad condition labels. Do not infer them.
+- For condition-specific rules, collect appropriate clinical context only if the application can handle it securely and with clinical oversight. Diabetes type/treatment, and individual nutrition targets are not provided by current broad condition labels. Do not infer them.
 
-The ADA diabetes guideline supports individualized care and fibre-rich carbohydrate sources. The PCOS guideline does not establish one universally superior diet; the ETA thyroid guideline discusses medication-food interactions in hypothyroidism treatment. None supports banning all foods containing sugar, salt, soy or milk in all users with these labels. No new disease-specific dietary prescription is introduced.
+The ADA diabetes guideline supports individualized care and fibre-rich carbohydrate sources. The PCOS guideline does not establish one universally superior diet. Neither supports banning all foods containing sugar, salt, soy or milk in all users with these labels. No new disease-specific dietary prescription is introduced.
 
 ## Calculation and constraint workflow (next step)
 
@@ -47,7 +47,6 @@ See the structured source register for exact guide titles and sections.
 - [WHO Total fat, 2023](https://www.who.int/publications/i/item/9789240073654)
 - [ADA Standards of Care in Diabetes, 2026, section 5](https://doi.org/10.2337/dc26-S005)
 - [International PCOS guideline, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10477934/)
-- [European Thyroid Association levothyroxine guideline, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12323320/)
 - [Mifflin et al., 1990](https://pubmed.ncbi.nlm.nih.gov/2305711/)
 
 ## Verification

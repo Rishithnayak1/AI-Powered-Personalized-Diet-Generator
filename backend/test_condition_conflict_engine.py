@@ -27,13 +27,12 @@ class ConflictReviewTests(unittest.TestCase):
         self.assertFalse(r["automated_therapeutic_plan_enabled"])
 
     def test_inclusive_intersection_and_tied_provenance(self):
-        r = review(group("diabetes", "protein", minimum=1, maximum=2),
-                   group("thyroid", "protein", minimum=2, maximum=3),
+        r = review(group("diabetes", "protein", minimum=2, maximum=2),
                    group("pcos", "protein", minimum=2))
         self.assertEqual(r["status"], "no_direct_interval_conflict")
         b = r["intervals"][0]
         self.assertEqual((b["effective_minimum"], b["effective_maximum"]), ("2", "2"))
-        self.assertEqual(b["minimum_from"], ["pcos", "thyroid"])
+        self.assertEqual(b["minimum_from"], ["diabetes", "pcos"])
 
     def test_mixed_bases_not_compared(self):
         r = review(group("diabetes", "carbs", maximum=1),
@@ -44,18 +43,18 @@ class ConflictReviewTests(unittest.TestCase):
         self.assertEqual(r["clinical_compliance"], "not_assessed")
 
     def test_blocked_metric_not_certified(self):
-        r = review(group("thyroid", "iodine_ug", minimum=1),
+        r = review(group("diabetes", "free_sugars_g", minimum=1),
                    group("pcos", "fibre", maximum=1))
         self.assertEqual(r["status"], "condition_nutrient_data_blocked")
-        self.assertEqual(r["blocked_nutrients"], ["iodine_ug"])
+        self.assertEqual(r["blocked_nutrients"], ["free_sugars_g"])
 
     def test_invalid_duplicate_and_reported_origin(self):
         g = group("pcos", "protein", maximum=1)
         with self.assertRaises(ValueError):
             review(g, g)
         with self.assertRaises(ValueError):
-            review(g, group("thyroid", "protein", minimum=1), origin="reported_clinician")
-        r = review(g, group("thyroid", "protein", minimum=1),
+            review(g, group("diabetes", "protein", minimum=1), origin="reported_clinician")
+        r = review(g, group("diabetes", "protein", minimum=1),
                    origin="reported_clinician", available="yes")
         self.assertFalse(r["clinical_targets_verified"])
 
@@ -68,8 +67,8 @@ class ConflictReviewTests(unittest.TestCase):
         self.assertIsNone(r["plan"])
 
     def test_multiple_conditions_do_not_bypass_clinical_gate(self):
-        r = solve_joint_week(dict(PROFILE, condition="thyroid"), SCENARIO, PREFS,
-            condition_experiments=[experiment("thyroid", "protein", minimum=1),
+        r = solve_joint_week(dict(PROFILE, condition="diabetes"), SCENARIO, PREFS,
+            condition_experiments=[experiment("diabetes", "protein", minimum=1),
                                    experiment("pcos", "protein", maximum=5)])
         self.assertEqual(r["status"], "profile_review_required")
         self.assertIsNone(r["plan"])
@@ -77,13 +76,13 @@ class ConflictReviewTests(unittest.TestCase):
     def test_reject_nonsynthetic_group(self):
         with self.assertRaises(ValueError):
             solve_joint_week(PROFILE, SCENARIO, PREFS,
-                condition_experiments=[dict(experiment("thyroid", "protein", minimum=1),
+                condition_experiments=[dict(experiment("diabetes", "protein", minimum=1),
                                             target_origin="reported_clinician"),
                                        experiment("pcos", "protein", maximum=5)])
 
     def test_blocked_prevents_solver(self):
         r = solve_joint_week(PROFILE, SCENARIO, PREFS,
-            condition_experiments=[experiment("thyroid", "iodine_ug", minimum=1),
+            condition_experiments=[experiment("diabetes", "free_sugars_g", minimum=1),
                                    experiment("pcos", "fibre", maximum=5)])
         self.assertEqual(r["status"], "condition_nutrient_data_blocked")
         self.assertIsNone(r["solver_status"])
@@ -91,11 +90,10 @@ class ConflictReviewTests(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec("ortools"), "requires pinned research OR-Tools")
 class ConflictSolverTests(unittest.TestCase):
-    def test_three_group_joint_feasibility(self):
+    def test_two_group_joint_feasibility(self):
         foods = [dict(f, calcium_mg_per_100g=10) for f in FOODS]
         r = solve_joint_week(PROFILE, SCENARIO, PREFS, foods=foods, max_time_seconds=10,
             condition_experiments=[experiment("diabetes", "added_sugars_g", maximum=0),
-                                   experiment("thyroid", "calcium_mg", minimum=1),
                                    experiment("pcos", "protein", basis="energy_fraction",
                                               minimum="0.2", maximum="0.2")])
         self.assertEqual(r["status"], "feasible_joint_research_week", r)

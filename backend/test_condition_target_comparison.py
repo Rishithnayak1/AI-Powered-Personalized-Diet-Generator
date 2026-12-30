@@ -40,8 +40,8 @@ class ConditionTargetTests(unittest.TestCase):
         }]), FOODS)
         self.assertEqual(out["target_comparison"]["checks"][0]["status"], "within_supplied_bounds")
 
-    def test_free_sugar_and_iodine_unavailable(self):
-        for condition, nutrient in (("diabetes", "free_sugars_g"), ("thyroid", "iodine_ug")):
+    def test_free_sugar_unavailable(self):
+        for condition, nutrient in (("diabetes", "free_sugars_g"),):
             out = review_condition(request(condition, [{"nutrient":nutrient, "maximum":1}]), FOODS)
             c = out["target_comparison"]["checks"][0]
             self.assertEqual(c["status"], "not_evaluable")

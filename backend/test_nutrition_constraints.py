@@ -18,13 +18,13 @@ class ConstraintTests(unittest.TestCase):
                 (root / filename).write_bytes((ROOT / filename).read_bytes())
             with patch("food_loader.DATASET_DIR", root):
                 for c, n in (("healthy", 2), ("diabetes", 5), ("pcos", 4),
-                             ("pcod", 4), ("thyroid", 5)):
+                             ("pcod", 4)):
                     self.assertEqual(len(load_health_rules(c)), n)
                     r = filter_foods(condition=c, diet_type="veg")
                     self.assertEqual(r["total_eligible"], 150)
                     self.assertEqual(r["total_excluded"], 0)
                 self.assertTrue(any(w["source_url"] for f in
-                      filter_foods(condition="thyroid")["eligible_foods"]
+                      filter_foods(condition="diabetes")["eligible_foods"]
                       for w in f["health_warnings"]))
                 with self.assertRaises(ValueError):
                     load_health_rules("invalid")

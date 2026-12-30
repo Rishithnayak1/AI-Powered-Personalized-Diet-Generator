@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./RecordedTimetable.css";
 
-type Condition = "diabetes" | "thyroid" | "pcos";
+type Condition = "diabetes" | "pcos";
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 const SLOTS = ["breakfast", "lunch", "snacks", "dinner"] as const;
 type Day = {day: typeof DAYS[number]} & Record<typeof SLOTS[number], string>;

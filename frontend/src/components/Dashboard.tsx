@@ -153,7 +153,6 @@ function label(value: string): string {
     omnivore: "Omnivore",
     healthy: "No listed condition",
     diabetes: "Diabetes",
-    thyroid: "Thyroid condition",
     pcos: "PCOD / PCOS",
     weight_loss: "Weight loss",
     weight_gain: "Weight gain",
@@ -220,8 +219,14 @@ type ReferenceMenu = {
     is_intake_target: false;
   } | null;
 
-  days: Array<{
+    days: Array<{
     day: string;
+
+    selected_meal_totals?: Record<
+      string,
+      number | null
+    >;
+
     meals: Array<{
       meal: string;
       food_id: string;
@@ -445,7 +450,50 @@ function ReferenceMenuView({
 
         </div>
       )}
+      {day?.selected_meal_totals && (
 
+        <section>
+
+          <h2>Selected Meals — Nutrition Summary</h2>
+
+          <p>
+            Estimated nutritional values for the four
+            displayed reference servings.
+          </p>
+
+          <div className="weekly-target-grid">
+
+            {metrics.map(([key, caption, unit]) => {
+
+              const value =
+                day.selected_meal_totals?.[key];
+
+              return (
+
+                <article
+                  className="weekly-target-card"
+                  key={key}
+                >
+
+                  <span>{caption}</span>
+
+                  <strong>
+                    {value == null
+                      ? "—"
+                      : `${number(value, 1)} ${unit}`}
+                  </strong>
+
+                </article>
+
+              );
+
+            })}
+
+          </div>
+
+        </section>
+
+      )}
       {day && (
         <div className="weekly-meal-grid">
 
@@ -713,7 +761,14 @@ return () => {
   // NUTRITION DATA
   // ==========================================
 
-  const calculated = personalized?.assessment;
+  const calculated = personalized?.assessment ?? (
+    assessment?.calculationStatus === "estimated"
+      ? {
+          target_calories: assessment.dailyCalories,
+          target_protein: assessment.proteinGrams,
+        }
+      : undefined
+  );
 // ==========================================
 // FOOD REPLACEMENT AND MEAL REGENERATION
 // ==========================================
@@ -1721,7 +1776,42 @@ async function changePlan(
 
               )}
 
+            {!personalized &&
+              assessment?.calculationStatus === "estimated" && (
 
+                <div className="weekly-target-grid">
+
+                  <article className="weekly-target-card">
+                    <span>Daily calorie target</span>
+                    <strong>
+                      {number(assessment.dailyCalories)} kcal
+                    </strong>
+                  </article>
+
+                  <article className="weekly-target-card">
+                    <span>Daily protein target</span>
+                    <strong>
+                      {number(assessment.proteinGrams)} g
+                    </strong>
+                  </article>
+
+                  <article className="weekly-target-card">
+                    <span>Daily carbohydrate target</span>
+                    <strong>
+                      {number(assessment.carbsGrams)} g
+                    </strong>
+                  </article>
+
+                  <article className="weekly-target-card">
+                    <span>Daily fat target</span>
+                    <strong>
+                      {number(assessment.fatsGrams)} g
+                    </strong>
+                  </article>
+
+                </div>
+
+            )}
               {planError && (
 
                 <div

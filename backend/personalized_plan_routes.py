@@ -73,7 +73,6 @@ def build_personalized_response(profile: UserProfile, preferences=None):
             "healthy": "healthy",
             "diabetic": "diabetes",
             "diabetes": "diabetes",
-            "thyroid": "thyroid",
             "pcod": "pcos",
             "pcos": "pcos",
             "pcod/pcos": "pcos",
@@ -260,11 +259,13 @@ def generate_personalized_plan(
             )
 
         except ValueError as exc:
+
             raise HTTPException(
-                422, str(exc)
+                422,
+                str(exc)
             ) from exc
 
-            assessment = estimate(
+        assessment = estimate(
             age=saved["age"],
             sex=saved["sex"],
             height_cm=saved["heightCm"],

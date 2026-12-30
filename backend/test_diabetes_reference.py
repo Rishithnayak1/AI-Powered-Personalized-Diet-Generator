@@ -79,7 +79,7 @@ class DiabetesReferenceTests(unittest.TestCase):
             ConditionReviewRequest(**dict(payload, foods=selection[:3]))
 
     def test_other_conditions_do_not_inherit_diabetes_rule(self):
-        for c in ("thyroid", "pcos"):
+        for c in ("pcos",):
             r = review_condition(ConditionReviewRequest(condition=c))
             self.assertNotIn(RULE_ID, [check["rule_id"] for check in r["evidence_comparisons"]])
 

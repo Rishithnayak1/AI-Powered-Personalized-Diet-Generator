@@ -12,7 +12,7 @@ from personalized_constraint_engine import decimal_value
 
 class ConditionExperiment(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    condition: Literal["diabetes", "thyroid", "pcos"]
+    condition: Literal["diabetes", "pcos"]
     target_origin: Literal["synthetic_research"]
     targets: list[TargetBound] = Field(min_length=1, max_length=20)
 

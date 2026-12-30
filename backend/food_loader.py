@@ -139,5 +139,5 @@ if __name__ == "__main__":
     print(get_foods("breakfast", "veg")[0]["food_item"])
 
     print("\nHealth guidance:")
-    for condition in ("diabetes", "thyroid", "pcos"):
+    for condition in ("diabetes", "pcos"):
         print(condition, len(load_health_rules(condition)))

@@ -41,7 +41,7 @@ class RecordedTimetableTests(unittest.TestCase):
 
     def test_all_conditions_roundtrip(self):
         import json
-        for condition in ("diabetes", "thyroid", "pcos"):
+        for condition in ("diabetes", "pcos"):
             with database.get_db() as db:
                 db.execute("UPDATE user_profiles SET profile_json=? WHERE user_id=1",
                            (json.dumps({"healthCondition": condition}),))
@@ -61,7 +61,7 @@ class RecordedTimetableTests(unittest.TestCase):
         self.save(uid=2)
         self.assertEqual(read_timetable(1, "diabetes")["version"], 1)
         with self.assertRaises(ProfileMismatch):
-            read_timetable(1, "thyroid")
+            read_timetable(1, "pcos")
         with self.assertRaises(ProfileMismatch):
             self.save(condition="pcos")
 

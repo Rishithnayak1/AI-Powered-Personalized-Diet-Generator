@@ -24,19 +24,15 @@ type Review = {
 const API = import.meta.env.DEV ? "" :
   (import.meta.env.VITE_API_BASE_URL || "").replace(/\/$/, "");
 const names: Record<Condition, string> = {
-  diabetes: "Diabetes", thyroid: "Thyroid condition", pcos: "PCOS",
+  diabetes: "Diabetes", pcos: "PCOS",
 };
 const subtypes: Record<Condition, Option[]> = {
   diabetes: [["unknown", "Not sure"], ["type_1", "Type 1"], ["type_2", "Type 2"],
     ["prediabetes", "Prediabetes"], ["gestational", "Gestational diabetes"], ["other", "Other"]],
-  thyroid: [["unknown", "Not sure"], ["hypothyroidism", "Hypothyroidism"],
-    ["hyperthyroidism", "Hyperthyroidism"], ["other", "Other"]],
   pcos: [["unknown", "Not specified"]],
 };
 const medications: Record<Condition, Option[]> = {
   diabetes: [["unknown", "Not sure"], ["insulin", "Insulin"], ["insulin_and_other", "Insulin and other medication"],
-    ["other", "Other medication"], ["none", "None"]],
-  thyroid: [["unknown", "Not sure"], ["levothyroxine", "Levothyroxine"],
     ["other", "Other medication"], ["none", "None"]],
   pcos: [["unknown", "Not sure"], ["prescribed", "Prescribed medication"], ["none", "None"]],
 };
@@ -45,8 +41,6 @@ const nutrients: Record<Condition, Option[]> = {
   diabetes: [["carbs", "Carbohydrates (g/day)"], ["added_sugars_g", "Added sugar (g/day)"],
     ["total_sugars_g", "Total sugar (g/day)"], ["fibre", "Fibre (g/day)"],
     ["protein", "Protein (g/day)"], ["sodium_mg", "Sodium (mg/day)"]],
-  thyroid: [["protein", "Protein (g/day)"], ["fibre", "Fibre (g/day)"],
-    ["calcium_mg", "Calcium (mg/day)"], ["iron_mg", "Iron (mg/day)"]],
   pcos: [["carbs", "Carbohydrates (g/day)"], ["protein", "Protein (g/day)"],
     ["fats", "Fat (g/day)"], ["fibre", "Fibre (g/day)"],
     ["added_sugars_g", "Added sugar (g/day)"], ["saturated_fat_g", "Saturated fat (g/day)"]],
@@ -66,7 +60,6 @@ const flagMessages: Record<string, string> = {
   coexisting_conditions_review_required: "Review all coexisting conditions together.",
   insulin_related_carbohydrate_review_required: "Discuss carbohydrate targets and insulin treatment with your clinician.",
   specialist_diabetes_review_required: "Specialist diabetes review is needed.",
-  food_medication_interaction_review_required: "Discuss food and medication interactions with your clinician.",
 };
 const messages: Record<string, string> = {
   within_supplied_bounds: "Within the entered range (estimate)",
@@ -286,7 +279,7 @@ export default function ConditionReviewPanel({ condition, onSignInRequired }: {
                 onChange={(e) => setMaximum(e.target.value)} /></label>
           </div>
           <p>Enter your clinician-provided target.
-            {condition === "thyroid" ? " Iodine data is unavailable." : " Added sugar is not the same as free sugar."}</p>
+            {" Added sugar is not the same as free sugar."}</p>
         </div>}
       </fieldset>
       <button type="submit" disabled={busy || (compare && (catalogLoading || !!catalogError))}

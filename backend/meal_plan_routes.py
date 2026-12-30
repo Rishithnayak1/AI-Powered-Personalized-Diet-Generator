@@ -47,7 +47,6 @@ def normalize_condition(value: str) -> str:
         "healthy": "healthy",
         "diabetes": "diabetes",
         "diabetic": "diabetes",
-        "thyroid": "thyroid",
         "pcos": "pcos",
         "pcod": "pcos",
         "pcod/pcos": "pcos",

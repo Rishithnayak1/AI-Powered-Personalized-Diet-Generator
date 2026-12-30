@@ -324,7 +324,6 @@ export default function Onboarding({
                 [
                   ["healthy", "No listed health condition"],
                   ["diabetes", "Diabetes"],
-                  ["thyroid", "Thyroid condition"],
                   ["pcos", "PCOD / PCOS"],
                 ] as const
               ).map(([value, label]) => (

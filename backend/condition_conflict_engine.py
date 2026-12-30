@@ -10,7 +10,7 @@ from condition_target_comparison import TargetBound, UNITS
 
 class ConditionTargetGroup(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    condition: Literal["diabetes", "thyroid", "pcos"]
+    condition: Literal["diabetes", "pcos"]
     targets: list[TargetBound] = Field(min_length=1, max_length=20)
 
     @model_validator(mode="after")
@@ -28,7 +28,7 @@ class ConditionConflictRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     target_origin: Literal["synthetic_research", "reported_clinician"]
     clinician_targets_available: Literal["yes", "no", "unknown"] = "unknown"
-    groups: list[ConditionTargetGroup] = Field(min_length=2, max_length=3)
+    groups: list[ConditionTargetGroup] = Field(min_length=2, max_length=2)
 
     @model_validator(mode="after")
     def validate_request(self):

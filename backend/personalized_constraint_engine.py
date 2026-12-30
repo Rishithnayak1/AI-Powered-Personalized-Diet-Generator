@@ -16,7 +16,6 @@ SLOTS = {"breakfast", "lunch", "snacks", "dinner"}
 CONDITION_ALIASES = {
     "healthy": "healthy", "diabetes": "diabetes", "diabetic": "diabetes",
     "pcos": "pcos", "pcod": "pcos", "pcos/pcod": "pcos", "pcod/pcos": "pcos",
-    "thyroid": "thyroid",
 }
 CONTEXT_FLAGS = (
     "pregnant_or_lactating", "medical_nutrition_needs",

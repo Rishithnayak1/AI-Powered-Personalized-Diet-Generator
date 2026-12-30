@@ -27,12 +27,12 @@ class PersonalizedRegistryTests(unittest.TestCase):
         ids = [x["rule_id"] for x in items]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(len(r["numeric_references"]), 8)
-        self.assertEqual(len(r["context_reviews"]), 4)
-        self.assertEqual(len(r["sources"]), 10)
+        self.assertEqual(len(r["context_reviews"]), 3)
+        self.assertEqual(len(r["sources"]), 9)
         for item in items:
             self.assertIn(item["source_id"], r["sources"])
             self.assertTrue(item["limitations"])
-            self.assertIn(item["condition"], {"all", "diabetes", "pcos", "thyroid"})
+            self.assertIn(item["condition"], {"all", "diabetes", "pcos"})
         for source in r["sources"].values():
             self.assertTrue(source["url"].startswith("https://"))
             self.assertTrue(source["reference_location"] and source["title"])

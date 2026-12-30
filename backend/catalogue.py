@@ -86,6 +86,84 @@ def refined(root=ROOT):
                     abs(v*g/100-w) < .002), f"{r['food_id']}: serving mismatch for {k}")
             item[k], item[s] = v, w
         item["added_sugar_basis"] = r.get("added_sugar_basis", "")
+                # ======================================
+        # OPTIONAL REDUCED-SALT RECIPE VARIANT
+        # ======================================
+
+        import os
+        import re
+
+        if os.getenv("POSHIKA_HALF_SALT") == "1":
+
+            salt = float(
+                r["salt_added_g"] or 0
+            )
+
+            pattern = r"\bsalt (\d+(?:\.\d+)?) g\b"
+
+            amounts = re.findall(
+                pattern,
+                item["ingredients"]
+            )
+
+            total = sum(
+                map(float, amounts)
+            )
+
+            if (
+
+                salt > 0
+
+                and total > 0
+
+                and abs(total - salt) < 0.01
+
+                and item["sodium_mg_per_serving"]
+                >= 393 * salt
+
+            ):
+
+                item["ingredients"] = re.sub(
+
+                    pattern,
+
+                    lambda m: (
+                        f"salt {float(m[1]) / 2:g} g"
+                    ),
+
+                    item["ingredients"]
+                )
+
+                # Separate identity for modified recipes
+
+                item["food_id"] += "-HS1"
+
+                item["food_item"] += (
+                    " (half added salt)"
+                )
+
+                item["preparation_method"] += (
+
+                    " Use the listed reduced salt amounts."
+                    " Keep cooked yield unchanged."
+                )
+
+                # Recalculate estimated sodium based
+                # on the reduction in added salt.
+
+                item["sodium_mg_per_serving"] -= (
+
+                    390 * min(total, salt) / 2
+                )
+
+                item["sodium_mg_per_100g"] = (
+
+                    item["sodium_mg_per_serving"]
+
+                    * 100
+
+                    / g
+                )
         item["added_sugar_proxy"] = item["added_sugar_basis"].startswith(PROXY_PREFIX)
         if item["added_sugar_proxy"]:
             require(item["added_sugars_g_per_100g"] is not None and

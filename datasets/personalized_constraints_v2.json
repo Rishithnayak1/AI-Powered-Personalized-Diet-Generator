@@ -81,8 +81,7 @@
       "role": "review applicability or use verified clinician-directed constraints only in future validated workflow",
       "source_ids": [
         "ADA_2026",
-        "PCOS_2023",
-        "ETA_2025"
+        "PCOS_2023"
       ],
       "status": "clinical_context_missing"
     },
@@ -199,13 +198,6 @@
       "year": 2023,
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10477934/",
       "reference_location": "Recommendations 3.3.1–3.3.3"
-    },
-    "ETA_2025": {
-      "title": "ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism",
-      "organization": "European Thyroid Association",
-      "year": 2025,
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323320/",
-      "reference_location": "Table 1 and food interactions section"
     },
     "MIFFLIN_1990": {
       "title": "A new predictive equation for resting energy expenditure in healthy individuals",
@@ -406,24 +398,6 @@
       ],
       "evidence": "Flexible healthful eating tailored to preference; no single superior diet composition.",
       "limitations": "Do not ban carbohydrate, dairy, gluten or sugar-containing foods solely due to PCOS."
-    },
-    {
-      "rule_id": "THYROID_CONTEXT",
-      "condition": "thyroid",
-      "source_id": "ETA_2025",
-      "legacy_rule_ids": [
-        "THYR_001",
-        "THYR_002",
-        "THYR_003"
-      ],
-      "action": "clinical_review_required",
-      "required_context": [
-        "diagnosis_subtype",
-        "medications",
-        "clinician_nutrition_targets"
-      ],
-      "evidence": "Food and medication interactions may matter for levothyroxine users.",
-      "limitations": "Do not infer levothyroxine use or automatically exclude soy or milk; no medication instructions or iodine limits."
     },
     {
       "rule_id": "CARB_QUALITY",

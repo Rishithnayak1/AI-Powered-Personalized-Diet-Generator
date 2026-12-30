@@ -1241,13 +1241,15 @@ def build_weekly_plan(
         protein_floor = (
 
             min(
+
                 0.95 * target_protein,
+
                 baseline["protein"]
             )
 
             if target_protein
 
-            else baseline["protein"]
+            else 0.0
         )
 
         refine_day(

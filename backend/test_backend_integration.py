@@ -27,7 +27,7 @@ class BackendIntegrationTests(unittest.TestCase):
         self.assertEqual(a["policy_version"], b["policy_version"])
 
     def test_clinical_gate_all_paths(self):
-        for condition in ("diabetes", "pcos", "thyroid"):
+        for condition in ("diabetes", "pcos"):
             p = UserProfile(**dict(FIXTURE, condition=condition))
             with patch("personalized_plan_routes.build_weekly_plan") as generate:
                 with self.assertRaises(HTTPException) as failure:

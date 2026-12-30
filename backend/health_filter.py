@@ -188,7 +188,6 @@ if __name__ == "__main__":
     for condition in (
         "healthy",
         "diabetes",
-        "thyroid",
         "pcos",
     ):
         result = filter_foods(condition=condition)

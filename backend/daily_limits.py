@@ -1,110 +1,781 @@
-"""Adult planning policy. https://www.who.int/news-room/fact-sheets/detail/healthy-diet
-https://nin.res.in/downloads/DGI_Booklet_English_CMYK.pdf
-7% saturated fat is a project choice. Added sugar cannot establish free sugar.
 """
+POSHIKA - Daily Nutritional Constraint Engine
+
+Reference Guidelines:
+WHO Healthy Diet
+https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+
+ICMR-NIN Dietary Guidelines for Indians 2024
+https://nin.res.in/downloads/DGI_Booklet_English_CMYK.pdf
+
+Added sugar measurements cannot establish
+complete free sugar compliance.
+"""
+
 import math
+
 from catalogue import added_sugar_reference_rate
 
 
-def targets(kcal):
-    if not math.isfinite(kcal) or kcal <= 0:
-        raise ValueError("Expected positive finite daily energy")
-    return {"sodium_mg_lt": 2000, "added_sugars_g_lt": kcal * .05 / 4,
-            "saturated_fat_g_lt": kcal * .07 / 9, "fibre_g_min": 25,
-            "fat_g_min": kcal * .15 / 9, "fat_g_lt": kcal * .30 / 9}
+# ==========================================
+# STRICT NUTRITIONAL CONSTRAINTS
+# ==========================================
 
+# Strict inequalities for sodium and
+# added sugar based on target and actual energy.
+
+STRICT = {0, 3, 6}
+
+
+# ==========================================
+# DAILY NUTRITIONAL TARGET CALCULATION
+# ==========================================
+
+def targets(kcal):
+
+    if not math.isfinite(kcal) or kcal <= 0:
+
+        raise ValueError(
+            "Expected positive finite daily energy"
+        )
+
+    return {
+
+        # Sodium below 2000 mg per day
+        "sodium_mg_lt": 2000,
+
+        # Added sugar below 5% of daily energy
+        "added_sugars_g_lt": kcal * 0.05 / 4,
+
+        # Saturated fat at most 10% of daily energy
+        "saturated_fat_g_lte": kcal * 0.10 / 9,
+
+        # Minimum dietary fibre
+        "fibre_g_min": 25,
+
+        # Minimum total fat of 15% daily energy
+        "fat_g_min": kcal * 0.15 / 9,
+
+        # Maximum total fat of 30% daily energy
+        "fat_g_lte": kcal * 0.30 / 9,
+    }
+
+
+# ==========================================
+# PORTION-BASED NUTRIENT CALCULATION
+# ==========================================
 
 def vector(food, grams):
-    rates = [food.get(k + "_per_100g") for k in
-             ("calories", "sodium_mg", "saturated_fat_g", "fibre", "fats")]
-    rates.append(added_sugar_reference_rate(food))
-    if any(type(x) not in (float, int) or not math.isfinite(x) or x < 0 for x in rates):
-        return None
-    return tuple(x * grams / 100 for x in rates)
 
+    rates = [
+
+        food.get(key + "_per_100g")
+
+        for key in (
+
+            "calories",
+
+            "sodium_mg",
+
+            "saturated_fat_g",
+
+            "fibre",
+
+            "fats",
+        )
+    ]
+
+    # Obtain added sugar reference values
+    # using the existing catalogue methodology.
+
+    rates.append(
+        added_sugar_reference_rate(food)
+    )
+
+    # Missing or invalid nutrient values
+    # must never be assumed to be zero.
+
+    if any(
+
+        type(value) not in (float, int)
+
+        or not math.isfinite(value)
+
+        or value < 0
+
+        for value in rates
+
+    ):
+
+        return None
+
+    return tuple(
+
+        value * grams / 100
+
+        for value in rates
+    )
+
+
+# ==========================================
+# NUTRITIONAL CONSTRAINT MARGINS
+# ==========================================
 
 def margins(values, kcal, share=1):
-    """Positive slack for strict ceilings, nonnegative for floors."""
-    energy, sodium, sat, fibre, fat, sugar = values
-    t = targets(kcal)
-    return (t["sodium_mg_lt"] * share - sodium, t["saturated_fat_g_lt"] - sat,
-            t["fat_g_lt"] - fat, t["added_sugars_g_lt"] - sugar,
-            energy * .07 - sat * 9, energy * .30 - fat * 9, energy * .05 - sugar * 4,
-            fibre - t["fibre_g_min"] * share, fat - t["fat_g_min"], fat * 9 - energy * .15)
 
+    """
+    Positive margins for strict upper limits.
+
+    Nonnegative margins for inclusive
+    upper and lower limits.
+    """
+
+    energy, sodium, sat, fibre, fat, sugar = values
+
+    t = targets(kcal)
+
+    return (
+
+        # 0 - Sodium upper limit
+        t["sodium_mg_lt"] * share - sodium,
+
+        # 1 - Saturated fat upper limit
+        t["saturated_fat_g_lte"] - sat,
+
+        # 2 - Total fat upper limit
+        t["fat_g_lte"] - fat,
+
+        # 3 - Added sugar upper limit
+        t["added_sugars_g_lt"] - sugar,
+
+        # 4 - Saturated fat based on actual energy
+        energy * 0.10 - sat * 9,
+
+        # 5 - Total fat based on actual energy
+        energy * 0.30 - fat * 9,
+
+        # 6 - Added sugar based on actual energy
+        energy * 0.05 - sugar * 4,
+
+        # 7 - Minimum dietary fibre
+        fibre - t["fibre_g_min"] * share,
+
+        # 8 - Minimum total fat
+        fat - t["fat_g_min"],
+
+        # 9 - Minimum fat based on actual energy
+        fat * 9 - energy * 0.15,
+    )
+
+
+# ==========================================
+# FINAL NUTRITIONAL VALIDATION
+# ==========================================
 
 def verify(items, index, kcal):
-    rows = [vector(index[m["food_id"]], m["portion_g"]) for m in items]
+
+    rows = [
+
+        vector(
+
+            index[item["food_id"]],
+
+            item["portion_g"]
+
+        )
+
+        for item in items
+    ]
+
+    # Reject incomplete nutritional information.
+
     if None in rows:
-        raise ValueError("Missing nutrient data. Regenerate the week.")
-    slack = margins(tuple(map(math.fsum, zip(*rows))), kcal)
-    if min(slack[:7]) <= 1e-9 or min(slack[7:]) < -1e-9:
-        raise ValueError("Daily limits violated. Regenerate the week.")
+
+        raise ValueError(
+
+            "Missing nutrient data. "
+            "Regenerate the week."
+        )
+
+    # Calculate complete daily nutrient totals.
+
+    totals = tuple(
+
+        map(
+
+            math.fsum,
+
+            zip(*rows)
+        )
+    )
+
+    # Evaluate nutritional constraint margins.
+
+    slack = margins(
+
+        totals,
+
+        kcal
+    )
+
+    # Validate strict and inclusive limits.
+
+    if any(
+
+        value <= 1e-9
+
+        if i in STRICT
+
+        else value < -1e-9
+
+        for i, value in enumerate(slack)
+
+    ):
+
+        raise ValueError(
+
+            "Daily limits violated. "
+            "Regenerate the week."
+        )
 
 
-def solve(entry, catalog, counts, favorites, kcal, limits, replaced, slot):
-    """Choose one portion per slot while preserving all other days."""
+# ==========================================
+# MIXED-INTEGER LINEAR PROGRAMMING
+# DAILY MEAL OPTIMISATION ENGINE
+# ==========================================
+
+def solve(
+    entry,
+    catalog,
+    counts,
+    favorites,
+    kcal,
+    limits,
+    replaced,
+    slot
+):
+
+    """
+    Select one suitable portion for each
+    meal category while preserving other days,
+    nutritional limits and food variety.
+    """
+
     import numpy as np
-    from scipy.optimize import milp, Bounds, LinearConstraint
-    from meal_planner import PORTIONS, MEAL_SHARES, food_key, nutrients_for_portion, totals_for
+
+    from scipy.optimize import (
+
+        milp,
+
+        Bounds,
+
+        LinearConstraint,
+    )
+
+    from meal_planner import (
+
+        PORTIONS,
+
+        MEAL_SHARES,
+
+        food_key,
+
+        nutrients_for_portion,
+
+        totals_for,
+    )
+
+
+    # ======================================
+    # INITIALISE EXISTING MEAL INFORMATION
+    # ======================================
 
     meals = entry["meals"]
+
     outside = counts.copy()
-    outside.subtract(map(food_key, meals))
-    index = {f["food_id"]: f for f in catalog}
+
+    outside.subtract(
+
+        map(food_key, meals)
+    )
+
+    index = {
+
+        food["food_id"]: food
+
+        for food in catalog
+    }
+
     choices = []
+
+
+    # ======================================
+    # GENERATE ELIGIBLE FOOD AND PORTION
+    # COMBINATIONS
+    # ======================================
+
     for i, old in enumerate(meals):
+
         meal = old["meal"]
+
         fixed = slot and meal != slot
+
         low, high = PORTIONS[meal]
-        for f in ([index[old["food_id"]]] if fixed else catalog):
-            key = food_key(f)
-            if (f["food_category"] != meal or f["diet_type"] != old["diet_type"]
-                    or outside[key] >= 3 or (not fixed and replaced and key == food_key(replaced[i]))):
+
+        eligible_foods = (
+
+            [index[old["food_id"]]]
+
+            if fixed
+
+            else catalog
+        )
+
+        for food in eligible_foods:
+
+            key = food_key(food)
+
+            # Preserve meal category,
+            # dietary preference and variety.
+
+            if (
+
+                food["food_category"] != meal
+
+                or food["diet_type"] != old["diet_type"]
+
+                or outside[key] >= 3
+
+                or (
+
+                    not fixed
+
+                    and replaced
+
+                    and key == food_key(replaced[i])
+                )
+
+            ):
+
                 continue
-            for g in ([old["portion_g"]] if fixed else range(low, high + 1, 25)):
-                v = vector(f, g)
-                if v is None or v[0] <= 0:
+
+
+            # ==================================
+            # PORTION SIZE GENERATION
+            # ==================================
+
+            portions = (
+
+                [old["portion_g"]]
+
+                if fixed
+
+                else range(low, high + 1, 25)
+            )
+
+            for grams in portions:
+
+                values = vector(
+
+                    food,
+
+                    grams
+                )
+
+                # Exclude foods with incomplete
+                # or invalid nutritional data.
+
+                if values is None or values[0] <= 0:
+
                     continue
-                item = {k: f[k] for k in ("food_id", "food_item", "diet_type",
-                                          "ingredients", "preparation_method")}
-                item.update(meal=meal, portion_g=g, health_warnings=f.get("health_warnings", []),
-                            nutrition=nutrients_for_portion(f, g))
-                cost = (abs(v[0] / kcal - MEAL_SHARES[meal]) + .035 * outside[key]
-                        - .025 * (f["food_id"] in favorites))
-                choices.append((i, key, item, v, cost))
-    failure = f"No matching portions found for {entry['day']} under daily nutrient and variety limits."
-    if len({c[0] for c in choices}) != 4:
+
+
+                # ==============================
+                # CONSTRUCT MEAL CANDIDATE
+                # ==============================
+
+                item = {
+
+                    key_name: food[key_name]
+
+                    for key_name in (
+
+                        "food_id",
+
+                        "food_item",
+
+                        "diet_type",
+
+                        "ingredients",
+
+                        "preparation_method",
+                    )
+                }
+
+                item.update(
+
+                    meal=meal,
+
+                    portion_g=grams,
+
+                    health_warnings=food.get(
+
+                        "health_warnings",
+
+                        []
+                    ),
+
+                    nutrition=nutrients_for_portion(
+
+                        food,
+
+                        grams
+                    )
+                )
+
+
+                # ==============================
+                # OPTIMISATION OBJECTIVE
+                # ==============================
+
+                cost = (
+
+                    abs(
+
+                        values[0] / kcal
+
+                        - MEAL_SHARES[meal]
+                    )
+
+                    # Penalise repeated foods.
+
+                    + 0.035 * outside[key]
+
+                    # Prefer favourite foods.
+
+                    - 0.025 * (
+
+                        food["food_id"] in favorites
+                    )
+                )
+
+                choices.append(
+
+                    (
+
+                        i,
+
+                        key,
+
+                        item,
+
+                        values,
+
+                        cost,
+                    )
+                )
+
+
+    # ======================================
+    # CHECK CANDIDATE AVAILABILITY
+    # ======================================
+
+    failure = (
+
+        f"No matching portions found for "
+
+        f"{entry['day']} under daily nutrient "
+
+        "and variety limits."
+    )
+
+    if len({
+
+        choice[0]
+
+        for choice in choices
+
+    }) != 4:
+
         raise ValueError(failure)
-    slots, keys, items, values, costs = zip(*choices)
-    rows, lower, upper = [], [], []
+
+
+    # ======================================
+    # PREPARE OPTIMISATION VARIABLES
+    # ======================================
+
+    slots, keys, items, values, costs = zip(
+
+        *choices
+    )
+
+    rows = []
+
+    lower = []
+
+    upper = []
+
+
+    # ======================================
+    # LINEAR CONSTRAINT BUILDER
+    # ======================================
 
     def add(row, lo, hi):
+
         rows.append(row)
+
         lower.append(lo)
+
         upper.append(hi)
 
+
+    # ======================================
+    # EXACTLY ONE FOOD PER MEAL CATEGORY
+    # ======================================
+
     for i in range(4):
-        add([s == i for s in slots], 1, 1)
+
+        add(
+
+            [
+
+                current_slot == i
+
+                for current_slot in slots
+            ],
+
+            1,
+
+            1
+        )
+
+
+    # ======================================
+    # FOOD REPETITION PREVENTION
+    # ======================================
+
     for key in sorted(set(keys)):
-        if len({s for s, k in zip(slots, keys) if k == key}) > 1:
-            add([k == key for k in keys], 0, 1)
+
+        matching_slots = {
+
+            current_slot
+
+            for current_slot, current_key
+
+            in zip(slots, keys)
+
+            if current_key == key
+        }
+
+        if len(matching_slots) > 1:
+
+            add(
+
+                [
+
+                    current_key == key
+
+                    for current_key in keys
+                ],
+
+                0,
+
+                1
+            )
+
+
+    # ======================================
+    # CALORIE AND PROTEIN CONSTRAINTS
+    # ======================================
+
     energy_error, protein_floor = limits
-    add([m["nutrition"]["calories"] for m in items], kcal-energy_error, kcal+energy_error)
-    add([m["nutrition"]["protein"] for m in items], protein_floor, np.inf)
-    # Each of four selected portions carries one quarter of each constant.
-    for j, row in enumerate(zip(*(margins(v, kcal/4, .25) for v in values))):
-        add(row, (1e-5 if j < 7 else 0), np.inf)
-    result = milp(costs, integrality=1, bounds=Bounds(0, 1),
-                  constraints=LinearConstraint(rows, lower, upper), options={"time_limit": 3, "mip_rel_gap": .10})
+
+    # Daily calorie requirement.
+
+    add(
+
+        [
+
+            item["nutrition"]["calories"]
+
+            for item in items
+        ],
+
+        kcal - energy_error,
+
+        kcal + energy_error
+    )
+
+    # Daily protein requirement.
+
+    add(
+
+        [
+
+            item["nutrition"]["protein"]
+
+            for item in items
+        ],
+
+        protein_floor,
+
+        np.inf
+    )
+
+
+    # ======================================
+    # DAILY NUTRITIONAL CONSTRAINTS
+    # ======================================
+
+    # Each of the four selected meals
+    # contributes one quarter of the
+    # constant daily constraint values.
+
+    nutrient_rows = zip(
+
+        *(
+
+            margins(
+
+                value,
+
+                kcal / 4,
+
+                0.25
+            )
+
+            for value in values
+        )
+    )
+
+    for j, row in enumerate(nutrient_rows):
+
+        add(
+
+            row,
+
+            1e-5 if j in STRICT else 0,
+
+            np.inf
+        )
+
+
+    # ======================================
+    # MILP OPTIMISATION SOLVER
+    # ======================================
+
+    result = milp(
+
+        costs,
+
+        integrality=1,
+
+        bounds=Bounds(
+
+            0,
+
+            1
+        ),
+
+        constraints=LinearConstraint(
+
+            rows,
+
+            lower,
+
+            upper
+        ),
+
+        options={
+
+            "time_limit": 3,
+
+            "mip_rel_gap": 0.10,
+        }
+    )
+
+
+    # ======================================
+    # HANDLE SOLVER TIMEOUT
+    # ======================================
+
     if result.x is None and result.status == 1:
-        raise ValueError(f"Search timed out for {entry['day']}. No plan saved.")
+
+        raise ValueError(
+
+            f"Search timed out for "
+
+            f"{entry['day']}. "
+
+            "No plan saved."
+        )
+
+
+    # ======================================
+    # HANDLE INFEASIBLE MEAL COMBINATIONS
+    # ======================================
+
     if result.x is None:
+
         raise ValueError(failure)
-    chosen = [m for m, x in zip(items, result.x) if x > .5]
+
+
+    # ======================================
+    # EXTRACT SELECTED MEALS
+    # ======================================
+
+    chosen = [
+
+        item
+
+        for item, selected
+
+        in zip(items, result.x)
+
+        if selected > 0.5
+    ]
+
     if len(chosen) != 4:
+
         raise ValueError(failure)
-    verify(chosen, index, kcal)
-    counts.subtract(map(food_key, meals))
-    counts.update(map(food_key, chosen))
-    entry.update(meals=chosen, totals=totals_for(chosen))
+
+
+    # ======================================
+    # FINAL NUTRITIONAL VERIFICATION
+    # ======================================
+
+    verify(
+
+        chosen,
+
+        index,
+
+        kcal
+    )
+
+
+    # ======================================
+    # UPDATE WEEKLY FOOD REPETITION COUNTS
+    # ======================================
+
+    counts.subtract(
+
+        map(food_key, meals)
+    )
+
+    counts.update(
+
+        map(food_key, chosen)
+    )
+
+
+    # ======================================
+    # UPDATE FINALISED DAILY MEAL PLAN
+    # ======================================
+
+    entry.update(
+
+        meals=chosen,
+
+        totals=totals_for(chosen)
+    )

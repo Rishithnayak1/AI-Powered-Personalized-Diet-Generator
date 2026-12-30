@@ -54,8 +54,8 @@ def solve_joint_week(profile, scenario, preferences, *, foods=None,
         from condition_conflict_engine import (
             CombinedExperiment, ConditionConflictRequest, intersect_groups,
         )
-        if not isinstance(condition_experiments, list) or not 2 <= len(condition_experiments) <= 3:
-            raise ValueError("Supply two or three distinct synthetic condition experiments")
+        if not isinstance(condition_experiments, list) or len(condition_experiments) != 2:
+            raise ValueError("Supply two distinct synthetic condition experiments")
         groups = [ConditionExperiment.model_validate(g) for g in condition_experiments]
         validated = ConditionConflictRequest.model_validate({
             "target_origin": "synthetic_research",

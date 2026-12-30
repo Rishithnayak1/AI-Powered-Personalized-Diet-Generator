@@ -6,8 +6,14 @@ from nutrition_constraints import audit_day
 CORE = ("calories", "protein", "carbs", "fats", "fibre")
 EXTRA = ("total_sugars_g", "added_sugars_g", "free_sugars_g",
          "sodium_mg", "saturated_fat_g", "trans_fat_g")
-AUDIT_VERSION = 3
 
+import os
+
+AUDIT_VERSION = (
+    5
+    if os.getenv("POSHIKA_HALF_SALT") == "1"
+    else 4
+)
 
 def quantity(value, name):
     if isinstance(value, bool):
