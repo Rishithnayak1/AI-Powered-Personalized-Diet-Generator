@@ -300,7 +300,7 @@ def build_weekly_plan(
             and value >= 0
         )
 
-    # Diabetes reference-menu data requirements
+        # Diabetes reference-menu data requirements
     if reference_menu:
         required = list(NUTRIENTS.values()) + [
             k + "_per_100g" for k in extra
@@ -311,9 +311,9 @@ def build_weekly_plan(
             if all(
                 valid_number(food.get(k))
                 for k in required
-                and not food.get("added_sugar_proxy")
-and food["calories_per_100g"] > 0
             )
+            and not food.get("added_sugar_proxy")
+            and food["calories_per_100g"] > 0
             and valid_number(food.get("serving_size_g"))
             and food["serving_size_g"] > 0
             and food["added_sugars_g_per_100g"]
@@ -499,39 +499,29 @@ and food["calories_per_100g"] > 0
             }
 
             if reference_menu:
-                required = list(NUTRIENTS.values()) + [
-            k + "_per_100g" for k in extra
-        ]
+                entry["reference_serving_g"] = grams
 
-        catalog = [
-            food
-            for food in catalog
-            if all(valid_number(food.get(k)) for k in required)
-            and not food.get("added_sugar_proxy")
-            and food["calories_per_100g"] > 0
-            and valid_number(food.get("serving_size_g"))
-            and food["serving_size_g"] > 0
-            and food["added_sugars_g_per_100g"]
-                <= food["total_sugars_g_per_100g"]
-        ]
+                for key in extra:
+                    nutrition[key] = round(
+                        selected[key + "_per_100g"] * grams / 100,
+                        3
+                    )
 
-        entry["added_sugar_proxy_g"] = None
+                entry["added_sugar_proxy_g"] = None
 
-        if selected.get("added_sugar_proxy"):
+                if selected.get("added_sugar_proxy"):
                     entry["added_sugar_proxy_g"] = (
                         nutrition["added_sugars_g"]
                     )
-
                     nutrition["added_sugars_g"] = None
 
-        else:
-
+            else:
                 entry["portion_g"] = grams
 
                 for key in NUTRIENTS:
                     daily_totals[key] += nutrition[key]
 
-        day_meals.append(entry)
+            day_meals.append(entry)
 
         day = {
             "day": day_name,
