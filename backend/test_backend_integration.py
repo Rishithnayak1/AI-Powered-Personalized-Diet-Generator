@@ -39,14 +39,47 @@ class BackendIntegrationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 revise({"condition": condition})
 
-    def test_pcos_uses_general_estimates_and_generates_timetable(self):
-        p = UserProfile(**dict(FIXTURE, sex="female", condition="pcos"))
-        data = build_personalized_response(p)
-        self.assertEqual(len(data["plan"]["days"]), 7)
-        self.assertEqual(data["plan"]["condition"], "pcos")
-        self.assertTrue(
-            any("clinical" in notice.lower() for notice in data["notices"])
+        def test_pcos_prevents_healthy_fallback(self):
+            p = UserProfile(
+            **dict(FIXTURE, sex="female", condition="pcos")
         )
+
+        with self.assertRaises(HTTPException) as failure:
+            build_personalized_response(p)
+
+        self.assertEqual(failure.exception.status_code, 422)
+
+    def test_pcos_individualized_weekly_generation(self):
+        from review_week import (
+            ReviewRanges,
+            PcosLimits,
+            review_week,
+        )
+
+        # Synthetic software-testing ranges only.
+        ranges = ReviewRanges(
+            calories=(1, 9999),
+            protein=(1, 9999),
+            carbs=(1, 9999),
+            fats=(1, 9999),
+        )
+
+        limits = PcosLimits()
+
+        for diet in ("veg", "nonveg", "omnivore"):
+            with self.subTest(diet=diet):
+                plan = review_week(
+                    ranges,
+                    diet,
+                    None,
+                    pcos=limits,
+                )
+
+                self.assertEqual(plan["condition"], "pcos")
+                self.assertEqual(len(plan["days"]), 7)
+
+                for day in plan["days"]:
+                    self.assertEqual(len(day["meals"]), 4)
 
     def test_age_and_underweight_review(self):
         for changes in ({"age": 17}, {"age": 18}, {"weight_kg": 45}):

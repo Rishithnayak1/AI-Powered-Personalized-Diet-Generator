@@ -1,3 +1,5 @@
+from review_week import ReviewRanges, review_week, PcosLimits
+from pcos_reference import generate_pcos_reference
 from food_preferences import read_preferences, compatible
 
 from fastapi import APIRouter, HTTPException
@@ -24,6 +26,9 @@ from nutrition_assessment import estimate, normalize as normalize_value
 
 
 class UserProfile(BaseModel):
+    pcos_reference_confirmed: bool = False
+    pcos_limits: PcosLimits | None = None
+    review_ranges: ReviewRanges | None = None
     age: int = Field(ge=8, le=60)
     sex: str
     height_cm: float = Field(ge=80, le=250)
@@ -36,10 +41,9 @@ class UserProfile(BaseModel):
 
 
 def calculate_nutrition(profile):
-    assessment_condition = (
-        "healthy" if normalize_value(profile.condition) == "pcos"
-        else profile.condition
-    )
+    assessment_condition = profile.condition
+    if normalize_value(profile.condition) in ("pcos","pcod","pcod/pcos","pcos/pcod"):
+        raise ValueError("Use target review with individualized PCOS ranges.")
     result = estimate(age=profile.age, sex=profile.sex,
                       height_cm=profile.height_cm, weight_kg=profile.weight_kg,
                       activity=profile.activity_level, goal=profile.goal,
@@ -100,7 +104,7 @@ def build_personalized_response(profile: UserProfile, preferences=None):
         plan = build_weekly_plan(
             preferences=preferences,
             diet_type=diet,
-            condition="healthy" if condition == "pcos" else condition,
+            condition=condition,
             target_calories=assessment["target_calories"],
             target_protein=assessment["target_protein"],
         )
@@ -210,12 +214,12 @@ def generate_personalized_plan(
     user: dict = Depends(get_current_user),
     resume: bool = False,
     mode: Literal[
-        "personalized", "reference_menu"
+        "personalized", "reference_menu", "target_review", "pcos_reference"
     ] = "personalized",
 ):
 
     prefs, version = read_preferences(user["id"])
-    if mode == "reference_menu":
+    if mode in ("reference_menu", "target_review", "pcos_reference"):
 
         with get_db() as conn:
             row = conn.execute(
@@ -225,15 +229,15 @@ def generate_personalized_plan(
 
         saved = json.loads(row["profile_json"]) if row else {}
 
-        if (
-            saved.get("healthCondition") != "diabetes"
-            or normalize_value(profile.condition) != "diabetes"
-        ):
-            raise HTTPException(
-                409,
-                "Save a diabetes profile first"
-            )
-
+        condition = normalize_value(profile.condition)
+        if condition not in ("diabetes","pcos") or saved.get("healthCondition") != condition:
+            raise HTTPException(409,"Save a matching profile first.")
+        if condition == "pcos" and mode not in ("target_review", "pcos_reference"):
+            raise HTTPException(422,"PCOS requires daily ranges.")
+        if mode == "pcos_reference" and (condition != "pcos" or not profile.pcos_reference_confirmed):
+            raise HTTPException(422,"Confirm eligibility for the PCOS reference menu first.")
+        if condition != "pcos" and profile.pcos_limits is not None:
+            raise HTTPException(422,"PCOS limits require a PCOS profile.")
         if not 19 <= saved.get("age", 0) <= 60:
             raise HTTPException(
                 422,
@@ -253,6 +257,14 @@ def generate_personalized_plan(
             )
 
         try:
+            if mode == "pcos_reference":
+                return {"success": True, "mode": mode,
+                        "plan": generate_pcos_reference(saved, diet, prefs)}
+            if mode == "target_review":
+                if profile.review_ranges is None:
+                    raise ValueError("Supply all four daily ranges.")
+                return {"success": True, "mode": mode,
+                        "plan": review_week(profile.review_ranges, diet, prefs, pcos=(profile.pcos_limits or PcosLimits()) if condition=="pcos" else None)}
             plan = build_weekly_plan(
                 diet_type=diet,
                 condition="diabetes",

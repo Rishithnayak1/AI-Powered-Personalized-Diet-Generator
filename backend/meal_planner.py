@@ -1606,6 +1606,8 @@ def build_target_review_week(
     preferences=None,
     foods=None,
     diabetes_limits=False,
+    pcos_review=False,
+    population_reference=False,
 ):
     """
     Arrange externally established food and portion
@@ -1777,6 +1779,11 @@ def build_target_review_week(
                 )
             )
         )
+
+    if population_reference:
+        if not pcos_review or diabetes_limits:
+            raise ValueError("Population reference requires PCOS review mode.")
+        keys = tuple(dict.fromkeys((*keys, "fibre", "sodium_mg", "saturated_fat_g")))
 
     pools = {
 
@@ -1985,7 +1992,7 @@ def build_target_review_week(
     # DIABETES WEEKLY MILP OPTIMIZATION
     # ==========================================
 
-    if diabetes_limits:
+    if diabetes_limits or pcos_review:
 
         import numpy as np
 
@@ -2118,31 +2125,42 @@ def build_target_review_week(
         # DAILY SODIUM CONSTRAINT
         # ======================================
 
-        add(
-            [
-                v["sodium_mg"]
-                for v in nutrients
-            ],
-            0,
-            1999.999999,
-        )
+        if diabetes_limits:
+            add(
+                [
+                    v["sodium_mg"]
+                    for v in nutrients
+                ],
+                0,
+                1999.999999,
+            )
 
-        # ======================================
-        # DAILY FIBRE DENSITY CONSTRAINT
-        # ======================================
+            # ======================================
+            # DAILY FIBRE DENSITY CONSTRAINT
+            # ======================================
 
-        add(
-            [
-                1000 * v["fibre"]
-                - 14 * v["calories"]
+            add(
+                [
+                    1000 * v["fibre"]
+                    - 14 * v["calories"]
 
-                for v in nutrients
-            ],
-            0,
-            None,
-        )
+                    for v in nutrients
+                ],
+                0,
+                None,
+            )
 
-        # ======================================
+            # ======================================
+        if population_reference:
+            for nutrient, factor, lo_fraction, hi_fraction in (
+                ("carbs",4,45,75), ("protein",4,10,35), ("fats",9,15,30),
+                ("saturated_fat_g",9,0,10),
+            ):
+                add([100*factor*v[nutrient]-lo_fraction*v["calories"] for v in nutrients],0,None)
+                add([100*factor*v[nutrient]-hi_fraction*v["calories"] for v in nutrients],None,0)
+            add([v["fibre"] for v in nutrients],25,None)
+            add([v["sodium_mg"] for v in nutrients],0,1999.99)
+
         # SPARSE MATRIX CONSTRUCTION
         # ======================================
 
@@ -2192,9 +2210,69 @@ def build_target_review_week(
         # WEEKLY MILP SOLVER
         # ======================================
 
-        result = milp(
+        if population_reference:
+            # Screen candidate days in vectorized batches before selecting a
+            # week via MILP. Sampling is bounded; failure is not infeasibility.
+            from types import SimpleNamespace
+            rng=np.random.default_rng(42)
+            columns=np.array([[float(v[k]) for k in keys] for v in nutrients])
+            idx={k:i for i,k in enumerate(keys)}
+            slots=[np.array([i for i,m in enumerate(meals) if m["meal"]==slot]) for slot in MEALS]
+            isveg=np.array([m["diet_type"]=="veg" for m in meals])
+            name_index={k:i for i,k in enumerate(sorted(set(names)))}
+            name_ids=np.array([name_index[k] for k in names])
+            candidates={}
+            for attempt in range(36):
+                # Mix unbiased options with low sodium-density options.
+                pick=[]
+                for pool in slots:
+                    prob=None
+                    if attempt%2:
+                        weights=1/(1+columns[pool,idx["sodium_mg"]]/300)**2
+                        prob=weights/weights.sum()
+                    pick.append(rng.choice(pool,65536,p=prob))
+                q=np.stack(pick,axis=1)
+                ids=name_ids[q]
+                ok=(np.diff(np.sort(ids,axis=1),axis=1)!=0).all(axis=1)
+                if diet_type=="omnivore": ok &= isveg[q].sum(axis=1)==2
+                totals=columns[q].sum(axis=1)
+                energy=totals[:,idx["calories"]]
+                for t in targets:
+                    v=totals[:,idx[t.nutrient]]
+                    if t.minimum is not None: ok &= v>=float(t.minimum)
+                    if t.maximum is not None: ok &= v<=float(t.maximum)
+                for nutrient,factor,l,h in (("carbs",4,45,75),("protein",4,10,35),("fats",9,15,30),("saturated_fat_g",9,0,10)):
+                    v=100*factor*totals[:,idx[nutrient]]
+                    ok &= (v>=l*energy)&(v<=h*energy)
+                ok &= (totals[:,idx["fibre"]]>=25)&(totals[:,idx["sodium_mg"]]<=1999.99)
+                for row in q[ok]:
+                    candidates.setdefault(tuple(name_ids[row]),tuple(map(int,row)))
+                if len(candidates)>=1200: break
+            if len(candidates)<7: return stop("weekly_search_limit")
+            day_options=list(candidates.values())
+            # A column represents a complete candidate day, selected at most once.
+            rr=[];cc=[]
+            for j,row in enumerate(day_options):
+                for i in row:
+                    rr.append(name_ids[i]);cc.append(j)
+            used=csr_matrix((np.ones(len(rr)),(rr,cc)),shape=(len(groups),len(day_options)))
+            week_matrix=vstack([csr_matrix(np.ones((1,len(day_options)))),used],format="csc")
+            r=milp(
+                np.zeros(len(day_options)),integrality=1,
+                bounds=Bounds(0,1),
+                constraints=LinearConstraint(week_matrix,[7]+[0]*len(groups),[7]+[3]*len(groups)),
+                options={"time_limit":8},
+            )
+            if r.x is None: return stop("weekly_search_limit")
+            rows=np.zeros((7,n))
+            chosen_days=np.flatnonzero(r.x>0.5)
+            if len(chosen_days)!=7: return stop("verification_failed")
+            for d,j in enumerate(chosen_days): rows[d,list(day_options[j])]=1
+            result=SimpleNamespace(x=rows.ravel(),status=0)
+        else:
+            result = milp(
 
-            np.zeros(7 * n),
+                np.zeros(7 * n),
 
             integrality=1,
 
@@ -2275,16 +2353,30 @@ def build_target_review_week(
             }
 
             # ==================================
+            if population_reference:
+                for nutrient, factor, lo_fraction, hi_fraction in (
+                    ("carbs",4,45,75), ("protein",4,10,35), ("fats",9,15,30),
+                    ("saturated_fat_g",9,0,10),
+                ):
+                    amount=100*factor*totals[nutrient]
+                    energy=totals["calories"]
+                    if not lo_fraction*energy <= amount <= hi_fraction*energy:
+                        return stop("verification_failed")
+                if totals["fibre"] < 25 or totals["sodium_mg"] >= 2000:
+                    return stop("verification_failed")
+
             # FINAL NUTRIENT VERIFICATION
             # ==================================
 
             if (
 
-                totals["sodium_mg"] >= 2000
+                (diabetes_limits and (
+                    totals["sodium_mg"] >= 2000
 
-                or 1000 * totals["fibre"]
-                < 14 * totals["calories"]
+                    or 1000 * totals["fibre"]
+                    < 14 * totals["calories"]
 
+                ))
                 or any(
 
                     (

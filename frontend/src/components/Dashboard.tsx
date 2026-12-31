@@ -1,3 +1,4 @@
+import { RangeForm, PlanChat, type Ranges } from "./PlanTools";
 import FoodPreferences from "./FoodPreferences";
 import NutritionAuditPanel from "./NutritionAuditPanel";
 import {
@@ -233,6 +234,7 @@ type ReferenceMenu = {
       food_item: string;
       diet_type: string;
       reference_serving_g: number;
+      catalogue_serving_g?: number;
       nutrition: Record<string, number | null>;
       added_sugar_proxy_g: number | null;
       ingredients: string;
@@ -252,6 +254,11 @@ function ReferenceMenuView({
   onSignInRequired: (message: string) => void;
 }) {
 
+  const pcos = profile.healthCondition === "pcos";
+  const [ranges,setRanges] = useState<Ranges|null>(null);
+  const [referenceConfirmed,setReferenceConfirmed]=useState(false);
+  const [referenceRequested,setReferenceRequested]=useState(false);
+  const mode = ranges?"target_review":pcos?"pcos_reference":"reference_menu";
   const [menu, setMenu] =
     useState<ReferenceMenu | null>(null);
 
@@ -285,7 +292,7 @@ function ReferenceMenuView({
 
         const response = await fetch(
           base +
-          "/api/personalized-plan/generate?mode=reference_menu",
+          "/api/personalized-plan/generate?mode="+mode,
           {
             method: "POST",
             credentials: "include",
@@ -294,6 +301,9 @@ function ReferenceMenuView({
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
+              review_ranges: ranges ? {calories:ranges.calories,protein:ranges.protein,carbs:ranges.carbs,fats:ranges.fats}:null,
+              pcos_limits: pcos ? ranges?.limits : undefined,
+              pcos_reference_confirmed: pcos && referenceConfirmed,
               age: Number(profile.age),
               sex: profile.sex,
               height_cm: Number(profile.heightCm),
@@ -316,16 +326,33 @@ function ReferenceMenuView({
 
         const data = await response.json();
 
-        if (!response.ok) {
-          throw new Error(
+              if (!response.ok) {
+
+          const message =
             typeof data.detail === "string"
               ? data.detail
-              : "Unable to generate weekly timetable."
+              : Array.isArray(data.detail)
+                ? data.detail
+                    .map(
+                      (item: { msg?: string }) =>
+                        item.msg || "Invalid input"
+                    )
+                    .join(", ")
+                : "Unable to generate weekly timetable.";
+
+          console.error(
+            "Meal generation failed",
+            response.status,
+            message
+          );
+
+          throw new Error(
+            `HTTP ${response.status} — ${message}`
           );
         }
 
         if (
-          data.mode !== "reference_menu" ||
+          data.mode !== mode ||
           data.plan?.days?.length !== 7 ||
           data.plan.days.some(
             (d: { meals: unknown[] }) =>
@@ -361,11 +388,10 @@ function ReferenceMenuView({
       }
     }
 
+    if(pcos && !ranges && !(referenceConfirmed&&referenceRequested)){setLoading(false);return;}
     void load();
-
     return () => controller.abort();
-
-  }, [profile, refreshKey, generation]);
+  }, [profile, refreshKey, generation, ranges,pcos,mode,referenceConfirmed,referenceRequested]);
 
   const day = menu?.days[selectedDay];
 
@@ -378,19 +404,127 @@ function ReferenceMenuView({
     ["total_sugars_g", "Total sugar", "g"],
     ["added_sugars_g", "Added sugar", "g"],
     ["sodium_mg", "Sodium", "mg"],
+    ["saturated_fat_g", "Saturated fat", "g"],
   ];
 
   return (
     <section className="weekly-view">
 
+            {pcos && (
+        <section
+          className="status-card"
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            gap: "16px",
+            padding: "24px",
+            marginBottom: "20px",
+          }}
+        >
+
+          <h2 style={{ margin: 0 }}>
+            PCOS Weekly Diet Plan
+          </h2>
+
+          <p style={{ margin: 0 }}>
+            Generate a seven-day reference timetable
+            using your saved profile, dietary preferences
+            and estimated maintenance energy.
+          </p>
+
+          <div>
+            <strong>Dietary preference</strong>
+            <p>{label(profile.dietPreference)}</p>
+          </div>
+
+          <p style={{ margin: 0 }}>
+            By confirming, I declare that I am an adult,
+            not pregnant or breastfeeding, and do not have
+            another condition or eating disorder requiring
+            individualized nutrition care.
+          </p>
+
+          <button
+            type="button"
+            className="secondary-button"
+            disabled={loading}
+            onClick={() => {
+
+              console.log(
+                "PCOS generation requested"
+              );
+
+              setError("");
+              setMenu(null);
+              setRanges(null);
+              setSelectedDay(0);
+
+              setReferenceConfirmed(true);
+              setReferenceRequested(true);
+
+              setGeneration(
+                previous => previous + 1
+              );
+            }}
+            style={{
+              padding: "14px 24px",
+              borderRadius: "12px",
+              fontWeight: 600,
+              cursor: loading
+                ? "wait"
+                : "pointer",
+            }}
+          >
+
+            {loading
+              ? "Generating your diet plan..."
+              : "Confirm and Generate Diet Plan"}
+
+          </button>
+
+          {loading && (
+            <p role="status">
+              Selecting meals and verifying
+              nutritional constraints...
+            </p>
+          )}
+
+          {error && (
+            <div
+              role="alert"
+              style={{
+                color: "#b91c1c",
+                fontWeight: 600,
+              }}
+            >
+              {error}
+            </div>
+          )}
+
+          {menu && (
+            <div
+              role="status"
+              style={{
+                color: "#15803d",
+                fontWeight: 600,
+              }}
+            >
+              Your seven-day timetable is ready.
+            </div>
+          )}
+
+        </section>
+      )}
+      <RangeForm pcos={pcos} busy={loading} apply={r=>{setMenu(null);setReferenceRequested(false);setRanges(r);setGeneration(g=>g+1)}}/>
       <header className="weekly-header">
 
         <div>
           <h1>Weekly Meal Timetable</h1>
-          <p>Meal ideas · catalogue reference servings</p>
+          <p>{ranges?"Draft for review · supplied daily ranges":pcos?"Maintenance reference draft · scaled catalogue servings":"Meal ideas · catalogue reference servings"}</p>
 
         {menu?.energy_context && (
-  <p>ee
+  <p>
     Estimated resting energy:{" "}
     {number(
       menu.energy_context.resting_kcal_estimate
@@ -410,7 +544,7 @@ function ReferenceMenuView({
         <button
           type="button"
           className="secondary-button"
-          disabled={loading}
+          disabled={loading || (pcos && !ranges && !(referenceConfirmed&&referenceRequested))}
           onClick={() => setGeneration(g => g + 1)}
         >
           Regenerate Week
@@ -450,6 +584,7 @@ function ReferenceMenuView({
 
         </div>
       )}
+      {day && <PlanChat day={day} days={menu!.days}/>}
       {day?.selected_meal_totals && (
 
         <section>
@@ -457,8 +592,7 @@ function ReferenceMenuView({
           <h2>Selected Meals — Nutrition Summary</h2>
 
           <p>
-            Estimated nutritional values for the four
-            displayed reference servings.
+            Estimated nutrient totals for the four displayed servings. Free sugar, trans fat and overall nutritional adequacy have not been verified.
           </p>
 
           <div className="weekly-target-grid">
@@ -510,7 +644,7 @@ function ReferenceMenuView({
               <h3>{meal.food_item}</h3>
 
               <p>
-                {label(meal.diet_type)} · Reference serving{" "}
+                {label(meal.diet_type)} · Displayed serving{" "}
                 {number(meal.reference_serving_g, 1)} g
               </p>
 
@@ -543,6 +677,7 @@ function ReferenceMenuView({
 
               <details>
                 <summary>View recipe</summary>
+                {meal.catalogue_serving_g!=null && meal.catalogue_serving_g!==meal.reference_serving_g && <p>Recipe quantities describe the original {meal.catalogue_serving_g} g catalogue serving. Displayed nutrition is scaled to the selected portion.</p>}
                 <p>{meal.ingredients}</p>
                 <p>{meal.preparation_method}</p>
               </details>
@@ -675,8 +810,7 @@ const [changingMeal, setChangingMeal] =
       }
 
       if (
-        profile.healthCondition !== "healthy" &&
-        profile.healthCondition !== "pcos"
+        profile.healthCondition !== "healthy"
       ) {
         setPlanLoading(false);
         return;
@@ -1256,6 +1390,7 @@ async function changePlan(
       {/* MAIN CONTENT */}
 
       <main className="dashboard-main">
+{profile.healthCondition === "healthy" && activeDay && <PlanChat day={activeDay} days={days}/>}
         <FoodPreferences onSaved={retry} busy={changing} />
 
 
@@ -2011,8 +2146,8 @@ async function changePlan(
 
 
         {activeTab === "weekly" &&
-  profile.healthCondition === "diabetes" && (
-    <ReferenceMenuView
+  (profile.healthCondition === "diabetes" || profile.healthCondition === "pcos") && (
+    <ReferenceMenuView key={profile.healthCondition}
       profile={profile}
       refreshKey={retryCount}
       onSignInRequired={onSignInRequired}
