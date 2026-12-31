@@ -8,6 +8,7 @@ SLOTS = ("breakfast", "lunch", "snacks", "dinner")
 FOODS = [
     dict(food_id=f"fixture-{i}", food_category=slot, calories_per_100g=100,
          carbs_per_100g=10, protein_per_100g=5, fats_per_100g=2,
+carb_basis="Available carbohydrate estimate",
          fibre_per_100g=3, added_sugars_g_per_100g=1,
          total_sugars_g_per_100g=2, calcium_mg_per_100g=10, iron_mg_per_100g=1)
     for i, slot in enumerate(SLOTS)
