@@ -19,7 +19,15 @@ class PcosLimits(BaseModel):
     sodium_max_mg: Number | None = None
     saturated_fat_max_g: Number | None = None
 
-def review_week(ranges, diet, prefs, *, pcos=None, population_reference=False):
+def review_week(
+    ranges,
+    diet,
+    prefs,
+    *,
+    pcos=None,
+    population_reference=False,
+    goal_context=None,
+):
     foods = load_foods()
         # ==========================================
     # PCOS NON-VEGETARIAN PORTION EXPANSION
@@ -104,8 +112,12 @@ def review_week(ranges, diet, prefs, *, pcos=None, population_reference=False):
     choices = {slot: [] for slot in MEALS}
     for f in foods:
         if f.get("serving_size_g") and 0 < f["serving_size_g"] <= 1000:
-            scales=(0.75,1.0,1.25,1.5) if population_reference else (1.0,)
-            for scale in scales:
+                        scales = (
+                (0.75, 1.0, 1.25, 1.5)
+                if population_reference
+                else (0.75, 1.0, 1.25)
+            )
+        for scale in scales:
                 grams=round(f["serving_size_g"]*scale,2)
                 if 0 < grams <= 1000:
                     choices[f["food_category"]].append(dict(food_id=f["food_id"], portion_g=grams))
@@ -122,8 +134,80 @@ def review_week(ranges, diet, prefs, *, pcos=None, population_reference=False):
         ]:
             if value is not None:
                 bounds.append({"nutrient":key,side:value})
-    plan = build_target_review_week(choices, bounds, diet_type=diet,
-        complete_day_confirmed=True, diabetes_limits=pcos is None, pcos_review=pcos is not None, population_reference=population_reference, preferences=prefs, foods=foods)
+        # ==========================================
+    # PERSONALIZED WEEKLY OPTIMIZATION
+    # ==========================================
+
+    def solve(pool, flexible):
+
+        return build_target_review_week(
+
+            pool,
+
+            bounds,
+
+            diet_type=diet,
+
+            complete_day_confirmed=True,
+
+            diabetes_limits=pcos is None,
+
+            pcos_review=pcos is not None,
+
+            population_reference=population_reference,
+
+            goal_context=goal_context,
+            flexible_review=flexible,
+
+            preferences=prefs,
+
+            foods=foods,
+        )
+
+    plan = solve(
+        choices,
+        not population_reference,
+    )
+
+    # ==========================================
+    # FIXED-SERVING FALLBACK
+    # ==========================================
+
+    if (
+        not population_reference
+        and plan["status"] == "weekly_search_limit"
+    ):
+
+        fixed = {
+            slot: []
+            for slot in MEALS
+        }
+
+        for food in foods:
+
+            grams = food.get("serving_size_g")
+
+            if grams and 0 < grams <= 1000:
+
+                fixed[food["food_category"]].append(
+
+                    dict(
+                        food_id=food["food_id"],
+                        portion_g=round(grams, 2),
+                    )
+                )
+
+        plan = solve(
+            fixed,
+            False,
+        )
+
+        if plan["status"] == "no_matching_week":
+
+            raise ValueError(
+                "No week found within the "
+                "flexible search budget."
+            )
     if plan["status"] != "matching_week_for_review":
         raise ValueError({
             "no_matching_week":"No week fits these ranges and available servings. Check your entries and exclusions.",

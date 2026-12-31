@@ -1608,6 +1608,8 @@ def build_target_review_week(
     diabetes_limits=False,
     pcos_review=False,
     population_reference=False,
+    flexible_review=False,
+    goal_context=None,
 ):
     """
     Arrange externally established food and portion
@@ -2210,7 +2212,7 @@ def build_target_review_week(
         # WEEKLY MILP SOLVER
         # ======================================
 
-        if population_reference:
+        if population_reference or flexible_review:
             # Screen candidate days in vectorized batches before selecting a
             # week via MILP. Sampling is bounded; failure is not infeasibility.
             from types import SimpleNamespace
@@ -2227,7 +2229,7 @@ def build_target_review_week(
                 pick=[]
                 for pool in slots:
                     prob=None
-                    if attempt%2:
+                    if attempt%2 and "sodium_mg" in idx:
                         weights=1/(1+columns[pool,idx["sodium_mg"]]/300)**2
                         prob=weights/weights.sum()
                     pick.append(rng.choice(pool,65536,p=prob))
@@ -2241,10 +2243,97 @@ def build_target_review_week(
                     v=totals[:,idx[t.nutrient]]
                     if t.minimum is not None: ok &= v>=float(t.minimum)
                     if t.maximum is not None: ok &= v<=float(t.maximum)
-                for nutrient,factor,l,h in (("carbs",4,45,75),("protein",4,10,35),("fats",9,15,30),("saturated_fat_g",9,0,10)):
-                    v=100*factor*totals[:,idx[nutrient]]
-                    ok &= (v>=l*energy)&(v<=h*energy)
-                ok &= (totals[:,idx["fibre"]]>=25)&(totals[:,idx["sodium_mg"]]<=1999.99)
+                                # PCOS POPULATION REFERENCE
+
+                if population_reference:
+
+                    for key, factor, lo, hi in (
+
+                        ("carbs", 4, 45, 75),
+                        ("protein", 4, 10, 35),
+                        ("fats", 9, 15, 30),
+                        ("saturated_fat_g", 9, 0, 10),
+
+                    ):
+
+                        v = (
+                            100
+                            * factor
+                            * totals[:, idx[key]]
+                        )
+
+                        ok &= (
+                            (v >= lo * energy)
+                            & (v <= hi * energy)
+                        )
+
+                    ok &= (
+                        totals[:, idx["fibre"]] >= 25
+                    )
+
+                    ok &= (
+                        totals[:, idx["sodium_mg"]]
+                        <= 1999.99
+                    )
+
+                # DIABETES PERSONALIZED CONSTRAINTS
+
+                if diabetes_limits:
+
+                    ok &= (
+                        totals[:, idx["sodium_mg"]]
+                        < 2000
+                    )
+
+                    ok &= (
+                        1000 * totals[:, idx["fibre"]]
+                        >= 14 * energy
+                    )                # PCOS POPULATION REFERENCE
+
+                if population_reference:
+
+                    for key, factor, lo, hi in (
+
+                        ("carbs", 4, 45, 75),
+                        ("protein", 4, 10, 35),
+                        ("fats", 9, 15, 30),
+                        ("saturated_fat_g", 9, 0, 10),
+
+                    ):
+
+                        v = (
+                            100
+                            * factor
+                            * totals[:, idx[key]]
+                        )
+
+                        ok &= (
+                            (v >= lo * energy)
+                            & (v <= hi * energy)
+                        )
+
+                    ok &= (
+                        totals[:, idx["fibre"]] >= 25
+                    )
+
+                    ok &= (
+                        totals[:, idx["sodium_mg"]]
+                        <= 1999.99
+                    )
+
+                # DIABETES PERSONALIZED CONSTRAINTS
+
+                if diabetes_limits:
+
+                    ok &= (
+                        totals[:, idx["sodium_mg"]]
+                        < 2000
+                    )
+
+                    ok &= (
+                        1000 * totals[:, idx["fibre"]]
+                        >= 14 * energy
+                    )
                 for row in q[ok]:
                     candidates.setdefault(tuple(name_ids[row]),tuple(map(int,row)))
                 if len(candidates)>=1200: break
@@ -2257,8 +2346,96 @@ def build_target_review_week(
                     rr.append(name_ids[i]);cc.append(j)
             used=csr_matrix((np.ones(len(rr)),(rr,cc)),shape=(len(groups),len(day_options)))
             week_matrix=vstack([csr_matrix(np.ones((1,len(day_options)))),used],format="csc")
-            r=milp(
-                np.zeros(len(day_options)),integrality=1,
+                        # GOAL-BASED MILP OBJECTIVE
+
+            costs = np.zeros(len(day_options))
+
+            if (
+                flexible_review
+                and not population_reference
+                and goal_context
+            ):
+
+                goal, expenditure = goal_context
+
+                daily_kcal = columns[
+                    np.asarray(day_options),
+                    idx["calories"]
+                ].sum(axis=1)
+
+                if goal == "weight_loss":
+
+                    costs = (
+                        daily_kcal >= expenditure
+                    ).astype(float)
+
+                elif goal in (
+                    "weight_gain",
+                    "muscle_gain_weight_gain",
+                ):
+
+                    costs = (
+                        daily_kcal <= expenditure
+                    ).astype(float)
+                                # ======================================
+            # NUTRITIONAL RANGE MIDPOINT OPTIMIZATION
+            # ======================================
+
+            if flexible_review and not population_reference:
+
+                distances = []
+
+                rows_by_day = np.asarray(day_options)
+
+                for key in (
+                    "calories",
+                    "protein",
+                    "carbs",
+                    "fats",
+                ):
+
+                    bound = by_nutrient[key]
+
+                    lo = float(bound.minimum)
+
+                    hi = float(bound.maximum)
+
+                    # Exact equality constraints
+                    # need no midpoint penalty.
+
+                    if hi <= lo:
+                        continue
+
+                    midpoint = (lo + hi) / 2
+
+                    half_range = (hi - lo) / 2
+
+                    values = columns[
+                        rows_by_day,
+                        idx[key]
+                    ].sum(axis=1)
+
+                    deviation = (
+                        np.abs(values - midpoint)
+                        / half_range
+                    )
+
+                    distances.append(deviation)
+
+                # Preserve the existing goal preference.
+                # Use midpoint proximity as a secondary
+                # optimization objective.
+
+                if distances:
+
+                    costs += (
+                        np.mean(distances, axis=0)
+                        / 8
+                    )
+
+            r = milp(
+                costs,
+                integrality=1,
                 bounds=Bounds(0,1),
                 constraints=LinearConstraint(week_matrix,[7]+[0]*len(groups),[7]+[3]*len(groups)),
                 options={"time_limit":8},

@@ -213,6 +213,12 @@ function getMealArt(meal: string): string {
 // ==========================================
 
 type ReferenceMenu = {
+    goal_review?: {
+    goal: string;
+    average_kcal: number;
+    difference_kcal: number;
+    direction_matches: boolean | null;
+  };
   energy_context?: {
     resting_kcal_estimate: number;
     expenditure_kcal_estimate: number;
@@ -522,7 +528,57 @@ function ReferenceMenuView({
         <div>
           <h1>Weekly Meal Timetable</h1>
           <p>{ranges?"Draft for review · supplied daily ranges":pcos?"Maintenance reference draft · scaled catalogue servings":"Meal ideas · catalogue reference servings"}</p>
+                {menu?.goal_review && (
 
+          <section
+            className="weekly-target-grid"
+            style={{ marginTop: "18px" }}
+          >
+
+            <article className="weekly-target-card">
+              <span>Fitness Goal</span>
+              <strong>
+                {label(menu.goal_review.goal)}
+              </strong>
+            </article>
+
+            <article className="weekly-target-card">
+              <span>Average Daily Calories</span>
+              <strong>
+                {number(
+                  menu.goal_review.average_kcal,
+                  1
+                )} kcal
+              </strong>
+            </article>
+
+            <article className="weekly-target-card">
+              <span>Estimated Energy Balance</span>
+              <strong>
+                {menu.goal_review.difference_kcal > 0
+                  ? "+"
+                  : ""}
+                {number(
+                  menu.goal_review.difference_kcal,
+                  1
+                )} kcal/day
+              </strong>
+            </article>
+
+            <article className="weekly-target-card">
+              <span>Energy Direction</span>
+              <strong>
+                {menu.goal_review.direction_matches === null
+                  ? "Not assessed"
+                  : menu.goal_review.direction_matches
+                    ? "Matches goal"
+                    : "Review required"}
+              </strong>
+            </article>
+
+          </section>
+
+        )}
         {menu?.energy_context && (
   <p>
     Estimated resting energy:{" "}

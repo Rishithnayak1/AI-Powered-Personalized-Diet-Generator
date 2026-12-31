@@ -3,9 +3,31 @@ import {useState} from "react";
 const fields = ["calories","protein","carbs","fats"] as const;
 export type Ranges = Record<typeof fields[number], [number,number]> & {limits?:Record<string,number>};
 export function RangeForm({apply,busy,pcos=false}:{pcos?:boolean;apply:(r:Ranges|null)=>void;busy:boolean}){
- const [error,setError]=useState("");
- return <details className="status-card"><summary style={{cursor:"pointer"}}>{pcos?"PCOS · Enter my daily ranges":"Custom nutrition targets"}</summary>
- <p>Enter the daily ranges supplied by your clinician. The planner checks four catalogue servings per day and returns a draft for review. Targets are not verified or saved.</p>
+const [error,setError]=useState("");
+ return (
+   <details className="status-card"
+     style={{
+       display: "block",
+       padding: "22px",
+       borderRadius: "18px",
+       marginBottom: "20px",
+     }}
+   >
+
+     <summary
+       style={{
+         cursor: "pointer",
+         fontSize: "19px",
+         fontWeight: 700,
+       }}
+     >
+       My Nutritional Ranges
+     </summary>
+     <p style={{ marginTop: "14px" }}>
+       Enter your daily minimum and maximum nutritional
+       requirements. Every generated day must satisfy
+       your selected ranges.
+     </p>
  <form onSubmit={e=>{
  e.preventDefault(); const data=new FormData(e.currentTarget); const r={} as Ranges;
  for(const k of fields){
@@ -28,9 +50,57 @@ export function RangeForm({apply,busy,pcos=false}:{pcos?:boolean;apply:(r:Ranges
  {pcos&&<fieldset><legend>Optional clinician-supplied daily limits</legend>
  {Object.entries({fibre_min_g:"Minimum fibre (g)",sodium_max_mg:"Maximum sodium (mg)",saturated_fat_max_g:"Maximum saturated fat (g)"}).map(([key,label])=><label style={{display:"block"}} key={key}>{label} <input type="number" min="0.01" max="100000" step="any" name={key}/></label>)}</fieldset>}
  {error&&<p role="alert">{error}</p>}
- <button className="secondary-button" disabled={busy}>Check my ranges</button>{" "}
- <button className="secondary-button" disabled={busy} type="button" onClick={()=>{setError("");apply(null)}}>{pcos?"Clear draft":"Use reference menu"}</button>
- </form></details>
+       <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "12px",
+          marginTop: "20px",
+        }}
+      >
+
+        <button
+          type="submit"
+          className="secondary-button"
+          disabled={busy}
+          style={{
+            padding: "14px 24px",
+            borderRadius: "12px",
+            fontWeight: 600,
+            cursor: busy ? "wait" : "pointer",
+          }}
+        >
+          {busy
+            ? "Generating Diet Plan..."
+            : "Generate Diet Plan"}
+        </button>
+
+        <button
+          type="button"
+          className="secondary-button"
+          disabled={busy}
+          onClick={() => {
+            setError("");
+            apply(null);
+          }}
+          style={{
+            padding: "14px 24px",
+            borderRadius: "12px",
+            fontWeight: 600,
+          }}
+        >
+          {pcos
+            ? "Clear Draft"
+            : "Use Reference Menu"}
+        </button>
+
+      </div>
+
+    </form>
+
+  </details>
+
+  );
 }
 
 import {useRef,useEffect} from "react";

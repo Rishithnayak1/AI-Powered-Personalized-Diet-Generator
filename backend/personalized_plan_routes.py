@@ -263,8 +263,150 @@ def generate_personalized_plan(
             if mode == "target_review":
                 if profile.review_ranges is None:
                     raise ValueError("Supply all four daily ranges.")
-                return {"success": True, "mode": mode,
-                        "plan": review_week(profile.review_ranges, diet, prefs, pcos=(profile.pcos_limits or PcosLimits()) if condition=="pcos" else None)}
+                from nutrition_assessment import (
+                    _energy_estimates,
+                    ACTIVITY_FACTORS,
+                )
+
+                                # CALCULATE ENERGY EXPENDITURE
+
+                activity = normalize_value(
+                    saved["activityLevel"]
+                )
+
+                resting, expenditure = _energy_estimates(
+
+                    saved["age"],
+
+                    normalize_value(saved["sex"]),
+
+                    saved["heightCm"],
+
+                    saved["weightKg"],
+
+                    activity,
+                )
+
+                # GOAL-BASED MEAL OPTIMIZATION
+
+                plan = review_week(
+
+                    profile.review_ranges,
+
+                    diet,
+
+                    prefs,
+
+                    goal_context=(
+                        normalize_value(
+                            saved["fitnessGoal"]
+                        ),
+                        expenditure,
+                    ),
+
+                    pcos=(
+                        profile.pcos_limits
+                        or PcosLimits()
+                    )
+                    if condition == "pcos"
+                    else None,
+                )
+                plan["energy_context"] = {
+
+                    "resting_kcal_estimate": round(
+                        resting, 1
+                    ),
+
+                    "expenditure_kcal_estimate": round(
+                        expenditure, 1
+                    ),
+
+                    "activity_factor":
+                        ACTIVITY_FACTORS[activity],
+
+                    "is_intake_target": False,
+                }
+                                # ===================================
+                # PERSONALIZED GOAL EVALUATION
+                # ===================================
+
+                goal = normalize_value(
+                    saved["fitnessGoal"]
+                )
+
+                days = plan["days"]
+
+                average = sum(
+
+                    day["selected_meal_totals"]["calories"]
+
+                    for day in days
+
+                ) / len(days)
+
+                # DAILY ENERGY BALANCE
+
+                delta = round(
+                    average - expenditure,
+                    1,
+                )
+
+                direction = (
+
+                    "below"
+
+                    if delta < 0
+
+                    else "above"
+
+                    if delta > 0
+
+                    else "equal"
+                )
+
+                # EXPECTED ENERGY DIRECTION
+
+                expected = {
+
+                    "weight_loss": "below",
+
+                    "weight_gain": "above",
+
+                    "muscle_gain_weight_gain": "above",
+
+                }.get(goal)
+
+                # GOAL EVALUATION RESPONSE
+
+                plan["goal_review"] = {
+
+                    "goal": goal,
+
+                    "average_kcal": round(
+                        average,
+                        1,
+                    ),
+
+                    "difference_kcal": delta,
+
+                    "direction_matches": (
+
+                        direction == expected
+
+                        if expected
+
+                        else None
+                    ),
+                }
+
+                return {
+
+                    "success": True,
+
+                    "mode": mode,
+
+                    "plan": plan,
+                }
             plan = build_weekly_plan(
                 diet_type=diet,
                 condition="diabetes",
