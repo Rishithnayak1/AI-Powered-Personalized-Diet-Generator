@@ -1980,6 +1980,371 @@ def build_target_review_week(
             "no_evaluable_choices_for_slot"
         )
 
+
+    # ==========================================
+    # DIABETES WEEKLY MILP OPTIMIZATION
+    # ==========================================
+
+    if diabetes_limits:
+
+        import numpy as np
+
+        from scipy.optimize import (
+            Bounds,
+            LinearConstraint,
+            milp,
+        )
+
+        from scipy.sparse import (
+            block_diag,
+            csr_matrix,
+            hstack,
+            vstack,
+        )
+
+        # ======================================
+        # ELIGIBLE RECIPE AND PORTION OPTIONS
+        # ======================================
+
+        options = [
+            item
+            for slot in MEALS
+            for item in pools[slot]
+        ]
+
+        meals, nutrients = zip(*options)
+
+        names = [
+            food_key(m)
+            for m in meals
+        ]
+
+        n = len(options)
+
+        rows = []
+        low = []
+        high = []
+
+        # ======================================
+        # CONSTRAINT CONSTRUCTION
+        # ======================================
+
+        def add(row, minimum, maximum):
+
+            rows.append(row)
+
+            low.append(
+                -np.inf
+                if minimum is None
+                else float(minimum)
+            )
+
+            high.append(
+                np.inf
+                if maximum is None
+                else float(maximum)
+            )
+
+        # ======================================
+        # EXACTLY FOUR MEALS PER DAY
+        # ======================================
+
+        for slot in MEALS:
+
+            add(
+                [
+                    m["meal"] == slot
+                    for m in meals
+                ],
+                1,
+                1,
+            )
+
+        # ======================================
+        # OMNIVORE DIETARY BALANCE
+        # ======================================
+
+        if diet_type == "omnivore":
+
+            add(
+                [
+                    m["diet_type"] == "veg"
+                    for m in meals
+                ],
+                2,
+                2,
+            )
+
+        # ======================================
+        # FOOD IDENTITY GROUPING
+        # ======================================
+
+        groups = [
+
+            [
+                name == key
+                for name in names
+            ]
+
+            for key in sorted(set(names))
+        ]
+
+        # Prevent duplicate foods within a day.
+
+        for row in groups:
+
+            add(
+                row,
+                0,
+                1,
+            )
+
+        # ======================================
+        # INDIVIDUAL NUTRITIONAL TARGETS
+        # ======================================
+
+        for t in targets:
+
+            add(
+                [
+                    v[t.nutrient]
+                    for v in nutrients
+                ],
+                t.minimum,
+                t.maximum,
+            )
+
+        # ======================================
+        # DAILY SODIUM CONSTRAINT
+        # ======================================
+
+        add(
+            [
+                v["sodium_mg"]
+                for v in nutrients
+            ],
+            0,
+            1999.999999,
+        )
+
+        # ======================================
+        # DAILY FIBRE DENSITY CONSTRAINT
+        # ======================================
+
+        add(
+            [
+                1000 * v["fibre"]
+                - 14 * v["calories"]
+
+                for v in nutrients
+            ],
+            0,
+            None,
+        )
+
+        # ======================================
+        # SPARSE MATRIX CONSTRUCTION
+        # ======================================
+
+        daily = csr_matrix(
+            np.array(
+                rows,
+                dtype=float,
+            )
+        )
+
+        repeat = csr_matrix(
+            np.array(
+                groups,
+                dtype=float,
+            )
+        )
+
+        matrix = vstack(
+            [
+                block_diag(
+                    [daily] * 7
+                ),
+
+                hstack(
+                    [repeat] * 7
+                ),
+            ],
+            format="csc",
+        )
+
+        # ======================================
+        # WEEKLY REPETITION CONSTRAINT
+        # ======================================
+
+        constraints = LinearConstraint(
+
+            matrix,
+
+            low * 7
+            + [0] * len(groups),
+
+            high * 7
+            + [3] * len(groups),
+        )
+
+        # ======================================
+        # WEEKLY MILP SOLVER
+        # ======================================
+
+        result = milp(
+
+            np.zeros(7 * n),
+
+            integrality=1,
+
+            bounds=Bounds(
+                0,
+                1,
+            ),
+
+            constraints=constraints,
+
+            options={
+                "time_limit": 10,
+            },
+        )
+
+        # ======================================
+        # SOLVER STATUS HANDLING
+        # ======================================
+
+        if result.x is None:
+
+            return stop(
+
+                "no_matching_week"
+
+                if result.status == 2
+
+                else "weekly_search_limit"
+
+                if result.status == 1
+
+                else "solver_error"
+            )
+
+        # ======================================
+        # EXTRACT SEVEN-DAY TIMETABLE
+        # ======================================
+
+        week = []
+
+        for day, selection in zip(
+
+            DAYS,
+
+            result.x.reshape(7, n),
+        ):
+
+            ids = np.flatnonzero(
+                selection > 0.5
+            )
+
+            chosen = [
+                dict(meals[i])
+                for i in ids
+            ]
+
+            # Verify meal categories.
+
+            if tuple(
+                m["meal"]
+                for m in chosen
+            ) != tuple(MEALS):
+
+                return stop(
+                    "verification_failed"
+                )
+
+            # Exact nutrient recalculation.
+
+            totals = {
+
+                key: sum(
+                    nutrients[i][key]
+                    for i in ids
+                )
+
+                for key in keys
+            }
+
+            # ==================================
+            # FINAL NUTRIENT VERIFICATION
+            # ==================================
+
+            if (
+
+                totals["sodium_mg"] >= 2000
+
+                or 1000 * totals["fibre"]
+                < 14 * totals["calories"]
+
+                or any(
+
+                    (
+                        t.minimum is not None
+
+                        and totals[t.nutrient]
+                        < t.minimum
+                    )
+
+                    or (
+
+                        t.maximum is not None
+
+                        and totals[t.nutrient]
+                        > t.maximum
+                    )
+
+                    for t in targets
+                )
+            ):
+
+                return stop(
+                    "verification_failed"
+                )
+
+            # ==================================
+            # STORE VERIFIED DAY
+            # ==================================
+
+            week.append({
+
+                "day": day,
+
+                "meals": chosen,
+
+                "estimated_target_nutrients": {
+
+                    key: float(value)
+
+                    for key, value
+                    in totals.items()
+                },
+            })
+
+        # ======================================
+        # FINAL WEEKLY VALIDATION
+        # ======================================
+
+        output = stop(
+            "matching_week_for_review"
+        )
+
+        output["summary"] = validate_plan(
+            week,
+            diet_type,
+        )
+
+        output["days"] = week
+
+        return output
     # ======================================
     # COMPUTATIONAL SEARCH LIMIT
     # ======================================
