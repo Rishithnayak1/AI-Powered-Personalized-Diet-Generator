@@ -36,10 +36,14 @@ class UserProfile(BaseModel):
 
 
 def calculate_nutrition(profile):
+    assessment_condition = (
+        "healthy" if normalize_value(profile.condition) == "pcos"
+        else profile.condition
+    )
     result = estimate(age=profile.age, sex=profile.sex,
                       height_cm=profile.height_cm, weight_kg=profile.weight_kg,
                       activity=profile.activity_level, goal=profile.goal,
-                      condition=profile.condition)
+                      condition=assessment_condition)
     if result["calculationStatus"] != "estimated":
         raise ValueError(" ".join(result["notes"]))
     return {
@@ -96,10 +100,11 @@ def build_personalized_response(profile: UserProfile, preferences=None):
         plan = build_weekly_plan(
             preferences=preferences,
             diet_type=diet,
-            condition=condition,
+            condition="healthy" if condition == "pcos" else condition,
             target_calories=assessment["target_calories"],
             target_protein=assessment["target_protein"],
         )
+        plan["condition"] = condition
 
         notices = [
             "Nutritional values are development estimates.",

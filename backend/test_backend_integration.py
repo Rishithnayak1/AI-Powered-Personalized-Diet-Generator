@@ -27,7 +27,7 @@ class BackendIntegrationTests(unittest.TestCase):
         self.assertEqual(a["policy_version"], b["policy_version"])
 
     def test_clinical_gate_all_paths(self):
-        for condition in ("diabetes", "pcos"):
+        for condition in ("diabetes",):
             p = UserProfile(**dict(FIXTURE, condition=condition))
             with patch("personalized_plan_routes.build_weekly_plan") as generate:
                 with self.assertRaises(HTTPException) as failure:
@@ -38,6 +38,15 @@ class BackendIntegrationTests(unittest.TestCase):
                 build_weekly_plan(condition=condition)
             with self.assertRaises(ValueError):
                 revise({"condition": condition})
+
+    def test_pcos_uses_general_estimates_and_generates_timetable(self):
+        p = UserProfile(**dict(FIXTURE, sex="female", condition="pcos"))
+        data = build_personalized_response(p)
+        self.assertEqual(len(data["plan"]["days"]), 7)
+        self.assertEqual(data["plan"]["condition"], "pcos")
+        self.assertTrue(
+            any("clinical" in notice.lower() for notice in data["notices"])
+        )
 
     def test_age_and_underweight_review(self):
         for changes in ({"age": 17}, {"age": 18}, {"weight_kg": 45}):

@@ -1,0 +1,94 @@
+{
+  "C037": {
+    "label": "Steamed rice",
+    "ingredients": "rice 65 g; water 135 g",
+    "serving_g": 195.5,
+    "nutrients": {
+      "calories": 231.63240919,
+      "protein": 5.1610000000000005,
+      "carbs": 50.855999999999995,
+      "fats": 0.338,
+      "fibre": 1.8265,
+      "total_sugars_g": 0.44849999999999995,
+      "added_sugars_g": 0,
+      "saturated_fat_g": 0.11959999999999998,
+      "sodium_mg": 1.521,
+      "potassium_mg": 66.69,
+      "calcium_mg": 4.8685,
+      "iron_mg": 0.401375,
+      "vitamin_b12_ug": 0,
+      "folate_ug": 4.2406,
+      "soluble_fibre_g": 0.5329999999999999,
+      "insoluble_fibre_g": 1.2934999999999999
+    }
+  },
+  "C040": {
+    "label": "2 jonna rotte",
+    "ingredients": "jowar 70 g; water 60 g",
+    "serving_g": 105,
+    "nutrients": {
+      "calories": 233.89101337,
+      "protein": 6.979000000000001,
+      "carbs": 47.376000000000005,
+      "fats": 1.2109999999999999,
+      "fibre": 7.154000000000001,
+      "total_sugars_g": 0.889,
+      "added_sugars_g": 0,
+      "saturated_fat_g": 0.11410000000000001,
+      "sodium_mg": 3.794,
+      "potassium_mg": 229.6,
+      "calcium_mg": 19.32,
+      "iron_mg": 2.765,
+      "vitamin_b12_ug": 0,
+      "folate_ug": 19.3158,
+      "soluble_fibre_g": 1.2109999999999999,
+      "insoluble_fibre_g": 5.9430000000000005
+    }
+  },
+  "C044": {
+    "label": "2 chapatis",
+    "ingredients": "atta 65 g; water 45 g",
+    "serving_g": 100,
+    "nutrients": {
+      "calories": 208.17399616,
+      "protein": 6.870500000000001,
+      "carbs": 41.7105,
+      "fats": 0.9945,
+      "fibre": 7.3839999999999995,
+      "total_sugars_g": 1.17,
+      "added_sugars_g": 0,
+      "saturated_fat_g": 0.1339,
+      "sodium_mg": 1.326,
+      "potassium_mg": 202.15,
+      "calcium_mg": 20.111,
+      "iron_mg": 2.665,
+      "vitamin_b12_ug": 0,
+      "folate_ug": 13.2951,
+      "soluble_fibre_g": 1.0594999999999999,
+      "insoluble_fibre_g": 6.3245000000000005
+    }
+  },
+  "C279": {
+    "label": "2 sajja rotte",
+    "ingredients": "bajra 70 g; water 60 g",
+    "serving_g": 105,
+    "nutrients": {
+      "calories": 243.59464626000002,
+      "protein": 7.672000000000001,
+      "carbs": 43.246,
+      "fats": 3.8009999999999997,
+      "fibre": 8.043000000000001,
+      "total_sugars_g": 0.5670000000000001,
+      "added_sugars_g": 0,
+      "saturated_fat_g": 0.6125,
+      "sodium_mg": 2.877,
+      "potassium_mg": 255.5,
+      "calcium_mg": 19.145,
+      "iron_mg": 4.494,
+      "vitamin_b12_ug": 0,
+      "folate_ug": 17.6939,
+      "soluble_fibre_g": 1.638,
+      "insoluble_fibre_g": 6.398000000000001
+    }
+  }
+}

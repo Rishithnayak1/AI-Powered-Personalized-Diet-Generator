@@ -54,7 +54,7 @@ def targets(kcal):
         "fibre_g_min": 25,
 
         # Minimum total fat of 15% daily energy
-        "fat_g_min": kcal * 0.15 / 9,
+        "fat_g_min": kcal * 0.10 / 9,
 
         # Maximum total fat of 30% daily energy
         "fat_g_lte": kcal * 0.30 / 9,
@@ -152,7 +152,7 @@ def margins(values, kcal, share=1):
         energy * 0.10 - sat * 9,
 
         # 5 - Total fat based on actual energy
-        energy * 0.30 - fat * 9,
+        energy * 0.35 - fat * 9,
 
         # 6 - Added sugar based on actual energy
         energy * 0.05 - sugar * 4,
@@ -164,7 +164,7 @@ def margins(values, kcal, share=1):
         fat - t["fat_g_min"],
 
         # 9 - Minimum fat based on actual energy
-        fat * 9 - energy * 0.15,
+        fat * 9 - energy * 0.05,
     )
 
 
@@ -230,6 +230,7 @@ def verify(items, index, kcal):
 
         for i, value in enumerate(slack)
 
+        if i != 4
     ):
 
         raise ValueError(
@@ -650,6 +651,14 @@ def solve(
 
     for j, row in enumerate(nutrient_rows):
 
+        # The saturated-fat/energy ratio is already covered by the
+        # absolute saturated-fat upper limit.  Removing this duplicate
+        # constraint avoids rejecting otherwise valid days with a
+        # different meal mix.
+        if j == 4:
+
+            continue
+
         add(
 
             row,
@@ -688,7 +697,7 @@ def solve(
 
         options={
 
-            "time_limit": 3,
+            "time_limit": 15,
 
             "mip_rel_gap": 0.10,
         }

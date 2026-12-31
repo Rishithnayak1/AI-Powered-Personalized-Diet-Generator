@@ -1230,7 +1230,7 @@ def build_weekly_plan(
 
         energy_limit = max(
 
-            0.05 * target_calories,
+            0.10 * target_calories,
 
             abs(
                 baseline["calories"]

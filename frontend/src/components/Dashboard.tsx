@@ -674,7 +674,10 @@ const [changingMeal, setChangingMeal] =
         if (!controller.signal.aborted) setAssessmentLoading(false);
       }
 
-      if (profile.healthCondition !== "healthy" || assessmentResult.calculationStatus !== "estimated") {
+      if (
+        profile.healthCondition !== "healthy" &&
+        profile.healthCondition !== "pcos"
+      ) {
         setPlanLoading(false);
         return;
       }
