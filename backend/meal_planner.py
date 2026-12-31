@@ -593,6 +593,324 @@ def refine_day(
 # WEEKLY MEAL GENERATION ENGINE
 # ==========================================
 
+
+def reference_choices(catalog, diet, favorites, rng):
+    """Select a week of recorded portions after eligibility filtering."""
+
+    import numpy as np
+
+    from scipy.optimize import (
+        milp,
+        LinearConstraint,
+        Bounds,
+    )
+
+    from scipy.sparse import csr_matrix
+
+    if not catalog:
+        raise ValueError(
+            "No eligible reference recipes."
+        )
+
+    n = len(catalog)
+
+    keys = [
+        food_key(food)
+        for food in catalog
+    ]
+
+    groups = {
+        key: [
+            i
+            for i, value in enumerate(keys)
+            if value == key
+        ]
+        for key in set(keys)
+    }
+
+    rows = []
+    cols = []
+    vals = []
+    lo = []
+    hi = []
+
+    # ==========================================
+    # CONSTRAINT MATRIX CONSTRUCTION
+    # ==========================================
+
+    def add(indices, low, high, values=None):
+
+        for j in indices:
+
+            rows.append(len(lo))
+
+            cols.append(j)
+
+            vals.append(
+                1
+                if values is None
+                else values[j % n]
+            )
+
+        lo.append(low)
+
+        hi.append(high)
+
+    # ==========================================
+    # NUTRIENTS PER RECORDED SERVING
+    # ==========================================
+
+    def amounts(key):
+
+        return np.array([
+            food[key + "_per_100g"]
+            * food["serving_size_g"]
+            / 100
+
+            for food in catalog
+        ])
+
+    kcal, fibre, sodium, sugar = map(
+        amounts,
+        (
+            "calories",
+            "fibre",
+            "sodium_mg",
+            "added_sugars_g",
+        ),
+    )
+
+    # ==========================================
+    # SEVEN-DAY CONSTRAINTS
+    # ==========================================
+
+    for d in range(7):
+
+        day = range(
+            d * n,
+            (d + 1) * n
+        )
+
+        # Exactly one recipe per meal category
+
+        for slot in MEALS:
+
+            add(
+                [
+                    j
+                    for j in day
+
+                    if catalog[j % n]["food_category"]
+                    == slot
+                ],
+                1,
+                1,
+            )
+
+        # Omnivore users receive two vegetarian
+        # and two non-vegetarian meals each day.
+
+        if diet == "omnivore":
+
+            add(
+                [
+                    j
+                    for j in day
+
+                    if catalog[j % n]["diet_type"]
+                    == "veg"
+                ],
+                2,
+                2,
+            )
+
+        # Prevent identical recipes on the same day.
+
+        for ids in groups.values():
+
+            if len(ids) > 1:
+
+                add(
+                    [
+                        d * n + i
+                        for i in ids
+                    ],
+                    0,
+                    1,
+                )
+
+        # ======================================
+        # DAILY SODIUM CONSTRAINT
+        # ======================================
+
+        # Small numerical margin below 2000 mg
+        # to accommodate rounding.
+
+        add(
+            day,
+            0,
+            1999.997,
+            sodium,
+        )
+
+        # ======================================
+        # DAILY FIBRE DENSITY CONSTRAINT
+        # ======================================
+
+        # Fibre >= 14 g per 1000 kcal
+
+        add(
+            day,
+            0,
+            np.inf,
+            fibre - 0.014 * kcal,
+        )
+
+        # Verify rounded display values as well.
+
+        add(
+            day,
+            0,
+            np.inf,
+            np.round(fibre, 1)
+            - 0.014 * np.round(kcal, 1),
+        )
+
+    # ==========================================
+    # WEEKLY REPETITION CONSTRAINT
+    # ==========================================
+
+    for ids in groups.values():
+
+        add(
+            [
+                d * n + i
+
+                for d in range(7)
+
+                for i in ids
+            ],
+            0,
+            3,
+        )
+
+    # ==========================================
+    # SPARSE CONSTRAINT MATRIX
+    # ==========================================
+
+    matrix = csr_matrix(
+        (
+            vals,
+            (rows, cols),
+        ),
+        shape=(len(lo), 7 * n),
+    )
+
+    # ==========================================
+    # OPTIMIZATION OBJECTIVE
+    # ==========================================
+
+    # Prefer lower added-sugar density.
+    # Include preference and variety weights.
+
+    cost = [
+
+        rng.random()
+
+        + sugar[i] / kcal[i] * 100
+
+        - 0.25 * (
+            food["food_id"] in favorites
+        )
+
+        for d in range(7)
+
+        for i, food in enumerate(catalog)
+    ]
+
+    # ==========================================
+    # MIXED INTEGER LINEAR PROGRAMMING
+    # ==========================================
+
+    result = milp(
+
+        cost,
+
+        integrality=1,
+
+        bounds=Bounds(
+            0,
+            1,
+        ),
+
+        constraints=LinearConstraint(
+            matrix,
+            lo,
+            hi,
+        ),
+
+        options={
+            "time_limit": 10,
+        },
+    )
+
+    # ==========================================
+    # INFEASIBILITY HANDLING
+    # ==========================================
+
+    if result.x is None:
+
+        if result.status == 2:
+
+            raise ValueError(
+                "No week fits the reference servings, "
+                "sodium, fibre and variety limits."
+            )
+
+        raise ValueError(
+            "Weekly search incomplete. Please retry."
+        )
+
+    # ==========================================
+    # SOLUTION VERIFICATION
+    # ==========================================
+
+    x = (
+        result.x > 0.5
+    ).astype(int)
+
+    if (
+
+        np.any(
+            matrix @ x
+            < np.array(lo) - 1e-7
+        )
+
+        or np.any(
+            matrix @ x
+            > np.array(hi) + 1e-7
+        )
+    ):
+
+        raise ValueError(
+            "Reference week failed verification."
+        )
+
+    # ==========================================
+    # RETURN SELECTED RECIPES
+    # ==========================================
+
+    return {
+
+        (
+            j // n,
+            catalog[j % n]["food_category"],
+        ): catalog[j % n]
+
+        for j in np.flatnonzero(x)
+    }
+
+
 def build_weekly_plan(
     diet_type="omnivore",
     condition="healthy",
@@ -758,6 +1076,15 @@ def build_weekly_plan(
 
     rng = random.Random(seed)
 
+    if reference_menu:
+
+        choices = reference_choices(
+            catalog,
+            diet_type,
+            favorites,
+            rng,
+        )
+
     weekly_counts = Counter()
 
     weekly_plan = []
@@ -829,109 +1156,57 @@ def build_weekly_plan(
             daily_diets
         ):
 
-            available = [
-                food
-                for food in food_groups[
-                    (meal, required_diet)
+            if reference_menu:
+
+                selected = choices[
+                    day_index,
+                    meal
                 ]
 
-                if food_key(food)
-                    not in today_used
+                grams = selected[
+                    "serving_size_g"
+                ]
 
-                and weekly_counts[
-                    food_key(food)
-                ] < 3
-
-                and float(
-                    food["calories_per_100g"]
-                ) > 0
-            ]
-
-            if not available:
-
-                raise ValueError(
-                    f"No eligible {required_diet} food "
-                    f"for {meal} on {day_name}. "
-                    "Too few recipes meet all restrictions "
-                    "and repetition limits."
+                nutrition = nutrients_for_portion(
+                    selected,
+                    grams,
                 )
 
-            rng.shuffle(available)
+            else:
 
-            scored = []
-
-            for food in available:
-
-                # ==========================
-                # DIABETES-AWARE RANKING
-                # ==========================
-
-                if reference_menu:
-
-                    grams = food[
-                        "serving_size_g"
+                available = [
+                    food
+                    for food in food_groups[
+                        (meal, required_diet)
                     ]
 
-                    nutrition = nutrients_for_portion(
-                        food,
-                        grams
+                    if food_key(food)
+                        not in today_used
+
+                    and weekly_counts[
+                        food_key(food)
+                    ] < 3
+
+                    and float(
+                        food["calories_per_100g"]
+                    ) > 0
+                ]
+
+                if not available:
+
+                    raise ValueError(
+                        f"No eligible {required_diet} food "
+                        f"for {meal} on {day_name}. "
+                        "Too few recipes meet all restrictions "
+                        "and repetition limits."
                     )
 
-                    fibre_density = (
-                        1000
-                        * food["fibre_per_100g"]
-                        / food["calories_per_100g"]
-                    )
+                rng.shuffle(available)
 
-                    sugar_density = (
-                        1000
-                        * food["added_sugars_g_per_100g"]
-                        / food["calories_per_100g"]
-                    )
+                scored = []
 
-                    fibre_rank = sum(
-                        1000 * f["fibre_per_100g"]
-                        / f["calories_per_100g"]
-                        < fibre_density
+                for food in available:
 
-                        for f in available
-
-                    ) / len(available)
-
-                    sugar_rank = sum(
-                        1000 * f["added_sugars_g_per_100g"]
-                        / f["calories_per_100g"]
-                        > sugar_density
-
-                        for f in available
-
-                    ) / len(available)
-
-                    # Engineering ranking weights,
-                    # not clinical nutrient limits.
-
-                    score = (
-                        2 * weekly_counts[
-                            food_key(food)
-                        ]
-
-                        - 0.45 * fibre_rank
-
-                        - 0.45 * sugar_rank
-
-                        - 0.20 * (
-                            food["food_id"]
-                            in favorites
-                        )
-
-                        - 0.60 * rng.random()
-                    )
-
-                # ==========================
-                # HEALTHY PROFILE OPTIMIZATION
-                # ==========================
-
-                else:
 
                     meal_target = (
                         target_calories
@@ -992,23 +1267,23 @@ def build_weekly_plan(
                         )
                     )
 
-                scored.append(
-                    (
-                        score,
-                        food,
-                        grams,
-                        nutrition
+                    scored.append(
+                        (
+                            score,
+                            food,
+                            grams,
+                            nutrition
+                        )
                     )
+
+                # ==============================
+                # SELECT BEST CANDIDATE
+                # ==============================
+
+                _, selected, grams, nutrition = min(
+                    scored,
+                    key=lambda item: item[0]
                 )
-
-            # ==============================
-            # SELECT BEST CANDIDATE
-            # ==============================
-
-            _, selected, grams, nutrition = min(
-                scored,
-                key=lambda item: item[0]
-            )
 
             selected_key = food_key(
                 selected
@@ -1159,6 +1434,19 @@ def build_weekly_plan(
                         else None
                     ),
                 }
+
+            if (
+
+                totals["sodium_mg"] >= 2000
+
+                or totals["fibre"] * 1000
+                < 14 * totals["calories"]
+
+            ):
+
+                raise ValueError(
+                    "Daily reference limits failed verification."
+                )
 
             day[
                 "selected_meal_totals"
