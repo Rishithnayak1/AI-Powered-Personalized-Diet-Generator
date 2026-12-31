@@ -136,11 +136,21 @@ def review(condition, data, prefs):
         dict(base, foods=[dict(meal=k, **v[0]) for k, v in options.items()])
     )
     result = build_target_review_week(
+
         options,
+
         data.daily_targets,
+
         diet_type=data.diet_type,
+
         complete_day_confirmed=True,
+
         meal_carb_targets=data.meal_carb_targets,
+
+        diabetes_limits=(
+            condition == "diabetes"
+        ),
+
         preferences=prefs,
     )
     for day in result["days"]:

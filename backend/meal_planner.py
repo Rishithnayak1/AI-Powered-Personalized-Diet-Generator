@@ -1605,6 +1605,7 @@ def build_target_review_week(
     meal_carb_targets=(),
     preferences=None,
     foods=None,
+    diabetes_limits=False,
 ):
     """
     Arrange externally established food and portion
