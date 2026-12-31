@@ -1764,6 +1764,20 @@ def build_target_review_week(
 
     keys = tuple(by_nutrient)
 
+    # DIABETES NUTRIENT ACCOUNTING
+
+    if diabetes_limits:
+
+        keys = tuple(
+            dict.fromkeys(
+                (
+                    *keys,
+                    "sodium_mg",
+                    "fibre",
+                )
+            )
+        )
+
     pools = {
 
         slot: []
@@ -2026,6 +2040,20 @@ def build_target_review_week(
 
             for key in keys
         }
+
+                # DIABETES DAILY NUTRITIONAL CONSTRAINTS
+
+        if diabetes_limits and (
+
+            totals["sodium_mg"] >= 2000
+
+            or totals["fibre"] * 1000
+            < 14 * totals["calories"]
+
+        ):
+            continue
+
+        # PERSONALIZED TARGET COMPARISON
 
         comparison = compare_bounds(
             targets,
