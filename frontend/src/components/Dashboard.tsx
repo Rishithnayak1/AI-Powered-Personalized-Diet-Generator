@@ -1,3 +1,4 @@
+import { CarbRangeForm, type CarbRanges } from "./CarbRangeForm";
 import { RangeForm, PlanChat, type Ranges } from "./PlanTools";
 import FoodPreferences from "./FoodPreferences";
 import NutritionAuditPanel from "./NutritionAuditPanel";
@@ -213,6 +214,8 @@ function getMealArt(meal: string): string {
 // ==========================================
 
 type ReferenceMenu = {
+  energy_range_kcal?: [number, number];
+  scaled_meals?: number;
     goal_review?: {
     goal: string;
     average_kcal: number;
@@ -241,6 +244,7 @@ type ReferenceMenu = {
       diet_type: string;
       reference_serving_g: number;
       catalogue_serving_g?: number;
+      portion_scale?: number;
       nutrition: Record<string, number | null>;
       added_sugar_proxy_g: number | null;
       ingredients: string;
@@ -261,7 +265,10 @@ function ReferenceMenuView({
 }) {
 
   const pcos = profile.healthCondition === "pcos";
+  const [carbs, setCarbs] = useState<CarbRanges | null>(null);
   const [ranges,setRanges] = useState<Ranges|null>(null);
+  const [energyInputs, setEnergyInputs] = useState(["", ""]);
+  const [energyRange, setEnergyRange] = useState<[number, number] | null>(null);
   const [referenceConfirmed,setReferenceConfirmed]=useState(false);
   const [referenceRequested,setReferenceRequested]=useState(false);
   const mode = ranges?"target_review":pcos?"pcos_reference":"reference_menu";
@@ -307,8 +314,10 @@ function ReferenceMenuView({
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
+              carb_ranges: pcos ? undefined : carbs,
               review_ranges: ranges ? {calories:ranges.calories,protein:ranges.protein,carbs:ranges.carbs,fats:ranges.fats}:null,
               pcos_limits: pcos ? ranges?.limits : undefined,
+              pcos_energy_range: mode === "pcos_reference" ? energyRange : undefined,
               pcos_reference_confirmed: pcos && referenceConfirmed,
               age: Number(profile.age),
               sex: profile.sex,
@@ -359,6 +368,11 @@ function ReferenceMenuView({
 
         if (
           data.mode !== mode ||
+          (mode === "pcos_reference" && energyRange &&
+            energyRange.some((value, i) => data.plan?.energy_range_kcal?.[i] !== value)) ||
+          (carbs && (!data.plan?.carb_ranges ||
+            (carbs.daily_kcal && !data.plan.carb_ranges.daily_kcal) ||
+            (carbs.daily_protein_g && !data.plan.carb_ranges.daily_protein_g))) ||
           data.plan?.days?.length !== 7 ||
           data.plan.days.some(
             (d: { meals: unknown[] }) =>
@@ -397,14 +411,14 @@ function ReferenceMenuView({
     if(pcos && !ranges && !(referenceConfirmed&&referenceRequested)){setLoading(false);return;}
     void load();
     return () => controller.abort();
-  }, [profile, refreshKey, generation, ranges,pcos,mode,referenceConfirmed,referenceRequested]);
+  }, [profile, refreshKey, generation, carbs, ranges,pcos,mode,energyRange,referenceConfirmed,referenceRequested]);
 
   const day = menu?.days[selectedDay];
 
   const metrics = [
     ["calories", "Calories", "kcal"],
     ["protein", "Protein", "g"],
-    ["carbs", "Carbs", "g"],
+    ["carbs", "Available carbs", "g"],
     ["fats", "Fats", "g"],
     ["fibre", "Fibre", "g"],
     ["total_sugars_g", "Total sugar", "g"],
@@ -434,12 +448,34 @@ function ReferenceMenuView({
           </h2>
 
           <p style={{ margin: 0 }}>
-            Generate a seven-day reference timetable
-            using your saved profile, dietary preferences
-            and estimated maintenance energy.
+            Your saved goal is {label(profile.fitnessGoal)}. Enter an individual daily
+            energy range supplied by your clinician or dietitian for this reference week.
+            Leave both fields blank to use the maintenance reference. No automatic
+            deficit or surplus is applied.
           </p>
 
           <div>
+            <strong>Daily energy range (kcal)</strong>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+              {["Minimum", "Maximum"].map((name, i) => (
+                <label key={name}>{name}{" "}
+                  <input type="number" min="1" step="1" max="100000"
+                    style={{ width: 105 }} disabled={loading}
+                    value={energyInputs[i]}
+                    onChange={e => {
+                      const next = [...energyInputs];
+                      next[i] = e.target.value;
+                      setEnergyInputs(next);
+                      setError("");
+                      if (!ranges) {
+                        setMenu(null);
+                        setReferenceRequested(false);
+                      }
+                    }} />
+                </label>
+              ))}
+            </div>
+            <p>For a complete set of custom daily ranges, use My Nutritional Ranges separately.</p>
             <strong>Dietary preference</strong>
             <p>{label(profile.dietPreference)}</p>
           </div>
@@ -457,9 +493,14 @@ function ReferenceMenuView({
             disabled={loading}
             onClick={() => {
 
-              console.log(
-                "PCOS generation requested"
-              );
+              const [lo, hi] = energyInputs.map(Number);
+              const supplied = energyInputs.some(Boolean);
+              if (supplied && (!Number.isInteger(lo) || !Number.isInteger(hi)
+                || lo < 1 || hi < lo || hi > 100000)) {
+                setError("Enter both energy bounds in whole kcal, with the minimum first.");
+                return;
+              }
+              setEnergyRange(supplied ? [lo, hi] : null);
 
               setError("");
               setMenu(null);
@@ -522,13 +563,30 @@ function ReferenceMenuView({
 
         </section>
       )}
+      {pcos ? (
+        <p>Among eligible menus, the planner favours lower added sugar density,
+          fibre-rich choices, pulses, oats and millets.</p>
+      ) : (
+        <CarbRangeForm active={carbs} busy={loading} apply={value => {
+          setMenu(null);
+          setCarbs(value);
+          setGeneration(g => g + 1);
+        }} />
+      )}
       <RangeForm pcos={pcos} busy={loading} apply={r=>{setMenu(null);setReferenceRequested(false);setRanges(r);setGeneration(g=>g+1)}}/>
       <header className="weekly-header">
 
         <div>
           <h1>Weekly Meal Timetable</h1>
-          <p>{ranges?"Draft for review · supplied daily ranges":pcos?"Maintenance reference draft · scaled catalogue servings":"Meal ideas · catalogue reference servings"}</p>
-                {menu?.goal_review && (
+          <p>{ranges?"Draft for review · supplied daily ranges":pcos?(energyRange ? "Supplied energy range · scaled catalogue servings" : "Maintenance reference draft · scaled catalogue servings"):
+            menu?.scaled_meals
+              ? "Adjusted portions in " + menu.scaled_meals + " of 28 meals to meet your ranges"
+              : "Meal ideas · catalogue reference servings"}</p>
+          {menu?.energy_range_kcal && (
+            <p>Applied range · {menu.energy_range_kcal.join("–")} kcal/day.
+              Energy direction compares the weekly average with estimated expenditure.</p>
+          )}
+          {menu?.goal_review && (
 
           <section
             className="weekly-target-grid"
@@ -701,7 +759,10 @@ function ReferenceMenuView({
 
               <p>
                 {label(meal.diet_type)} · Displayed serving{" "}
-                {number(meal.reference_serving_g, 1)} g
+                {number(meal.reference_serving_g, meal.portion_scale && meal.portion_scale !== 1 ? 2 : 1)} g
+                {meal.portion_scale != null && meal.portion_scale !== 1 && (
+                  <strong> · {Math.round(100 * meal.portion_scale)}% of the catalogue serving</strong>
+                )}
               </p>
 
               <div className="daily-total-grid">
@@ -2527,6 +2588,7 @@ async function changePlan(
                             {label(meal.diet_type)} ·{" "}
 
                             {number(meal.portion_g)} g serving
+                            {meal.portion_note && <><br />{meal.portion_note}</>}
 
                           </p>
 

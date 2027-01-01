@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useState,useEffect} from "react";
 
 const fields = ["calories","protein","carbs","fats"] as const;
 export type Ranges = Record<typeof fields[number], [number,number]> & {limits?:Record<string,number>};
@@ -45,7 +45,7 @@ const [error,setError]=useState("");
  setError("");apply(r)
  }}>
  {fields.map(k=><div key={k} style={{display:"grid",gridTemplateColumns:"1.4fr 1fr 1fr",gap:8,marginBottom:10,alignItems:"center"}}>
- <span>{k} ({k==="calories"?"kcal":"g"})</span>
+ <span>{k === "carbs" ? "Available carbs" : k} ({k==="calories"?"kcal":"g"})</span>
  {["min","max"].map(t=><input key={t} required name={k+t} aria-label={k+" "+t} type="number" step="any" min="0.01" max="100000" placeholder={t} style={{minWidth:0,width:"100%",padding:8}}/>)}</div>)}
  {pcos&&<fieldset><legend>Optional clinician-supplied daily limits</legend>
  {Object.entries({fibre_min_g:"Minimum fibre (g)",sodium_max_mg:"Maximum sodium (mg)",saturated_fat_max_g:"Maximum saturated fat (g)"}).map(([key,label])=><label style={{display:"block"}} key={key}>{label} <input type="number" min="0.01" max="100000" step="any" name={key}/></label>)}</fieldset>}
@@ -103,22 +103,10 @@ const [error,setError]=useState("");
   );
 }
 
-import {useRef,useEffect} from "react";
 import {createPortal} from "react-dom";
-type Values=Record<string,number|null|undefined>;
-type Dish={meal:string;food_item:string;nutrition:object;portion_g?:number;reference_serving_g?:number;ingredients?:unknown;preparation_method?:unknown};
-type Day={day:string;meals:Dish[];totals?:object;selected_meal_totals?:object};
-const metrics=[
- ["calories","Calories","kcal",/calor|kcal|energy/],
- ["protein","Protein","g",/protein/],
- ["carbs","Carbohydrates","g",/carb/],
- ["fats","Fat","g",/\bfats?\b/],
- ["fibre","Fibre","g",/fib[er][er]/],
- ["sodium_mg","Sodium","mg",/sodium/],
- ["added_sugars_g","Added sugar","g",/added sugar/],
- ["total_sugars_g","Total sugar","g",/sugar/]
-] as const;
-function reply(days:Day[],current:string,input:string){
+type Day={day:string};
+/* Chat responses now come from the authenticated backend endpoint. */
+/*
  const q=input.toLowerCase();
  const day=days.find(d=>q.includes(d.day.toLowerCase()))??days.find(d=>d.day===current)??days[0];
  const meals=day.meals;
@@ -127,7 +115,11 @@ function reply(days:Day[],current:string,input:string){
  const keys=metrics.filter(([k,,,re])=>re.test(q)&&!(k==="total_sugars_g"&&q.includes("added sugar")));
  const total=(d:Day,k:string)=>((d.selected_meal_totals??d.totals??{}) as Values)[k];
  if(/medicin|dose|insulin|treat|glucose|blood sugar|should i|safe|prescri|diagnos/.test(q))return "I can explain recorded nutrition. Please ask your clinician about treatment or suitability.";
- if(/recipe|cook|prepare|ingredient|make/.test(q))return !dish?"Name a meal, for example “Tuesday lunch recipe”.":title(dish)+"\n"+[dish.ingredients,dish.preparation_method].filter(Boolean).join("\n").trim() + (!dish.preparation_method?"\nOpen the recipe icon on the meal card for more details.":"");
+ if(/recipe|cook|prepare|ingredient|make/.test(q))return !dish?"Name a meal, for example “Tuesday lunch recipe”.":title(dish)+"\n"+
+   (dish.portion_scale && dish.portion_scale !== 1
+     ? "Ingredients below describe the original " + dish.catalogue_serving_g + " g recipe. Serve " +
+       Math.round(100 * dish.portion_scale) + "% of each component.\n"
+     : "") + [dish.ingredients,dish.preparation_method].filter(Boolean).join("\n").trim() + (!dish.preparation_method?"\nOpen the recipe icon on the meal card for more details.":"");
  if(/replace|swap|change/.test(q))return "Open the weekly timetable and choose Replace Food if available on the meal card. I cannot change your plan from chat.";
  if(/what is|what are|explain/.test(q)&&keys.length&&!dish&&!/my|today|week/.test(q))return ({"protein":"Protein helps build and repair tissues.","carbs":"Carbohydrates are a source of energy.","fibre":"Fibre is a carbohydrate that supports digestion.","calories":"Calories measure food energy.","sodium_mg":"Sodium is a mineral found in salt and many foods.","fats":"Fats supply energy and help absorb certain vitamins.","added_sugars_g":"Added sugar is sugar added during preparation or processing.","total_sugars_g":"Total sugar includes naturally occurring and added sugars."} as Record<string,string>)[keys[0][0]];
  if(keys.length)return keys.map(([k,label,unit])=>{
@@ -151,22 +143,32 @@ function reply(days:Day[],current:string,input:string){
  if(/menu|meal|serving|portion|plan|eat/.test(q))return day.day+"\n"+meals.map(m=>m.meal+" · "+title(m)).join("\n");
  return "I can check a meal, compare nutrients or find a recipe. Try “Which meal has the most protein?” or “What is my weekly calorie average?”";
 }
-export function PlanChat({day,days}:{day:Day;days:Day[]}){
+*/
+const CHAT_API=import.meta.env.DEV?"":(import.meta.env.VITE_API_BASE_URL||"").replace(/\/$/,"");
+export function PlanChat({day}:{day:Day;days:Day[]}){
  const [open,toggle]=useState(false);
- const [messages,set]=useState<string[]>([]);
- const log=useRef<HTMLDivElement>(null);
- useEffect(()=>{if(log.current)log.current.scrollTop=log.current.scrollHeight},[open,messages]);
- function ask(q:string){if(q.trim())set(prev=>[...prev.slice(-28),q,reply(days,day.day,q)])}
+ const [messages,set]=useState<Array<{role:"user"|"assistant";text:string}>>([]);
+ const [busy,setBusy]=useState(false);
+ const [log,setLog]=useState<HTMLDivElement|null>(null);
+ useEffect(()=>{if(log)log.scrollTop=log.scrollHeight},[open,messages,log]);
+ async function ask(q:string){
+  if(!q.trim()||busy)return;
+  set(prev=>[...prev.slice(-28),{role:"user",text:q}]); setBusy(true);
+  try { const response=await fetch(`${CHAT_API}/api/chat`,{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})});
+   const data=await response.json().catch(()=>null); if(!response.ok)throw new Error(data?.detail||"Chat request failed");
+   set(prev=>[...prev,{role:"assistant",text:data.reply}]);
+  } catch(error) { set(prev=>[...prev,{role:"assistant",text:error instanceof Error?error.message:"Unable to contact POSHIKA chat."}]); }
+  finally {setBusy(false)}
+ }
  const btn={background:"#07594e",color:"white",border:0,borderRadius:18,padding:"10px 14px",cursor:"pointer",fontWeight:600};
  return createPortal(<div style={{position:"fixed",bottom:18,right:16,zIndex:9999,font:"15px/1.5 system-ui",color:"#193b36",textAlign:"left"}}>
  {!open?<button type="button" style={{...btn,padding:"14px 22px",boxShadow:"0 4px 16px #0003"}} onClick={()=>toggle(true)}>Ask POSHIKA</button>:
  <section aria-label="POSHIKA chat" style={{display:"flex",flexDirection:"column",gap:10,width:"min(365px,calc(100vw - 64px))",height:"min(500px,70dvh)",background:"white",border:"1px solid #bedad3",borderRadius:20,padding:14,boxShadow:"0 10px 45px #0003"}}>
  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><strong>Ask POSHIKA · {day.day}</strong><button type="button" style={btn} onClick={()=>toggle(false)}>Close</button></div>
- <div ref={log} role="log" style={{overflowY:"auto",flex:1}}>
- Ask about your selected day or name a weekday. I use the numbers in your timetable.
- {messages.map((m,i)=><div key={i} style={{margin:"9px 0",marginLeft:i%2?0:32,background:i%2?"#edf5f2":"#07594e",color:i%2?"#173b36":"white",borderRadius:14,padding:10,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{m}</div>)}</div>
- <div style={{display:"flex",flexWrap:"wrap",gap:5}}>{["Most protein","Weekly calories","Lunch recipe"].map(q=><button type="button" key={q} style={{...btn,fontSize:12,padding:7}} onClick={()=>ask(q)}>{q}</button>)}</div>
+ <div ref={setLog} role="log" style={{overflowY:"auto",flex:1}}>Ask about nutrition, recipes, or your timetable. Current day: {day.day}.
+ {messages.map((m,i)=><div key={i} style={{margin:"9px 0",marginLeft:m.role==="assistant"?0:32,background:m.role==="assistant"?"#edf5f2":"#07594e",color:m.role==="assistant"?"#173b36":"white",borderRadius:14,padding:10,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{m.text}</div>)}</div>
+ <div style={{display:"flex",flexWrap:"wrap",gap:5}}>{["Protein in 200 g paneer","Generate my weekly plan","Replace Saturday lunch with vegetarian"].map(q=><button type="button" key={q} style={{...btn,fontSize:12,padding:7}} onClick={()=>ask(q)}>{q}</button>)}</div>
  <form style={{display:"flex",gap:6}} onSubmit={e=>{e.preventDefault();ask(String(new FormData(e.currentTarget).get("question")||""));e.currentTarget.reset()}}>
- <input autoFocus name="question" aria-label="Your question" placeholder="Ask about a meal…" maxLength={250} required style={{flex:1,minWidth:0,padding:10,border:"1px solid #9ebbb5",borderRadius:14,color:"#123",background:"white"}}/><button style={btn} type="submit">Send</button></form></section>}
+ <input autoFocus name="question" aria-label="Your question" placeholder="Ask POSHIKA…" maxLength={2000} required style={{flex:1,minWidth:0,padding:10,border:"1px solid #9ebbb5",borderRadius:14,color:"#123",background:"white"}}/><button style={btn} type="submit" disabled={busy}>{busy?"…":"Send"}</button></form></section>}
  </div>,document.body)
 }

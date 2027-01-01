@@ -1,6 +1,7 @@
 """Evidence registry and advisory daily assessment for estimated POSHIKA meals."""
 import json
 import math
+from general_portions import resolve
 from pathlib import Path
 
 REGISTRY = "nutritional_constraints.json"
@@ -57,6 +58,8 @@ def audit_day(day, condition, foods, root=ROOT):
     unknown = {key: [] for key in keys}
     for meal in meals:
         food = rows.get(meal["food_id"], {})
+        if food:
+            food = resolve(food, meal)
         grams = float(meal["portion_g"])
         if not math.isfinite(grams) or grams <= 0:
             raise ValueError("Invalid meal weight")

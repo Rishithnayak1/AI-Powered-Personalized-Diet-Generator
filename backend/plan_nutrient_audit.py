@@ -1,5 +1,6 @@
 """Independent catalogue-based, nonclinical nutrient accounting for live plans."""
 import math
+from general_portions import resolve
 from daily_limits import targets as daily_limits
 from nutrition_constraints import audit_day
 
@@ -54,6 +55,7 @@ def audit_week(days, foods, target_calories, target_protein=None):
             food = index.get(food_id)
             if food is None:
                 raise ValueError("Food data changed. Regenerate the entire week.")
+            food = resolve(food, meal)
             if food["food_category"] != meal["meal"] or food["diet_type"] != meal["diet_type"]:
                 raise ValueError("Food category data changed. Regenerate the entire week.")
             grams = quantity(meal["portion_g"], "portion")

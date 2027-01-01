@@ -1,0 +1,359 @@
+"""Deterministic nutrition assistant for POSHIKA.
+
+This module intentionally does not call an external LLM. It parses a bounded set
+of nutrition and timetable intents, performs calculations from the POSHIKA
+catalogue, and labels estimates when a food is outside that catalogue.
+"""
+from __future__ import annotations
+
+import json
+import re
+from copy import deepcopy
+from dataclasses import dataclass
+from typing import Any
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+
+from database import get_db
+from food_loader import load_foods, load_supplementary_foods
+from ingredient_nutrition import find_ingredient, load_ingredient_records, parse_quantity
+from food_preferences import read_preferences, select_foods
+from meal_planner import PORTIONS, build_weekly_plan, nutrients_for_portion
+from meal_revision import revise
+from personalized_plan_routes import save_meal_history
+from sessions import get_current_user
+from chatbot_ml import classify_intent_details
+
+router = APIRouter(prefix="/api/chat", tags=["chatbot"])
+
+DAY_NAMES = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+MEALS = ("breakfast", "lunch", "snacks", "dinner")
+NUTRIENTS = {
+    "calories": ("calories_per_100g", "kcal"),
+    "energy": ("calories_per_100g", "kcal"),
+    "protein": ("protein_per_100g", "g"),
+    "carb": ("carbs_per_100g", "g"),
+    "carbs": ("carbs_per_100g", "g"),
+    "carbohydrate": ("carbs_per_100g", "g"),
+    "fat": ("fats_per_100g", "g"),
+    "fats": ("fats_per_100g", "g"),
+    "fibre": ("fibre_per_100g", "g"),
+    "fiber": ("fibre_per_100g", "g"),
+    "sodium": ("sodium_mg_per_100g", "mg"),
+}
+
+# Only source-backed unlisted ingredients may be estimated here. Values are
+# copied from the existing supplementary evidence row (USDA SR Legacy match),
+# not invented. Unknown ingredients are refused rather than assigned a value.
+def _verified_ingredients() -> tuple[dict[str, dict[str, float]], dict[str, dict[str, str]]]:
+    """Load disabled, source-backed plain ingredients without touching the 270 foods."""
+    values, sources = {}, {}
+    for ingredient in load_ingredient_records():
+        record = {
+            f"{key}_per_100g": value for key, value in ingredient.nutrients.items()
+            if key != "sodium_mg"
+        }
+        provenance = ingredient.source
+        for name in (ingredient.canonical_name, *ingredient.aliases):
+            values.setdefault(name.casefold(), record)
+            sources.setdefault(name.casefold(), provenance)
+    return values, sources
+
+
+FALLBACK, UNLISTED_SOURCES = _verified_ingredients()
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+
+
+class ChatResponse(BaseModel):
+    success: bool = True
+    reply: str
+    intent: str
+    data: dict[str, Any] | None = None
+
+
+# A small cache avoids repeated reads during one request, while the database is
+# the source of truth. Keys are authenticated user IDs and the table has a
+# foreign key, so context cannot cross users and survives process restarts.
+CHAT_MEMORY: dict[int, dict[str, Any]] = {}
+
+
+def _memory(user_id: int) -> dict[str, Any]:
+    if user_id not in CHAT_MEMORY:
+        with get_db() as db:
+            row = db.execute(
+                "SELECT payload FROM chat_memory WHERE user_id=?", (user_id,)
+            ).fetchone()
+        try:
+            value = json.loads(row["payload"]) if row else {}
+        except (TypeError, json.JSONDecodeError):
+            value = {}
+        CHAT_MEMORY[user_id] = {
+            "turns": value.get("turns", [])[-12:],
+            "last_food": value.get("last_food"),
+            "pending": value.get("pending"),
+        }
+    return CHAT_MEMORY[user_id]
+
+
+def _persist_memory(user_id: int) -> None:
+    payload = json.dumps(_memory(user_id), separators=(",", ":"), ensure_ascii=False)
+    with get_db() as db:
+        db.execute(
+            """INSERT INTO chat_memory(user_id, payload, updated_at)
+               VALUES (?, ?, CURRENT_TIMESTAMP)
+               ON CONFLICT(user_id) DO UPDATE SET
+                 payload=excluded.payload, updated_at=CURRENT_TIMESTAMP""",
+            (user_id, payload),
+        )
+
+
+def _remember(user_id: int, role: str, text: str) -> None:
+    memory = _memory(user_id)
+    memory["turns"] = (memory["turns"] + [{"role": role, "text": text}])[-12:]
+    _persist_memory(user_id)
+
+
+def _norm(value: str) -> str:
+    return re.sub(r"[^a-z0-9 ]", " ", value.casefold()).strip()
+
+
+def _catalogue_match(name: str, foods: list[dict]) -> dict | None:
+    q = _norm(name)
+    exact = [f for f in foods if _norm(f["food_item"]) == q]
+    if exact:
+        return exact[0]
+    matches = [f for f in foods if q in _norm(f["food_item"]) or _norm(f["food_item"]) in q]
+    return sorted(matches, key=lambda f: len(f["food_item"]))[0] if matches else None
+
+
+def _quantity(text: str) -> float:
+    found = re.search(r"(\d+(?:\.\d+)?)\s*(?:g|grams?|gm)\b", text.casefold())
+    return float(found.group(1)) if found else 100.0
+
+
+def _nutrient(text: str) -> tuple[str, str, str] | None:
+    for key, (column, unit) in NUTRIENTS.items():
+        if re.search(rf"\b{re.escape(key)}\b", text.casefold()):
+            return key, column, unit
+    return None
+
+
+def _food_phrase(text: str) -> str:
+    cleaned = re.sub(r"\b(?:what are|what is|how much|how many|does|have|this|that|it|my|content|in|of|for|give me|calculate|nutrition|nutritional|value|values|per|grams?|g|calories|energy|protein|carbs?|carbohydrates?|fat|fats|fibre|fiber|sodium)\b", " ", text.casefold())
+    cleaned = re.sub(r"\b\d+(?:\.\d+)?\b", " ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip(" ?.,")
+
+
+def _nutrition_answer(message: str, context_food: str | None = None) -> tuple[str, dict[str, Any]]:
+    foods = load_foods()
+    metric = _nutrient(message)
+    if not metric:
+        metric = ("calories", "calories_per_100g", "kcal")
+    key, column, unit = metric
+    phrase = _food_phrase(message) or (context_food or "")
+    ingredient = find_ingredient(phrase)
+    if ingredient:
+        quantity_match = re.search(r"(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|g|gm|grams?|ml|millilit(?:re|er)s?|cup|cups|tbsp|tablespoons?|tsp|teaspoons?)\b", message, re.I)
+        if not quantity_match:
+            return (f"Please provide a quantity for {ingredient.canonical_name}; I will not assume a serving size.", {"matched": True, "food": ingredient.canonical_name, "source": ingredient.source})
+        quantity_text = f"{quantity_match.group(1)} {quantity_match.group(2)} {ingredient.canonical_name}"
+        amount, error = parse_quantity(quantity_text, ingredient)
+        if error:
+            return error, {"matched": True, "food": ingredient.canonical_name, "source": ingredient.source, "assumptions": [error]}
+        value = ingredient.nutrients.get(key)
+        if value is None:
+            return (f"The verified record for {ingredient.canonical_name} does not provide {key}; unavailable is not treated as zero.", {"matched": True, "food": ingredient.canonical_name, "grams": amount, "nutrient": key, "value": None, "source": ingredient.source, "missing_nutrients": [key]})
+        scaled = round(float(value) * amount / 100, 1)
+        return (f"{ingredient.canonical_name} ({amount:g} g edible portion) has approximately {scaled:g} {unit} of {key}. Source: {ingredient.source_organization}, {ingredient.source_identifier}; basis: {ingredient.basis}; state: {ingredient.preparation_state}.", {"food": ingredient.canonical_name, "grams": amount, "nutrient": key, "value": scaled, "unit": unit, "source": ingredient.source})
+    amount = _quantity(message)
+    fallback_key = next((k for k in FALLBACK if phrase == k or phrase.startswith(k + " ")), None)
+    food = None if fallback_key else _catalogue_match(phrase, foods)
+    source = "POSHIKA 270-food catalogue"
+    if food is None:
+        fallback_key = fallback_key or next((k for k in FALLBACK if k in phrase), None)
+        if fallback_key is None:
+            return (f"I could not identify “{phrase or 'that food'}”. Please provide a more specific food name. Timetable replacements are limited to the POSHIKA CSV catalogue.", {"matched": False})
+        food = FALLBACK[fallback_key] | {"food_item": fallback_key}
+        source = f"{UNLISTED_SOURCES.get(fallback_key, {}).get('authority', 'verified local evidence')} supplementary evidence"
+    value = food.get(column)
+    if value is None:
+        return (f"The catalogue does not contain {key} for {food['food_item']}.", {"matched": True, "food": food["food_item"]})
+    scaled = round(float(value) * amount / 100, 1)
+    qualifier = "source-backed estimate" if source != "POSHIKA 270-food catalogue" else "catalogue estimate"
+    provenance = UNLISTED_SOURCES.get(food.get("food_item"), {})
+    return (f"{food['food_item']} ({amount:g} g) has approximately {scaled:g} {unit} of {key}. Source: {source}; {qualifier}.", {"food": food["food_item"], "grams": amount, "nutrient": key, "value": scaled, "unit": unit, "source": source, "provenance": provenance})
+
+
+def _ingredient_recipe_answer(message: str) -> tuple[str, dict[str, Any]] | None:
+    """Estimate a user-described recipe without adding it to the catalogue."""
+    if not re.search(r"\b(?:ingredients?|cooked|made|with)\b", message.casefold()):
+        return None
+    pieces = re.split(r"[,;\n]+", re.sub(r"^.*?\b(?:ingredients?|with)\b\s*[:\-]?", "", message, flags=re.I))
+    totals = {key: 0.0 for key in ("calories", "protein", "carbs", "fats", "fibre", "sodium_mg")}
+    unavailable = {key: False for key in totals}
+    used, assumptions, sources = [], [], []
+    records = load_ingredient_records()
+    for piece in pieces:
+        part = piece.strip(" .")
+        if not part:
+            continue
+        match = re.match(r"(?:\d+(?:\.\d+)?\s*(?:kg|kgs|kilograms?|g|gm|grams?|ml|millilit(?:re|er)s?|cup|cups|tbsp|tablespoons?|tsp|teaspoons?)\s+)?(.+)", part, re.I)
+        if not match:
+            continue
+        name = match.group(1).strip()
+        ingredient = find_ingredient(name, records)
+        if not ingredient:
+            assumptions.append(f"{name} was omitted because no verified supplementary ingredient record is available")
+            continue
+        grams, error = parse_quantity(part, ingredient)
+        if error:
+            assumptions.append(error)
+            continue
+        for key in totals:
+            value = ingredient.nutrients.get(key)
+            if value is None:
+                unavailable[key] = True
+            else:
+                totals[key] += float(value) * grams / 100
+        used.append(f"{ingredient.canonical_name} ({grams:g} g edible portion)")
+        sources.append(ingredient.source)
+    if not used:
+        return None
+    serving_match = re.search(r"(?:serves?|servings?)\s*(\d+)", message.casefold())
+    servings = int(serving_match.group(1)) if serving_match else 1
+    per = {key: None if unavailable[key] else round(value / servings, 1) for key, value in totals.items()}
+    note = "; ".join(assumptions) if assumptions else "all quantities supplied; no unverified serving conversion used"
+    display = lambda key, unit: f"{per[key]:g} {unit}" if per[key] is not None else f"unavailable {key}"
+    reply = (f"Estimated recipe nutrition per serving ({servings} serving{'s' if servings != 1 else ''}): "
+             f"{display('calories', 'kcal')}, protein {display('protein', 'g')}, carbs {display('carbs', 'g')}, "
+             f"fat {display('fats', 'g')}, fibre {display('fibre', 'g')}, sodium {display('sodium_mg', 'mg')}. "
+             f"Sources: {', '.join(sorted({s['identifier'] for s in sources}))}. Assumptions: {note}. "
+             "This is an ingredient estimate and does not create or modify a CSV food.")
+    return reply, {"servings": servings, "ingredients": used, "nutrition_per_serving": per, "assumptions": assumptions, "sources": sources, "missing_nutrients": [key for key, missing in unavailable.items() if missing]}
+
+
+def _profile(user_id: int) -> dict[str, Any] | None:
+    with get_db() as db:
+        row = db.execute("SELECT profile_json FROM user_profiles WHERE user_id=?", (user_id,)).fetchone()
+    return json.loads(row["profile_json"]) if row else None
+
+
+def _latest_plan(user_id: int) -> tuple[int, dict] | None:
+    with get_db() as db:
+        row = db.execute("SELECT id, payload FROM meal_history WHERE user_id=? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
+    return (int(row["id"]), json.loads(row["payload"])) if row else None
+
+
+def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] | None]:
+    ingredient_answer = _ingredient_recipe_answer(message)
+    if ingredient_answer:
+        return ingredient_answer[0], "recipe_nutrition", ingredient_answer[1]
+    profile = _profile(user_id)
+    if not profile:
+        return "Please complete your nutrition profile first, then I can generate a personalized timetable.", "plan", None
+    diet = {"vegetarian": "veg", "non_vegetarian": "nonveg", "omnivore": "omnivore"}.get(profile.get("dietPreference"), "omnivore")
+    condition = profile.get("healthCondition", "healthy")
+    from nutrition_assessment import estimate
+    assessment = estimate(age=profile["age"], sex=profile["sex"], height_cm=profile["heightCm"], weight_kg=profile["weightKg"], activity=profile["activityLevel"], goal=profile["fitnessGoal"], condition=condition)
+    if re.search(r"\b(generate|create|make)\b.*\b(plan|menu|timetable|diet)\b|whole diet|weekly plan", message.casefold()):
+        plan = build_weekly_plan(preferences=read_preferences(user_id)[0], diet_type=diet, condition=condition, target_calories=assessment["dailyCalories"], target_protein=assessment["proteinGrams"], target_carbs=assessment.get("carbsGrams"), target_fats=assessment.get("fatsGrams"))
+        result = {"success": True, "message": "Weekly meal plan generated by POSHIKA chat", "assessment": assessment, "plan": plan, "notices": ["Nutritional values are development estimates."]}
+        _memory(user_id)["pending"] = result
+        return "Your seven-day timetable is ready for review. Reply “confirm” to save it to meal history, or tell me what to change.", "generate_plan", result
+    if re.search(r"\b(recipe|how do i cook|how to make|prepare)\b", message.casefold()):
+        foods = load_foods(); phrase = _food_phrase(message); food = _catalogue_match(phrase, foods)
+        if not food:
+            return f"I do not have a catalogue recipe for {phrase or 'that food'}.", "recipe", None
+        return f"Recipe for {food['food_item']}:\nIngredients: {food['ingredients']}\nPreparation: {food['preparation_method']}", "recipe", {"food": food["food_item"], "ingredients": food["ingredients"], "preparation_method": food["preparation_method"]}
+    if re.search(r"\b(replace|swap|change)\b", message.casefold()):
+        current = _latest_plan(user_id)
+        day_match = next((i for i, day in enumerate(DAY_NAMES) if day in message.casefold()), None)
+        meal = next((m for m in MEALS if m in message.casefold()), None)
+        requested_diet = "veg" if re.search(r"\bveg(etarian)?\b", message.casefold()) else "nonveg" if re.search(r"\bnon[ -]?veg", message.casefold()) else None
+        if current is None or day_match is None or meal is None:
+            return "Tell me the day and meal, for example: “replace Saturday lunch with a vegetarian option”.", "replace_meal", None
+        plan_id, plan = current
+        try:
+            # The existing optimizer remains the source of truth for nutritional fit.
+            updated = revise(plan, day=day_match, meal=meal, preferences=read_preferences(user_id)[0])
+            if requested_diet:
+                candidates = [m for m in updated["days"][day_match]["meals"] if m["meal"] == meal]
+                if candidates and candidates[0]["diet_type"] != requested_diet:
+                    # Re-run with an explicit preference by selecting the closest
+                    # catalogue candidate for the requested diet and portion.
+                    foods = [f for f in load_foods() if f["food_category"] == meal and f["diet_type"] == requested_diet]
+                    foods, _ = select_foods(foods, read_preferences(user_id)[0])
+                    old = plan["days"][day_match]["meals"]
+                    original = next(m for m in old if m["meal"] == meal)
+                    target = original["nutrition"]["calories"]
+                    low, high = PORTIONS[meal]
+                    if not foods or not low <= original["portion_g"] <= high:
+                        raise ValueError("No preference-compatible catalogue replacement fits the existing portion limits.")
+                    existing_ids = {m["food_id"] for m in old if m["meal"] != meal}
+                    foods = [f for f in foods if f["food_id"] not in existing_ids]
+                    if not foods:
+                        raise ValueError("No non-repeating catalogue replacement matches your preferences.")
+                    chosen = min(foods, key=lambda f: abs(float(f["calories_per_100g"]) * original["portion_g"] / 100 - target))
+                    replacement = deepcopy(original)
+                    replacement.update(food_id=chosen["food_id"], food_item=chosen["food_item"], diet_type=requested_diet, ingredients=chosen["ingredients"], preparation_method=chosen["preparation_method"], nutrition=nutrients_for_portion(chosen, original["portion_g"]))
+                    updated["days"][day_match]["meals"] = [replacement if m["meal"] == meal else m for m in updated["days"][day_match]["meals"]]
+            result = {"success": True, "message": "Meal replaced from the POSHIKA CSV catalogue", "plan": updated}
+            _memory(user_id)["pending"] = result
+            return f"I prepared the {DAY_NAMES[day_match].title()} {meal} replacement for review. Reply “confirm” to save it to meal history.", "replace_meal", result
+        except (ValueError, KeyError) as exc:
+            return str(exc), "replace_meal", None
+    return "I can answer nutrition questions, estimate ingredient recipes, generate a weekly timetable, provide catalogue recipes, or replace a day’s meal. Try “protein in 200 g paneer” or “replace Saturday lunch with vegetarian”.", "help", None
+
+
+def _confirm_pending(user_id: int) -> str | None:
+    pending = _memory(user_id).get("pending")
+    if not pending:
+        return None
+    history_id = save_meal_history(user_id, pending)
+    _memory(user_id)["pending"] = None
+    return f"Confirmed and saved to meal history (version {history_id})."
+
+
+@router.post("", response_model=ChatResponse)
+def chat(request: ChatRequest, user: dict = Depends(get_current_user)):
+    message = request.message.strip()
+    lowered = message.casefold()
+    user_id = int(user["id"])
+    _remember(user_id, "user", message)
+    if re.fullmatch(r"(?:yes|confirm|save|apply|do it|okay|ok)[!. ]*", lowered):
+        confirmed = _confirm_pending(user_id)
+        if confirmed:
+            _remember(user_id, "assistant", confirmed)
+            return ChatResponse(reply=confirmed, intent="confirm", data={"saved": True})
+        return ChatResponse(reply="There is no pending timetable change to confirm.", intent="confirm")
+    if re.fullmatch(r"(?:hi|hello|hey|hii|good morning|good afternoon|good evening)[!. ]*", lowered):
+        return ChatResponse(reply="Hello! Welcome to POSHIKA. Ask me about nutrition, recipes, or your meal timetable.", intent="greeting")
+    try:
+        predicted_intent, confidence, model_name, alternatives = classify_intent_details(message)
+    except Exception:
+        predicted_intent, confidence, model_name, alternatives = "unsupported", 0.0, "unavailable", []
+    direct_nutrition = _nutrient(message) and not re.search(r"\bmy\b|\bweekly\b|\btimetable\b", lowered)
+    if direct_nutrition or predicted_intent == "nutrition_lookup":
+        context_food = _memory(user_id).get("last_food")
+        reply, data = _nutrition_answer(message, context_food)
+        if data.get("matched") is not False and data.get("food"):
+            _memory(user_id)["last_food"] = data["food"]
+        response = ChatResponse(reply=reply, intent="nutrition_lookup", data={**data, "classifier": model_name, "confidence": round(confidence, 4), "alternatives": alternatives})
+        _remember(user_id, "assistant", reply)
+        return response
+    explicit_action = any(token in lowered for token in
+                          ("recipe", "plan", "menu", "timetable", "replace", "swap", "change"))
+    if confidence < 0.55 and predicted_intent in {"unsupported", "help", "recipe", "recipe_nutrition"} and not explicit_action:
+        reply = "I’m not sure what you want to do. Do you want a nutrient lookup, recipe, ingredient nutrition estimate, weekly timetable, or meal replacement?"
+        _remember(user_id, "assistant", reply)
+        return ChatResponse(reply=reply, intent="clarification", data={"confidence": round(confidence, 4), "classifier": model_name, "alternatives": alternatives})
+    reply, intent, data = _plan_answer(message, user_id)
+    _remember(user_id, "assistant", reply)
+    return ChatResponse(reply=reply, intent=intent,
+                        data={**(data or {}), "classifier": model_name,
+                              "confidence": round(confidence, 4),
+                              "alternatives": alternatives})

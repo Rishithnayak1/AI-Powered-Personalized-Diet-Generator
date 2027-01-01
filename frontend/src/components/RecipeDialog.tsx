@@ -65,6 +65,7 @@ export default function RecipeDialog({
         <div>
           <p className="recipe-dialog-eyebrow">Recipe</p>
           <h2 id={titleId}>{meal.food_item}</h2>
+          {meal.portion_note && <p>{meal.portion_note} Ingredients below describe the original recipe.</p>}
         </div>
 
         <button

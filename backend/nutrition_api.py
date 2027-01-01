@@ -121,6 +121,8 @@ from recorded_timetable import initialize_recorded_timetables
 from recorded_timetable_routes import router as recorded_timetable_router
 initialize_recorded_timetables()
 app.include_router(recorded_timetable_router)
+from chatbot import router as chatbot_router
+app.include_router(chatbot_router)
 
 
 @app.get("/api/profile/food-preferences")

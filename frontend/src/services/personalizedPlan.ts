@@ -15,6 +15,8 @@ export interface PlannedMeal {
   food_item: string;
   diet_type: string;
   portion_g: number;
+  staple_code?: string;
+  portion_note?: string;
   ingredients: string;
   preparation_method?: string;
   nutrition: MealNutrition;

@@ -27,6 +27,7 @@ def review_week(
     pcos=None,
     population_reference=False,
     goal_context=None,
+    meal_carb_targets=(),
 ):
     foods = load_foods()
         # ==========================================
@@ -138,7 +139,7 @@ def review_week(
     # PERSONALIZED WEEKLY OPTIMIZATION
     # ==========================================
 
-    def solve(pool, flexible):
+    def solve(pool, flexible, guided_retry=False):
 
         return build_target_review_week(
 
@@ -151,6 +152,7 @@ def review_week(
             complete_day_confirmed=True,
 
             diabetes_limits=pcos is None,
+            meal_carb_targets=meal_carb_targets,
 
             pcos_review=pcos is not None,
 
@@ -158,6 +160,7 @@ def review_week(
 
             goal_context=goal_context,
             flexible_review=flexible,
+            guided_retry=guided_retry,
 
             preferences=prefs,
 
@@ -168,6 +171,20 @@ def review_week(
         choices,
         not population_reference,
     )
+
+    if population_reference and pcos is not None and diet == "nonveg" and plan["status"] == "weekly_search_limit":
+        # Keep the original serving endpoints and all eligibility checks.
+        for food in foods:
+            base = food.get("serving_size_g")
+            if not base or not 0 < base <= 1000:
+                continue
+            for scale in (0.8, 0.9, 1.1, 1.2, 1.3, 1.4):
+                grams = round(base * scale, 2)
+                if 0 < grams <= 1000:
+                    choices[food["food_category"]].append(
+                        dict(food_id=food["food_id"], portion_g=grams)
+                    )
+        plan = solve(choices, False, guided_retry=True)
 
     # ==========================================
     # FIXED-SERVING FALLBACK
@@ -257,5 +274,7 @@ def review_week(
                     values.append(raw*m["reference_serving_g"]/100)
                     m["nutrition"][key] = values[-1]
             totals[key] = sum(values) if len(values)==4 else None
+    if pcos is not None:
+        plan["quality_preferences"] = ["lower_added_sugar_density", "capped_fibre_density", "pulse_or_selected_grain"]
     plan.update(condition="pcos" if pcos is not None else "diabetes", applied_bounds=bounds)
     return plan

@@ -77,6 +77,7 @@ def refined(root=ROOT):
         g = number(r, "serving_size_g")
         require(g > 0, "Invalid serving weight")
         item = {k:r[k] for k in sorted(COMMON)}
+        item["primary_ingredient"] = r.get("primary_ingredient", "").strip().lower()
         item["serving_size_g"] = g
         for name, label in zip(MACROS + EXTRA, ("kcal", "protein_g", "available_carbs_g",
                                                "fat_g", "fibre_g") + EXTRA):

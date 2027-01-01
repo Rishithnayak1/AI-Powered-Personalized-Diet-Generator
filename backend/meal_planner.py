@@ -407,12 +407,13 @@ def refine_day(
     replaced=None,
     slot=None,
     limits=None,
+    macro_targets=None,
     enforce_limits=False
 ):
 
     if enforce_limits:
         from daily_limits import solve
-        return solve(entry, catalog, counts, favorites, calories, limits, replaced, slot)
+        return solve(entry, catalog, counts, favorites, calories, limits, replaced, slot, macro_targets)
 
     meals = entry["meals"]
     reference = entry["totals"]["fibre"]
@@ -594,8 +595,43 @@ def refine_day(
 # ==========================================
 
 
-def reference_choices(catalog, diet, favorites, rng):
-    """Select a week of recorded portions after eligibility filtering."""
+class _NoReferenceWeek(ValueError):
+    """A proven infeasible search, distinct from timeout or verification failure."""
+
+
+def _portion_options(catalog):
+    # The same scale set as diabetes target review. Keep each recipe's
+    # identity and per-100-g rates, so all portions share repetition limits.
+    for food in catalog:
+        base = food["serving_size_g"]
+        yield food
+        for scale in (0.75, 1.25):
+            grams = round(base * scale, 2)
+            if 0 < grams <= 1000 and grams != base:
+                yield dict(food, serving_size_g=grams, catalogue_serving_g=base,
+                           portion_scale=scale)
+
+
+def reference_choices(catalog, diet, favorites, rng, carb_ranges=None):
+    """Try recorded servings first. Never relax supplied limits."""
+    if not catalog:
+        raise ValueError("No eligible reference recipes.")
+    try:
+        return _solve_reference(catalog, diet, favorites, rng, carb_ranges)
+    except _NoReferenceWeek:
+        if not carb_ranges:
+            raise
+    # Expand the original eligible pool before testing portion-specific carbs.
+    try:
+        return _solve_reference(list(_portion_options(catalog)), diet, favorites,
+                                rng, carb_ranges)
+    except _NoReferenceWeek as exc:
+        raise ValueError(
+            "No week fits the available portions, nutrient ranges and variety limits."
+        ) from exc
+
+
+def _solve_reference(catalog, diet, favorites, rng, carb_ranges):
 
     import numpy as np
 
@@ -607,11 +643,10 @@ def reference_choices(catalog, diet, favorites, rng):
 
     from scipy.sparse import csr_matrix
 
-    if not catalog:
-        raise ValueError(
-            "No eligible reference recipes."
-        )
-
+    if carb_ranges:
+        catalog = [f for f in catalog if carb_ranges.accepts(f)]
+        if not catalog:
+            raise _NoReferenceWeek("No eligible portions match the carbohydrate ranges.")
     n = len(catalog)
 
     keys = [
@@ -690,6 +725,14 @@ def reference_choices(catalog, diet, favorites, rng):
             d * n,
             (d + 1) * n
         )
+
+        if carb_ranges and carb_ranges.daily:
+            low, high = carb_ranges.daily
+            add(day, float(low), float(high), amounts("carbs"))
+
+        if carb_ranges:
+            for key, (low, high) in carb_ranges.extra_ranges().items():
+                add(day, float(low), float(high), amounts(key))
 
         # Exactly one recipe per meal category
 
@@ -817,6 +860,9 @@ def reference_choices(catalog, diet, favorites, rng):
 
         rng.random()
 
+        # A scaled portion costs one additional unit, the width of the
+        # random variety term. This is a preference, never a hard limit.
+        + int("portion_scale" in food)
         + sugar[i] / kcal[i] * 100
 
         - 0.25 * (
@@ -862,9 +908,9 @@ def reference_choices(catalog, diet, favorites, rng):
 
         if result.status == 2:
 
-            raise ValueError(
+            raise _NoReferenceWeek(
                 "No week fits the reference servings, "
-                "sodium, fibre and variety limits."
+                "nutrient ranges and variety limits."
             )
 
         raise ValueError(
@@ -919,6 +965,9 @@ def build_weekly_plan(
     seed=42,
     preferences=None,
     mode="personalized",
+    carb_ranges=None,
+    target_carbs=None,
+    target_fats=None,
 ):
 
     from math import isfinite, fsum
@@ -930,6 +979,19 @@ def build_weekly_plan(
     reference_menu = (
         mode == "reference_menu"
     )
+
+    macro_targets = None
+    if target_carbs is not None or target_fats is not None:
+        amounts = (target_calories, target_protein, target_carbs, target_fats)
+        if reference_menu or any(
+            not isinstance(x, (float, int)) or isinstance(x, bool)
+            or not isfinite(x) or x <= 0 for x in amounts
+        ):
+            raise ValueError("Supply four positive finite targets for general planning.")
+        macro_targets = dict(zip(("calories", "protein", "carbs", "fats"), amounts))
+
+    if carb_ranges and not reference_menu:
+        raise ValueError("Carbohydrate ranges require a diabetes reference menu.")
 
     if mode not in (
         "personalized",
@@ -1083,6 +1145,7 @@ def build_weekly_plan(
             diet_type,
             favorites,
             rng,
+            carb_ranges,
         )
 
     weekly_counts = Counter()
@@ -1337,6 +1400,8 @@ def build_weekly_plan(
                 entry[
                     "reference_serving_g"
                 ] = grams
+                entry["catalogue_serving_g"] = selected.get("catalogue_serving_g", grams)
+                entry["portion_scale"] = selected.get("portion_scale", 1.0)
 
                 for key in extra:
 
@@ -1390,6 +1455,16 @@ def build_weekly_plan(
 
         if reference_menu:
 
+            if carb_ranges:
+                selected_day = [choices[day_index, slot] for slot in MEALS]
+                carb_values = carb_ranges.verify(selected_day)
+                supplied = carb_ranges.verify_extra(selected_day)
+                if "calories" in supplied:
+                    # Preserve the display check and verify full precision as well.
+                    from decimal import Decimal
+                    fibre = [Decimal(str(f["fibre_per_100g"])) *
+                             Decimal(str(f["serving_size_g"])) / 100 for f in selected_day]
+                    supplied["fibre"] = fibre
             keys = (
                 *NUTRIENTS,
                 *extra,
@@ -1448,6 +1523,14 @@ def build_weekly_plan(
                     "Daily reference limits failed verification."
                 )
 
+            if carb_ranges:
+                for key, amounts in dict(supplied, carbs=carb_values).items():
+                    for item, amount in zip(day_meals, amounts):
+                        item["nutrition"][key] = float(amount)
+                    totals[key] = float(sum(amounts))
+                    coverage[key]["known_subtotal"] = totals[key]
+                if totals["fibre"] * 1000 < 14 * totals["calories"]:
+                    raise ValueError("Daily fibre density verification failed.")
             day[
                 "selected_meal_totals"
             ] = totals
@@ -1476,6 +1559,10 @@ def build_weekly_plan(
 
         return {
             "mode": "reference_menu",
+            "scaled_meals": sum(
+                item["portion_scale"] != 1 for day in weekly_plan for item in day["meals"]
+            ),
+            "carb_ranges": carb_ranges.model_dump(mode="json") if carb_ranges else None,
 
             "diet_type": diet_type,
 
@@ -1554,7 +1641,12 @@ def build_weekly_plan(
             ),
 
             enforce_limits=True,
+            macro_targets=macro_targets,
         )
+
+    if macro_targets and condition == "healthy":
+        from target_polish import refine_week
+        refine_week(weekly_plan, catalog, favorites, macro_targets)
 
     # ======================================
     # FINAL HEALTHY USER RESPONSE
@@ -1569,6 +1661,7 @@ def build_weekly_plan(
         "target_calories": target_calories,
 
         "target_protein": target_protein,
+        "macro_targets": macro_targets,
 
         "days": weekly_plan,
 
@@ -1596,6 +1689,26 @@ def build_weekly_plan(
 # TARGET-BASED PORTION REVIEW ENGINE
 # ==========================================
 
+PCOS_PREFERRED_INGREDIENTS = frozenset({
+    "chana", "whole chana", "whole moong", "moong", "toor", "cowpea",
+    "horsegram", "field beans", "oats", "bajra", "foxtail millet", "jowar", "ragi",
+})
+
+
+def pcos_quality_cost(sugar, fibre, preferred):
+    """Scale each density to its candidate range. These weights are engineering choices."""
+    import numpy as np
+
+    def scale(values):
+        span = np.ptp(values)
+        return (values - values.min()) / span if span else np.zeros_like(values)
+
+    # Stop rewarding additional fibre at the candidate median. This is
+    # a ranking heuristic, never an intake limit or a clinical threshold.
+    capped = np.minimum(fibre, np.median(fibre))
+    return (scale(sugar) - scale(capped) - preferred) / 256
+
+
 def build_target_review_week(
     approved_options,
     daily_targets,
@@ -1608,6 +1721,7 @@ def build_target_review_week(
     diabetes_limits=False,
     pcos_review=False,
     population_reference=False,
+    guided_retry=False,
     flexible_review=False,
     goal_context=None,
 ):
@@ -1782,6 +1896,9 @@ def build_target_review_week(
             )
         )
 
+    if pcos_review:
+        keys = tuple(dict.fromkeys((*keys, "fibre", "added_sugars_g")))
+
     if population_reference:
         if not pcos_review or diabetes_limits:
             raise ValueError("Population reference requires PCOS review mode.")
@@ -1930,7 +2047,7 @@ def build_target_review_week(
                     / Decimal(100)
                 )
 
-            if len(contributions) != len(keys):
+            if len(contributions) != len(keys) or (pcos_review and contributions["calories"] <= 0):
 
                 excluded_unknown += 1
 
@@ -2022,6 +2139,11 @@ def build_target_review_week(
         ]
 
         meals, nutrients = zip(*options)
+        if pcos_review:
+            preferred = np.array([
+                source_index[m["food_id"]].get("primary_ingredient") in PCOS_PREFERRED_INGREDIENTS
+                for m in meals
+            ], dtype=float)
 
         names = [
             food_key(m)
@@ -2030,185 +2152,6 @@ def build_target_review_week(
 
         n = len(options)
 
-        rows = []
-        low = []
-        high = []
-
-        # ======================================
-        # CONSTRAINT CONSTRUCTION
-        # ======================================
-
-        def add(row, minimum, maximum):
-
-            rows.append(row)
-
-            low.append(
-                -np.inf
-                if minimum is None
-                else float(minimum)
-            )
-
-            high.append(
-                np.inf
-                if maximum is None
-                else float(maximum)
-            )
-
-        # ======================================
-        # EXACTLY FOUR MEALS PER DAY
-        # ======================================
-
-        for slot in MEALS:
-
-            add(
-                [
-                    m["meal"] == slot
-                    for m in meals
-                ],
-                1,
-                1,
-            )
-
-        # ======================================
-        # OMNIVORE DIETARY BALANCE
-        # ======================================
-
-        if diet_type == "omnivore":
-
-            add(
-                [
-                    m["diet_type"] == "veg"
-                    for m in meals
-                ],
-                2,
-                2,
-            )
-
-        # ======================================
-        # FOOD IDENTITY GROUPING
-        # ======================================
-
-        groups = [
-
-            [
-                name == key
-                for name in names
-            ]
-
-            for key in sorted(set(names))
-        ]
-
-        # Prevent duplicate foods within a day.
-
-        for row in groups:
-
-            add(
-                row,
-                0,
-                1,
-            )
-
-        # ======================================
-        # INDIVIDUAL NUTRITIONAL TARGETS
-        # ======================================
-
-        for t in targets:
-
-            add(
-                [
-                    v[t.nutrient]
-                    for v in nutrients
-                ],
-                t.minimum,
-                t.maximum,
-            )
-
-        # ======================================
-        # DAILY SODIUM CONSTRAINT
-        # ======================================
-
-        if diabetes_limits:
-            add(
-                [
-                    v["sodium_mg"]
-                    for v in nutrients
-                ],
-                0,
-                1999.999999,
-            )
-
-            # ======================================
-            # DAILY FIBRE DENSITY CONSTRAINT
-            # ======================================
-
-            add(
-                [
-                    1000 * v["fibre"]
-                    - 14 * v["calories"]
-
-                    for v in nutrients
-                ],
-                0,
-                None,
-            )
-
-            # ======================================
-        if population_reference:
-            for nutrient, factor, lo_fraction, hi_fraction in (
-                ("carbs",4,45,75), ("protein",4,10,35), ("fats",9,15,30),
-                ("saturated_fat_g",9,0,10),
-            ):
-                add([100*factor*v[nutrient]-lo_fraction*v["calories"] for v in nutrients],0,None)
-                add([100*factor*v[nutrient]-hi_fraction*v["calories"] for v in nutrients],None,0)
-            add([v["fibre"] for v in nutrients],25,None)
-            add([v["sodium_mg"] for v in nutrients],0,1999.99)
-
-        # SPARSE MATRIX CONSTRUCTION
-        # ======================================
-
-        daily = csr_matrix(
-            np.array(
-                rows,
-                dtype=float,
-            )
-        )
-
-        repeat = csr_matrix(
-            np.array(
-                groups,
-                dtype=float,
-            )
-        )
-
-        matrix = vstack(
-            [
-                block_diag(
-                    [daily] * 7
-                ),
-
-                hstack(
-                    [repeat] * 7
-                ),
-            ],
-            format="csc",
-        )
-
-        # ======================================
-        # WEEKLY REPETITION CONSTRAINT
-        # ======================================
-
-        constraints = LinearConstraint(
-
-            matrix,
-
-            low * 7
-            + [0] * len(groups),
-
-            high * 7
-            + [3] * len(groups),
-        )
-
-        # ======================================
         # WEEKLY MILP SOLVER
         # ======================================
 
@@ -2224,6 +2167,24 @@ def build_target_review_week(
             name_index={k:i for i,k in enumerate(sorted(set(names)))}
             name_ids=np.array([name_index[k] for k in names])
             candidates={}
+            if guided_retry and population_reference and diet_type == "nonveg":
+                # Bias sampling toward feasible aggregate nutrient totals.
+                from scipy.optimize import minimize
+                from scipy.special import logsumexp, softmax
+                energy = columns[:,idx["calories"]]
+                features = np.column_stack((
+                    energy/600, columns[:,idx["sodium_mg"]]/500,
+                    (9*columns[:,idx["fats"]]-.30*energy)/100,
+                    columns[:,idx["fibre"]]/6,
+                ))
+                target = np.array([float(by_nutrient["calories"].minimum)/600, 4, 0, 25/6])
+                def loss(w):
+                    score = features @ w
+                    return sum(logsumexp(score[p]) for p in slots) - target @ w + .001*(w @ w)
+                fit = minimize(loss, np.zeros(4), bounds=[(0,80),(-80,0),(-80,0),(0,80)])
+                guided = features @ fit.x if np.isfinite(fit.x).all() else None
+            else:
+                guided = None
             for attempt in range(36):
                 # Mix unbiased options with low sodium-density options.
                 pick=[]
@@ -2232,11 +2193,23 @@ def build_target_review_week(
                     if attempt%2 and "sodium_mg" in idx:
                         weights=1/(1+columns[pool,idx["sodium_mg"]]/300)**2
                         prob=weights/weights.sum()
+                    if guided is not None and attempt % 3 != 0:
+                        prob = softmax(guided[pool] * (1 if attempt % 3 == 1 else 1.6))
                     pick.append(rng.choice(pool,65536,p=prob))
                 q=np.stack(pick,axis=1)
                 ids=name_ids[q]
                 ok=(np.diff(np.sort(ids,axis=1),axis=1)!=0).all(axis=1)
                 if diet_type=="omnivore": ok &= isveg[q].sum(axis=1)==2
+                # Filter by energy first. Keep candidate order and repeat the
+                # full checks below, including exact post-solve verification.
+                energy_bound = by_nutrient["calories"]
+                energy = columns[:, idx["calories"]][q].sum(axis=1)
+                if energy_bound.minimum is not None:
+                    ok &= energy >= float(energy_bound.minimum) - 1e-8
+                if energy_bound.maximum is not None:
+                    ok &= energy <= float(energy_bound.maximum) + 1e-8
+                q = q[ok]
+                ok = np.ones(len(q), dtype=bool)
                 totals=columns[q].sum(axis=1)
                 energy=totals[:,idx["calories"]]
                 for t in targets:
@@ -2244,51 +2217,6 @@ def build_target_review_week(
                     if t.minimum is not None: ok &= v>=float(t.minimum)
                     if t.maximum is not None: ok &= v<=float(t.maximum)
                                 # PCOS POPULATION REFERENCE
-
-                if population_reference:
-
-                    for key, factor, lo, hi in (
-
-                        ("carbs", 4, 45, 75),
-                        ("protein", 4, 10, 35),
-                        ("fats", 9, 15, 30),
-                        ("saturated_fat_g", 9, 0, 10),
-
-                    ):
-
-                        v = (
-                            100
-                            * factor
-                            * totals[:, idx[key]]
-                        )
-
-                        ok &= (
-                            (v >= lo * energy)
-                            & (v <= hi * energy)
-                        )
-
-                    ok &= (
-                        totals[:, idx["fibre"]] >= 25
-                    )
-
-                    ok &= (
-                        totals[:, idx["sodium_mg"]]
-                        <= 1999.99
-                    )
-
-                # DIABETES PERSONALIZED CONSTRAINTS
-
-                if diabetes_limits:
-
-                    ok &= (
-                        totals[:, idx["sodium_mg"]]
-                        < 2000
-                    )
-
-                    ok &= (
-                        1000 * totals[:, idx["fibre"]]
-                        >= 14 * energy
-                    )                # PCOS POPULATION REFERENCE
 
                 if population_reference:
 
@@ -2344,17 +2272,13 @@ def build_target_review_week(
             for j,row in enumerate(day_options):
                 for i in row:
                     rr.append(name_ids[i]);cc.append(j)
-            used=csr_matrix((np.ones(len(rr)),(rr,cc)),shape=(len(groups),len(day_options)))
+            used=csr_matrix((np.ones(len(rr)),(rr,cc)),shape=(len(name_index),len(day_options)))
             week_matrix=vstack([csr_matrix(np.ones((1,len(day_options)))),used],format="csc")
                         # GOAL-BASED MILP OBJECTIVE
 
             costs = np.zeros(len(day_options))
 
-            if (
-                flexible_review
-                and not population_reference
-                and goal_context
-            ):
+            if goal_context and (flexible_review or population_reference):
 
                 goal, expenditure = goal_context
 
@@ -2433,11 +2357,23 @@ def build_target_review_week(
                         / 8
                     )
 
+            if pcos_review:
+                # Equal-weight, bounded preferences, subordinate to the goal penalty.
+                def density_cost(key):
+                    amounts = columns[np.asarray(day_options), idx[key]].sum(axis=1)
+                    energy = columns[np.asarray(day_options), idx["calories"]].sum(axis=1)
+                    return amounts / energy
+
+                costs += pcos_quality_cost(
+                    density_cost("added_sugars_g"), density_cost("fibre"),
+                    preferred[np.asarray(day_options)].mean(axis=1),
+                )
+
             r = milp(
                 costs,
                 integrality=1,
                 bounds=Bounds(0,1),
-                constraints=LinearConstraint(week_matrix,[7]+[0]*len(groups),[7]+[3]*len(groups)),
+                constraints=LinearConstraint(week_matrix,[7]+[0]*len(name_index),[7]+[3]*len(name_index)),
                 options={"time_limit":8},
             )
             if r.x is None: return stop("weekly_search_limit")
@@ -2447,9 +2383,195 @@ def build_target_review_week(
             for d,j in enumerate(chosen_days): rows[d,list(day_options[j])]=1
             result=SimpleNamespace(x=rows.ravel(),status=0)
         else:
+            # Only the fixed-portion fallback needs the full seven-day matrix.
+            rows = []
+            low = []
+            high = []
+
+            # ======================================
+            # CONSTRAINT CONSTRUCTION
+            # ======================================
+
+            def add(row, minimum, maximum):
+
+                rows.append(row)
+
+                low.append(
+                    -np.inf
+                    if minimum is None
+                    else float(minimum)
+                )
+
+                high.append(
+                    np.inf
+                    if maximum is None
+                    else float(maximum)
+                )
+
+            # ======================================
+            # EXACTLY FOUR MEALS PER DAY
+            # ======================================
+
+            for slot in MEALS:
+
+                add(
+                    [
+                        m["meal"] == slot
+                        for m in meals
+                    ],
+                    1,
+                    1,
+                )
+
+            # ======================================
+            # OMNIVORE DIETARY BALANCE
+            # ======================================
+
+            if diet_type == "omnivore":
+
+                add(
+                    [
+                        m["diet_type"] == "veg"
+                        for m in meals
+                    ],
+                    2,
+                    2,
+                )
+
+            # ======================================
+            # FOOD IDENTITY GROUPING
+            # ======================================
+
+            groups = [
+
+                [
+                    name == key
+                    for name in names
+                ]
+
+                for key in sorted(set(names))
+            ]
+
+            # Prevent duplicate foods within a day.
+
+            for row in groups:
+
+                add(
+                    row,
+                    0,
+                    1,
+                )
+
+            # ======================================
+            # INDIVIDUAL NUTRITIONAL TARGETS
+            # ======================================
+
+            for t in targets:
+
+                add(
+                    [
+                        v[t.nutrient]
+                        for v in nutrients
+                    ],
+                    t.minimum,
+                    t.maximum,
+                )
+
+            # ======================================
+            # DAILY SODIUM CONSTRAINT
+            # ======================================
+
+            if diabetes_limits:
+                add(
+                    [
+                        v["sodium_mg"]
+                        for v in nutrients
+                    ],
+                    0,
+                    1999.999999,
+                )
+
+                # ======================================
+                # DAILY FIBRE DENSITY CONSTRAINT
+                # ======================================
+
+                add(
+                    [
+                        1000 * v["fibre"]
+                        - 14 * v["calories"]
+
+                        for v in nutrients
+                    ],
+                    0,
+                    None,
+                )
+
+                # ======================================
+            if population_reference:
+                for nutrient, factor, lo_fraction, hi_fraction in (
+                    ("carbs",4,45,75), ("protein",4,10,35), ("fats",9,15,30),
+                    ("saturated_fat_g",9,0,10),
+                ):
+                    add([100*factor*v[nutrient]-lo_fraction*v["calories"] for v in nutrients],0,None)
+                    add([100*factor*v[nutrient]-hi_fraction*v["calories"] for v in nutrients],None,0)
+                add([v["fibre"] for v in nutrients],25,None)
+                add([v["sodium_mg"] for v in nutrients],0,1999.99)
+
+            # SPARSE MATRIX CONSTRUCTION
+            # ======================================
+
+            daily = csr_matrix(
+                np.array(
+                    rows,
+                    dtype=float,
+                )
+            )
+
+            repeat = csr_matrix(
+                np.array(
+                    groups,
+                    dtype=float,
+                )
+            )
+
+            matrix = vstack(
+                [
+                    block_diag(
+                        [daily] * 7
+                    ),
+
+                    hstack(
+                        [repeat] * 7
+                    ),
+                ],
+                format="csc",
+            )
+
+            # ======================================
+            # WEEKLY REPETITION CONSTRAINT
+            # ======================================
+
+            constraints = LinearConstraint(
+
+                matrix,
+
+                low * 7
+                + [0] * len(groups),
+
+                high * 7
+                + [3] * len(groups),
+            )
+
+            costs = np.zeros(n)
+            if pcos_review:
+                # Fixed-serving fallback uses the same preferences per meal.
+                def density(key):
+                    return np.array([float(v[key] / v["calories"]) for v in nutrients])
+
+                costs = pcos_quality_cost(density("added_sugars_g"), density("fibre"), preferred)
             result = milp(
 
-                np.zeros(7 * n),
+                np.tile(costs, 7),
 
             integrality=1,
 

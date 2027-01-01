@@ -697,6 +697,7 @@ export default function MealHistory({
                       <p>
 
                         Portion — {meal.portion_g} g
+                        {meal.portion_note && <><br />{meal.portion_note}</>}
 
                       </p>
 

@@ -336,6 +336,7 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
                 protein_floor
             ),
             enforce_limits=True,
+            macro_targets=plan.get("macro_targets"),
         )
 
         # Verify nutritional tolerances after refinement

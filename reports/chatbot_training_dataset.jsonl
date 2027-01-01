@@ -1,0 +1,896 @@
+{"text": "hi", "intent": "greeting", "group": "greeting"}
+{"text": "hi", "intent": "greeting", "group": "greeting"}
+{"text": "hi", "intent": "greeting", "group": "greeting"}
+{"text": "hi", "intent": "greeting", "group": "greeting"}
+{"text": "hi", "intent": "greeting", "group": "greeting"}
+{"text": "hi", "intent": "greeting", "group": "greeting"}
+{"text": "hi", "intent": "greeting", "group": "greeting"}
+{"text": "hello", "intent": "greeting", "group": "greeting"}
+{"text": "hello", "intent": "greeting", "group": "greeting"}
+{"text": "hello", "intent": "greeting", "group": "greeting"}
+{"text": "hello", "intent": "greeting", "group": "greeting"}
+{"text": "hello", "intent": "greeting", "group": "greeting"}
+{"text": "hello", "intent": "greeting", "group": "greeting"}
+{"text": "hello", "intent": "greeting", "group": "greeting"}
+{"text": "hii", "intent": "greeting", "group": "greeting"}
+{"text": "hii", "intent": "greeting", "group": "greeting"}
+{"text": "hii", "intent": "greeting", "group": "greeting"}
+{"text": "hii", "intent": "greeting", "group": "greeting"}
+{"text": "hii", "intent": "greeting", "group": "greeting"}
+{"text": "hii", "intent": "greeting", "group": "greeting"}
+{"text": "hii", "intent": "greeting", "group": "greeting"}
+{"text": "hey there", "intent": "greeting", "group": "greeting"}
+{"text": "hey there", "intent": "greeting", "group": "greeting"}
+{"text": "hey there", "intent": "greeting", "group": "greeting"}
+{"text": "hey there", "intent": "greeting", "group": "greeting"}
+{"text": "hey there", "intent": "greeting", "group": "greeting"}
+{"text": "hey there", "intent": "greeting", "group": "greeting"}
+{"text": "hey there", "intent": "greeting", "group": "greeting"}
+{"text": "good morning", "intent": "greeting", "group": "greeting"}
+{"text": "good morning", "intent": "greeting", "group": "greeting"}
+{"text": "good morning", "intent": "greeting", "group": "greeting"}
+{"text": "good morning", "intent": "greeting", "group": "greeting"}
+{"text": "good morning", "intent": "greeting", "group": "greeting"}
+{"text": "good morning", "intent": "greeting", "group": "greeting"}
+{"text": "good morning", "intent": "greeting", "group": "greeting"}
+{"text": "good afternoon", "intent": "greeting", "group": "greeting"}
+{"text": "good afternoon", "intent": "greeting", "group": "greeting"}
+{"text": "good afternoon", "intent": "greeting", "group": "greeting"}
+{"text": "good afternoon", "intent": "greeting", "group": "greeting"}
+{"text": "good afternoon", "intent": "greeting", "group": "greeting"}
+{"text": "good afternoon", "intent": "greeting", "group": "greeting"}
+{"text": "good afternoon", "intent": "greeting", "group": "greeting"}
+{"text": "good evening", "intent": "greeting", "group": "greeting"}
+{"text": "good evening", "intent": "greeting", "group": "greeting"}
+{"text": "good evening", "intent": "greeting", "group": "greeting"}
+{"text": "good evening", "intent": "greeting", "group": "greeting"}
+{"text": "good evening", "intent": "greeting", "group": "greeting"}
+{"text": "good evening", "intent": "greeting", "group": "greeting"}
+{"text": "good evening", "intent": "greeting", "group": "greeting"}
+{"text": "welcome to poshika", "intent": "greeting", "group": "greeting"}
+{"text": "welcome to poshika", "intent": "greeting", "group": "greeting"}
+{"text": "welcome to poshika", "intent": "greeting", "group": "greeting"}
+{"text": "welcome to poshika", "intent": "greeting", "group": "greeting"}
+{"text": "welcome to poshika", "intent": "greeting", "group": "greeting"}
+{"text": "welcome to poshika", "intent": "greeting", "group": "greeting"}
+{"text": "welcome to poshika", "intent": "greeting", "group": "greeting"}
+{"text": "namaste", "intent": "greeting", "group": "greeting_alt"}
+{"text": "namaste", "intent": "greeting", "group": "greeting_alt"}
+{"text": "namaste", "intent": "greeting", "group": "greeting_alt"}
+{"text": "namaste", "intent": "greeting", "group": "greeting_alt"}
+{"text": "namaste", "intent": "greeting", "group": "greeting_alt"}
+{"text": "namaste", "intent": "greeting", "group": "greeting_alt"}
+{"text": "namaste", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hello POSHIKA", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hello POSHIKA", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hello POSHIKA", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hello POSHIKA", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hello POSHIKA", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hello POSHIKA", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hello POSHIKA", "intent": "greeting", "group": "greeting_alt"}
+{"text": "good day", "intent": "greeting", "group": "greeting_alt"}
+{"text": "good day", "intent": "greeting", "group": "greeting_alt"}
+{"text": "good day", "intent": "greeting", "group": "greeting_alt"}
+{"text": "good day", "intent": "greeting", "group": "greeting_alt"}
+{"text": "good day", "intent": "greeting", "group": "greeting_alt"}
+{"text": "good day", "intent": "greeting", "group": "greeting_alt"}
+{"text": "good day", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hi assistant", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hi assistant", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hi assistant", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hi assistant", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hi assistant", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hi assistant", "intent": "greeting", "group": "greeting_alt"}
+{"text": "hi assistant", "intent": "greeting", "group": "greeting_alt"}
+{"text": "calories in rice", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "calories in paneer", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "calories in sambar", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "calories in biryani", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "calories in chicken manchuria", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "calories in dal", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "calories in idli", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "how many calories are in paneer", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "how many calories are in sambar", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "how many calories are in biryani", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "how many calories are in chicken manchuria", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "how many calories are in dal", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "how many calories are in idli", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "how many calories are in vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "protein in 100 grams sambar", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "protein in 125 grams biryani", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "protein in 150 grams chicken manchuria", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "protein in 175 grams dal", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "protein in 200 grams idli", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "protein in 225 grams vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "protein in 250 grams chapati", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "what is the carb content of biryani", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "what is the carb content of chicken manchuria", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "what is the carb content of dal", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "what is the carb content of idli", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "what is the carb content of vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "what is the carb content of chapati", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "what is the carb content of curd", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fat content in chicken manchuria", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fat content in dal", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fat content in idli", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fat content in vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fat content in chapati", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fat content in curd", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fat content in rice", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "sodium in dal", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "sodium in idli", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "sodium in vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "sodium in chapati", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "sodium in curd", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "sodium in rice", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "sodium in paneer", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fibre in idli", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fibre in vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fibre in chapati", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fibre in curd", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fibre in rice", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fibre in paneer", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "fibre in sambar", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "tell me the nutrition in vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "tell me the nutrition in chapati", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "tell me the nutrition in curd", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "tell me the nutrition in rice", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "tell me the nutrition in paneer", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "tell me the nutrition in sambar", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "tell me the nutrition in biryani", "intent": "nutrition_lookup", "group": "nutrient_direct"}
+{"text": "how much protein does rice have", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much protein does paneer have", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much protein does sambar have", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much protein does biryani have", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much protein does chicken manchuria have", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much protein does dal have", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much protein does idli have", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "give me 100g paneer nutrition", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "give me 125g sambar nutrition", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "give me 150g biryani nutrition", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "give me 175g chicken manchuria nutrition", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "give me 200g dal nutrition", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "give me 225g idli nutrition", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "give me 250g vegetable curry nutrition", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "what are the calories for sambar", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "what are the calories for biryani", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "what are the calories for chicken manchuria", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "what are the calories for dal", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "what are the calories for idli", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "what are the calories for vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "what are the calories for chapati", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much carbohydrate is in biryani", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much carbohydrate is in chicken manchuria", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much carbohydrate is in dal", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much carbohydrate is in idli", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much carbohydrate is in vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much carbohydrate is in chapati", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "how much carbohydrate is in curd", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrition values for chicken manchuria", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrition values for dal", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrition values for idli", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrition values for vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrition values for chapati", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrition values for curd", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrition values for rice", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "calculate dal macros", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "calculate idli macros", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "calculate vegetable curry macros", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "calculate chapati macros", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "calculate curd macros", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "calculate rice macros", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "calculate paneer macros", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "is idli high in protein", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "is vegetable curry high in protein", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "is chapati high in protein", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "is curd high in protein", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "is rice high in protein", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "is paneer high in protein", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "is sambar high in protein", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrient content of vegetable curry", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrient content of chapati", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrient content of curd", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrient content of rice", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrient content of paneer", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrient content of sambar", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "nutrient content of biryani", "intent": "nutrition_lookup", "group": "nutrient_question"}
+{"text": "recipe for rice", "intent": "recipe", "group": "recipe_request"}
+{"text": "recipe for paneer", "intent": "recipe", "group": "recipe_request"}
+{"text": "recipe for sambar", "intent": "recipe", "group": "recipe_request"}
+{"text": "recipe for biryani", "intent": "recipe", "group": "recipe_request"}
+{"text": "recipe for chicken manchuria", "intent": "recipe", "group": "recipe_request"}
+{"text": "recipe for dal", "intent": "recipe", "group": "recipe_request"}
+{"text": "recipe for idli", "intent": "recipe", "group": "recipe_request"}
+{"text": "how do I cook paneer", "intent": "recipe", "group": "recipe_request"}
+{"text": "how do I cook sambar", "intent": "recipe", "group": "recipe_request"}
+{"text": "how do I cook biryani", "intent": "recipe", "group": "recipe_request"}
+{"text": "how do I cook chicken manchuria", "intent": "recipe", "group": "recipe_request"}
+{"text": "how do I cook dal", "intent": "recipe", "group": "recipe_request"}
+{"text": "how do I cook idli", "intent": "recipe", "group": "recipe_request"}
+{"text": "how do I cook vegetable curry", "intent": "recipe", "group": "recipe_request"}
+{"text": "how to prepare sambar", "intent": "recipe", "group": "recipe_request"}
+{"text": "how to prepare biryani", "intent": "recipe", "group": "recipe_request"}
+{"text": "how to prepare chicken manchuria", "intent": "recipe", "group": "recipe_request"}
+{"text": "how to prepare dal", "intent": "recipe", "group": "recipe_request"}
+{"text": "how to prepare idli", "intent": "recipe", "group": "recipe_request"}
+{"text": "how to prepare vegetable curry", "intent": "recipe", "group": "recipe_request"}
+{"text": "how to prepare chapati", "intent": "recipe", "group": "recipe_request"}
+{"text": "ingredients for biryani", "intent": "recipe", "group": "recipe_request"}
+{"text": "ingredients for chicken manchuria", "intent": "recipe", "group": "recipe_request"}
+{"text": "ingredients for dal", "intent": "recipe", "group": "recipe_request"}
+{"text": "ingredients for idli", "intent": "recipe", "group": "recipe_request"}
+{"text": "ingredients for vegetable curry", "intent": "recipe", "group": "recipe_request"}
+{"text": "ingredients for chapati", "intent": "recipe", "group": "recipe_request"}
+{"text": "ingredients for curd", "intent": "recipe", "group": "recipe_request"}
+{"text": "steps to make chicken manchuria", "intent": "recipe", "group": "recipe_request"}
+{"text": "steps to make dal", "intent": "recipe", "group": "recipe_request"}
+{"text": "steps to make idli", "intent": "recipe", "group": "recipe_request"}
+{"text": "steps to make vegetable curry", "intent": "recipe", "group": "recipe_request"}
+{"text": "steps to make chapati", "intent": "recipe", "group": "recipe_request"}
+{"text": "steps to make curd", "intent": "recipe", "group": "recipe_request"}
+{"text": "steps to make rice", "intent": "recipe", "group": "recipe_request"}
+{"text": "show me the dal recipe", "intent": "recipe", "group": "recipe_request"}
+{"text": "show me the idli recipe", "intent": "recipe", "group": "recipe_request"}
+{"text": "show me the vegetable curry recipe", "intent": "recipe", "group": "recipe_request"}
+{"text": "show me the chapati recipe", "intent": "recipe", "group": "recipe_request"}
+{"text": "show me the curd recipe", "intent": "recipe", "group": "recipe_request"}
+{"text": "show me the rice recipe", "intent": "recipe", "group": "recipe_request"}
+{"text": "show me the paneer recipe", "intent": "recipe", "group": "recipe_request"}
+{"text": "cooking method for idli", "intent": "recipe", "group": "recipe_request"}
+{"text": "cooking method for vegetable curry", "intent": "recipe", "group": "recipe_request"}
+{"text": "cooking method for chapati", "intent": "recipe", "group": "recipe_request"}
+{"text": "cooking method for curd", "intent": "recipe", "group": "recipe_request"}
+{"text": "cooking method for rice", "intent": "recipe", "group": "recipe_request"}
+{"text": "cooking method for paneer", "intent": "recipe", "group": "recipe_request"}
+{"text": "cooking method for sambar", "intent": "recipe", "group": "recipe_request"}
+{"text": "tell me how to make vegetable curry", "intent": "recipe", "group": "recipe_request"}
+{"text": "tell me how to make chapati", "intent": "recipe", "group": "recipe_request"}
+{"text": "tell me how to make curd", "intent": "recipe", "group": "recipe_request"}
+{"text": "tell me how to make rice", "intent": "recipe", "group": "recipe_request"}
+{"text": "tell me how to make paneer", "intent": "recipe", "group": "recipe_request"}
+{"text": "tell me how to make sambar", "intent": "recipe", "group": "recipe_request"}
+{"text": "tell me how to make biryani", "intent": "recipe", "group": "recipe_request"}
+{"text": "give cooking instructions for rice", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "give cooking instructions for paneer", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "give cooking instructions for sambar", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "give cooking instructions for biryani", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "give cooking instructions for chicken manchuria", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "give cooking instructions for dal", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "give cooking instructions for idli", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "I want to prepare paneer", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "I want to prepare sambar", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "I want to prepare biryani", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "I want to prepare chicken manchuria", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "I want to prepare dal", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "I want to prepare idli", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "I want to prepare vegetable curry", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "how is sambar made", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "how is biryani made", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "how is chicken manchuria made", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "how is dal made", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "how is idli made", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "how is vegetable curry made", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "how is chapati made", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "what do I need for biryani", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "what do I need for chicken manchuria", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "what do I need for dal", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "what do I need for idli", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "what do I need for vegetable curry", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "what do I need for chapati", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "what do I need for curd", "intent": "recipe", "group": "recipe_request_alt"}
+{"text": "nutrition for my recipe with 120 g paneer and 200 g rice", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutrition for my recipe with 10 ml oil, onion and spices", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutrition for my recipe with rice, lentils and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutrition for my recipe with chicken, oil and vegetables", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutrition for my recipe with paneer, cumin and coriander", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutrition for my recipe with 200 g rice with 10 ml oil", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutrition for my recipe with onion, tomato and paneer", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate nutrients from these ingredients 10 ml oil, onion and spices", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate nutrients from these ingredients rice, lentils and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate nutrients from these ingredients chicken, oil and vegetables", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate nutrients from these ingredients paneer, cumin and coriander", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate nutrients from these ingredients 200 g rice with 10 ml oil", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate nutrients from these ingredients onion, tomato and paneer", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate nutrients from these ingredients dal, rice and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I cooked a dish with rice, lentils and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I cooked a dish with chicken, oil and vegetables", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I cooked a dish with paneer, cumin and coriander", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I cooked a dish with 200 g rice with 10 ml oil", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I cooked a dish with onion, tomato and paneer", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I cooked a dish with dal, rice and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I cooked a dish with 120 g paneer and 200 g rice", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "what are the macros in my ingredients chicken, oil and vegetables", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "what are the macros in my ingredients paneer, cumin and coriander", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "what are the macros in my ingredients 200 g rice with 10 ml oil", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "what are the macros in my ingredients onion, tomato and paneer", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "what are the macros in my ingredients dal, rice and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "what are the macros in my ingredients 120 g paneer and 200 g rice", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "what are the macros in my ingredients 10 ml oil, onion and spices", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "estimate calories for a recipe containing paneer, cumin and coriander", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "estimate calories for a recipe containing 200 g rice with 10 ml oil", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "estimate calories for a recipe containing onion, tomato and paneer", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "estimate calories for a recipe containing dal, rice and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "estimate calories for a recipe containing 120 g paneer and 200 g rice", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "estimate calories for a recipe containing 10 ml oil, onion and spices", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "estimate calories for a recipe containing rice, lentils and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I made food using 200 g rice with 10 ml oil", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I made food using onion, tomato and paneer", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I made food using dal, rice and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I made food using 120 g paneer and 200 g rice", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I made food using 10 ml oil, onion and spices", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I made food using rice, lentils and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "I made food using chicken, oil and vegetables", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutritional value of this ingredient list onion, tomato and paneer", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutritional value of this ingredient list dal, rice and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutritional value of this ingredient list 120 g paneer and 200 g rice", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutritional value of this ingredient list 10 ml oil, onion and spices", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutritional value of this ingredient list rice, lentils and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutritional value of this ingredient list chicken, oil and vegetables", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "nutritional value of this ingredient list paneer, cumin and coriander", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate per serving for dal, rice and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate per serving for 120 g paneer and 200 g rice", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate per serving for 10 ml oil, onion and spices", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate per serving for rice, lentils and salt", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate per serving for chicken, oil and vegetables", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate per serving for paneer, cumin and coriander", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "calculate per serving for 200 g rice with 10 ml oil", "intent": "recipe_nutrition", "group": "recipe_estimate"}
+{"text": "generate my weekly diet plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate my weekly diet plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate my weekly diet plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate my weekly diet plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate my weekly diet plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate my weekly diet plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate my weekly diet plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "create a seven day meal timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "create a seven day meal timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "create a seven day meal timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "create a seven day meal timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "create a seven day meal timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "create a seven day meal timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "create a seven day meal timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "make a complete diet menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "make a complete diet menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "make a complete diet menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "make a complete diet menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "make a complete diet menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "make a complete diet menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "make a complete diet menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "I want a whole weekly plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "I want a whole weekly plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "I want a whole weekly plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "I want a whole weekly plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "I want a whole weekly plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "I want a whole weekly plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "I want a whole weekly plan", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "build my meal schedule", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "build my meal schedule", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "build my meal schedule", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "build my meal schedule", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "build my meal schedule", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "build my meal schedule", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "build my meal schedule", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate the full timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate the full timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate the full timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate the full timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate the full timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate the full timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "generate the full timetable", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "prepare a diet plan for me", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "prepare a diet plan for me", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "prepare a diet plan for me", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "prepare a diet plan for me", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "prepare a diet plan for me", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "prepare a diet plan for me", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "prepare a diet plan for me", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "show me my seven day menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "show me my seven day menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "show me my seven day menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "show me my seven day menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "show me my seven day menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "show me my seven day menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "show me my seven day menu", "intent": "generate_plan", "group": "plan_generate"}
+{"text": "plan all my meals", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "plan all my meals", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "plan all my meals", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "plan all my meals", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "plan all my meals", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "plan all my meals", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "plan all my meals", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "give me a complete weekly diet", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "give me a complete weekly diet", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "give me a complete weekly diet", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "give me a complete weekly diet", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "give me a complete weekly diet", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "give me a complete weekly diet", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "give me a complete weekly diet", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "I need a seven-day food schedule", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "I need a seven-day food schedule", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "I need a seven-day food schedule", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "I need a seven-day food schedule", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "I need a seven-day food schedule", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "I need a seven-day food schedule", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "I need a seven-day food schedule", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "design my meal timetable", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "design my meal timetable", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "design my meal timetable", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "design my meal timetable", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "design my meal timetable", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "design my meal timetable", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "design my meal timetable", "intent": "generate_plan", "group": "plan_generate_alt"}
+{"text": "replace Saturday lunch with vegetarian food", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace Saturday lunch with vegetarian food", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace Saturday lunch with vegetarian food", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace Saturday lunch with vegetarian food", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace Saturday lunch with vegetarian food", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace Saturday lunch with vegetarian food", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace Saturday lunch with vegetarian food", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap Monday dinner", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap Monday dinner", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap Monday dinner", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap Monday dinner", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap Monday dinner", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap Monday dinner", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap Monday dinner", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "change my Tuesday breakfast", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "change my Tuesday breakfast", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "change my Tuesday breakfast", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "change my Tuesday breakfast", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "change my Tuesday breakfast", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "change my Tuesday breakfast", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "change my Tuesday breakfast", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "give me a veg option for Saturday lunch", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "give me a veg option for Saturday lunch", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "give me a veg option for Saturday lunch", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "give me a veg option for Saturday lunch", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "give me a veg option for Saturday lunch", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "give me a veg option for Saturday lunch", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "give me a veg option for Saturday lunch", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace the meal in my timetable", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace the meal in my timetable", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace the meal in my timetable", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace the meal in my timetable", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace the meal in my timetable", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace the meal in my timetable", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "replace the meal in my timetable", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "I want to change dinner on Friday", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "I want to change dinner on Friday", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "I want to change dinner on Friday", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "I want to change dinner on Friday", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "I want to change dinner on Friday", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "I want to change dinner on Friday", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "I want to change dinner on Friday", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "modify Wednesday snacks", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "modify Wednesday snacks", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "modify Wednesday snacks", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "modify Wednesday snacks", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "modify Wednesday snacks", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "modify Wednesday snacks", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "modify Wednesday snacks", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap this meal for another option", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap this meal for another option", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap this meal for another option", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap this meal for another option", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap this meal for another option", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap this meal for another option", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "swap this meal for another option", "intent": "replace_meal", "group": "meal_replace"}
+{"text": "find another lunch for Saturday", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "find another lunch for Saturday", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "find another lunch for Saturday", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "find another lunch for Saturday", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "find another lunch for Saturday", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "find another lunch for Saturday", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "find another lunch for Saturday", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "update my dinner meal", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "update my dinner meal", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "update my dinner meal", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "update my dinner meal", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "update my dinner meal", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "update my dinner meal", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "update my dinner meal", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "I want a different breakfast", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "I want a different breakfast", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "I want a different breakfast", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "I want a different breakfast", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "I want a different breakfast", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "I want a different breakfast", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "I want a different breakfast", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "substitute one food in my plan", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "substitute one food in my plan", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "substitute one food in my plan", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "substitute one food in my plan", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "substitute one food in my plan", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "substitute one food in my plan", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "substitute one food in my plan", "intent": "replace_meal", "group": "meal_replace_alt"}
+{"text": "what can you do", "intent": "help", "group": "help_request"}
+{"text": "what can you do", "intent": "help", "group": "help_request"}
+{"text": "what can you do", "intent": "help", "group": "help_request"}
+{"text": "what can you do", "intent": "help", "group": "help_request"}
+{"text": "what can you do", "intent": "help", "group": "help_request"}
+{"text": "what can you do", "intent": "help", "group": "help_request"}
+{"text": "what can you do", "intent": "help", "group": "help_request"}
+{"text": "how can you help me", "intent": "help", "group": "help_request"}
+{"text": "how can you help me", "intent": "help", "group": "help_request"}
+{"text": "how can you help me", "intent": "help", "group": "help_request"}
+{"text": "how can you help me", "intent": "help", "group": "help_request"}
+{"text": "how can you help me", "intent": "help", "group": "help_request"}
+{"text": "how can you help me", "intent": "help", "group": "help_request"}
+{"text": "how can you help me", "intent": "help", "group": "help_request"}
+{"text": "show chatbot commands", "intent": "help", "group": "help_request"}
+{"text": "show chatbot commands", "intent": "help", "group": "help_request"}
+{"text": "show chatbot commands", "intent": "help", "group": "help_request"}
+{"text": "show chatbot commands", "intent": "help", "group": "help_request"}
+{"text": "show chatbot commands", "intent": "help", "group": "help_request"}
+{"text": "show chatbot commands", "intent": "help", "group": "help_request"}
+{"text": "show chatbot commands", "intent": "help", "group": "help_request"}
+{"text": "help with my diet plan", "intent": "help", "group": "help_request"}
+{"text": "help with my diet plan", "intent": "help", "group": "help_request"}
+{"text": "help with my diet plan", "intent": "help", "group": "help_request"}
+{"text": "help with my diet plan", "intent": "help", "group": "help_request"}
+{"text": "help with my diet plan", "intent": "help", "group": "help_request"}
+{"text": "help with my diet plan", "intent": "help", "group": "help_request"}
+{"text": "help with my diet plan", "intent": "help", "group": "help_request"}
+{"text": "what questions can I ask", "intent": "help", "group": "help_request"}
+{"text": "what questions can I ask", "intent": "help", "group": "help_request"}
+{"text": "what questions can I ask", "intent": "help", "group": "help_request"}
+{"text": "what questions can I ask", "intent": "help", "group": "help_request"}
+{"text": "what questions can I ask", "intent": "help", "group": "help_request"}
+{"text": "what questions can I ask", "intent": "help", "group": "help_request"}
+{"text": "what questions can I ask", "intent": "help", "group": "help_request"}
+{"text": "explain the chatbot", "intent": "help", "group": "help_request"}
+{"text": "explain the chatbot", "intent": "help", "group": "help_request"}
+{"text": "explain the chatbot", "intent": "help", "group": "help_request"}
+{"text": "explain the chatbot", "intent": "help", "group": "help_request"}
+{"text": "explain the chatbot", "intent": "help", "group": "help_request"}
+{"text": "explain the chatbot", "intent": "help", "group": "help_request"}
+{"text": "explain the chatbot", "intent": "help", "group": "help_request"}
+{"text": "I need help", "intent": "help", "group": "help_request"}
+{"text": "I need help", "intent": "help", "group": "help_request"}
+{"text": "I need help", "intent": "help", "group": "help_request"}
+{"text": "I need help", "intent": "help", "group": "help_request"}
+{"text": "I need help", "intent": "help", "group": "help_request"}
+{"text": "I need help", "intent": "help", "group": "help_request"}
+{"text": "I need help", "intent": "help", "group": "help_request"}
+{"text": "give me examples", "intent": "help", "group": "help_request"}
+{"text": "give me examples", "intent": "help", "group": "help_request"}
+{"text": "give me examples", "intent": "help", "group": "help_request"}
+{"text": "give me examples", "intent": "help", "group": "help_request"}
+{"text": "give me examples", "intent": "help", "group": "help_request"}
+{"text": "give me examples", "intent": "help", "group": "help_request"}
+{"text": "give me examples", "intent": "help", "group": "help_request"}
+{"text": "what are your features", "intent": "help", "group": "help_request_alt"}
+{"text": "what are your features", "intent": "help", "group": "help_request_alt"}
+{"text": "what are your features", "intent": "help", "group": "help_request_alt"}
+{"text": "what are your features", "intent": "help", "group": "help_request_alt"}
+{"text": "what are your features", "intent": "help", "group": "help_request_alt"}
+{"text": "what are your features", "intent": "help", "group": "help_request_alt"}
+{"text": "what are your features", "intent": "help", "group": "help_request_alt"}
+{"text": "how do I use this chat", "intent": "help", "group": "help_request_alt"}
+{"text": "how do I use this chat", "intent": "help", "group": "help_request_alt"}
+{"text": "how do I use this chat", "intent": "help", "group": "help_request_alt"}
+{"text": "how do I use this chat", "intent": "help", "group": "help_request_alt"}
+{"text": "how do I use this chat", "intent": "help", "group": "help_request_alt"}
+{"text": "how do I use this chat", "intent": "help", "group": "help_request_alt"}
+{"text": "how do I use this chat", "intent": "help", "group": "help_request_alt"}
+{"text": "give me sample questions", "intent": "help", "group": "help_request_alt"}
+{"text": "give me sample questions", "intent": "help", "group": "help_request_alt"}
+{"text": "give me sample questions", "intent": "help", "group": "help_request_alt"}
+{"text": "give me sample questions", "intent": "help", "group": "help_request_alt"}
+{"text": "give me sample questions", "intent": "help", "group": "help_request_alt"}
+{"text": "give me sample questions", "intent": "help", "group": "help_request_alt"}
+{"text": "give me sample questions", "intent": "help", "group": "help_request_alt"}
+{"text": "can you guide me", "intent": "help", "group": "help_request_alt"}
+{"text": "can you guide me", "intent": "help", "group": "help_request_alt"}
+{"text": "can you guide me", "intent": "help", "group": "help_request_alt"}
+{"text": "can you guide me", "intent": "help", "group": "help_request_alt"}
+{"text": "can you guide me", "intent": "help", "group": "help_request_alt"}
+{"text": "can you guide me", "intent": "help", "group": "help_request_alt"}
+{"text": "can you guide me", "intent": "help", "group": "help_request_alt"}
+{"text": "what is the weather today", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the weather today", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the weather today", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the weather today", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the weather today", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the weather today", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the weather today", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "write me a poem", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "write me a poem", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "write me a poem", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "write me a poem", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "write me a poem", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "write me a poem", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "write me a poem", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "book a flight", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "book a flight", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "book a flight", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "book a flight", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "book a flight", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "book a flight", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "book a flight", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "tell me a joke", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "tell me a joke", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "tell me a joke", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "tell me a joke", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "tell me a joke", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "tell me a joke", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "tell me a joke", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "who won the match", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "who won the match", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "who won the match", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "who won the match", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "who won the match", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "who won the match", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "who won the match", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "translate this sentence", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "translate this sentence", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "translate this sentence", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "translate this sentence", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "translate this sentence", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "translate this sentence", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "translate this sentence", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "open my email", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "open my email", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "open my email", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "open my email", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "open my email", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "open my email", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "open my email", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the stock price", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the stock price", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the stock price", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the stock price", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the stock price", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the stock price", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "what is the stock price", "intent": "unsupported", "group": "unsupported_request"}
+{"text": "play a song", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "play a song", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "play a song", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "play a song", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "play a song", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "play a song", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "play a song", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "send a message", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "send a message", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "send a message", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "send a message", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "send a message", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "send a message", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "send a message", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "reserve a table", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "reserve a table", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "reserve a table", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "reserve a table", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "reserve a table", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "reserve a table", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "reserve a table", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "tell me current news", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "tell me current news", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "tell me current news", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "tell me current news", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "tell me current news", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "tell me current news", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "tell me current news", "intent": "unsupported", "group": "unsupported_request_alt"}
+{"text": "yo poshika", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "yo poshika", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "yo poshika", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "yo poshika", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "yo poshika", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "yo poshika", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "yo poshika", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "hey bot", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "hey bot", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "hey bot", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "hey bot", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "hey bot", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "hey bot", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "hey bot", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "can you hear me", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "can you hear me", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "can you hear me", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "can you hear me", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "can you hear me", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "can you hear me", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "can you hear me", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "namaskaram", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "namaskaram", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "namaskaram", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "namaskaram", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "namaskaram", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "namaskaram", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "namaskaram", "intent": "greeting", "group": "greeting_colloquial"}
+{"text": "will paneer fit my protein target", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "will paneer fit my protein target", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "will paneer fit my protein target", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "will paneer fit my protein target", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "will paneer fit my protein target", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "will paneer fit my protein target", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "will paneer fit my protein target", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "macro breakdown for dal", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "macro breakdown for dal", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "macro breakdown for dal", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "macro breakdown for dal", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "macro breakdown for dal", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "macro breakdown for dal", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "macro breakdown for dal", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "how many grams of carbs does this have", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "how many grams of carbs does this have", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "how many grams of carbs does this have", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "how many grams of carbs does this have", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "how many grams of carbs does this have", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "how many grams of carbs does this have", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "how many grams of carbs does this have", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "is rice calorie dense", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "is rice calorie dense", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "is rice calorie dense", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "is rice calorie dense", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "is rice calorie dense", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "is rice calorie dense", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "is rice calorie dense", "intent": "nutrition_lookup", "group": "nutrient_indirect"}
+{"text": "walk me through cooking idli", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "walk me through cooking idli", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "walk me through cooking idli", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "walk me through cooking idli", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "walk me through cooking idli", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "walk me through cooking idli", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "walk me through cooking idli", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "I need the method for sambar", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "I need the method for sambar", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "I need the method for sambar", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "I need the method for sambar", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "I need the method for sambar", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "I need the method for sambar", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "I need the method for sambar", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "how should I prepare chapati", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "how should I prepare chapati", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "how should I prepare chapati", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "how should I prepare chapati", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "how should I prepare chapati", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "how should I prepare chapati", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "how should I prepare chapati", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "can you list the ingredients for dal", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "can you list the ingredients for dal", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "can you list the ingredients for dal", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "can you list the ingredients for dal", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "can you list the ingredients for dal", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "can you list the ingredients for dal", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "can you list the ingredients for dal", "intent": "recipe", "group": "recipe_conversational"}
+{"text": "I used rice and lentils, what did I eat", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "I used rice and lentils, what did I eat", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "I used rice and lentils, what did I eat", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "I used rice and lentils, what did I eat", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "I used rice and lentils, what did I eat", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "I used rice and lentils, what did I eat", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "I used rice and lentils, what did I eat", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "estimate this homemade paneer dish", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "estimate this homemade paneer dish", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "estimate this homemade paneer dish", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "estimate this homemade paneer dish", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "estimate this homemade paneer dish", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "estimate this homemade paneer dish", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "estimate this homemade paneer dish", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "what are the macros in my ingredients", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "what are the macros in my ingredients", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "what are the macros in my ingredients", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "what are the macros in my ingredients", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "what are the macros in my ingredients", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "what are the macros in my ingredients", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "what are the macros in my ingredients", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "calculate my cooked meal nutrition", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "calculate my cooked meal nutrition", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "calculate my cooked meal nutrition", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "calculate my cooked meal nutrition", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "calculate my cooked meal nutrition", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "calculate my cooked meal nutrition", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "calculate my cooked meal nutrition", "intent": "recipe_nutrition", "group": "recipe_estimate_conversational"}
+{"text": "build my week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "build my week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "build my week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "build my week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "build my week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "build my week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "build my week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "make me a seven day menu", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "make me a seven day menu", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "make me a seven day menu", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "make me a seven day menu", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "make me a seven day menu", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "make me a seven day menu", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "make me a seven day menu", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "I need meals for the whole week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "I need meals for the whole week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "I need meals for the whole week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "I need meals for the whole week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "I need meals for the whole week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "I need meals for the whole week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "I need meals for the whole week", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "create my timetable now", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "create my timetable now", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "create my timetable now", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "create my timetable now", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "create my timetable now", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "create my timetable now", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "create my timetable now", "intent": "generate_plan", "group": "plan_conversational"}
+{"text": "Saturday lunch is not suitable", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "Saturday lunch is not suitable", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "Saturday lunch is not suitable", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "Saturday lunch is not suitable", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "Saturday lunch is not suitable", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "Saturday lunch is not suitable", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "Saturday lunch is not suitable", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "swap the breakfast in my plan", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "swap the breakfast in my plan", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "swap the breakfast in my plan", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "swap the breakfast in my plan", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "swap the breakfast in my plan", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "swap the breakfast in my plan", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "swap the breakfast in my plan", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "find a replacement for Tuesday dinner", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "find a replacement for Tuesday dinner", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "find a replacement for Tuesday dinner", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "find a replacement for Tuesday dinner", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "find a replacement for Tuesday dinner", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "find a replacement for Tuesday dinner", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "find a replacement for Tuesday dinner", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "change one of my meals", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "change one of my meals", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "change one of my meals", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "change one of my meals", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "change one of my meals", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "change one of my meals", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "change one of my meals", "intent": "replace_meal", "group": "meal_replace_conversational"}
+{"text": "where do I start", "intent": "help", "group": "help_conversational"}
+{"text": "where do I start", "intent": "help", "group": "help_conversational"}
+{"text": "where do I start", "intent": "help", "group": "help_conversational"}
+{"text": "where do I start", "intent": "help", "group": "help_conversational"}
+{"text": "where do I start", "intent": "help", "group": "help_conversational"}
+{"text": "where do I start", "intent": "help", "group": "help_conversational"}
+{"text": "where do I start", "intent": "help", "group": "help_conversational"}
+{"text": "what can this assistant answer", "intent": "help", "group": "help_conversational"}
+{"text": "what can this assistant answer", "intent": "help", "group": "help_conversational"}
+{"text": "what can this assistant answer", "intent": "help", "group": "help_conversational"}
+{"text": "what can this assistant answer", "intent": "help", "group": "help_conversational"}
+{"text": "what can this assistant answer", "intent": "help", "group": "help_conversational"}
+{"text": "what can this assistant answer", "intent": "help", "group": "help_conversational"}
+{"text": "what can this assistant answer", "intent": "help", "group": "help_conversational"}
+{"text": "show me how to ask about food", "intent": "help", "group": "help_conversational"}
+{"text": "show me how to ask about food", "intent": "help", "group": "help_conversational"}
+{"text": "show me how to ask about food", "intent": "help", "group": "help_conversational"}
+{"text": "show me how to ask about food", "intent": "help", "group": "help_conversational"}
+{"text": "show me how to ask about food", "intent": "help", "group": "help_conversational"}
+{"text": "show me how to ask about food", "intent": "help", "group": "help_conversational"}
+{"text": "show me how to ask about food", "intent": "help", "group": "help_conversational"}
+{"text": "which commands are supported", "intent": "help", "group": "help_conversational"}
+{"text": "which commands are supported", "intent": "help", "group": "help_conversational"}
+{"text": "which commands are supported", "intent": "help", "group": "help_conversational"}
+{"text": "which commands are supported", "intent": "help", "group": "help_conversational"}
+{"text": "which commands are supported", "intent": "help", "group": "help_conversational"}
+{"text": "which commands are supported", "intent": "help", "group": "help_conversational"}
+{"text": "which commands are supported", "intent": "help", "group": "help_conversational"}
+{"text": "check the weather", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "check the weather", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "check the weather", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "check the weather", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "check the weather", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "check the weather", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "check the weather", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "write a poem about food", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "write a poem about food", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "write a poem about food", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "write a poem about food", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "write a poem about food", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "write a poem about food", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "write a poem about food", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "send an email for me", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "send an email for me", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "send an email for me", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "send an email for me", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "send an email for me", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "send an email for me", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "send an email for me", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "what is happening in the news", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "what is happening in the news", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "what is happening in the news", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "what is happening in the news", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "what is happening in the news", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "what is happening in the news", "intent": "unsupported", "group": "unsupported_conversational"}
+{"text": "what is happening in the news", "intent": "unsupported", "group": "unsupported_conversational"}

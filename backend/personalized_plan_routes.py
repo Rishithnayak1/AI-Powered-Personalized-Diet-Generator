@@ -1,4 +1,4 @@
-from review_week import ReviewRanges, review_week, PcosLimits
+from review_week import Pair, ReviewRanges, review_week, PcosLimits
 from pcos_reference import generate_pcos_reference
 from food_preferences import read_preferences, compatible
 
@@ -25,8 +25,13 @@ router = APIRouter()
 from nutrition_assessment import estimate, normalize as normalize_value
 
 
+from carb_ranges import CarbRanges
+
+
 class UserProfile(BaseModel):
+    carb_ranges: CarbRanges | None = None
     pcos_reference_confirmed: bool = False
+    pcos_energy_range: Pair | None = None
     pcos_limits: PcosLimits | None = None
     review_ranges: ReviewRanges | None = None
     age: int = Field(ge=8, le=60)
@@ -64,42 +69,105 @@ def calculate_nutrition(profile):
     }
 
 
+def _planning_inputs(profile):
+    assessment = calculate_nutrition(profile)
+
+    diet_aliases = {
+        "vegetarian": "veg",
+        "veg": "veg",
+        "non_vegetarian": "nonveg",
+        "non_veg": "nonveg",
+        "nonveg": "nonveg",
+        "omnivore": "omnivore",
+    }
+
+    condition_aliases = {
+        "healthy": "healthy",
+        "diabetic": "diabetes",
+        "diabetes": "diabetes",
+        "pcod": "pcos",
+        "pcos": "pcos",
+        "pcod/pcos": "pcos",
+        "pcos/pcod": "pcos",
+    }
+
+    diet = diet_aliases.get(
+        normalize_value(profile.diet_type)
+    )
+
+    condition = condition_aliases.get(
+        normalize_value(profile.condition)
+    )
+
+    if diet is None:
+        raise ValueError("Invalid dietary preference")
+
+    if condition is None:
+        raise ValueError("Invalid health condition")
+
+    return assessment, diet, condition
+
+
+def _resume_general(user_id, profile, prefs, version):
+    """Recheck the user's latest week before spending time optimising a new one."""
+    from daily_limits import verify
+    from general_portions import note, options, resolve
+    from food_preferences import select_foods
+    from health_filter import filter_foods
+    from meal_planner import DAYS, validate_plan
+    from plan_nutrient_audit import AUDIT_VERSION, audit_week
+
+    assessment, diet, condition = _planning_inputs(profile)
+    if condition != "healthy":
+        return None
+    with get_db() as conn:
+        row = conn.execute(
+            "SELECT id, payload FROM meal_history WHERE user_id = ? ORDER BY id DESC LIMIT 1",
+            (user_id,),
+        ).fetchone()
+    if not row:
+        return None
+
+    saved = json.loads(row["payload"])
+    plan = saved["plan"]
+    targets = {key: assessment["target_" + key] for key in ("calories", "protein", "carbs", "fats")}
+    if (saved.get("assessment") != assessment
+            or saved.get("preference_version") != version
+            or plan.get("condition") != condition or plan.get("diet_type") != diet
+            or plan.get("macro_targets") != targets
+            or plan.get("target_calories") != targets["calories"]
+            or plan.get("target_protein") != targets["protein"]
+            or plan["nutrition_audit"]["audit_version"] != AUDIT_VERSION):
+        return None
+
+    foods = filter_foods(condition=condition, diet_type=diet)["eligible_foods"]
+    eligible, _ = select_foods(foods, prefs)
+    index = {food["food_id"]: food for food in eligible}
+    days = plan["days"]
+    if [day["day"] for day in days] != list(DAYS):
+        return None
+    for day in days:
+        for meal in day["meals"]:
+            current = index.get(meal["food_id"])
+            if current is None or any(meal[key] != current[key] for key in (
+                "food_item", "ingredients", "preparation_method", "diet_type"
+            )):
+                return None
+            if not any(g == meal["portion_g"] and v.get("staple_code") == meal.get("staple_code")
+                       for v, g in options(current, None, True)):
+                return None
+            if meal.get("portion_note") != note(resolve(current, meal), meal["portion_g"]):
+                return None
+            meal["health_warnings"] = current.get("health_warnings", [])
+        verify(day["meals"], index, targets["calories"])
+    plan["summary"] = validate_plan(days, diet)
+    plan["nutrition_audit"] = audit_week(days, eligible, targets["calories"], targets["protein"])
+    return {**saved, "history_id": row["id"]}
+
+
 def build_personalized_response(profile: UserProfile, preferences=None):
     try:
-        assessment = calculate_nutrition(profile)
-
-        diet_aliases = {
-            "vegetarian": "veg",
-            "veg": "veg",
-            "non_vegetarian": "nonveg",
-            "non_veg": "nonveg",
-            "nonveg": "nonveg",
-            "omnivore": "omnivore",
-        }
-
-        condition_aliases = {
-            "healthy": "healthy",
-            "diabetic": "diabetes",
-            "diabetes": "diabetes",
-            "pcod": "pcos",
-            "pcos": "pcos",
-            "pcod/pcos": "pcos",
-            "pcos/pcod": "pcos",
-        }
-
-        diet = diet_aliases.get(
-            normalize_value(profile.diet_type)
-        )
-
-        condition = condition_aliases.get(
-            normalize_value(profile.condition)
-        )
-
-        if diet is None:
-            raise ValueError("Invalid dietary preference")
-
-        if condition is None:
-            raise ValueError("Invalid health condition")
+        assessment, diet, condition = _planning_inputs(profile)
 
         plan = build_weekly_plan(
             preferences=preferences,
@@ -107,6 +175,8 @@ def build_personalized_response(profile: UserProfile, preferences=None):
             condition=condition,
             target_calories=assessment["target_calories"],
             target_protein=assessment["target_protein"],
+            target_carbs=assessment["target_carbs"],
+            target_fats=assessment["target_fats"],
         )
         plan["condition"] = condition
 
@@ -219,6 +289,12 @@ def generate_personalized_plan(
 ):
 
     prefs, version = read_preferences(user["id"])
+    if profile.pcos_energy_range is not None and mode != "pcos_reference":
+        raise HTTPException(422, "Use the PCOS reference form for the supplied energy range.")
+    carbs = profile.carb_ranges
+    if carbs and (normalize_value(profile.condition) != "diabetes"
+                  or mode not in ("reference_menu", "target_review")):
+        raise HTTPException(422, "Nutrition ranges require diabetes reference or review mode.")
     if mode in ("reference_menu", "target_review", "pcos_reference"):
 
         with get_db() as conn:
@@ -259,7 +335,7 @@ def generate_personalized_plan(
         try:
             if mode == "pcos_reference":
                 return {"success": True, "mode": mode,
-                        "plan": generate_pcos_reference(saved, diet, prefs)}
+                        "plan": generate_pcos_reference(saved, diet, prefs, profile.pcos_energy_range)}
             if mode == "target_review":
                 if profile.review_ranges is None:
                     raise ValueError("Supply all four daily ranges.")
@@ -289,14 +365,18 @@ def generate_personalized_plan(
 
                 # GOAL-BASED MEAL OPTIMIZATION
 
+                ranges = profile.review_ranges
+                if carbs:
+                    ranges = carbs.merge_review(ranges)
                 plan = review_week(
 
-                    profile.review_ranges,
+                    ranges,
 
                     diet,
 
                     prefs,
 
+                    meal_carb_targets=carbs.meals if carbs else (),
                     goal_context=(
                         normalize_value(
                             saved["fitnessGoal"]
@@ -311,6 +391,8 @@ def generate_personalized_plan(
                     if condition == "pcos"
                     else None,
                 )
+                if carbs:
+                    plan["carb_ranges"] = carbs.model_dump(mode="json")
                 plan["energy_context"] = {
 
                     "resting_kcal_estimate": round(
@@ -414,6 +496,7 @@ def generate_personalized_plan(
                 target_protein=None,
                 preferences=prefs,
                 seed=None,
+                carb_ranges=carbs,
                 mode="reference_menu",
             )
 
@@ -443,61 +526,18 @@ def generate_personalized_plan(
             "mode": "reference_menu",
             "plan": plan,
         }
+    if resume:
+        try:
+            restored = _resume_general(user["id"], profile, prefs, version)
+        except (sqlite3.Error, ValueError, KeyError, TypeError, AttributeError, AssertionError, OverflowError):
+            # Stale or unreadable history cannot substitute for fresh generation.
+            restored = None
+        if restored is not None:
+            return restored
+
     result = build_personalized_response(profile, prefs)
     result["preference_version"] = version
-
     try:
-
-        # Restore the latest matching meal plan
-
-        if resume:
-
-            with get_db() as conn:
-
-                row = conn.execute("""
-
-                    SELECT id, payload
-                    FROM meal_history
-                    WHERE user_id = ?
-                    ORDER BY id DESC
-                    LIMIT 1
-
-                """, (user["id"],)).fetchone()
-
-            if row:
-
-                saved = json.loads(row["payload"])
-
-                if (
-                    saved.get("assessment")
-                    == result["assessment"]
-
-                    and saved["plan"].get("condition")
-                    == result["plan"]["condition"]
-
-                    and saved["plan"].get("diet_type")
-                    == result["plan"]["diet_type"]
-                    and saved["plan"].get("nutrition_audit", {}).get("audit_version")
-                    == result["plan"]["nutrition_audit"]["audit_version"]
-                    and saved.get("preference_version", 0) == version
-                    and compatible(saved["plan"], prefs)
-                ):
-
-                    from food_loader import load_foods
-                    from plan_nutrient_audit import audit_week
-                    try:
-                        saved["plan"]["nutrition_audit"] = audit_week(
-                            saved["plan"]["days"], load_foods(),
-                            saved["plan"]["target_calories"], saved["plan"]["target_protein"],
-                        )
-                    except (ValueError, KeyError):
-                        saved = None
-                    if saved is not None:
-                        return {
-                            **saved,
-                            "history_id": row["id"]
-                        }
-
         # Automatically save newly generated plan
 
         result["history_id"] = save_meal_history(

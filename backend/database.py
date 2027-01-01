@@ -86,6 +86,18 @@ def init_db():
             CREATE INDEX IF NOT EXISTS history_owner
             ON meal_history(user_id, id);
 
+            -- Authenticated chatbot context. One row per user keeps memory
+            -- durable across workers and restarts without sharing context.
+            CREATE TABLE IF NOT EXISTS chat_memory (
+                user_id INTEGER PRIMARY KEY,
+                payload TEXT NOT NULL,
+                updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (user_id)
+                    REFERENCES users(id)
+                    ON DELETE CASCADE
+            );
+
         """)
 
         # Upgrade existing user accounts safely.

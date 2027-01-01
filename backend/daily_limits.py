@@ -13,6 +13,7 @@ complete free sugar compliance.
 """
 
 import math
+from general_portions import note, options, resolve
 
 from catalogue import added_sugar_reference_rate
 
@@ -178,7 +179,7 @@ def verify(items, index, kcal):
 
         vector(
 
-            index[item["food_id"]],
+            resolve(index[item["food_id"]], item),
 
             item["portion_g"]
 
@@ -253,7 +254,9 @@ def solve(
     kcal,
     limits,
     replaced,
-    slot
+    slot,
+    macro_targets=None,
+    *, expanded=False,
 ):
 
     """
@@ -275,7 +278,7 @@ def solve(
 
     from meal_planner import (
 
-        PORTIONS,
+
 
         MEAL_SHARES,
 
@@ -292,6 +295,10 @@ def solve(
     # ======================================
 
     meals = entry["meals"]
+    # Only full-day omnivore retries can rearrange the two vegetarian slots.
+    flexible_mix = (expanded and not slot and not replaced
+                    and sorted(m["diet_type"] for m in meals)
+                    == ["nonveg", "nonveg", "veg", "veg"])
 
     outside = counts.copy()
 
@@ -321,7 +328,7 @@ def solve(
 
         fixed = slot and meal != slot
 
-        low, high = PORTIONS[meal]
+
 
         eligible_foods = (
 
@@ -343,9 +350,13 @@ def solve(
 
                 food["food_category"] != meal
 
-                or food["diet_type"] != old["diet_type"]
+                or ((not flexible_mix and food["diet_type"] != old["diet_type"]) or food["diet_type"] not in ("veg", "nonveg"))
 
-                or outside[key] >= 3
+                # Complete macro-targeted weeks must satisfy validate_plan,
+                # including on expanded searches. Keep repair paths unchanged.
+                or (outside[key] >= 3 and (
+                    not expanded or (macro_targets and not slot and not replaced)
+                ))
 
                 or (
 
@@ -365,17 +376,7 @@ def solve(
             # PORTION SIZE GENERATION
             # ==================================
 
-            portions = (
-
-                [old["portion_g"]]
-
-                if fixed
-
-                else range(low, high + 1, 25)
-            )
-
-            for grams in portions:
-
+            for food, grams in options(food, old if fixed else None, expanded):
                 values = vector(
 
                     food,
@@ -439,6 +440,10 @@ def solve(
                 # OPTIMISATION OBJECTIVE
                 # ==============================
 
+                if "staple_code" in food:
+                    item["staple_code"] = food["staple_code"]
+                    item["portion_note"] = note(food, grams)
+
                 cost = (
 
                     abs(
@@ -498,6 +503,17 @@ def solve(
 
     }) != 4:
 
+        if not expanded:
+            return solve(entry, catalog, counts, favorites, kcal, limits,
+                         replaced, slot, macro_targets, expanded=True)
+        if slot:
+            # A single-slot repair can be mathematically impossible when the
+            # other three meals leave no feasible nutrient combination. Keep
+            # every hard limit and re-optimise the complete day as the final
+            # recovery, instead of returning a false infeasibility.
+            return solve(entry, catalog, counts, favorites, kcal, limits,
+                         replaced, None, macro_targets, expanded=True)
+
         raise ValueError(failure)
 
 
@@ -555,6 +571,8 @@ def solve(
     # FOOD REPETITION PREVENTION
     # ======================================
 
+    if flexible_mix:
+        add([item["diet_type"] == "veg" for item in items], 2, 2)
     for key in sorted(set(keys)):
 
         matching_slots = {
@@ -673,42 +691,54 @@ def solve(
     # MILP OPTIMISATION SOLVER
     # ======================================
 
-    result = milp(
+    n = len(items)
+    result = None
+    if macro_targets:
+        # Keep the original binary meal choices and append four continuous
+        # relative errors. For each total x and target t, e >= |x/t - 1|.
+        names = ("calories", "protein", "carbs", "fats")
+        rates = np.array([
+            [resolve(index[item["food_id"]], item)[name + "_per_100g"] * item["portion_g"]
+             / (100 * macro_targets[name]) for item in items]
+            for name in names
+        ])
+        A = np.vstack((
+            np.pad(np.asarray(rows, dtype=float), ((0, 0), (0, 4))),
+            np.column_stack((rates, -np.eye(4))),
+            np.column_stack((-rates, -np.eye(4))),
+        ))
+        # Retain meal shares, preferred foods and variety as secondary costs.
+        food_costs = 0.65 * np.asarray(costs) + 0.04 * np.array([outside[k] for k in keys])
+        # Give energy the same importance as four units of relative macro error.
+        result = milp(
+            np.r_[food_costs, 4.0, 1.0, 1.0, 1.0],
+            integrality=np.r_[np.ones(n), np.zeros(4)],
+            bounds=Bounds(0, np.r_[np.ones(n), np.full(4, np.inf)]),
+            constraints=LinearConstraint(
+                A, lower + [-np.inf] * 8, upper + [1.] * 4 + [-1.] * 4
+            ),
+            options={"time_limit": 1.5, "mip_rel_gap": 0.05},
+        )
 
-        costs,
-
-        integrality=1,
-
-        bounds=Bounds(
-
-            0,
-
-            1
-        ),
-
-        constraints=LinearConstraint(
-
-            rows,
-
-            lower,
-
-            upper
-        ),
-
-        options={
-
-            "time_limit": 15,
-
-            "mip_rel_gap": 0.10,
-        }
-    )
-
+    # If the bounded search timed out without an incumbent, retry the
+    # original objective with the identical hard constraints.
+    if result is None or (result.x is None and result.status == 1):
+        result = milp(
+            costs, integrality=1, bounds=Bounds(0, 1),
+            constraints=LinearConstraint(rows, lower, upper),
+            options={"time_limit": 15, "mip_rel_gap": 0.10},
+        )
 
     # ======================================
     # HANDLE SOLVER TIMEOUT
     # ======================================
 
     if result.x is None and result.status == 1:
+        if not expanded and macro_targets:
+            # A timeout does not prove infeasibility. Try the superset once
+            # with the same hard limits, without committing partial meals.
+            return solve(entry, catalog, counts, favorites, kcal, limits,
+                         replaced, slot, macro_targets, expanded=True)
 
         raise ValueError(
 
@@ -725,7 +755,14 @@ def solve(
     # ======================================
 
     if result.x is None:
-
+        if result.status == 2 and not expanded and macro_targets:
+            # Nothing has been committed. Retry the same day and all its
+            # original bounds, with additional eligible portions only.
+            return solve(entry, catalog, counts, favorites, kcal, limits,
+                         replaced, slot, macro_targets, expanded=True)
+        if result.status == 2 and slot:
+            return solve(entry, catalog, counts, favorites, kcal, limits,
+                         replaced, None, macro_targets, expanded=True)
         raise ValueError(failure)
 
 
@@ -739,11 +776,13 @@ def solve(
 
         for item, selected
 
-        in zip(items, result.x)
+        in zip(items, result.x[:n])
 
         if selected > 0.5
     ]
 
+    if flexible_mix and sum(m["diet_type"] == "veg" for m in chosen) != 2:
+        raise ValueError(failure)
     if len(chosen) != 4:
 
         raise ValueError(failure)
