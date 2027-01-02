@@ -1,0 +1,345 @@
+{
+  "policy": "Only source-backed values are estimated; unknown ingredients are refused.",
+  "entries": [
+    {
+      "ingredient": "parboiled white rice",
+      "aliases": [
+        "rice",
+        "boiled rice",
+        "cooked rice"
+      ],
+      "source": "USDA Agricultural Research Service",
+      "food_id": "FDC 169759",
+      "url": "https://fdc.nal.usda.gov/food-details/169759/nutrients",
+      "unit": "per 100 g edible portion",
+      "state": "plain boiled, edible portion, no salt",
+      "edible_portion": "edible cooked portion; exclude free cooking liquid",
+      "available_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre"
+      ],
+      "missing_nutrients": [
+        "sodium_mg"
+      ],
+      "verification_status": "source_verified_reference"
+    },
+    {
+      "ingredient": "whole mung beans",
+      "aliases": [
+        "mung beans",
+        "moong",
+        "moong dal",
+        "green gram"
+      ],
+      "source": "USDA Agricultural Research Service",
+      "food_id": "FDC 174257",
+      "url": "https://fdc.nal.usda.gov/food-details/174257/nutrients",
+      "unit": "per 100 g edible portion",
+      "state": "plain boiled, edible portion, no salt",
+      "edible_portion": "edible cooked portion; exclude free cooking liquid",
+      "available_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre"
+      ],
+      "missing_nutrients": [
+        "sodium_mg"
+      ],
+      "verification_status": "source_verified_reference"
+    },
+    {
+      "ingredient": "lentils",
+      "aliases": [
+        "masoor",
+        "masoor dal",
+        "red lentils"
+      ],
+      "source": "USDA Agricultural Research Service",
+      "food_id": "FDC 172421",
+      "url": "https://fdc.nal.usda.gov/food-details/172421/nutrients",
+      "unit": "per 100 g edible portion",
+      "state": "plain boiled, edible portion, no salt",
+      "edible_portion": "edible cooked portion; exclude free cooking liquid",
+      "available_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre"
+      ],
+      "missing_nutrients": [
+        "sodium_mg"
+      ],
+      "verification_status": "source_verified_reference"
+    },
+    {
+      "ingredient": "chickpeas",
+      "aliases": [
+        "kabuli chana",
+        "chana",
+        "channa",
+        "garbanzo"
+      ],
+      "source": "USDA Agricultural Research Service",
+      "food_id": "FDC 173757",
+      "url": "https://fdc.nal.usda.gov/food-details/173757/nutrients",
+      "unit": "per 100 g edible portion",
+      "state": "plain boiled, edible portion, no salt",
+      "edible_portion": "edible cooked portion; exclude free cooking liquid",
+      "available_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre"
+      ],
+      "missing_nutrients": [
+        "sodium_mg"
+      ],
+      "verification_status": "source_verified_reference"
+    },
+    {
+      "ingredient": "cowpeas",
+      "aliases": [
+        "lobia",
+        "black eyed peas",
+        "black eyed beans"
+      ],
+      "source": "USDA Agricultural Research Service",
+      "food_id": "FDC 173759",
+      "url": "https://fdc.nal.usda.gov/food-details/173759/nutrients",
+      "unit": "per 100 g edible portion",
+      "state": "plain boiled, edible portion, no salt",
+      "edible_portion": "edible cooked portion; exclude free cooking liquid",
+      "available_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre"
+      ],
+      "missing_nutrients": [
+        "sodium_mg"
+      ],
+      "verification_status": "source_verified_reference"
+    },
+    {
+      "ingredient": "soybeans",
+      "aliases": [
+        "soy",
+        "soya"
+      ],
+      "source": "USDA Agricultural Research Service",
+      "food_id": "FDC 174271",
+      "url": "https://fdc.nal.usda.gov/food-details/174271/nutrients",
+      "unit": "per 100 g edible portion",
+      "state": "plain boiled, edible portion, no salt",
+      "edible_portion": "edible cooked portion; exclude free cooking liquid",
+      "available_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre"
+      ],
+      "missing_nutrients": [
+        "sodium_mg"
+      ],
+      "verification_status": "source_verified_reference"
+    },
+    {
+      "ingredient": "red kidney beans",
+      "aliases": [
+        "rajma",
+        "kidney bean"
+      ],
+      "source": "USDA Agricultural Research Service",
+      "food_id": "FDC 175194",
+      "url": "https://fdc.nal.usda.gov/food-details/175194/nutrients",
+      "unit": "per 100 g edible portion",
+      "state": "plain boiled, edible portion, no salt",
+      "edible_portion": "edible cooked portion; exclude free cooking liquid",
+      "available_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre"
+      ],
+      "missing_nutrients": [
+        "sodium_mg"
+      ],
+      "verification_status": "source_verified_reference"
+    },
+    {
+      "ingredient": "buffalo milk",
+      "aliases": [
+        "buffalo dairy milk"
+      ],
+      "source": "ICMR-NIN",
+      "food_id": "IFCT L001",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf#page=475",
+      "unit": "pending exact IFCT table transcription",
+      "state": "as listed in IFCT; preparation details require table transcription",
+      "edible_portion": "as listed in IFCT",
+      "available_nutrients": [],
+      "missing_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre",
+        "sodium_mg"
+      ],
+      "verification_status": "reference_identified_not_digitized"
+    },
+    {
+      "ingredient": "cow milk",
+      "aliases": [
+        "milk"
+      ],
+      "source": "ICMR-NIN",
+      "food_id": "IFCT L002",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf#page=475",
+      "unit": "pending exact IFCT table transcription",
+      "state": "as listed in IFCT; preparation details require table transcription",
+      "edible_portion": "as listed in IFCT",
+      "available_nutrients": [],
+      "missing_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre",
+        "sodium_mg"
+      ],
+      "verification_status": "reference_identified_not_digitized"
+    },
+    {
+      "ingredient": "paneer",
+      "aliases": [
+        "cottage cheese",
+        "indian cottage cheese"
+      ],
+      "source": "ICMR-NIN",
+      "food_id": "IFCT L003",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf#page=475",
+      "unit": "pending exact IFCT table transcription",
+      "state": "as listed in IFCT; preparation details require table transcription",
+      "edible_portion": "as listed in IFCT",
+      "available_nutrients": [],
+      "missing_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre",
+        "sodium_mg"
+      ],
+      "verification_status": "reference_identified_not_digitized"
+    },
+    {
+      "ingredient": "green tomato",
+      "aliases": [
+        "tomato green"
+      ],
+      "source": "ICMR-NIN",
+      "food_id": "IFCT D074",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf#page=54",
+      "unit": "pending exact IFCT table transcription",
+      "state": "as listed in IFCT; preparation details require table transcription",
+      "edible_portion": "as listed in IFCT",
+      "available_nutrients": [],
+      "missing_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre",
+        "sodium_mg"
+      ],
+      "verification_status": "reference_identified_not_digitized"
+    },
+    {
+      "ingredient": "ripe tomato hybrid",
+      "aliases": [
+        "tomato",
+        "tomatoes"
+      ],
+      "source": "ICMR-NIN",
+      "food_id": "IFCT D075",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf#page=54",
+      "unit": "pending exact IFCT table transcription",
+      "state": "as listed in IFCT; preparation details require table transcription",
+      "edible_portion": "as listed in IFCT",
+      "available_nutrients": [],
+      "missing_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre",
+        "sodium_mg"
+      ],
+      "verification_status": "reference_identified_not_digitized"
+    },
+    {
+      "ingredient": "ripe tomato local",
+      "aliases": [
+        "local tomato"
+      ],
+      "source": "ICMR-NIN",
+      "food_id": "IFCT D076",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf#page=54",
+      "unit": "pending exact IFCT table transcription",
+      "state": "as listed in IFCT; preparation details require table transcription",
+      "edible_portion": "as listed in IFCT",
+      "available_nutrients": [],
+      "missing_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre",
+        "sodium_mg"
+      ],
+      "verification_status": "reference_identified_not_digitized"
+    },
+    {
+      "ingredient": "apple",
+      "aliases": [
+        "apples"
+      ],
+      "source": "ICMR-NIN",
+      "food_id": "IFCT E001",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017_16122024.pdf#page=103",
+      "unit": "pending exact IFCT table transcription",
+      "state": "as listed in IFCT; preparation details require table transcription",
+      "edible_portion": "as listed in IFCT",
+      "available_nutrients": [],
+      "missing_nutrients": [
+        "calories",
+        "protein",
+        "carbs",
+        "fats",
+        "fibre",
+        "sodium_mg"
+      ],
+      "verification_status": "reference_identified_not_digitized"
+    }
+  ],
+  "unresolved": [
+    "buffalo milk",
+    "cow milk",
+    "paneer",
+    "green tomato",
+    "ripe tomato hybrid",
+    "ripe tomato local",
+    "apple"
+  ]
+}

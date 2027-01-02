@@ -1,0 +1,91 @@
+{
+  "workflow_outcomes": [
+    {
+      "condition": "healthy",
+      "diet": "vegetarian",
+      "status": 200,
+      "intent": "generate_plan",
+      "clinical_review_required": false,
+      "proposal": true,
+      "classification": "proposal"
+    },
+    {
+      "condition": "healthy",
+      "diet": "non_vegetarian",
+      "status": 200,
+      "intent": "generate_plan",
+      "clinical_review_required": false,
+      "proposal": true,
+      "classification": "proposal"
+    },
+    {
+      "condition": "healthy",
+      "diet": "omnivore",
+      "status": 200,
+      "intent": "generate_plan",
+      "clinical_review_required": false,
+      "proposal": true,
+      "classification": "proposal"
+    },
+    {
+      "condition": "diabetes",
+      "diet": "vegetarian",
+      "status": 200,
+      "intent": "generate_plan",
+      "clinical_review_required": false,
+      "proposal": true,
+      "classification": "proposal"
+    },
+    {
+      "condition": "diabetes",
+      "diet": "non_vegetarian",
+      "status": 200,
+      "intent": "generate_plan",
+      "clinical_review_required": false,
+      "proposal": true,
+      "classification": "proposal"
+    },
+    {
+      "condition": "diabetes",
+      "diet": "omnivore",
+      "status": 200,
+      "intent": "generate_plan",
+      "clinical_review_required": false,
+      "proposal": true,
+      "classification": "proposal"
+    },
+    {
+      "condition": "pcos",
+      "diet": "vegetarian",
+      "status": 200,
+      "intent": "generate_plan",
+      "clinical_review_required": true,
+      "proposal": false,
+      "classification": "clinical_review_required"
+    },
+    {
+      "condition": "pcos",
+      "diet": "non_vegetarian",
+      "status": 200,
+      "intent": "generate_plan",
+      "clinical_review_required": true,
+      "proposal": false,
+      "classification": "clinical_review_required"
+    },
+    {
+      "condition": "pcos",
+      "diet": "omnivore",
+      "status": 200,
+      "intent": "generate_plan",
+      "clinical_review_required": true,
+      "proposal": false,
+      "classification": "clinical_review_required"
+    }
+  ],
+  "contextual_lookup": {
+    "status": 200,
+    "intent": "nutrition_lookup",
+    "food": "paneer"
+  },
+  "user_isolation": true
+}

@@ -1,0 +1,162 @@
+{
+  "units": "milliseconds",
+  "method": "FastAPI TestClient over authenticated endpoint with isolated temporary SQLite DB; six requests per task, nearest-rank p95; cold is the first request and warm excludes it.",
+  "isolated_database": true,
+  "proposal_confirmation": {
+    "initial_timetable_saved": true,
+    "replacement_proposal_confirmed": true,
+    "meal_history_rows": 2
+  },
+  "results": {
+    "nutrition_lookup": {
+      "message": "protein in 200 g paneer",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 37.482,
+      "warm_mean_ms": 35.682,
+      "warm_median_ms": 35.635,
+      "warm_p95_ms": 35.871,
+      "task_success_count": 6,
+      "task_success_rate": 1.0,
+      "intents": [
+        "nutrition_lookup",
+        "nutrition_lookup",
+        "nutrition_lookup",
+        "nutrition_lookup",
+        "nutrition_lookup",
+        "nutrition_lookup"
+      ]
+    },
+    "contextual_query": {
+      "message": "how many calories does it contain?",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 23.509,
+      "warm_mean_ms": 22.802,
+      "warm_median_ms": 22.795,
+      "warm_p95_ms": 22.921,
+      "task_success_count": 6,
+      "task_success_rate": 1.0,
+      "intents": [
+        "nutrition_lookup",
+        "nutrition_lookup",
+        "nutrition_lookup",
+        "nutrition_lookup",
+        "nutrition_lookup",
+        "nutrition_lookup"
+      ]
+    },
+    "ingredient_calculation": {
+      "message": "estimate nutrition for ingredients: 100 g rice, 50 g lentils",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 35.487,
+      "warm_mean_ms": 34.318,
+      "warm_median_ms": 34.221,
+      "warm_p95_ms": 34.481,
+      "task_success_count": 6,
+      "task_success_rate": 1.0,
+      "intents": [
+        "recipe_nutrition",
+        "recipe_nutrition",
+        "recipe_nutrition",
+        "recipe_nutrition",
+        "recipe_nutrition",
+        "recipe_nutrition"
+      ]
+    },
+    "recipe_retrieval": {
+      "message": "show me a recipe for Oats with Milk",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 81.624,
+      "warm_mean_ms": 83.147,
+      "warm_median_ms": 83.619,
+      "warm_p95_ms": 84.034,
+      "task_success_count": 6,
+      "task_success_rate": 1.0,
+      "intents": [
+        "recipe",
+        "recipe",
+        "recipe",
+        "recipe",
+        "recipe",
+        "recipe"
+      ]
+    },
+    "meal_replacement": {
+      "message": "replace Saturday lunch with vegetarian",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 185.351,
+      "warm_mean_ms": 185.641,
+      "warm_median_ms": 185.619,
+      "warm_p95_ms": 185.729,
+      "task_success_count": 6,
+      "task_success_rate": 1.0,
+      "intents": [
+        "replace_meal",
+        "replace_meal",
+        "replace_meal",
+        "replace_meal",
+        "replace_meal",
+        "replace_meal"
+      ]
+    },
+    "cancellation": {
+      "message": "cancel",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 3.357,
+      "warm_mean_ms": 1.662,
+      "warm_median_ms": 1.701,
+      "warm_p95_ms": 1.797,
+      "task_success_count": 6,
+      "task_success_rate": 1.0,
+      "intents": [
+        "cancel",
+        "cancel",
+        "cancel",
+        "cancel",
+        "cancel",
+        "cancel"
+      ]
+    }
+  }
+}

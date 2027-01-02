@@ -1,0 +1,24 @@
+{
+  "server": "http://127.0.0.1:8000",
+  "frontend": "http://127.0.0.1:5173",
+  "isolated_database": "/tmp/poshika-phase8-browser.sqlite",
+  "authenticated": true,
+  "account": "phase8-browser@example.com",
+  "interactions": [
+    {
+      "prompt": "protein in 200 g paneer",
+      "status": "visible_response",
+      "response": "The verified record for paneer does not provide protein; unavailable is not treated as zero."
+    },
+    {
+      "prompt": "how many calories does it contain?",
+      "status": "visible_contextual_response",
+      "response": "The verified record for paneer does not provide calories; unavailable is not treated as zero."
+    }
+  ],
+  "result": "passed",
+  "limitations": [
+    "The browser test account is isolated and not the production database.",
+    "Paneer calorie and protein values are unavailable in the verified record, so the UI correctly showed unavailable rather than zero."
+  ]
+}

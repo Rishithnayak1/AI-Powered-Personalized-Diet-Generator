@@ -36,6 +36,8 @@ DAY_NAMES = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday",
 MEALS = ("breakfast", "lunch", "snacks", "dinner")
 NUTRIENTS = {
     "calories": ("calories_per_100g", "kcal"),
+    "calorie": ("calories_per_100g", "kcal"),
+    "kcal": ("calories_per_100g", "kcal"),
     "energy": ("calories_per_100g", "kcal"),
     "protein": ("protein_per_100g", "g"),
     "carb": ("carbs_per_100g", "g"),
@@ -46,6 +48,12 @@ NUTRIENTS = {
     "fibre": ("fibre_per_100g", "g"),
     "fiber": ("fibre_per_100g", "g"),
     "sodium": ("sodium_mg_per_100g", "mg"),
+    "added sugar": ("added_sugars_g_per_100g", "g"),
+    "added sugars": ("added_sugars_g_per_100g", "g"),
+    "total sugar": ("total_sugars_g_per_100g", "g"),
+    "total sugars": ("total_sugars_g_per_100g", "g"),
+    "free sugar": ("free_sugars_g_per_100g", "g"),
+    "free sugars": ("free_sugars_g_per_100g", "g"),
     "sugar": ("added_sugars_g_per_100g", "g"),
     "saturated fat": ("saturated_fat_g_per_100g", "g"),
 }
@@ -90,6 +98,7 @@ class ChatEntities(TypedDict, total=False):
     nutrient: str | None
     nutrients: list[str]
     bounds: dict[str, float]
+    bound_operators: dict[str, str]
     day_index: int | None
     selected_date: str | None
     meal: str | None
@@ -177,6 +186,8 @@ def _catalogue_match(name: str, foods: list[dict]) -> dict | None:
     matches = [f for f in foods if re.search(rf"\b{re.escape(q)}\b", _norm(f["food_item"]))]
     if len(matches) == 1:
         return matches[0]
+    if len(q) <= 4:
+        return None
     # Correct only a clear typo. A close-score margin prevents silently picking
     # one of several preparation states such as rice, dosa, or paneer dishes.
     scored = sorted(
@@ -193,6 +204,8 @@ def _ingredient_match(name: str):
     records = load_ingredient_records()
     query = _norm(name)
     if not query:
+        return None
+    if len(query) <= 4:
         return None
     exact = [record for record in records if query in {_norm(record.canonical_name), *(_norm(alias) for alias in record.aliases)}]
     if len(exact) == 1:
@@ -263,7 +276,10 @@ def _extract_bounds(message: str) -> dict[str, float | str]:
         "fat": r"fats?",
         "fibre": r"fib(?:re|er)",
         "sodium": r"sodium",
-        "sugar": r"(?:added\s+)?sugars?",
+        "total_sugar": r"total\s+sugars?",
+        "free_sugar": r"free\s+sugars?",
+        "added_sugar": r"added\s+sugars?",
+        "sugar": r"(?<!added\s)(?<!total\s)(?<!free\s)sugars?",
         "saturated_fat": r"saturated\s+fats?",
     }
     operators = {
@@ -285,6 +301,7 @@ def _extract_bounds(message: str) -> dict[str, float | str]:
             between_patterns = (
                 rf"\b(?:{nutrient})\b\s*(?:between)\s*{number}\s*(?:and|-)\s*{number}\s*{unit}",
                 rf"(?:between)\s*{number}\s*(?:and|-)\s*{number}\s*{unit}\s*\b(?:{nutrient})\b",
+                rf"\b(?:{nutrient})\b\s*(?:from)\s*{number}\s*(?:to|-)\s*{number}\s*{unit}",
             )
             for pattern in between_patterns:
                 for match in re.finditer(pattern, message, re.I):
@@ -311,6 +328,41 @@ def _extract_bounds(message: str) -> dict[str, float | str]:
         bounds.pop("fat_min", None)
         bounds.pop("fat_max", None)
     return bounds
+
+
+def _extract_bound_operators(message: str) -> dict[str, str]:
+    """Record whether each parsed bound is strict or inclusive."""
+    operators: dict[str, str] = {}
+    nutrient_terms = {
+        "calories": r"calories?|kcal|energy",
+        "protein": r"protein",
+        "carbs": r"carbs?|carbohydrates?",
+        "fat": r"fats?",
+        "fibre": r"fib(?:re|er)",
+        "sodium": r"sodium",
+        "total_sugar": r"total\s+sugars?",
+        "free_sugar": r"free\s+sugars?",
+        "added_sugar": r"added\s+sugars?",
+        "sugar": r"(?<!added\s)(?<!total\s)(?<!free\s)sugars?",
+        "saturated_fat": r"saturated\s+fats?",
+    }
+    min_ops = (("more_than", r"(?<!no\s)(?<!not\s)(?:more\s+than|over|above|greater\s+than|>)"),
+               ("at_least", r"(?:at\s+least|minimum|min\b|no\s+less\s+than|not\s+less\s+than|>=)"))
+    max_ops = (("less_than", r"(?<!no\s)(?<!not\s)(?:less\s+than|under|below|<)"),
+               ("at_most", r"(?:no\s+more\s+than|not\s+more\s+than|at\s+most|maximum|max\b|<=)"))
+    number = r"\d+(?:\.\d+)?"
+    for key, nutrient in nutrient_terms.items():
+        for label, operator in min_ops:
+            for match in re.finditer(rf"(?:{operator})\s*{number}\s*(?:g|grams?|mg|kcal|calories?)?\s*\b(?:{nutrient})\b", message, re.I):
+                operators[f"{key}_min"] = label
+            for match in re.finditer(rf"\b(?:{nutrient})\b\s*(?:{operator})\s*{number}\s*(?:g|grams?|mg|kcal|calories?)?", message, re.I):
+                operators[f"{key}_min"] = label
+        for label, operator in max_ops:
+            for match in re.finditer(rf"(?:{operator})\s*{number}\s*(?:g|grams?|mg|kcal|calories?)?\s*\b(?:{nutrient})\b", message, re.I):
+                operators[f"{key}_max"] = label
+            for match in re.finditer(rf"\b(?:{nutrient})\b\s*(?:{operator})\s*{number}\s*(?:g|grams?|mg|kcal|calories?)?", message, re.I):
+                operators[f"{key}_max"] = label
+    return operators
 
 
 def _day_index(message: str) -> int | None:
@@ -384,6 +436,7 @@ def extract_chat_entities(message: str, context: dict[str, Any] | None = None) -
     if not nutrient and contextual and inherited.get("last_nutrient"):
         nutrient = (inherited["last_nutrient"], "", "")
     bounds = _extract_bounds(message)
+    bound_operators = _extract_bound_operators(message)
     if not bounds and contextual and inherited.get("requested_bounds"):
         bounds = dict(inherited["requested_bounds"])
     if not meal and contextual:
@@ -408,6 +461,7 @@ def extract_chat_entities(message: str, context: dict[str, Any] | None = None) -
         "nutrient": nutrient[0] if nutrient else None,
         "nutrients": _nutrients(message),
         "bounds": bounds,
+        "bound_operators": bound_operators,
         "day_index": day_index,
         "selected_date": _selected_date(message),
         "meal": meal,
@@ -424,6 +478,8 @@ def _nutrient(text: str) -> tuple[str, str, str] | None:
     for key in sorted(NUTRIENTS, key=len, reverse=True):
         column, unit = NUTRIENTS[key]
         if re.search(rf"\b{re.escape(key)}\b", text.casefold()):
+            if key in {"calorie", "kcal"}:
+                key = "calories"
             return key, column, unit
     return None
 
@@ -432,10 +488,18 @@ def _nutrients(text: str) -> list[str]:
     """Return every explicitly named nutrient, preserving mention order."""
     lowered = text.casefold()
     found = []
-    for key in NUTRIENTS:
+    occupied: list[tuple[int, int]] = []
+    for key in sorted(NUTRIENTS, key=len, reverse=True):
         match = re.search(rf"\b{re.escape(key)}\b", lowered)
-        if match:
-            found.append((match.start(), key))
+        if not match:
+            continue
+        span = match.span()
+        if any(span[0] < end and span[1] > start for start, end in occupied):
+            continue
+        occupied.append(span)
+        if key in {"calorie", "kcal"}:
+            key = "calories"
+        found.append((match.start(), key))
     return [key for _, key in sorted(found)]
 
 
@@ -443,9 +507,9 @@ def _food_phrase(text: str) -> str:
     cleaned = text.casefold()
     cleaned = re.sub(r"\b\d+(?:\.\d+)?\s*(?:kg|kgs|kilograms?|g|gm|grams?|ml|millilit(?:re|er)s?|cups?|tbsp|tablespoons?|tsp|teaspoons?)\b", " ", cleaned)
     cleaned = re.sub(r"\b(?:tomorrow|today|tonight)'s\b", " ", cleaned)
-    cleaned = re.sub(r"\b(?:the|what are|what is|how much|how many|does|have|this|that|it|my|content|in|of|for|give me|calculate|show|include|add|put|nutrition|nutritional|value|values|per|amount|calories|energy|protein|carbs?|carbohydrates?|fat|fats|fibre|fiber|sodium|sugar|saturated\s+fat|tomorrow|today|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|breakfast|lunch|snacks?|dinner)\b", " ", cleaned)
+    cleaned = re.sub(r"\b(?:the|what are|what is|how much|how many|does|have|are|this|that|it|my|content|in|of|for|give me|calculate|show|include|add|put|nutrition|nutritional|value|values|per|amount|count|calories?|energy|protein|carbs?|carbohydrates?|fat|fats|fibre|fiber|sodium|sugar|saturated\s+fat|tomorrow|today|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|breakfast|lunch|snacks?|dinner)\b", " ", cleaned)
     cleaned = re.sub(r"\b(?:and|or)\b", " ", cleaned)
-    cleaned = re.sub(r"\b(?:kg|kgs|kilograms?|g|gm|ml)\b", " ", cleaned)
+    cleaned = re.sub(r"\b(?:kg|kgs|kilograms?|g|gm|grams?|ml)\b", " ", cleaned)
     cleaned = re.sub(r"\b\d+(?:\.\d+)?\b", " ", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip(" ?.,")
 
@@ -557,7 +621,11 @@ def _profile(user_id: int) -> dict[str, Any] | None:
 def _latest_plan(user_id: int) -> tuple[int, dict] | None:
     with get_db() as db:
         row = db.execute("SELECT id, payload FROM meal_history WHERE user_id=? ORDER BY id DESC LIMIT 1", (user_id,)).fetchone()
-    return (int(row["id"]), json.loads(row["payload"])) if row else None
+    if not row:
+        return None
+    payload = json.loads(row["payload"])
+    plan = payload.get("plan") if isinstance(payload.get("plan"), dict) else payload
+    return (int(row["id"]), plan)
 
 
 def _progress_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any]] | None:
@@ -651,6 +719,7 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
         meal = entities.get("meal") or _memory(user_id).get("selected_meal")
         requested_diet = {"vegetarian": "veg", "non_vegetarian": "nonveg", "omnivore": "omnivore"}.get(entities.get("dietary_preference"))
         bounds = entities.get("bounds") or _extract_bounds(message)
+        bound_operators = entities.get("bound_operators") or _extract_bound_operators(message)
         if current is None or day_match is None or meal is None:
             return "Tell me the day and meal, for example: “replace Saturday lunch with a vegetarian option”.", "replace_meal", None
         if condition != "healthy":
@@ -659,22 +728,51 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
                     "replace_meal", {"success": False, "clinical_review_required": True})
         plan_id, plan = current
         try:
+            for name in bounds:
+                nutrient, direction = name.rsplit("_", 1)
+                if direction == "min" and f"{nutrient}_max" in bounds:
+                    minimum, maximum = bounds[name], bounds[f"{nutrient}_max"]
+                    if minimum > maximum or (minimum == maximum and (
+                        bound_operators.get(name) in {"more_than"}
+                        or bound_operators.get(f"{nutrient}_max") in {"less_than"}
+                    )):
+                        raise ValueError(f"Contradictory constraints for {nutrient}: minimum exceeds or conflicts with maximum.")
+            permanent_prefs, _ = read_preferences(user_id)
+            requested_exclusions = list(entities.get("excluded_foods") or [])
+            permanent_exclusions = getattr(permanent_prefs, "excluded", [])
+            temporary_exclusions = list(dict.fromkeys([*permanent_exclusions, *requested_exclusions]))
+            effective_prefs = permanent_prefs.model_copy(update={"excluded": temporary_exclusions}) if hasattr(permanent_prefs, "model_copy") else permanent_prefs
             # The existing optimizer remains the source of truth for nutritional fit.
             revision_plan = deepcopy(plan)
             if requested_diet:
                 target = next(m for m in revision_plan["days"][day_match]["meals"] if m["meal"] == meal)
                 target["diet_type"] = requested_diet
-            updated = revise(revision_plan, day=day_match, meal=meal, preferences=read_preferences(user_id)[0])
+            updated = revise(revision_plan, day=day_match, meal=meal, preferences=effective_prefs)
             replacement = next(m for m in updated["days"][day_match]["meals"] if m["meal"] == meal)
+            current_meal = next(m for m in plan["days"][day_match]["meals"] if m["meal"] == meal)
+            if replacement.get("food_id") == current_meal.get("food_id"):
+                raise ValueError("No different eligible meal option was found for the requested constraints.")
             if requested_diet and replacement["diet_type"] != requested_diet:
                 raise ValueError("No constraint-safe replacement satisfies the requested dietary preference.")
+            nutrition_aliases = {
+                "calories": "calories", "protein": "protein", "carbs": "carbs",
+                "fat": "fats", "fats": "fats", "fibre": "fibre", "fiber": "fibre",
+            }
             for bound, value in bounds.items():
                 nutrient, direction = bound.rsplit("_", 1)
-                actual_value = replacement["nutrition"].get(nutrient)
+                normalized = nutrition_aliases.get(nutrient)
+                if normalized is None:
+                    raise ValueError(f"The planner output does not provide a verified {nutrient} value; the requested constraint was not ignored.")
+                actual_value = replacement["nutrition"].get(normalized)
                 if actual_value is None:
                     raise ValueError(f"The planner has no verified {nutrient} value for this replacement; it was not proposed.")
                 actual = float(actual_value)
-                violates = actual < value if direction == "min" else actual > value
+                if direction == "min":
+                    operator = bound_operators.get(bound)
+                    violates = actual <= value if operator == "more_than" else actual < value
+                else:
+                    operator = bound_operators.get(bound)
+                    violates = actual >= value if operator == "less_than" else actual > value
                 if violates:
                     raise ValueError(f"No constraint-safe replacement satisfies {bound.replace('_', ' ')}.")
             result = {"success": True, "message": "Meal replaced by the POSHIKA constraint-based planner", "plan": updated, "current_meal": next(m for m in plan["days"][day_match]["meals"] if m["meal"] == meal), "proposed_meal": replacement, "requested_bounds": bounds}

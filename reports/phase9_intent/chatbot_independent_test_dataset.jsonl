@@ -1,0 +1,48 @@
+{"text": "namaste, I am back", "intent": "greeting", "group": "independent"}
+{"text": "hello nutrition assistant", "intent": "greeting", "group": "independent"}
+{"text": "good to see you again", "intent": "greeting", "group": "independent"}
+{"text": "hey POSHIKA, are you online", "intent": "greeting", "group": "independent"}
+{"text": "morning POSHIKA", "intent": "greeting", "group": "independent"}
+{"text": "hi there", "intent": "greeting", "group": "independent"}
+{"text": "how much iron is in this meal", "intent": "nutrition_lookup", "group": "independent"}
+{"text": "tell me the protein amount in paneer", "intent": "nutrition_lookup", "group": "independent"}
+{"text": "what is the energy value of cooked rice", "intent": "nutrition_lookup", "group": "independent"}
+{"text": "give me the carbohydrate estimate for dal", "intent": "nutrition_lookup", "group": "independent"}
+{"text": "is there much sodium in sambar", "intent": "nutrition_lookup", "group": "independent"}
+{"text": "show the macros for curd", "intent": "nutrition_lookup", "group": "independent"}
+{"text": "please show the cooking steps for idli", "intent": "recipe", "group": "independent"}
+{"text": "how should I prepare vegetable curry", "intent": "recipe", "group": "independent"}
+{"text": "what goes into the paneer recipe", "intent": "recipe", "group": "independent"}
+{"text": "I need instructions for making chapati", "intent": "recipe", "group": "independent"}
+{"text": "can I see the ingredients and method for sambar", "intent": "recipe", "group": "independent"}
+{"text": "teach me to cook biryani", "intent": "recipe", "group": "independent"}
+{"text": "I cooked rice with lentils; estimate the nutrients", "intent": "recipe_nutrition", "group": "independent"}
+{"text": "calculate the calories in my homemade meal", "intent": "recipe_nutrition", "group": "independent"}
+{"text": "what did I consume from 150 g paneer and vegetables", "intent": "recipe_nutrition", "group": "independent"}
+{"text": "break down the macros of the ingredients I used", "intent": "recipe_nutrition", "group": "independent"}
+{"text": "estimate per-serving nutrition for my recipe", "intent": "recipe_nutrition", "group": "independent"}
+{"text": "my dish has rice, oil and onion; assess it", "intent": "recipe_nutrition", "group": "independent"}
+{"text": "please arrange meals for the next seven days", "intent": "generate_plan", "group": "independent"}
+{"text": "I want a new weekly timetable", "intent": "generate_plan", "group": "independent"}
+{"text": "make a complete menu using my profile", "intent": "generate_plan", "group": "independent"}
+{"text": "could you plan all my meals", "intent": "generate_plan", "group": "independent"}
+{"text": "start a fresh diet schedule", "intent": "generate_plan", "group": "independent"}
+{"text": "prepare my full week of food", "intent": "generate_plan", "group": "independent"}
+{"text": "Tuesday lunch needs a different dish", "intent": "replace_meal", "group": "independent"}
+{"text": "please find a substitute for my dinner", "intent": "replace_meal", "group": "independent"}
+{"text": "I dislike the breakfast listed for Monday", "intent": "replace_meal", "group": "independent"}
+{"text": "change the snack in my timetable", "intent": "replace_meal", "group": "independent"}
+{"text": "swap one planned meal for a vegetarian one", "intent": "replace_meal", "group": "independent"}
+{"text": "can you replace Friday lunch", "intent": "replace_meal", "group": "independent"}
+{"text": "what kinds of food questions can I ask", "intent": "help", "group": "independent"}
+{"text": "show me how this assistant works", "intent": "help", "group": "independent"}
+{"text": "I need instructions for using the chat", "intent": "help", "group": "independent"}
+{"text": "which POSHIKA actions are available", "intent": "help", "group": "independent"}
+{"text": "give me a few example prompts", "intent": "help", "group": "independent"}
+{"text": "can you guide me through the options", "intent": "help", "group": "independent"}
+{"text": "tell me tomorrow's weather", "intent": "unsupported", "group": "independent"}
+{"text": "send a text to my friend", "intent": "unsupported", "group": "independent"}
+{"text": "write a poem about mangoes", "intent": "unsupported", "group": "independent"}
+{"text": "book a train ticket", "intent": "unsupported", "group": "independent"}
+{"text": "who won yesterday's match", "intent": "unsupported", "group": "independent"}
+{"text": "look up today's stock market", "intent": "unsupported", "group": "independent"}

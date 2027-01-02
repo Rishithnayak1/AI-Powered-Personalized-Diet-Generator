@@ -100,3 +100,42 @@ def test_replacement_diet_mismatch_never_returns_successful_proposal():
         _, intent, data = chatbot._plan_answer("Replace Saturday lunch with vegetarian", 15)
     assert intent == "replace_meal"
     assert data is None
+
+
+def test_replacement_rejects_contradictory_bounds():
+    profile = {
+        "dietPreference": "omnivore", "healthCondition": "healthy", "age": 30,
+        "sex": "female", "heightCm": 165, "weightKg": 60,
+        "activityLevel": "moderate", "fitnessGoal": "maintenance",
+    }
+    plan = _plan()
+    plan["diet_type"] = "omnivore"
+    plan["days"][5]["meals"] = [{"meal": "lunch", "diet_type": "nonveg", "food_id": "old", "food_item": "Old", "portion_g": 200, "nutrition": {"calories": 500}}]
+    with patch.object(chatbot, "_profile", return_value=profile), patch.object(chatbot, "_latest_plan", return_value=(4, plan)), patch("nutrition_assessment.estimate", return_value={"dailyCalories": 2000, "proteinGrams": 100, "carbsGrams": 200, "fatsGrams": 60}):
+        reply, intent, data = chatbot._plan_answer("Replace Saturday lunch under 400 calories and at least 500 calories", 16)
+    assert "contradictory" in reply.casefold()
+    assert intent == "replace_meal"
+    assert data is None
+
+
+def test_replacement_uses_permanent_preferences_and_temporary_exclusions():
+    profile = {
+        "dietPreference": "omnivore", "healthCondition": "healthy", "age": 30,
+        "sex": "female", "heightCm": 165, "weightKg": 60,
+        "activityLevel": "moderate", "fitnessGoal": "maintenance",
+    }
+    plan = _plan()
+    plan["diet_type"] = "omnivore"
+    plan["days"][5]["meals"] = [{"meal": "lunch", "diet_type": "nonveg", "food_id": "old", "food_item": "Old", "portion_g": 200, "nutrition": {"calories": 500}}]
+    updated = _plan()
+    updated["diet_type"] = "omnivore"
+    updated["days"][5]["meals"] = [{"meal": "lunch", "diet_type": "nonveg", "food_id": "new", "food_item": "New", "portion_g": 200, "nutrition": {"calories": 500}}]
+    preferences = SimpleNamespace(model_dump=lambda: {"allergies": ["peanut"], "excluded": ["milk"], "preferred": []}, allergies=["peanut"], excluded=["milk"], preferred=[], model_copy=lambda update: SimpleNamespace(model_dump=lambda: {**{"allergies": ["peanut"], "excluded": ["milk"], "preferred": []}, **update}, **{**{"allergies": ["peanut"], "excluded": ["milk"], "preferred": []}, **update}))
+    with patch.object(chatbot, "_profile", return_value=profile), patch.object(chatbot, "_latest_plan", return_value=(4, plan)), patch.object(chatbot, "read_preferences", return_value=(preferences, 1)), patch("nutrition_assessment.estimate", return_value={"dailyCalories": 2000, "proteinGrams": 100, "carbsGrams": 200, "fatsGrams": 60}), patch.object(chatbot, "revise", return_value=updated) as revise, patch.object(chatbot, "_persist_memory"):
+        _, intent, data = chatbot._plan_answer("Replace Saturday lunch and avoid rice", 17)
+    assert intent == "replace_meal"
+    assert data is not None
+    effective = revise.call_args.kwargs["preferences"]
+    assert "peanut" in effective.allergies
+    assert "milk" in effective.excluded
+    assert "rice" in effective.excluded

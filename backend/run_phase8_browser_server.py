@@ -21,9 +21,9 @@ profile = {
 with database.get_db() as db:
     db.execute(
         "INSERT OR IGNORE INTO users(full_name,email,password_hash,email_verified) VALUES(?,?,?,1)",
-        ("Phase 8 Browser", "phase8-browser@example.test", hash_password("Phase8BrowserPassword!")),
+        ("Phase 8 Browser", "phase8-browser@example.com", hash_password("Phase8BrowserPassword!")),
     )
-    uid = db.execute("SELECT id FROM users WHERE email=?", ("phase8-browser@example.test",)).fetchone()[0]
+    uid = db.execute("SELECT id FROM users WHERE email=?", ("phase8-browser@example.com",)).fetchone()[0]
     db.execute("INSERT OR REPLACE INTO user_profiles(user_id,profile_json) VALUES(?,?)", (uid, json.dumps(profile)))
 token = create_session(uid)
 print("TEST_SESSION_TOKEN=" + token, flush=True)
