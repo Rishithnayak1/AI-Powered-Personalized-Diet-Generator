@@ -55,6 +55,67 @@ class GeneralPortionsTests(TestCase):
         verify(entry["meals"], {f["food_id"]:f for f in foods}, 2400)
         self.assertEqual(max(counts.values()), 1)
 
+    def test_legacy_full_day_retry_preserves_hard_limits(self):
+        # Synthetic full-day fixtures: 2,400 test kcal require expanded portions.
+        foods = [dict(food_id=slot, food_item=slot, food_category=slot,
+                      diet_type="veg", ingredients="test", preparation_method="test",
+                      serving_size_g=400, calories_per_100g=120,
+                      protein_per_100g=5, carbs_per_100g=19, fibre_per_100g=2,
+                      fats_per_100g=2.5, saturated_fat_g_per_100g=.5,
+                      sodium_mg_per_100g=50, added_sugars_g_per_100g=0)
+                 for slot in MEALS]
+        original = [dict(f, meal=f["food_category"]) for f in foods]
+        entry = dict(day="Monday", meals=original)
+        counts = Counter(map(food_key, original))
+        solve(entry, foods, counts, set(), 2400, (0, 80), None, None)
+        self.assertEqual(entry["totals"]["calories"], 2400)
+        verify(entry["meals"], {f["food_id"]: f for f in foods}, 2400)
+
+        # No fourth use may be introduced by the expanded full-day search.
+        entry = dict(day="Monday", meals=original)
+        counts = Counter(map(food_key, original))
+        counts[food_key(foods[0])] = 4
+        before = counts.copy()
+        with self.assertRaises(ValueError):
+            solve(entry, foods, counts, set(), 2400, (0, 80),
+                  None, None, expanded=True)
+        self.assertEqual(counts, before)
+        self.assertIs(entry["meals"], original)
+
+    def test_regeneration_retry_preserves_replacement_and_variety(self):
+        # Same fixture geometry as the full-day retry, but all four dishes
+        # must differ from the recorded day. Only the expanded grid fits.
+        foods = [dict(food_id=slot, food_item=slot, food_category=slot,
+                      diet_type="veg", ingredients="test", preparation_method="test",
+                      serving_size_g=400, calories_per_100g=120,
+                      protein_per_100g=5, carbs_per_100g=19, fibre_per_100g=2,
+                      fats_per_100g=2.5, saturated_fat_g_per_100g=.5,
+                      sodium_mg_per_100g=50, added_sugars_g_per_100g=0)
+                 for slot in MEALS]
+        original = [dict(f, food_id=f["food_id"] + "-old",
+                         food_item=f["food_item"] + " old", meal=f["food_category"])
+                    for f in foods]
+        catalog = foods + original
+        entry = dict(day="Monday", meals=original)
+        counts = Counter(map(food_key, original))
+        solve(entry, catalog, counts, set(), 2400, (0, 80), original, None)
+        self.assertEqual(entry["totals"]["calories"], 2400)
+        self.assertEqual({m["food_id"] for m in entry["meals"]},
+                         {f["food_id"] for f in foods})
+        verify(entry["meals"], {f["food_id"]: f for f in catalog}, 2400)
+        self.assertEqual(max(counts.values()), 1)
+
+        # The only alternative for breakfast is already used three times.
+        # Neither expansion nor a forced replacement may introduce a fourth.
+        entry = dict(day="Monday", meals=original)
+        counts = Counter(map(food_key, original))
+        counts[food_key(foods[0])] = 3
+        before = counts.copy()
+        with self.assertRaises(ValueError):
+            solve(entry, catalog, counts, set(), 2400, (0, 80), original, None)
+        self.assertEqual(counts, before)
+        self.assertIs(entry["meals"], original)
+
     def test_timeout_not_relabelled_infeasible(self):
         from types import SimpleNamespace
         with patch("scipy.optimize.milp", return_value=SimpleNamespace(x=None,status=1)) as solver:

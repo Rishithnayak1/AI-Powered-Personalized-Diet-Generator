@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "verification_date": "2027-01-02",
+  "scope": "historical_research_parent_component_links_only",
+  "research_only": true,
+  "production_enabled": false,
+  "reviewed_catalogue_sha256": "33054921c7e39a2fad00b76b2c8d450442360c46d63c38e33b329a944e88af2b",
+  "current_catalogue_sha256": "4cd3b5a2c7801fb0cd90de3de35d4f479525dcab04010e3b81dbf5e5cc98dd14",
+  "candidate_csv_sha256": "f51bf729de1c3d5dfdf5f4e53a192f3d2bd5bb4e7ef36560d23f1b67de83a85b",
+  "reviewed_catalogue_commit": "b52b7cc46a1000277e5c69b637bd5ed099c4f47e",
+  "current_catalogue_commit": "d3c7073c8b822ef21509456f055fc97ec31db2e1",
+  "revision_history": [
+    {
+      "commit": "ab78674ae3e7aaca6b53a0dac8ccecdb3f7fd30b",
+      "sha256": "7f471b153301d6374464ae882872759166360c9de3864e4258c450775da51175",
+      "changed_rows": 9,
+      "description": "Added-sugar evidence refinement"
+    },
+    {
+      "commit": "d3c7073c8b822ef21509456f055fc97ec31db2e1",
+      "sha256": "4cd3b5a2c7801fb0cd90de3de35d4f479525dcab04010e3b81dbf5e5cc98dd14",
+      "changed_rows": 123,
+      "description": "Unsupported added salt and sodium correction"
+    }
+  ],
+  "distinct_base_rows_changed": 132,
+  "verification": "Recovered exact committed CSV bytes; original SHA-256 and candidate-register SHA-256 matched the source evidence. All eight compared component ingredient strings, parent identities, component sequences and preparation strings matched the current version. Six parent ingredient strings changed only for other components.",
+  "limitations": "Historical candidate mapping only. This does not validate the nutritional composition, current case infeasibility, cooked yield, ingredient conversions, or any new food. No candidate nutrients calculated; all candidates remain disabled.",
+  "parent_component_checks": [
+    {
+      "parent_food_id": "NV004",
+      "component_id": "C170",
+      "food_item": "2 chapatis + Egg bhurji",
+      "food_category": "breakfast",
+      "diet_type": "nonveg",
+      "component_ids": [
+        "C044",
+        "C170"
+      ],
+      "component_ingredients_sha256": "757998f37ebf66cfd6ad39187717a556207b72d501dd179031eb213132003d59",
+      "preparation_method_sha256": "883ec808252d43b246851c776f440a74dc56fe7d89f36ebe7c98918ff041cc00",
+      "original_component_salt_g": 0.7,
+      "changed_other_components": [
+        "C044"
+      ]
+    },
+    {
+      "parent_food_id": "NV017",
+      "component_id": "C185",
+      "food_item": "Steamed rice + Tomato chicken curry + Tamarind charu + Plain curd",
+      "food_category": "lunch",
+      "diet_type": "nonveg",
+      "component_ids": [
+        "C037",
+        "C185",
+        "C181",
+        "C010"
+      ],
+      "component_ingredients_sha256": "8dade9dfbb7b0d7c170d0cdd26831e04a447d51b65c0bb8625239d2efd576f5b",
+      "preparation_method_sha256": "03e852097732fae46119f96eaadbd3d98bd330cbbe536a7b25ce7002a0f63490",
+      "original_component_salt_g": 1.1,
+      "changed_other_components": [
+        "C037"
+      ]
+    },
+    {
+      "parent_food_id": "NV118",
+      "component_id": "C185",
+      "food_item": "2 chapatis + Tomato chicken curry",
+      "food_category": "dinner",
+      "diet_type": "nonveg",
+      "component_ids": [
+        "C044",
+        "C185"
+      ],
+      "component_ingredients_sha256": "8dade9dfbb7b0d7c170d0cdd26831e04a447d51b65c0bb8625239d2efd576f5b",
+      "preparation_method_sha256": "b403e4f8af9018ce5a0bdffb213711931b934a76176f1420f60f66b62d9b8870",
+      "original_component_salt_g": 1.1,
+      "changed_other_components": [
+        "C044"
+      ]
+    },
+    {
+      "parent_food_id": "NV086",
+      "component_id": "C255",
+      "food_item": "2 chapatis + Chicken korma + Onion, cucumber and lemon",
+      "food_category": "dinner",
+      "diet_type": "nonveg",
+      "component_ids": [
+        "C044",
+        "C255",
+        "C135"
+      ],
+      "component_ingredients_sha256": "5a80f879b7ec85a162be86b69aaf490f68dc19358a838690e9fb6c22253d0093",
+      "preparation_method_sha256": "bde85f11653fab72c05515b76bb289f4a358304a40ab74269d0e5a397e51c0dd",
+      "original_component_salt_g": 1.1,
+      "changed_other_components": [
+        "C044"
+      ]
+    },
+    {
+      "parent_food_id": "NV027",
+      "component_id": "C195",
+      "food_item": "Steamed rice + Palak mutton + Tamarind charu + Plain curd",
+      "food_category": "lunch",
+      "diet_type": "nonveg",
+      "component_ids": [
+        "C037",
+        "C195",
+        "C181",
+        "C010"
+      ],
+      "component_ingredients_sha256": "7ad388d65d2122d4fd2ceb374a40b4e205d9f09b68fc60477a4ce43681dcc2a5",
+      "preparation_method_sha256": "344ea869833935dbc3d270bad31a8253807d08dd7fec862bcc320b67333d6cc9",
+      "original_component_salt_g": 1,
+      "changed_other_components": [
+        "C037"
+      ]
+    },
+    {
+      "parent_food_id": "NV095",
+      "component_id": "C262",
+      "food_item": "1 naan + Mutton korma + Onion, cucumber and lemon",
+      "food_category": "dinner",
+      "diet_type": "nonveg",
+      "component_ids": [
+        "C256",
+        "C262",
+        "C135"
+      ],
+      "component_ingredients_sha256": "455fb6ad4aff938e79679bf1e8a826d33735637d7309579016699642c20dc4f3",
+      "preparation_method_sha256": "c742caac1ff52c1dd6c8ecdb820ff6b5cc72657eecddc9468d51995e95bbe7df",
+      "original_component_salt_g": 1.1,
+      "changed_other_components": []
+    },
+    {
+      "parent_food_id": "NV096",
+      "component_id": "C263",
+      "food_item": "2 chapatis + Matar keema",
+      "food_category": "dinner",
+      "diet_type": "nonveg",
+      "component_ids": [
+        "C044",
+        "C263"
+      ],
+      "component_ingredients_sha256": "7d985dd00b5ed53feb51453ac8b1d93dbbae9eb0acd914f116cbdb62ebb3f9e0",
+      "preparation_method_sha256": "b66b5869c55e9860cbf5f434acba6172dfe7f6325d3b41ca44b441ab3c075d13",
+      "original_component_salt_g": 1.1,
+      "changed_other_components": [
+        "C044"
+      ]
+    },
+    {
+      "parent_food_id": "NV068",
+      "component_id": "C237",
+      "food_item": "Mutton seekh kebab + Mint-coriander chutney",
+      "food_category": "snacks",
+      "diet_type": "nonveg",
+      "component_ids": [
+        "C237",
+        "C139"
+      ],
+      "component_ingredients_sha256": "ccc5c0e0032df2dc2cf928904ec6a0655f752b53d2f990ffef36e86ec7d308eb",
+      "preparation_method_sha256": "500f656dbeeeda7e8c65ac9c6d5768cc8a48b7346057395b322b70a498bb55f4",
+      "original_component_salt_g": 0.8,
+      "changed_other_components": []
+    }
+  ]
+}

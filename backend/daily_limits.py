@@ -55,7 +55,7 @@ def targets(kcal):
         "fibre_g_min": 25,
 
         # Minimum total fat of 15% daily energy
-        "fat_g_min": kcal * 0.10 / 9,
+        "fat_g_min": kcal * 0.15 / 9,
 
         # Maximum total fat of 30% daily energy
         "fat_g_lte": kcal * 0.30 / 9,
@@ -153,7 +153,7 @@ def margins(values, kcal, share=1):
         energy * 0.10 - sat * 9,
 
         # 5 - Total fat based on actual energy
-        energy * 0.35 - fat * 9,
+        energy * 0.30 - fat * 9,
 
         # 6 - Added sugar based on actual energy
         energy * 0.05 - sugar * 4,
@@ -165,7 +165,7 @@ def margins(values, kcal, share=1):
         fat - t["fat_g_min"],
 
         # 9 - Minimum fat based on actual energy
-        fat * 9 - energy * 0.05,
+        fat * 9 - energy * 0.15,
     )
 
 
@@ -350,11 +350,8 @@ def solve(
 
                 or ((not flexible_mix and food["diet_type"] != old["diet_type"]) or food["diet_type"] not in ("veg", "nonveg"))
 
-                # Complete macro-targeted weeks must satisfy validate_plan,
-                # including on expanded searches. Keep repair paths unchanged.
-                or (outside[key] >= 3 and (
-                    not expanded or (macro_targets and not slot and not replaced)
-                ))
+                # Expanded portions must not relax the weekly variety cap.
+                or outside[key] >= 3
 
                 or (
 
@@ -747,7 +744,7 @@ def solve(
     # ======================================
 
     if result.x is None:
-        if result.status == 2 and not expanded and macro_targets:
+        if result.status == 2 and not expanded:
             # Nothing has been committed. Retry the same day and all its
             # original bounds, with additional eligible portions only.
             return solve(entry, catalog, counts, favorites, kcal, limits,

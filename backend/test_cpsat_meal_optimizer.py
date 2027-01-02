@@ -1,10 +1,11 @@
 """Synthetic model tests, not user-specific dietary recommendations."""
 from copy import deepcopy
+from decimal import Decimal
 import json
 import unittest
 
 from catalogue import refined, pilot
-from cpsat_meal_optimizer import CORE, GRID_G, solve_research_day
+from cpsat_meal_optimizer import CORE, GRID_G, SCALE, _exact_int, solve_research_day
 from meal_planner import MEALS, PORTIONS
 from personalized_constraint_engine import CONTEXT_FLAGS
 
@@ -35,6 +36,42 @@ def by_rule(result):
 
 
 class CPSATTests(unittest.TestCase):
+    def test_six_decimal_rate_is_exact(self):
+        value = Decimal("194.701831")
+        coefficient = _exact_int(
+            value, SCALE * GRID_G // 100, "energy"
+        )
+        self.assertEqual(coefficient, 194_701_831)
+        self.assertEqual(
+            Decimal(coefficient) / SCALE,
+            value * GRID_G / 100
+        )
+
+    def test_six_decimal_strict_sodium_boundary(self):
+        p, s, prefs, rows = sample()
+
+        for row in rows:
+            row["sodium_mg_per_100g"] = 399.999999
+
+        result = solve(p, s, prefs, rows)
+        self.assertIn(
+            result["solver_status"],
+            ("OPTIMAL", "FEASIBLE")
+        )
+        self.assertEqual(
+            by_rule(result)["REF_SODIUM"]["status"],
+            "within_reference_estimate"
+        )
+
+        for row in rows:
+            row["sodium_mg_per_100g"] = 400.000001
+
+        result = solve(p, s, prefs, rows)
+        self.assertEqual(
+            result["solver_status"], "INFEASIBLE"
+        )
+        self.assertIsNone(result["plan"])
+
     def test_exact_scaled_integral_solution(self):
         p, s, prefs, rows = sample()
         frozen = deepcopy((p,s,prefs,rows))
@@ -139,7 +176,7 @@ class CPSATTests(unittest.TestCase):
         p,s,prefs,rows=sample()
         rows[0]["sodium_mg_per_100g"]=-1
         with self.assertRaises(ValueError): solve(p,s,prefs,rows)
-        rows[0]["sodium_mg_per_100g"]=100.00001
+        rows[0]["sodium_mg_per_100g"]=100.0000001
         with self.assertRaises(ValueError): solve(p,s,prefs,rows)
 
     def test_actual_catalogue_and_disabled_pilots(self):

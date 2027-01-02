@@ -8,7 +8,7 @@ import unittest
 
 from catalogue import ROOT, BASE, refined
 from benchmark_cpsat import common_pool, make_cases
-from recipe_variant_candidates import REGISTER,EVIDENCE,UNAVAILABLE,load_candidates
+from recipe_variant_candidates import REGISTER,EVIDENCE,RECONCILIATION,UNAVAILABLE,load_candidates
 
 
 class VariantCandidateTests(unittest.TestCase):
@@ -40,10 +40,13 @@ class VariantCandidateTests(unittest.TestCase):
                 ev=json.loads((ROOT/EVIDENCE).read_text())
                 ev["candidate_csv_sha256"]=hashlib.sha256((root/REGISTER).read_bytes()).hexdigest()
                 (root/EVIDENCE).write_text(json.dumps(ev))
-                with self.assertRaises(ValueError):
+                reconciliation=json.loads((ROOT/RECONCILIATION).read_text())
+                reconciliation["candidate_csv_sha256"]=ev["candidate_csv_sha256"]
+                (root/RECONCILIATION).write_text(json.dumps(reconciliation))
+                with self.assertRaisesRegex(ValueError, "Candidate nutrients/yield"):
                     load_candidates(root)
 
-    def test_parent_links_relate_to_four_unresolved_cases(self):
+    def test_parent_links_relate_to_four_historical_case_ids(self):
         rows=load_candidates()
         foods=refined()
         cases={c["case_id"]:c for c in make_cases() if c["fixture"]=="C" and c["diet"] in ("nonveg","omnivore")}
@@ -56,10 +59,39 @@ class VariantCandidateTests(unittest.TestCase):
     def test_changed_catalogue_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)
-            for name in (REGISTER,EVIDENCE):
+            for name in (REGISTER,EVIDENCE,RECONCILIATION):
                 shutil.copyfile(ROOT/name,root/name)
             (root/BASE).write_bytes((ROOT/BASE).read_bytes()+b"\n")
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "Unreviewed file version"):
+                load_candidates(root)
+
+    def test_current_release_requires_explicit_reconciliation(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for name in (BASE, REGISTER, EVIDENCE):
+                shutil.copyfile(ROOT/name,root/name)
+            with self.assertRaisesRegex(ValueError, "Unreviewed file version"):
+                load_candidates(root)
+
+    def test_changed_compared_component_rejected_even_with_new_digest(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for name in (REGISTER, EVIDENCE):
+                shutil.copyfile(ROOT/name,root/name)
+            with (ROOT/BASE).open(newline="",encoding="utf-8-sig") as f:
+                reader=csv.DictReader(f)
+                rows=list(reader)
+                fields=reader.fieldnames
+            parent=next(r for r in rows if r["food_id"]=="NV004")
+            parent["ingredients"]=parent["ingredients"].replace("salt 0.7 g", "salt 0.8 g")
+            with (root/BASE).open("w",newline="",encoding="utf-8") as f:
+                writer=csv.DictWriter(f,fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(rows)
+            review=json.loads((ROOT/RECONCILIATION).read_text())
+            review["current_catalogue_sha256"]=hashlib.sha256((root/BASE).read_bytes()).hexdigest()
+            (root/RECONCILIATION).write_text(json.dumps(review))
+            with self.assertRaisesRegex(ValueError, "Compared parent component has changed"):
                 load_candidates(root)
 
 

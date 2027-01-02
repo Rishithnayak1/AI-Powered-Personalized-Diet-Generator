@@ -116,7 +116,8 @@ class ConditionBackendE2E(unittest.TestCase):
                 self.assertFalse(r["automated_therapeutic_plan_enabled"])
                 self.assertIn(rules[condition], [v["rule_id"] for v in r["context_rules"]])
                 c = self.body(self.client.get(READINESS, params={"condition": condition}))
-                self.assertEqual(c["catalogue_count"], 270)
+                self.assertEqual(len(self.foods), 383)
+                self.assertEqual(c["catalogue_count"], len(self.foods))
                 self.assertFalse(c["production_enabled"])
         self.assertEqual(self.history_count(), 0)
 

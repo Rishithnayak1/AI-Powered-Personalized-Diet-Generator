@@ -8,6 +8,19 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import chatbot
+import database
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def isolated_chat_memory(tmp_path, monkeypatch):
+    """Initialize an isolated database for each test."""
+    monkeypatch.setattr(
+        database, "DB_PATH",
+        tmp_path / "phase5.sqlite"
+    )
+    monkeypatch.setattr(chatbot, "CHAT_MEMORY", {})
+    database.init_db()
 
 
 IST = timezone(timedelta(hours=5, minutes=30))

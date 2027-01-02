@@ -18,9 +18,9 @@ from personalized_constraint_engine import (
 )
 
 GRID_G = 25
-# Each published main-food rate has at most four decimal places per 100 g.
-# 25 g/100 g * 40,000 = 10,000: exact integer coefficients on this grid.
-SCALE = 40_000
+# Approved main-food rates have up to six decimal places per 100 g.
+# 25 g/100 g * 4,000,000 = 1,000,000: exact coefficients on this grid.
+SCALE = 4_000_000
 NORMALIZER = 100_000
 CORE = ("calories", "protein", "carbs", "fats", "fibre")
 COLUMNS = {key: key + "_per_100g" for key in CORE}

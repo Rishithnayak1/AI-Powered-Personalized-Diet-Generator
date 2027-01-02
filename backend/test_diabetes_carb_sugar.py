@@ -49,8 +49,13 @@ class DiabetesCarbSugarTests(unittest.TestCase):
 
     def test_actual_catalogue_coverage(self):
         foods = refined()
-        self.assertEqual(sum(f["added_sugars_g_per_100g"] is not None for f in foods), 270)
-        self.assertEqual(sum(f["saturated_fat_g_per_100g"] is not None for f in foods), 270)
+        self.assertEqual(len(foods), 383)
+        self.assertEqual(sum(f["added_sugars_g_per_100g"] is not None for f in foods), 381)
+        self.assertEqual(sum(f["saturated_fat_g_per_100g"] is not None for f in foods), 383)
+        self.assertEqual(
+            {f["food_id"] for f in foods if f["added_sugars_g_per_100g"] is None},
+            {"RND-BFP042", "RND-ASC042"}
+        )
         self.assertTrue(all(f["carb_basis"] == "Available carbohydrate estimate" for f in foods))
         rows = [next(f for f in foods if f["food_category"] == s and f["added_sugars_g_per_100g"] is not None)
                 for s in ("breakfast", "lunch", "snacks", "dinner")]

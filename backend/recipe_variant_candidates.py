@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import re
 from decimal import Decimal
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from catalogue import ROOT, BASE
 
 REGISTER="recipe_variants_pilot.csv"
 EVIDENCE="recipe_variant_indb_evidence.json"
+RECONCILIATION="recipe_variant_catalogue_reconciliation.json"
 UNAVAILABLE=("candidate_cooked_yield_g","calories_per_100g","protein_per_100g",
              "carbs_per_100g","fats_per_100g","fibre_per_100g","sodium_mg_per_100g",
              "saturated_fat_g_per_100g","added_sugars_g_per_100g")
@@ -43,14 +45,59 @@ def table(path):
         return rows
 
 
+def _reconciled_links(root, evidence, catalogue_digest):
+    """Only accept an explicitly reconciled base release; keep the old hash."""
+    if catalogue_digest == evidence.get("catalogue_sha256"):
+        return None
+    path = root / RECONCILIATION
+    if not path.is_file():
+        raise ValueError(f"Unreviewed file version: {BASE}")
+    review = json.loads(path.read_text(encoding="utf-8"))
+    if (review.get("schema_version") != 1
+            or review.get("scope") != "historical_research_parent_component_links_only"
+            or review.get("research_only") is not True
+            or review.get("production_enabled") is not False
+            or review.get("reviewed_catalogue_sha256") != evidence.get("catalogue_sha256")
+            or review.get("current_catalogue_sha256") != catalogue_digest
+            or review.get("candidate_csv_sha256") != evidence.get("candidate_csv_sha256")):
+        raise ValueError(f"Unreviewed file version: {BASE}")
+    records = review.get("parent_component_checks", [])
+    checks = {(r["parent_food_id"], r["component_id"]): r for r in records}
+    if len(records) != 8 or len(checks) != 8:
+        raise ValueError("Invalid reconciled parent component links")
+    return checks
+
+
+def _verify_reconciled_parent(parent, component_id, original_salt_g, check):
+    components = ids(parent["component_ids"])
+    ingredients = parent["ingredients"].split(" | ")
+    if (check is None or len(components) != len(ingredients)
+            or components.count(component_id) != 1
+            or components != check.get("component_ids")
+            or any(parent[key] != check.get(key)
+                   for key in ("food_item", "food_category", "diet_type"))):
+        raise ValueError("Reconciled parent identity or component mapping changed")
+    component = ingredients[components.index(component_id)]
+    if (hashlib.sha256(component.encode("utf-8")).hexdigest()
+            != check.get("component_ingredients_sha256")
+            or hashlib.sha256(parent["preparation_method"].encode("utf-8")).hexdigest()
+            != check.get("preparation_method_sha256")):
+        raise ValueError("Compared parent component has changed")
+    amounts = re.findall(r"\bsalt (\d+(?:\.\d+)?) g\b", component)
+    if (len(amounts) != 1 or dec(amounts[0]) != dec(original_salt_g)
+            or dec(check.get("original_component_salt_g")) != dec(original_salt_g)):
+        raise ValueError("Compared parent component salt evidence changed")
+
+
 def load_candidates(root=ROOT):
     root=Path(root)
     evidence=json.loads((root/EVIDENCE).read_text(encoding="utf-8"))
     if evidence.get("schema_version")!=1 or evidence.get("research_only") is not True or evidence.get("production_enabled") is not False:
         raise ValueError("Unreviewed source register")
-    for name,key in ((BASE,"catalogue_sha256"),(REGISTER,"candidate_csv_sha256")):
-        if hashlib.sha256((root/name).read_bytes()).hexdigest()!=evidence.get(key):
-            raise ValueError(f"Unreviewed file version: {name}")
+    catalogue_digest = hashlib.sha256((root / BASE).read_bytes()).hexdigest()
+    if hashlib.sha256((root / REGISTER).read_bytes()).hexdigest() != evidence.get("candidate_csv_sha256"):
+        raise ValueError(f"Unreviewed file version: {REGISTER}")
+    reconciled = _reconciled_links(root, evidence, catalogue_digest)
     parents=table(root/BASE)
     by_parent={r["food_id"]:r for r in parents}
     if len(parents)!=270 or len(by_parent)!=270:
@@ -104,7 +151,13 @@ def load_candidates(root=ROOT):
             key=(fid,record["component_id"])
             if key in expected:
                 raise ValueError("Duplicate parent/component mapping")
+            if reconciled is not None:
+                _verify_reconciled_parent(
+                    by_parent[fid], record["component_id"],
+                    record["original_component_salt_g"], reconciled.get(key))
             expected.add(key)
+    if reconciled is not None and set(reconciled) != expected:
+        raise ValueError("Reconciled component link set differs from original evidence")
     rows=table(root/REGISTER)
     if len(rows)!=8:
         raise ValueError("Expected eight disabled parent candidate records")

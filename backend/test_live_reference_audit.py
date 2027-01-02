@@ -1,4 +1,5 @@
 import copy
+import os
 import unittest
 
 from food_loader import load_foods
@@ -15,7 +16,13 @@ class LiveReferenceTests(unittest.TestCase):
 
     def test_live_reference_sources_and_scope(self):
         audit = self.plan["nutrition_audit"]
-        self.assertEqual(audit["audit_version"], 2)
+        expected_version = 5 if os.getenv("POSHIKA_HALF_SALT") == "1" else 4
+        self.assertEqual(audit["audit_version"], expected_version)
+        self.assertIn("saturated_fat_g_lte", audit["daily_limits"])
+        self.assertIn("fat_g_min", audit["daily_limits"])
+        self.assertIn("fat_g_lte", audit["daily_limits"])
+        self.assertEqual(audit["population_reference_summary"]["free_sugar_compliance"],
+                         "not_evaluable")
         self.assertEqual(audit["constraint_compliance"], "not_assessed")
         self.assertEqual(audit["clinical_compliance"], "not_assessed")
         for entry in audit["days"]:

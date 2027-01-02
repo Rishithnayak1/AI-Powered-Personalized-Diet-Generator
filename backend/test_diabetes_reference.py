@@ -60,7 +60,7 @@ class DiabetesReferenceTests(unittest.TestCase):
 
     def test_catalogue_arithmetic_without_supplied_personal_bounds(self):
         foods = refined()
-        self.assertEqual(len(foods), 270)
+        self.assertEqual(len(foods), 383)
         self.assertTrue(all(f["fibre_per_100g"] is not None and
                             f["calories_per_100g"] is not None for f in foods))
         slots = ("breakfast", "lunch", "snacks", "dinner")

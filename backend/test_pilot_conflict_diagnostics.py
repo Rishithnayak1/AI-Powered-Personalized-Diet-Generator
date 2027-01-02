@@ -2,6 +2,7 @@
 from copy import deepcopy
 import hashlib
 import unittest
+from unittest.mock import patch
 
 from benchmark_cpsat import make_cases
 from catalogue import ROOT, refined
@@ -72,12 +73,83 @@ class ConflictDiagnosticTests(unittest.TestCase):
         self.assertEqual(r["enforced_references"],[])
         self.assertIn(r["solver_status"],("OPTIMAL","FEASIBLE","UNKNOWN"))
         if r["solver_status"]=="OPTIMAL":
-            self.assertTrue(r["proven_conflict"])
-            self.assertGreaterEqual(r["optimum"],r["comparison_threshold"])
+            self.assertIsNotNone(r["optimum"])
+            self.assertEqual(
+                r["proven_conflict"],
+                r["optimum"] >= r["comparison_threshold"]
+            )
             self.assertTrue(r["independent_witness_verified"])
         else:
             self.assertFalse(r["proven_conflict"])
             self.assertIsNone(r["optimum"])
+
+
+    def test_sodium_conflict_known_synthetic_boundaries(self):
+        case = deepcopy(self.case)
+
+        values = dict(
+            calories=2000, protein=100,
+            carbs=275, fats=55, fibre=35
+        )
+
+        case["scenario"]["bands"] = {
+            k: dict(min=v, target=v, max=v)
+            for k, v in values.items()
+        }
+
+        rows = [
+            dict(
+                food_id=f"TEST-SOD-{i}",
+                food_item=f"Synthetic food {i}",
+                ingredients="synthetic",
+                food_category=slot,
+                diet_type="veg",
+                carb_basis="Available carbohydrate estimate",
+                calories_per_100g=400,
+                protein_per_100g=20,
+                carbs_per_100g=55,
+                fats_per_100g=11,
+                fibre_per_100g=7,
+                added_sugars_g_per_100g=1,
+                saturated_fat_g_per_100g=2,
+                sodium_mg_per_100g=0
+            )
+            for i, slot in enumerate(
+                ("breakfast", "lunch", "snacks", "dinner")
+            )
+        ]
+
+        with patch(
+            "pilot_conflict_diagnostics.load_pilot_evidence",
+            return_value=[]
+        ):
+            for rate, expected, conflict in (
+                (399.999999, 1999.999995, False),
+                (400, 2000.0, True),
+                (400.000001, 2000.000005, True)
+            ):
+                with self.subTest(rate=rate):
+                    for row in rows:
+                        row["sodium_mg_per_100g"] = rate
+
+                    r = diagnose_case(
+                        case, rows, "sodium_floor_macro",
+                        max_time_seconds=8
+                    )
+
+                    self.assertEqual(
+                        r["solver_status"], "OPTIMAL"
+                    )
+                    self.assertAlmostEqual(
+                        r["optimum"], expected, places=6
+                    )
+                    self.assertEqual(
+                        r["proven_conflict"], conflict
+                    )
+                    self.assertTrue(
+                        r["independent_witness_verified"]
+                    )
+                    self.assertNotIn("plan", r)
 
 
 if __name__=="__main__":

@@ -5,8 +5,9 @@ from food_loader import load_foods
 def test_supplementary_records_are_separate_and_provenanced():
     records = load_ingredient_records()
     assert len(records) == 14
-    assert len(load_foods()) == 270
-    assert not ({r.record_id for r in records} & {f["food_id"] for f in load_foods()})
+    foods = load_foods()
+    assert len(foods) == 383
+    assert not ({r.record_id for r in records} & {f["food_id"] for f in foods})
     assert {r.source_organization for r in records} == {"USDA Agricultural Research Service", "ICMR-NIN"}
     assert coverage(records)["complete_calculation_records"] == 7
 

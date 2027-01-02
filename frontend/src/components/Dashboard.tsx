@@ -4,6 +4,7 @@ import FoodPreferences from "./FoodPreferences";
 import NutritionAuditPanel from "./NutritionAuditPanel";
 import {
   useEffect,
+  useMemo,
   useState,
   useRef,
   type FormEvent
@@ -51,7 +52,11 @@ import {
 
 import {
   getFoodCatalog,
+  getReferenceFoods,
+  calculateReferenceFood,
   type FoodRecord,
+  type ReferenceFood,
+  type ReferenceCalculation,
 } from "../services/foods";
 
 import RecipeDialog from "./RecipeDialog";
@@ -107,36 +112,14 @@ const navigation: Array<{
 
 
 const calculatorNutrients = [
-  {
-    key: "calories_per_100g",
-    label: "Calories",
-    unit: "kcal",
-    icon: Flame,
-  },
-  {
-    key: "protein_per_100g",
-    label: "Protein",
-    unit: "g",
-    icon: Dumbbell,
-  },
-  {
-    key: "carbs_per_100g",
-    label: "Carbs",
-    unit: "g",
-    icon: Wheat,
-  },
-  {
-    key: "fats_per_100g",
-    label: "Fats",
-    unit: "g",
-    icon: Droplet,
-  },
-  {
-    key: "fibre_per_100g",
-    label: "Fibre",
-    unit: "g",
-    icon: Sprout,
-  },
+  { key: "calories", label: "Calories", unit: "kcal", icon: Flame },
+  { key: "protein", label: "Protein", unit: "g", icon: Dumbbell },
+  { key: "carbs", label: "Carbs", unit: "g", icon: Wheat },
+  { key: "fats", label: "Fat", unit: "g", icon: Droplet },
+  { key: "fibre", label: "Fibre", unit: "g", icon: Sprout },
+  { key: "sodium_mg", label: "Sodium", unit: "mg", icon: Droplet },
+  { key: "total_sugars_g", label: "Total sugars", unit: "g", icon: Wheat },
+  { key: "saturated_fat_g", label: "Saturated fat", unit: "g", icon: Droplet },
 ] as const;
 
 
@@ -886,11 +869,26 @@ const [changingMeal, setChangingMeal] =
   const [calculatorError, setCalculatorError] =
     useState<string | null>(null);
 
-  const [calculatedFood, setCalculatedFood] =
-    useState<{
-      food: FoodRecord;
-      grams: number;
-    } | null>(null);
+  const [referenceCatalog, setReferenceCatalog] = useState<ReferenceFood[]>([]);
+  const [calculatingFood, setCalculatingFood] = useState(false);
+  const [calculatedFood, setCalculatedFood] = useState<ReferenceCalculation | null>(null);
+  const calculationRequest = useRef(0);
+  const referenceOptions = useMemo(() => {
+    const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const canonicalNames = new Set(referenceCatalog.map((food) => normalize(food.food_item)));
+    const aliasCounts = new Map<string, number>();
+    for (const food of referenceCatalog) {
+      for (const alias of food.aliases) {
+        const key = normalize(alias);
+        aliasCounts.set(key, (aliasCounts.get(key) ?? 0) + 1);
+      }
+    }
+    return referenceCatalog.flatMap((food) => [
+      { key: food.food_id, value: food.food_item, label: food.source.identifier },
+      ...food.aliases.filter((alias) => aliasCounts.get(normalize(alias)) === 1 && !canonicalNames.has(normalize(alias)))
+        .map((alias) => ({ key: food.food_id + ":" + alias, value: alias, label: food.food_item }))
+    ]);
+  }, [referenceCatalog]);
 
 
   // ==========================================
@@ -978,34 +976,19 @@ return () => {
 
     const controller = new AbortController();
 
+    // Keep the approved catalogue independently available to RecipeDialog.
     getFoodCatalog(controller.signal)
-      .then((foods) => {
+      .then((foods) => { if (!controller.signal.aborted) setFoodCatalog(foods); })
+      .catch(() => { if (!controller.signal.aborted) setFoodCatalog([]); });
 
-        if (!controller.signal.aborted) {
-          setFoodCatalog(foods);
-        }
-
-      })
+    getReferenceFoods(controller.signal)
+      .then((foods) => { if (!controller.signal.aborted) setReferenceCatalog(foods); })
       .catch((error: unknown) => {
-
         if (!controller.signal.aborted) {
-
-          setCatalogError(
-            error instanceof Error
-              ? error.message
-              : "Unable to load food catalog."
-          );
-
+          setCatalogError(error instanceof Error ? error.message : "Unable to load nutrition references.");
         }
-
       })
-      .finally(() => {
-
-        if (!controller.signal.aborted) {
-          setCatalogLoading(false);
-        }
-
-      });
+      .finally(() => { if (!controller.signal.aborted) setCatalogLoading(false); });
 
     return () => controller.abort();
 
@@ -1373,60 +1356,49 @@ async function changePlan(
   // NUTRITION CALCULATOR
   // ==========================================
 
-  function calculateFood(
-    event: FormEvent<HTMLFormElement>
-  ): void {
-
-    event.preventDefault();
-
+  function invalidateCalculation() {
+    calculationRequest.current++;
+    setCalculatedFood(null);
+    setCalculatingFood(false);
     setCalculatorError(null);
-
-    const grams = Number(quantity);
-
-    if (!Number.isFinite(grams) || grams <= 0) {
-
-      setCalculatorError(
-        "Enter a quantity greater than 0 grams."
-      );
-
-      return;
-    }
-
-
-    const matchedFood = foodCatalog.find(
-      (food) =>
-        food.food_item.toLowerCase() ===
-        foodQuery.trim().toLowerCase()
-    );
-
-
-    if (!matchedFood) {
-
-      setCalculatorError(
-        "Select a food item from the available list."
-      );
-
-      return;
-    }
-
-
-    setCalculatedFood({
-      food: matchedFood,
-      grams,
-    });
-
   }
 
+  async function calculateFood(event: FormEvent<HTMLFormElement>): Promise<void> {
+    event.preventDefault();
+    const request = ++calculationRequest.current;
+    setCalculatorError(null);
+    setCalculatedFood(null);
+    setCalculatingFood(false);
+    const grams = Number(quantity);
+    if (!Number.isFinite(grams) || grams <= 0 || grams > 5000) {
+      setCalculatorError("Enter a quantity between 0 and 5000 grams.");
+      return;
+    }
+    const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const query = normalize(foodQuery);
+    const exact = referenceCatalog.filter((food) => normalize(food.food_item) === query);
+    const matches = exact.length ? exact : referenceCatalog.filter(
+      (food) => food.aliases.some((alias) => normalize(alias) === query)
+    );
+    if (matches.length !== 1) {
+      setCalculatorError(matches.length
+        ? "Multiple preparations match. Select a specific food from the list: " + matches.map((food) => food.food_item).join("; ")
+        : "Select a food or preparation from the reference list.");
+      return;
+    }
+    setCalculatingFood(true);
+    try {
+      const result = await calculateReferenceFood(matches[0].food_id, grams);
+      if (request === calculationRequest.current) setCalculatedFood(result);
+    } catch (error: unknown) {
+      if (request === calculationRequest.current) setCalculatorError(error instanceof Error ? error.message : "Nutrition calculation unavailable.");
+    } finally {
+      if (request === calculationRequest.current) setCalculatingFood(false);
+    }
+  }
 
   const calculatedNutrients = calculatedFood
-    ? calculatorNutrients.map((nutrient) => ({
-        ...nutrient,
-        value:
-          (
-            calculatedFood.food[nutrient.key] *
-            calculatedFood.grams
-          ) / 100,
-      }))
+    ? calculatorNutrients.map((nutrient) => ({ ...nutrient, value: calculatedFood.nutrients[nutrient.key] }))
     : [];
 
 
@@ -1729,12 +1701,12 @@ async function changePlan(
                   className="dashboard-input"
                   aria-label="Food item"
                   list="nutriai-food-options"
-                  placeholder="Enter food item (e.g. idli)"
+                  placeholder="Search food or preparation (e.g. raw oats)"
                   value={foodQuery}
                   onChange={(event) => {
 
                     setFoodQuery(event.target.value);
-                    setCalculatorError(null);
+                    invalidateCalculation();
 
                   }}
                   required
@@ -1743,13 +1715,8 @@ async function changePlan(
 
                 <datalist id="nutriai-food-options">
 
-                  {foodCatalog.map((food) => (
-
-                    <option
-                      key={food.food_id}
-                      value={food.food_item}
-                    />
-
+                  {referenceOptions.map((option) => (
+                    <option key={option.key} value={option.value} label={option.label} />
                   ))}
 
                 </datalist>
@@ -1763,9 +1730,7 @@ async function changePlan(
                   max="5000"
                   step="1"
                   value={quantity}
-                  onChange={(event) =>
-                    setQuantity(event.target.value)
-                  }
+                  onChange={(event) => { setQuantity(event.target.value); invalidateCalculation(); }}
                   required
                 />
 
@@ -1788,12 +1753,12 @@ async function changePlan(
                   type="submit"
                   className="primary-button"
                   disabled={
-                    catalogLoading ||
-                    foodCatalog.length === 0
+                    catalogLoading || calculatingFood ||
+                    referenceCatalog.length === 0
                   }
                 >
 
-                  Calculate
+                  {calculatingFood ? "Calculating…" : "Calculate"}
 
                 </button>
 
@@ -1872,8 +1837,14 @@ async function changePlan(
                       </h3>
 
                       <p>
-                        {number(calculatedFood.grams)} g serving
+                        {number(calculatedFood.grams)} g edible portion
                       </p>
+                      <p>{calculatedFood.food.source.organization} · {calculatedFood.food.source.identifier}</p>
+                      <p>{calculatedFood.food.source.basis} · {calculatedFood.food.source.evidence_type.replaceAll("_", " ")}</p>
+                      <p>{calculatedFood.food.source.carb_basis}</p>
+                      {calculatedFood.food.source.url && (
+                        <a href={calculatedFood.food.source.url} target="_blank" rel="noreferrer">View food reference</a>
+                      )}
 
                     </div>
 
@@ -1898,15 +1869,7 @@ async function changePlan(
 
                             <strong>
 
-                              {number(
-                                nutrient.value,
-                                nutrient.key ===
-                                "calories_per_100g"
-                                  ? 0
-                                  : 1
-                              )}{" "}
-
-                              {nutrient.unit}
+                              {nutrient.value === null ? "Not reported" : `${nutrient.value.toLocaleString("en-IN", { maximumFractionDigits: 3 })} ${nutrient.unit}`}
 
                             </strong>
 

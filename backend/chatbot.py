@@ -22,6 +22,7 @@ from pydantic import BaseModel, Field
 from database import get_db
 from food_loader import load_foods, load_supplementary_foods
 from ingredient_nutrition import find_ingredient, load_ingredient_records, parse_quantity
+from food_knowledge import expanded_answer, query_matches
 from food_preferences import read_preferences, select_foods
 from meal_planner import PORTIONS, build_weekly_plan, nutrients_for_portion
 from meal_planner import validate_plan
@@ -518,8 +519,11 @@ def _food_phrase(text: str) -> str:
 
 
 def _nutrition_answer(message: str, context_food: str | None = None, context_quantity: float | None = None) -> tuple[str, dict[str, Any]]:
-    foods = load_foods()
     metric = _nutrient(message)
+    reference_answer = expanded_answer(message, _food_phrase(message), metric, context_food, context_quantity)
+    if reference_answer is not None:
+        return reference_answer
+    foods = load_foods()
     if not metric:
         metric = ("calories", "calories_per_100g", "kcal")
     key, column, unit = metric
@@ -906,7 +910,11 @@ def chat(request: ChatRequest, user: dict = Depends(get_current_user)):
     explicit_action = bool(re.search(r"\b(replace|swap|change|generate|create|make)\b|\b(timetable|weekly plan|portion)\b", lowered))
     explicit_action = explicit_action or bool(re.search(r"\b(breakfast|lunch|snacks?|dinner)\b", lowered) and _extract_bounds(message))
     direct_nutrition = _nutrient(message) and not explicit_action and not re.search(r"\bmy\b|\bweekly\b|\btimetable\b|\b(today|yesterday|consumed|remaining)\b", lowered)
-    if direct_nutrition or (predicted_intent == "nutrition_lookup" and not explicit_action):
+    reference_macros = (not explicit_action
+                        and not re.search(r"\b(?:my|weekly|timetable|today|yesterday|consumed|remaining)\b", lowered)
+                        and re.search(r"\b(?:macros?|nutrition(?:al)?)\b", lowered)
+                        and query_matches(message, _food_phrase(message), _memory(user_id).get("last_food")))
+    if direct_nutrition or reference_macros or (predicted_intent == "nutrition_lookup" and not explicit_action):
         context_food = _memory(user_id).get("last_food")
         reply, data = _nutrition_answer(message, context_food, _memory(user_id).get("last_quantity"))
         if data.get("matched") is not False and data.get("food"):
