@@ -147,26 +147,40 @@ type Day={day:string};
 const CHAT_API=import.meta.env.DEV?"":(import.meta.env.VITE_API_BASE_URL||"").replace(/\/$/,"");
 export function PlanChat({day,inline=false}:{day?:Day;days?:Day[];inline?:boolean}){
  const [open,toggle]=useState(false);
- const [messages,set]=useState<Array<{role:"user"|"assistant";text:string}>>([]);
+ const [messages,set]=useState<Array<{role:"user"|"assistant";text:string;data?:any}>>([]);
  const [busy,setBusy]=useState(false);
+ const [error,setError]=useState("");
  const [log,setLog]=useState<HTMLDivElement|null>(null);
  useEffect(()=>{if(log)log.scrollTop=log.scrollHeight},[open,messages,log]);
  async function ask(q:string){
   if(!q.trim()||busy)return;
-  set(prev=>[...prev.slice(-28),{role:"user",text:q}]); setBusy(true);
+  setError(""); set(prev=>[...prev.slice(-28),{role:"user",text:q}]); setBusy(true);
   try { const response=await fetch(`${CHAT_API}/api/chat`,{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})});
    const data=await response.json().catch(()=>null); if(!response.ok)throw new Error(data?.detail||"Chat request failed");
-   set(prev=>[...prev,{role:"assistant",text:data.reply}]);
-  } catch(error) { set(prev=>[...prev,{role:"assistant",text:error instanceof Error?error.message:"Unable to contact POSHIKA chat."}]); }
+   set(prev=>[...prev,{role:"assistant",text:data.reply,data:data.data}]);
+  } catch(error) { const text=error instanceof Error?error.message:"Unable to contact POSHIKA chat."; setError(text); set(prev=>[...prev,{role:"assistant",text}]); }
   finally {setBusy(false)}
  }
  const btn={background:"#07594e",color:"white",border:0,borderRadius:18,padding:"10px 14px",cursor:"pointer",fontWeight:600};
+ function reset(){set([]);setError("");}
+ function structured(data:any){
+  const d=data||{}; const nutrition=d.nutrition_per_serving||d.nutrition;
+  return <div style={{display:"grid",gap:6,marginTop:6}}>
+   {nutrition&&<div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:4,fontSize:12}}>{Object.entries(nutrition).map(([key,value])=><div key={key} style={{border:"1px solid #c9e1db",borderRadius:8,padding:5}}><strong>{key}</strong><br/>{value===null?"Unavailable":String(value)}</div>)}</div>}
+   {d.ingredients&&<div style={{fontSize:12}}><strong>Ingredients</strong>{(d.ingredients as string[]).map((item:string,i:number)=><div key={i}>{item}</div>)}</div>}
+   {d.preparation_method&&<div><strong>Instructions</strong><div style={{whiteSpace:"pre-wrap"}}>{d.preparation_method}</div></div>}
+   {d.current_meal&&d.proposed_meal&&<div style={{fontSize:12}}><strong>Current → proposed</strong><br/>{d.current_meal.food_item} ({d.current_meal.portion_g} g) → {d.proposed_meal.food_item} ({d.proposed_meal.portion_g} g)</div>}
+   {d.plan?.days&&<div style={{fontSize:12}}><strong>Weekly timetable preview</strong>{d.plan.days.map((x:any)=><div key={x.day}><b>{x.day}</b>: {x.meals?.map((meal:any)=>`${meal.meal}: ${meal.food_item} (${meal.portion_g}g)`).join(" · ")}</div>)}</div>}
+   {d.proposal_id&&<div style={{display:"flex",gap:5,flexWrap:"wrap"}}><button type="button" style={{...btn,fontSize:12}} onClick={()=>ask(`confirm ${d.proposal_id}`)}>Apply changes</button><button type="button" style={{...btn,fontSize:12,background:"#6b4b45"}} onClick={()=>ask(`cancel ${d.proposal_id}`)}>Cancel</button><button type="button" style={{...btn,fontSize:12}} onClick={()=>ask("Show another option")}>Show another option</button></div>}
+  </div>;
+ }
  const chat = <div style={{position:inline?"static":"fixed",bottom:inline?undefined:18,right:inline?undefined:16,zIndex:inline?undefined:9999,font:"15px/1.5 system-ui",color:"#193b36",textAlign:"left",width:inline?"100%":undefined}}>
  {!open?<button type="button" style={{...btn,padding:"14px 22px",boxShadow:"0 4px 16px #0003"}} onClick={()=>toggle(true)}>Ask POSHIKA</button>:
  <section aria-label="POSHIKA chat" style={{display:"flex",flexDirection:"column",gap:10,width:inline?"100%":"min(365px,calc(100vw - 64px))",height:"min(500px,70dvh)",background:"white",border:"1px solid #bedad3",borderRadius:20,padding:14,boxShadow:"0 10px 45px #0003"}}>
- <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><strong>Ask POSHIKA · {day?.day ?? "your plan"}</strong><button type="button" style={btn} onClick={()=>toggle(false)}>Close</button></div>
+ <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><strong>Ask POSHIKA · {day?.day ?? "your plan"}</strong><div style={{display:"flex",gap:5}}><button type="button" style={btn} onClick={reset}>Reset</button><button type="button" style={btn} onClick={()=>toggle(false)}>Close</button></div></div>
  <div ref={setLog} role="log" style={{overflowY:"auto",flex:1}}>Ask about nutrition, recipes, or your timetable. {day ? `Current day: ${day.day}.` : "Your personalized plan will be used when available."}
- {messages.map((m,i)=><div key={i} style={{margin:"9px 0",marginLeft:m.role==="assistant"?0:32,background:m.role==="assistant"?"#edf5f2":"#07594e",color:m.role==="assistant"?"#173b36":"white",borderRadius:14,padding:10,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{m.text}</div>)}</div>
+ {messages.map((m,i)=><div key={i} style={{margin:"9px 0",marginLeft:m.role==="assistant"?0:32,background:m.role==="assistant"?"#edf5f2":"#07594e",color:m.role==="assistant"?"#173b36":"white",borderRadius:14,padding:10,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}><div>{m.text}</div>{m.role==="assistant"&&structured(m.data)}</div>)}</div>
+ {error&&<div role="alert" style={{color:"#a83232",fontSize:12}}>{error}</div>}
  <div style={{display:"flex",flexWrap:"wrap",gap:5}}>{["Protein in 200 g paneer","Generate my weekly plan","Replace Saturday lunch with vegetarian"].map(q=><button type="button" key={q} style={{...btn,fontSize:12,padding:7}} onClick={()=>ask(q)}>{q}</button>)}</div>
  <form style={{display:"flex",gap:6}} onSubmit={e=>{e.preventDefault();ask(String(new FormData(e.currentTarget).get("question")||""));e.currentTarget.reset()}}>
  <input autoFocus name="question" aria-label="Your question" placeholder="Ask POSHIKA…" maxLength={2000} required style={{flex:1,minWidth:0,padding:10,border:"1px solid #9ebbb5",borderRadius:14,color:"#123",background:"white"}}/><button style={btn} type="submit" disabled={busy}>{busy?"…":"Send"}</button></form></section>}

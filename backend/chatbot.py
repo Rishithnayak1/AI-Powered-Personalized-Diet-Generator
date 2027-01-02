@@ -8,6 +8,9 @@ from __future__ import annotations
 
 import json
 import re
+import hashlib
+import uuid
+from datetime import datetime, timedelta, timezone
 from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any
@@ -20,6 +23,7 @@ from food_loader import load_foods, load_supplementary_foods
 from ingredient_nutrition import find_ingredient, load_ingredient_records, parse_quantity
 from food_preferences import read_preferences, select_foods
 from meal_planner import PORTIONS, build_weekly_plan, nutrients_for_portion
+from meal_planner import validate_plan
 from meal_revision import revise
 from personalized_plan_routes import save_meal_history
 from sessions import get_current_user
@@ -79,6 +83,8 @@ class ChatResponse(BaseModel):
 # the source of truth. Keys are authenticated user IDs and the table has a
 # foreign key, so context cannot cross users and survives process restarts.
 CHAT_MEMORY: dict[int, dict[str, Any]] = {}
+IST = timezone(timedelta(hours=5, minutes=30))
+PROPOSAL_TTL = timedelta(minutes=15)
 
 
 def _memory(user_id: int) -> dict[str, Any]:
@@ -91,10 +97,26 @@ def _memory(user_id: int) -> dict[str, Any]:
             value = json.loads(row["payload"]) if row else {}
         except (TypeError, json.JSONDecodeError):
             value = {}
+        updated = row["updated_at"] if row else None
+        try:
+            parsed_updated = datetime.fromisoformat(updated.replace("Z", "+00:00")) if updated else None
+            if parsed_updated and parsed_updated.tzinfo is None:
+                parsed_updated = parsed_updated.replace(tzinfo=IST)
+            stale = bool(parsed_updated and parsed_updated < datetime.now(IST) - timedelta(hours=24))
+        except (TypeError, ValueError):
+            stale = False
         CHAT_MEMORY[user_id] = {
             "turns": value.get("turns", [])[-12:],
-            "last_food": value.get("last_food"),
-            "pending": value.get("pending"),
+            "last_food": None if stale else value.get("last_food"),
+            "last_quantity": None if stale else value.get("last_quantity"),
+            "last_unit": None if stale else value.get("last_unit"),
+            "last_nutrient": None if stale else value.get("last_nutrient"),
+            "selected_day": None if stale else value.get("selected_day"),
+            "selected_date": None if stale else value.get("selected_date"),
+            "selected_meal": None if stale else value.get("selected_meal"),
+            "requested_bounds": None if stale else value.get("requested_bounds"),
+            "temporary_preferences": None if stale else value.get("temporary_preferences"),
+            "pending": None if stale else value.get("pending"),
         }
     return CHAT_MEMORY[user_id]
 
@@ -126,13 +148,59 @@ def _catalogue_match(name: str, foods: list[dict]) -> dict | None:
     exact = [f for f in foods if _norm(f["food_item"]) == q]
     if exact:
         return exact[0]
-    matches = [f for f in foods if q in _norm(f["food_item"]) or _norm(f["food_item"]) in q]
-    return sorted(matches, key=lambda f: len(f["food_item"]))[0] if matches else None
+    # Substring matches are unsafe (for example, "rice" can match several
+    # preparation states). Only accept a unique whole-token match.
+    matches = [f for f in foods if re.search(rf"\b{re.escape(q)}\b", _norm(f["food_item"]))]
+    return matches[0] if len(matches) == 1 else None
 
 
-def _quantity(text: str) -> float:
-    found = re.search(r"(\d+(?:\.\d+)?)\s*(?:g|grams?|gm)\b", text.casefold())
-    return float(found.group(1)) if found else 100.0
+def _quantity(text: str) -> tuple[float | None, str | None]:
+    found = re.search(r"(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|g|gm|grams?)\b", text.casefold())
+    if not found:
+        return None, None
+    amount = float(found.group(1))
+    unit = found.group(2).casefold()
+    return (amount * 1000 if unit.startswith("kg") or unit.startswith("kilo") else amount), unit
+
+
+def _fingerprint(value: Any) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def _proposal(user_id: int, result: dict[str, Any], action: str, base_history_id: int | None) -> dict[str, Any]:
+    profile = _profile(user_id) or {}
+    prefs, revision = read_preferences(user_id)
+    proposal_id = uuid.uuid4().hex[:12]
+    now = datetime.now(IST)
+    proposal = {
+        "proposal_id": proposal_id,
+        "action": action,
+        "created_at": now.isoformat(),
+        "expires_at": (now + PROPOSAL_TTL).isoformat(),
+        "base_history_id": base_history_id,
+        "profile_fingerprint": _fingerprint(profile),
+        "preference_revision": revision,
+        "preference_fingerprint": _fingerprint(prefs.model_dump()),
+        **result,
+    }
+    _memory(user_id)["pending"] = proposal
+    _persist_memory(user_id)
+    return proposal
+
+
+def _extract_bounds(message: str) -> dict[str, float | str]:
+    bounds: dict[str, float | str] = {}
+    metric = _nutrient(message)
+    if not metric:
+        return bounds
+    key = metric[0]
+    match = re.search(r"(?:at least|minimum|min)\s+(\d+(?:\.\d+)?)\s*(?:g|grams?|mg|kcal|calories)?", message, re.I)
+    if match:
+        bounds[f"{key}_min"] = float(match.group(1))
+    match = re.search(r"(?:less than|under|maximum|max|not more than)\s+(\d+(?:\.\d+)?)\s*(?:g|grams?|mg|kcal|calories)?", message, re.I)
+    if match:
+        bounds[f"{key}_max"] = float(match.group(1))
+    return bounds
 
 
 def _nutrient(text: str) -> tuple[str, str, str] | None:
@@ -148,7 +216,7 @@ def _food_phrase(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip(" ?.,")
 
 
-def _nutrition_answer(message: str, context_food: str | None = None) -> tuple[str, dict[str, Any]]:
+def _nutrition_answer(message: str, context_food: str | None = None, context_quantity: float | None = None) -> tuple[str, dict[str, Any]]:
     foods = load_foods()
     metric = _nutrient(message)
     if not metric:
@@ -169,7 +237,13 @@ def _nutrition_answer(message: str, context_food: str | None = None) -> tuple[st
             return (f"The verified record for {ingredient.canonical_name} does not provide {key}; unavailable is not treated as zero.", {"matched": True, "food": ingredient.canonical_name, "grams": amount, "nutrient": key, "value": None, "source": ingredient.source, "missing_nutrients": [key]})
         scaled = round(float(value) * amount / 100, 1)
         return (f"{ingredient.canonical_name} ({amount:g} g edible portion) has approximately {scaled:g} {unit} of {key}. Source: {ingredient.source_organization}, {ingredient.source_identifier}; basis: {ingredient.basis}; state: {ingredient.preparation_state}.", {"food": ingredient.canonical_name, "grams": amount, "nutrient": key, "value": scaled, "unit": unit, "source": ingredient.source})
-    amount = _quantity(message)
+    amount, unit = _quantity(message)
+    if amount is None and context_quantity and context_food:
+        amount, unit = context_quantity, "g"
+    if amount is None:
+        # Keep the resolved food in context, but never silently assign 100 g.
+        return (f"I identified {phrase}, but need a quantity in grams or kilograms before calculating {key}.",
+                {"matched": True, "food": phrase, "nutrient": key, "needs_quantity": True})
     fallback_key = next((k for k in FALLBACK if phrase == k or phrase.startswith(k + " ")), None)
     food = None if fallback_key else _catalogue_match(phrase, foods)
     source = "POSHIKA 270-food catalogue"
@@ -248,10 +322,35 @@ def _latest_plan(user_id: int) -> tuple[int, dict] | None:
     return (int(row["id"]), json.loads(row["payload"])) if row else None
 
 
+def _progress_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any]] | None:
+    lowered = message.casefold()
+    if not re.search(r"\b(consumed|remaining|met my targets|progress|scheduled)\b|\b(today|yesterday|weekly)\b", lowered):
+        return None
+    from progress import summarize, today, schedule
+    end = today()
+    if "yesterday" in lowered:
+        end -= timedelta(days=1)
+    with get_db() as db:
+        if "weekly" in lowered or "progress" in lowered:
+            rows = [summarize(db, user_id, end - timedelta(days=i)) for i in range(6, -1, -1)]
+            totals = {key: round(sum(row["totals"][key] for row in rows), 1) for key in rows[0]["totals"]}
+            return "Weekly nutritional progress is based on recorded intake only; scheduled meals are shown separately.", "progress", {"period": "weekly", "days": rows, "totals": totals}
+        row = summarize(db, user_id, end)
+        if "scheduled" in lowered:
+            planned = row.get("plan") or schedule(db, user_id, end)
+            return f"Scheduled meals for {end.isoformat()} are shown below. They are not counted as consumed until recorded.", "scheduled_meals", {"date": end.isoformat(), "scheduled": planned, "consumed": row["totals"]}
+        target = (row.get("plan") or {}).get("targets") or {}
+        remaining = {key: round(max(0, float(target.get(key, 0)) - float(row["totals"].get(key, 0))), 1) for key in target}
+        return f"Recorded intake for {end.isoformat()} is shown below. Scheduled meals are not treated as consumed.", "progress", {"date": end.isoformat(), "consumed": row["totals"], "targets": target, "remaining": remaining, "adherence": row.get("adherence")}
+
+
 def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] | None]:
     ingredient_answer = _ingredient_recipe_answer(message)
     if ingredient_answer:
         return ingredient_answer[0], "recipe_nutrition", ingredient_answer[1]
+    progress_answer = _progress_answer(message, user_id)
+    if progress_answer:
+        return progress_answer
     profile = _profile(user_id)
     if not profile:
         return "Please complete your nutrition profile first, then I can generate a personalized timetable.", "plan", None
@@ -262,8 +361,8 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
     if re.search(r"\b(generate|create|make)\b.*\b(plan|menu|timetable|diet)\b|whole diet|weekly plan", message.casefold()):
         plan = build_weekly_plan(preferences=read_preferences(user_id)[0], diet_type=diet, condition=condition, target_calories=assessment["dailyCalories"], target_protein=assessment["proteinGrams"], target_carbs=assessment.get("carbsGrams"), target_fats=assessment.get("fatsGrams"))
         result = {"success": True, "message": "Weekly meal plan generated by POSHIKA chat", "assessment": assessment, "plan": plan, "notices": ["Nutritional values are development estimates."]}
-        _memory(user_id)["pending"] = result
-        return "Your seven-day timetable is ready for review. Reply “confirm” to save it to meal history, or tell me what to change.", "generate_plan", result
+        proposal = _proposal(user_id, result, "generate_plan", _latest_plan(user_id)[0] if _latest_plan(user_id) else None)
+        return f"Your seven-day timetable is ready for review (proposal {proposal['proposal_id']}). Reply “confirm {proposal['proposal_id']}” to save it, or cancel it.", "generate_plan", proposal
     if re.search(r"\b(recipe|how do i cook|how to make|prepare)\b", message.casefold()):
         foods = load_foods(); phrase = _food_phrase(message); food = _catalogue_match(phrase, foods)
         if not food:
@@ -274,36 +373,34 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
         day_match = next((i for i, day in enumerate(DAY_NAMES) if day in message.casefold()), None)
         meal = next((m for m in MEALS if m in message.casefold()), None)
         requested_diet = "veg" if re.search(r"\bveg(etarian)?\b", message.casefold()) else "nonveg" if re.search(r"\bnon[ -]?veg", message.casefold()) else None
+        bounds = _extract_bounds(message)
         if current is None or day_match is None or meal is None:
             return "Tell me the day and meal, for example: “replace Saturday lunch with a vegetarian option”.", "replace_meal", None
         plan_id, plan = current
         try:
             # The existing optimizer remains the source of truth for nutritional fit.
-            updated = revise(plan, day=day_match, meal=meal, preferences=read_preferences(user_id)[0])
+            revision_plan = deepcopy(plan)
             if requested_diet:
-                candidates = [m for m in updated["days"][day_match]["meals"] if m["meal"] == meal]
-                if candidates and candidates[0]["diet_type"] != requested_diet:
-                    # Re-run with an explicit preference by selecting the closest
-                    # catalogue candidate for the requested diet and portion.
-                    foods = [f for f in load_foods() if f["food_category"] == meal and f["diet_type"] == requested_diet]
-                    foods, _ = select_foods(foods, read_preferences(user_id)[0])
-                    old = plan["days"][day_match]["meals"]
-                    original = next(m for m in old if m["meal"] == meal)
-                    target = original["nutrition"]["calories"]
-                    low, high = PORTIONS[meal]
-                    if not foods or not low <= original["portion_g"] <= high:
-                        raise ValueError("No preference-compatible catalogue replacement fits the existing portion limits.")
-                    existing_ids = {m["food_id"] for m in old if m["meal"] != meal}
-                    foods = [f for f in foods if f["food_id"] not in existing_ids]
-                    if not foods:
-                        raise ValueError("No non-repeating catalogue replacement matches your preferences.")
-                    chosen = min(foods, key=lambda f: abs(float(f["calories_per_100g"]) * original["portion_g"] / 100 - target))
-                    replacement = deepcopy(original)
-                    replacement.update(food_id=chosen["food_id"], food_item=chosen["food_item"], diet_type=requested_diet, ingredients=chosen["ingredients"], preparation_method=chosen["preparation_method"], nutrition=nutrients_for_portion(chosen, original["portion_g"]))
-                    updated["days"][day_match]["meals"] = [replacement if m["meal"] == meal else m for m in updated["days"][day_match]["meals"]]
-            result = {"success": True, "message": "Meal replaced from the POSHIKA CSV catalogue", "plan": updated}
-            _memory(user_id)["pending"] = result
-            return f"I prepared the {DAY_NAMES[day_match].title()} {meal} replacement for review. Reply “confirm” to save it to meal history.", "replace_meal", result
+                target = next(m for m in revision_plan["days"][day_match]["meals"] if m["meal"] == meal)
+                target["diet_type"] = requested_diet
+            updated = revise(revision_plan, day=day_match, meal=meal, preferences=read_preferences(user_id)[0])
+            replacement = next(m for m in updated["days"][day_match]["meals"] if m["meal"] == meal)
+            if requested_diet and replacement["diet_type"] != requested_diet:
+                raise ValueError("No constraint-safe replacement satisfies the requested dietary preference.")
+            for bound, value in bounds.items():
+                nutrient, direction = bound.rsplit("_", 1)
+                actual_value = replacement["nutrition"].get(nutrient)
+                if actual_value is None:
+                    raise ValueError(f"The planner has no verified {nutrient} value for this replacement; it was not proposed.")
+                actual = float(actual_value)
+                violates = actual < value if direction == "min" else actual > value
+                if violates:
+                    raise ValueError(f"No constraint-safe replacement satisfies {bound.replace('_', ' ')}.")
+            result = {"success": True, "message": "Meal replaced by the POSHIKA constraint-based planner", "plan": updated, "current_meal": next(m for m in plan["days"][day_match]["meals"] if m["meal"] == meal), "proposed_meal": replacement, "requested_bounds": bounds}
+            proposal = _proposal(user_id, result, "replace_meal", plan_id)
+            _memory(user_id).update({"selected_day": DAY_NAMES[day_match], "selected_meal": meal, "requested_bounds": bounds})
+            _persist_memory(user_id)
+            return f"I prepared the {DAY_NAMES[day_match].title()} {meal} replacement for review (proposal {proposal['proposal_id']}). Reply “confirm {proposal['proposal_id']}” to save it, or cancel it.", "replace_meal", proposal
         except (ValueError, KeyError) as exc:
             return str(exc), "replace_meal", None
     return "I can answer nutrition questions, estimate ingredient recipes, generate a weekly timetable, provide catalogue recipes, or replace a day’s meal. Try “protein in 200 g paneer” or “replace Saturday lunch with vegetarian”.", "help", None
@@ -313,9 +410,57 @@ def _confirm_pending(user_id: int) -> str | None:
     pending = _memory(user_id).get("pending")
     if not pending:
         return None
+    now = datetime.now(IST)
+    try:
+        if now >= datetime.fromisoformat(pending["expires_at"]):
+            _memory(user_id)["pending"] = None
+            _persist_memory(user_id)
+            return "This proposal has expired. Please generate a new proposal."
+    except (KeyError, ValueError):
+        _memory(user_id)["pending"] = None
+        _persist_memory(user_id)
+        return "This proposal is stale. Please generate a new proposal."
+    current_profile = _profile(user_id) or {}
+    prefs, revision = read_preferences(user_id)
+    if _fingerprint(current_profile) != pending.get("profile_fingerprint") or revision != pending.get("preference_revision"):
+        _memory(user_id)["pending"] = None
+        _persist_memory(user_id)
+        return "This proposal is stale because your profile or food preferences changed. Please generate it again."
+    current = _latest_plan(user_id)
+    if pending.get("base_history_id") is not None and (current is None or current[0] != pending["base_history_id"]):
+        _memory(user_id)["pending"] = None
+        _persist_memory(user_id)
+        return "This proposal is stale because the timetable changed. Please generate it again."
+    if pending.get("base_history_id") is None and current is not None:
+        _memory(user_id)["pending"] = None
+        _persist_memory(user_id)
+        return "This proposal is stale because a timetable was saved while it was pending. Please generate it again."
+    try:
+        validate_plan(pending["plan"]["days"], pending["plan"]["diet_type"])
+    except (KeyError, AssertionError, ValueError) as exc:
+        _memory(user_id)["pending"] = None
+        _persist_memory(user_id)
+        return f"This proposal failed final constraint validation and was not saved: {exc}"
+    if pending.get("confirmed_at"):
+        return "This proposal was already confirmed."
+    pending["confirmed_at"] = now.isoformat()
+    # save_meal_history uses BEGIN IMMEDIATE and preserves the planner payload;
+    # only clear the proposal after the durable write succeeds.
     history_id = save_meal_history(user_id, pending)
     _memory(user_id)["pending"] = None
+    _memory(user_id)["last_confirmed_proposal"] = pending.get("proposal_id")
+    _persist_memory(user_id)
     return f"Confirmed and saved to meal history (version {history_id})."
+
+
+def _cancel_pending(user_id: int) -> str | None:
+    pending = _memory(user_id).get("pending")
+    if not pending:
+        return None
+    proposal_id = pending.get("proposal_id", "")
+    _memory(user_id)["pending"] = None
+    _persist_memory(user_id)
+    return f"Cancelled proposal {proposal_id}. No timetable changes were saved."
 
 
 @router.post("", response_model=ChatResponse)
@@ -324,11 +469,23 @@ def chat(request: ChatRequest, user: dict = Depends(get_current_user)):
     lowered = message.casefold()
     user_id = int(user["id"])
     _remember(user_id, "user", message)
-    if re.fullmatch(r"(?:yes|confirm|save|apply|do it|okay|ok)[!. ]*", lowered):
+    if re.fullmatch(r"(?:cancel|discard|reject)(?:\s+[a-f0-9]{6,12})?[!. ]*", lowered):
+        cancelled = _cancel_pending(user_id)
+        return ChatResponse(reply=cancelled or "There is no pending timetable change to cancel.", intent="cancel", data={"cancelled": bool(cancelled)})
+    confirm_match = re.fullmatch(r"(?:confirm|apply|save|yes)(?:\s+([a-f0-9]{6,12}))?[!. ]*", lowered)
+    if confirm_match:
+        pending = _memory(user_id).get("pending")
+        requested_id = confirm_match.group(1)
+        if pending and requested_id and requested_id != pending.get("proposal_id"):
+            return ChatResponse(reply="That proposal identifier does not match the pending proposal.", intent="confirm", data={"saved": False})
+        if not pending:
+            if requested_id and requested_id == _memory(user_id).get("last_confirmed_proposal"):
+                return ChatResponse(reply="This proposal was already confirmed; duplicate confirmation did not create another timetable version.", intent="confirm", data={"saved": False, "duplicate": True})
+            return ChatResponse(reply="There is no pending timetable change to confirm.", intent="confirm")
         confirmed = _confirm_pending(user_id)
         if confirmed:
             _remember(user_id, "assistant", confirmed)
-            return ChatResponse(reply=confirmed, intent="confirm", data={"saved": True})
+            return ChatResponse(reply=confirmed, intent="confirm", data={"saved": confirmed.startswith("Confirmed"), "proposal_id": pending.get("proposal_id")})
         return ChatResponse(reply="There is no pending timetable change to confirm.", intent="confirm")
     if re.fullmatch(r"(?:hi|hello|hey|hii|good morning|good afternoon|good evening)[!. ]*", lowered):
         return ChatResponse(reply="Hello! Welcome to POSHIKA. Ask me about nutrition, recipes, or your meal timetable.", intent="greeting")
@@ -336,17 +493,20 @@ def chat(request: ChatRequest, user: dict = Depends(get_current_user)):
         predicted_intent, confidence, model_name, alternatives = classify_intent_details(message)
     except Exception:
         predicted_intent, confidence, model_name, alternatives = "unsupported", 0.0, "unavailable", []
-    direct_nutrition = _nutrient(message) and not re.search(r"\bmy\b|\bweekly\b|\btimetable\b", lowered)
-    if direct_nutrition or predicted_intent == "nutrition_lookup":
+    explicit_action = bool(re.search(r"\b(replace|swap|change|generate|create|make)\b|\b(timetable|weekly plan|portion)\b", lowered))
+    direct_nutrition = _nutrient(message) and not explicit_action and not re.search(r"\bmy\b|\bweekly\b|\btimetable\b|\b(today|yesterday|consumed|remaining)\b", lowered)
+    if direct_nutrition or (predicted_intent == "nutrition_lookup" and not explicit_action):
         context_food = _memory(user_id).get("last_food")
-        reply, data = _nutrition_answer(message, context_food)
+        reply, data = _nutrition_answer(message, context_food, _memory(user_id).get("last_quantity"))
         if data.get("matched") is not False and data.get("food"):
             _memory(user_id)["last_food"] = data["food"]
+            _memory(user_id)["last_quantity"] = data.get("grams")
+            _memory(user_id)["last_unit"] = "g" if data.get("grams") is not None else None
+            _memory(user_id)["last_nutrient"] = data.get("nutrient")
+            _persist_memory(user_id)
         response = ChatResponse(reply=reply, intent="nutrition_lookup", data={**data, "classifier": model_name, "confidence": round(confidence, 4), "alternatives": alternatives})
         _remember(user_id, "assistant", reply)
         return response
-    explicit_action = any(token in lowered for token in
-                          ("recipe", "plan", "menu", "timetable", "replace", "swap", "change"))
     if confidence < 0.55 and predicted_intent in {"unsupported", "help", "recipe", "recipe_nutrition"} and not explicit_action:
         reply = "I’m not sure what you want to do. Do you want a nutrient lookup, recipe, ingredient nutrition estimate, weekly timetable, or meal replacement?"
         _remember(user_id, "assistant", reply)

@@ -89,11 +89,15 @@ def load_ingredient_records() -> list[IngredientRecord]:
 def find_ingredient(name: str, records: list[IngredientRecord] | None = None) -> IngredientRecord | None:
     query = _normalise(name)
     records = records or load_ingredient_records()
-    candidates = [r for r in records if query == _normalise(r.canonical_name)]
-    candidates += [r for r in records if query in {_normalise(a) for a in r.aliases}]
-    if not candidates:
-        candidates = [r for r in records if query and (query in _normalise(r.canonical_name) or _normalise(r.canonical_name) in query)]
-    return sorted(candidates, key=lambda r: r.source_priority)[0] if candidates else None
+    exact = [r for r in records if query == _normalise(r.canonical_name)]
+    exact += [r for r in records if query in {_normalise(a) for a in r.aliases}]
+    if exact:
+        unique = {r.record_id: r for r in exact}
+        return sorted(unique.values(), key=lambda r: r.source_priority)[0] if len(unique) == 1 else None
+    fuzzy = [r for r in records if query and (query in _normalise(r.canonical_name) or _normalise(r.canonical_name) in query)]
+    unique = {r.record_id: r for r in fuzzy}
+    # Ambiguous partial names must be clarified instead of selecting a record.
+    return sorted(unique.values(), key=lambda r: r.source_priority)[0] if len(unique) == 1 else None
 
 
 def parse_quantity(text: str, record: IngredientRecord) -> tuple[float | None, str | None]:
