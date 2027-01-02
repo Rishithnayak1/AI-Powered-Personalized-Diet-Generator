@@ -1,0 +1,126 @@
+{
+  "units": "milliseconds",
+  "method": "FastAPI TestClient over authenticated endpoint with isolated temporary SQLite DB; six requests per operation, first request reported as cold and remaining five as warm",
+  "results": {
+    "greeting_help": {
+      "message": "hello",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 8.36,
+      "warm_mean_ms": 1.674,
+      "warm_median_ms": 1.691,
+      "warm_p95_ms": 1.735
+    },
+    "intent_classification": {
+      "message": "what can you do",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 189.065,
+      "warm_mean_ms": 70.377,
+      "warm_median_ms": 78.826,
+      "warm_p95_ms": 80.931
+    },
+    "nutrition_lookup": {
+      "message": "protein in 200 g paneer",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 36.044,
+      "warm_mean_ms": 35.263,
+      "warm_median_ms": 35.333,
+      "warm_p95_ms": 35.345
+    },
+    "ingredient_calculation": {
+      "message": "estimate nutrition for ingredients: 100 g rice, 50 g lentils",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 34.577,
+      "warm_mean_ms": 33.939,
+      "warm_median_ms": 33.773,
+      "warm_p95_ms": 34.372
+    },
+    "recipe_retrieval": {
+      "message": "show me a recipe for Oats with Milk",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 83.205,
+      "warm_mean_ms": 82.08,
+      "warm_median_ms": 82.472,
+      "warm_p95_ms": 83.133
+    },
+    "meal_replacement": {
+      "message": "replace Saturday lunch with vegetarian",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 57.897,
+      "warm_mean_ms": 58.887,
+      "warm_median_ms": 59.104,
+      "warm_p95_ms": 60.095
+    },
+    "weekly_timetable": {
+      "message": "generate my weekly timetable",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 11128.34,
+      "warm_mean_ms": 11111.381,
+      "warm_median_ms": 11104.298,
+      "warm_p95_ms": 11122.721
+    },
+    "confirmation_persistence": {
+      "message": "cancel",
+      "status_codes": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "cold_ms": 2.827,
+      "warm_mean_ms": 1.751,
+      "warm_median_ms": 1.735,
+      "warm_p95_ms": 1.746
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{"text": "protein in 200 g paneer", "expected": {"food": "paneer", "quantity_g": 200.0, "unit": "g", "nutrient": "protein"}, "category": "quantity_nutrition"}
+{"text": "calories in 1 kg paneer", "expected": {"food": "paneer", "quantity_g": 1000.0, "unit": "kg", "nutrient": "calories"}, "category": "quantity_nutrition"}
+{"text": "how much sodium is in 150 gm tomato", "expected": {"food": null, "quantity_g": 150.0, "unit": "gm", "nutrient": "sodium"}, "category": "quantity_nutrition"}
+{"text": "show fibre for 75 grams oats", "expected": {"food": "Oats with Milk", "quantity_g": 75.0, "unit": "grams", "nutrient": "fibre"}, "category": "quantity_nutrition"}
+{"text": "what are the carbs in 2 kilograms rice", "expected": {"quantity_g": 2000.0, "unit": "kilograms", "nutrient": "carbs"}, "category": "quantity_nutrition"}
+{"text": "fat in 100g cottage cheese", "expected": {"food": "paneer", "quantity_g": 100.0, "unit": "g", "nutrient": "fat"}, "category": "quantity_nutrition"}
+{"text": "energy for 250 g curd", "expected": {"quantity_g": 250.0, "unit": "g", "nutrient": "energy"}, "category": "quantity_nutrition"}
+{"text": "protein amount in 120 g moong dal", "expected": {"food": "whole mung beans", "quantity_g": 120.0, "unit": "g", "nutrient": "protein"}, "category": "quantity_nutrition"}
+{"text": "sugar in 50 grams apples", "expected": {"food": "apple", "quantity_g": 50.0, "unit": "grams", "nutrient": "sugar"}, "category": "quantity_nutrition"}
+{"text": "how much protein does 300 g chana have", "expected": {"food": "chickpeas", "quantity_g": 300.0, "unit": "g", "nutrient": "protein"}, "category": "quantity_nutrition"}
+{"text": "dinner under 500 calories", "expected": {"meal": "dinner", "nutrient": "calories", "bounds": {"calories_max": 500.0}}, "category": "constraints"}
+{"text": "lunch with at least 25 g protein", "expected": {"meal": "lunch", "nutrient": "protein", "bounds": {"protein_min": 25.0}}, "category": "constraints"}
+{"text": "Saturday lunch below 1500 mg sodium", "expected": {"day_index": 5, "meal": "lunch", "nutrient": "sodium", "bounds": {"sodium_max": 1500.0}}, "category": "constraints"}
+{"text": "breakfast more than 8 g fibre", "expected": {"meal": "breakfast", "nutrient": "fibre", "bounds": {"fibre_min": 8.0}}, "category": "constraints"}
+{"text": "dinner less than 12 g fat and at least 30 g protein", "expected": {"meal": "dinner", "bounds": {"fat_max": 12.0, "protein_min": 30.0}}, "category": "constraints"}
+{"text": "Saturday lunch at least 25g protein and under 500 calories", "expected": {"day_index": 5, "meal": "lunch", "bounds": {"protein_min": 25.0, "calories_max": 500.0}}, "category": "constraints"}
+{"text": "keep calories between 400 and 600 for dinner", "expected": {"meal": "dinner", "bounds": {"calories_min": 400.0, "calories_max": 600.0}}, "category": "constraints"}
+{"text": "sodium <= 1200 mg and fibre >= 20 g for Monday lunch", "expected": {"day_index": 0, "meal": "lunch", "bounds": {"sodium_max": 1200.0, "fibre_min": 20.0}}, "category": "constraints"}
+{"text": "not more than 15 g added sugar and more than 20 g protein", "expected": {"bounds": {"sugar_max": 15.0, "protein_min": 20.0}}, "category": "constraints"}
+{"text": "saturated fat under 10 g, calories below 700 at dinner", "expected": {"meal": "dinner", "bounds": {"saturated_fat_max": 10.0, "calories_max": 700.0}}, "category": "constraints"}
+{"text": "protein minimum 30g and carbs maximum 50g in lunch", "expected": {"meal": "lunch", "bounds": {"protein_min": 30.0, "carbs_max": 50.0}}, "category": "constraints"}
+{"text": "fibre at least 10 g but less than 30 g in breakfast", "expected": {"meal": "breakfast", "bounds": {"fibre_min": 10.0, "fibre_max": 30.0}}, "category": "constraints"}
+{"text": "calories greater than 300 and under 800", "expected": {"nutrient": "calories", "bounds": {"calories_min": 300.0, "calories_max": 800.0}}, "category": "constraints"}
+{"text": "fat below 20g and sodium below 1000mg for Friday dinner", "expected": {"day_index": 4, "meal": "dinner", "bounds": {"fat_max": 20.0, "sodium_max": 1000.0}}, "category": "constraints"}
+{"text": "at least 40 g protein for tomorrow's lunch", "expected": {"meal": "lunch", "bounds": {"protein_min": 40.0}}, "category": "constraints"}
+{"text": "protein in 200g panneer", "expected": {"food": "paneer", "quantity_g": 200.0, "unit": "g", "nutrient": "protein"}, "category": "aliases_and_spelling"}
+{"text": "calories in 100g cottage cheese", "expected": {"food": "paneer", "quantity_g": 100.0, "unit": "g", "nutrient": "calories"}, "category": "aliases_and_spelling"}
+{"text": "protein in 100g moong", "expected": {"food": "whole mung beans", "quantity_g": 100.0, "unit": "g", "nutrient": "protein"}, "category": "aliases_and_spelling"}
+{"text": "calories in 100g channa", "expected": {"food": "chickpeas", "quantity_g": 100.0, "unit": "g", "nutrient": "calories"}, "category": "aliases_and_spelling"}
+{"text": "protein in 100g rajma", "expected": {"food": "red kidney beans", "quantity_g": 100.0, "unit": "g", "nutrient": "protein"}, "category": "aliases_and_spelling"}
+{"text": "nutrition in 100g local tomato", "expected": {"food": "ripe tomato local", "quantity_g": 100.0, "unit": "g"}, "category": "aliases_and_spelling"}
+{"text": "show calories in 100g Oats with Milk", "expected": {"food": "Oats with Milk", "quantity_g": 100.0, "unit": "g", "nutrient": "calories"}, "category": "aliases_and_spelling"}
+{"text": "what is the protein in 100g green gram", "expected": {"food": "whole mung beans", "quantity_g": 100.0, "unit": "g", "nutrient": "protein"}, "category": "aliases_and_spelling"}
+{"text": "how much protein in 100g garbanzo", "expected": {"food": "chickpeas", "quantity_g": 100.0, "unit": "g", "nutrient": "protein"}, "category": "aliases_and_spelling"}
+{"text": "nutrition for 100g tomato", "expected": {"food": "ripe tomato hybrid", "quantity_g": 100.0, "unit": "g"}, "category": "aliases_and_spelling"}
+{"text": "replace tomorrow breakfast", "expected": {"meal": "breakfast"}, "category": "dates_and_meals"}
+{"text": "plan today's lunch", "expected": {"meal": "lunch"}, "category": "dates_and_meals"}
+{"text": "change Monday dinner", "expected": {"day_index": 0, "meal": "dinner"}, "category": "dates_and_meals"}
+{"text": "make Tuesday tea time lower sodium", "expected": {"day_index": 1, "meal": "snacks", "nutrient": "sodium"}, "category": "dates_and_meals"}
+{"text": "Saturday snacks", "expected": {"day_index": 5, "meal": "snacks"}, "category": "dates_and_meals"}
+{"text": "Sunday morning breakfast", "expected": {"day_index": 6, "meal": "breakfast"}, "category": "dates_and_meals"}
+{"text": "Friday evening dinner", "expected": {"day_index": 4, "meal": "dinner"}, "category": "dates_and_meals"}
+{"text": "include paneer in tomorrow's lunch", "expected": {"food": "paneer", "meal": "lunch"}, "category": "dates_and_meals"}
+{"text": "schedule oats for next Monday breakfast", "expected": {"food": null, "meal": "breakfast"}, "category": "dates_and_meals"}
+{"text": "what is scheduled for tonight's dinner", "expected": {"meal": "dinner"}, "category": "dates_and_meals"}
+{"text": "keep it vegetarian for this request", "expected": {"dietary_preference": "vegetarian", "temporary_preferences": ["vegetarian"]}, "category": "preferences_and_negation"}
+{"text": "keep this non-vegetarian", "expected": {"dietary_preference": "non_vegetarian", "temporary_preferences": ["non_vegetarian"]}, "category": "preferences_and_negation"}
+{"text": "make Saturday lunch veg", "expected": {"day_index": 5, "meal": "lunch", "dietary_preference": "vegetarian"}, "category": "preferences_and_negation"}
+{"text": "make Friday dinner non veg", "expected": {"day_index": 4, "meal": "dinner", "dietary_preference": "non_vegetarian"}, "category": "preferences_and_negation"}
+{"text": "use an omnivore menu", "expected": {"dietary_preference": "omnivore"}, "category": "preferences_and_negation"}
+{"text": "avoid paneer in dinner", "expected": {"meal": "dinner", "excluded_foods": ["paneer"]}, "category": "preferences_and_negation"}
+{"text": "exclude rice from lunch", "expected": {"meal": "lunch", "excluded_foods": ["parboiled white rice"]}, "category": "preferences_and_negation"}
+{"text": "no chana for Saturday", "expected": {"day_index": 5, "excluded_foods": ["chickpeas"]}, "category": "preferences_and_negation"}
+{"text": "without cottage cheese in breakfast", "expected": {"meal": "breakfast", "excluded_foods": ["paneer"]}, "category": "preferences_and_negation"}
+{"text": "do not include paneer or rice", "expected": {"excluded_foods": ["paneer", "parboiled white rice"]}, "category": "preferences_and_negation"}
+{"text": "what about 150g?", "expected": {"food": "paneer", "quantity_g": 150.0, "unit": "g", "nutrient": "protein", "contextual_reference": true}, "category": "multi_turn"}
+{"text": "how many calories does it contain?", "expected": {"food": "paneer", "nutrient": "calories", "contextual_reference": true}, "category": "multi_turn"}
+{"text": "how much protein does this have?", "expected": {"food": "paneer", "nutrient": "protein", "contextual_reference": true}, "category": "multi_turn"}
+{"text": "include it in tomorrow's lunch", "expected": {"food": "paneer", "meal": "lunch", "contextual_reference": true}, "category": "multi_turn"}
+{"text": "show another option", "expected": {"contextual_reference": true}, "category": "multi_turn"}
+{"text": "make it lower in calories", "expected": {"food": "paneer", "nutrient": "calories", "contextual_reference": true}, "category": "multi_turn"}
+{"text": "keep it vegetarian", "expected": {"food": "paneer", "dietary_preference": "vegetarian", "temporary_preferences": ["vegetarian"], "contextual_reference": true}, "category": "multi_turn"}
+{"text": "change that to 100 grams", "expected": {"food": "paneer", "quantity_g": 100.0, "unit": "grams", "contextual_reference": true}, "category": "multi_turn"}
+{"text": "does it fit tomorrow's dinner?", "expected": {"food": "paneer", "meal": "dinner", "contextual_reference": true}, "category": "multi_turn"}
+{"text": "cancel this proposal", "expected": {"contextual_reference": true}, "category": "multi_turn"}
+{"text": "show another option", "expected": {"contextual_reference": true}, "category": "ambiguity_and_conflict"}
+{"text": "replace my meal", "expected": {}, "category": "ambiguity_and_conflict"}
+{"text": "how much protein?", "expected": {"nutrient": "protein"}, "category": "ambiguity_and_conflict"}
+{"text": "give me a low sodium meal", "expected": {"nutrient": "sodium"}, "category": "ambiguity_and_conflict"}
+{"text": "rice", "expected": {}, "category": "ambiguity_and_conflict"}
+{"text": "make it healthy", "expected": {}, "category": "ambiguity_and_conflict"}
+{"text": "less than 500 calories but at least 800 calories", "expected": {"nutrient": "calories", "bounds": {"calories_max": 500.0, "calories_min": 800.0}}, "category": "ambiguity_and_conflict"}
+{"text": "no more than 10g fat and no less than 30g protein", "expected": {"bounds": {"fat_max": 10.0, "protein_min": 30.0}}, "category": "ambiguity_and_conflict"}
+{"text": "replace tomorrow's lunch with a high fibre vegetarian option", "expected": {"meal": "lunch", "dietary_preference": "vegetarian", "nutrient": "fibre"}, "category": "ambiguity_and_conflict"}
+{"text": "make Saturday dinner vegetarian, under 600 calories, over 25g protein", "expected": {"day_index": 5, "meal": "dinner", "dietary_preference": "vegetarian", "bounds": {"calories_max": 600.0, "protein_min": 25.0}}, "category": "ambiguity_and_conflict"}
+{"text": "replace Monday lunch with vegetarian food under 600 calories", "expected": {"day_index": 0, "meal": "lunch", "dietary_preference": "vegetarian", "bounds": {"calories_max": 600.0}}, "category": "compound_planning"}
+{"text": "replace Tuesday dinner with at least 35g protein and less than 900mg sodium", "expected": {"day_index": 1, "meal": "dinner", "bounds": {"protein_min": 35.0, "sodium_max": 900.0}}, "category": "compound_planning"}
+{"text": "make tomorrow breakfast non-vegetarian with more than 20g protein", "expected": {"meal": "breakfast", "dietary_preference": "non_vegetarian", "bounds": {"protein_min": 20.0}}, "category": "compound_planning"}
+{"text": "keep Saturday lunch veg and fibre above 12g", "expected": {"day_index": 5, "meal": "lunch", "dietary_preference": "vegetarian", "bounds": {"fibre_min": 12.0}}, "category": "compound_planning"}
+{"text": "avoid paneer, keep sodium below 1000mg for dinner", "expected": {"meal": "dinner", "excluded_foods": ["paneer"], "bounds": {"sodium_max": 1000.0}}, "category": "compound_planning"}
+{"text": "include 150g paneer in tomorrow's lunch", "expected": {"food": "paneer", "quantity_g": 150.0, "unit": "g", "meal": "lunch"}, "category": "compound_planning"}
+{"text": "show a different vegetarian dinner under 500 kcal", "expected": {"meal": "dinner", "dietary_preference": "vegetarian", "bounds": {"calories_max": 500.0}}, "category": "compound_planning"}
+{"text": "what are calories and protein in 200g paneer", "expected": {"food": "paneer", "quantity_g": 200.0, "unit": "g", "nutrient": "calories"}, "category": "compound_planning"}
+{"text": "Saturday lunch must have at least 25g protein, 10g fibre, and under 1500mg sodium", "expected": {"day_index": 5, "meal": "lunch", "bounds": {"protein_min": 25.0, "fibre_min": 10.0, "sodium_max": 1500.0}}, "category": "compound_planning"}
+{"text": "replace Friday dinner with no rice and no paneer", "expected": {"day_index": 4, "meal": "dinner", "excluded_foods": ["parboiled white rice", "paneer"]}, "category": "compound_planning"}
+{"text": "how many carbs are in 250g cooked rice", "expected": {"food": "parboiled white rice", "quantity_g": 250.0, "unit": "g", "nutrient": "carbs"}, "category": "compound_planning"}
+{"text": "protein in 0.5 kilograms chickpeas", "expected": {"food": "chickpeas", "quantity_g": 500.0, "unit": "kilograms", "nutrient": "protein"}, "category": "compound_planning"}
+{"text": "make tonight's snacks vegetarian and below 300 calories", "expected": {"meal": "snacks", "dietary_preference": "vegetarian", "bounds": {"calories_max": 300.0}}, "category": "compound_planning"}
+{"text": "keep breakfast between 300 and 500 kcal with at least 15g protein", "expected": {"meal": "breakfast", "bounds": {"calories_min": 300.0, "calories_max": 500.0, "protein_min": 15.0}}, "category": "compound_planning"}
+{"text": "do not use tomato in Monday lunch", "expected": {"day_index": 0, "meal": "lunch", "excluded_foods": ["ripe tomato hybrid"]}, "category": "compound_planning"}
+{"text": "show an omnivore option for Saturday dinner", "expected": {"day_index": 5, "meal": "dinner", "dietary_preference": "omnivore"}, "category": "compound_planning"}
+{"text": "less than 8g saturated fat and less than 20g sugar for lunch", "expected": {"meal": "lunch", "bounds": {"saturated_fat_max": 8.0, "sugar_max": 20.0}}, "category": "compound_planning"}
+{"text": "more than 30g protein but below 50g carbs", "expected": {"nutrient": "protein", "bounds": {"protein_min": 30.0, "carbs_max": 50.0}}, "category": "compound_planning"}
+{"text": "tomorrow's lunch should exclude chana", "expected": {"meal": "lunch", "excluded_foods": ["chickpeas"]}, "category": "compound_planning"}
+{"text": "change Sunday breakfast to vegetarian, fibre at least 8g", "expected": {"day_index": 6, "meal": "breakfast", "dietary_preference": "vegetarian", "bounds": {"fibre_min": 8.0}}, "category": "compound_planning"}
+{"text": "nutrition for 100g masoor dal", "expected": {"food": "lentils", "quantity_g": 100.0, "unit": "g"}, "category": "compound_planning"}
+{"text": "sodium in 100g black eyed beans", "expected": {"food": "cowpeas", "quantity_g": 100.0, "unit": "g", "nutrient": "sodium"}, "category": "compound_planning"}
+{"text": "include 1 kg rice in Monday lunch", "expected": {"food": "parboiled white rice", "quantity_g": 1000.0, "unit": "kg", "meal": "lunch", "day_index": 0}, "category": "compound_planning"}
+{"text": "keep this vegetarian and avoid cottage cheese", "expected": {"dietary_preference": "vegetarian", "temporary_preferences": ["vegetarian"], "excluded_foods": ["paneer"]}, "category": "compound_planning"}
+{"text": "replace Saturday dinner with a nonveg meal under 700 calories and at least 30g protein", "expected": {"day_index": 5, "meal": "dinner", "dietary_preference": "non_vegetarian", "bounds": {"calories_max": 700.0, "protein_min": 30.0}}, "category": "compound_planning"}

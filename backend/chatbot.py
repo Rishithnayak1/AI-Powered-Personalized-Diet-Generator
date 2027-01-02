@@ -10,10 +10,11 @@ import json
 import re
 import hashlib
 import uuid
+from difflib import SequenceMatcher
 from datetime import datetime, timedelta, timezone
 from copy import deepcopy
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, TypedDict
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -45,6 +46,8 @@ NUTRIENTS = {
     "fibre": ("fibre_per_100g", "g"),
     "fiber": ("fibre_per_100g", "g"),
     "sodium": ("sodium_mg_per_100g", "mg"),
+    "sugar": ("added_sugars_g_per_100g", "g"),
+    "saturated fat": ("saturated_fat_g_per_100g", "g"),
 }
 
 # Only source-backed unlisted ingredients may be estimated here. Values are
@@ -77,6 +80,25 @@ class ChatResponse(BaseModel):
     reply: str
     intent: str
     data: dict[str, Any] | None = None
+
+
+class ChatEntities(TypedDict, total=False):
+    """Validated, non-clinical entities extracted from one chat turn."""
+    food: str | None
+    quantity_g: float | None
+    unit: str | None
+    nutrient: str | None
+    nutrients: list[str]
+    bounds: dict[str, float]
+    day_index: int | None
+    selected_date: str | None
+    meal: str | None
+    dietary_preference: str | None
+    temporary_preferences: list[str]
+    excluded_foods: list[str]
+    negated_terms: list[str]
+    contextual_reference: bool
+    clarification_needed: list[str]
 
 
 # A small cache avoids repeated reads during one request, while the database is
@@ -145,13 +167,46 @@ def _norm(value: str) -> str:
 
 def _catalogue_match(name: str, foods: list[dict]) -> dict | None:
     q = _norm(name)
+    if not q:
+        return None
     exact = [f for f in foods if _norm(f["food_item"]) == q]
     if exact:
         return exact[0]
     # Substring matches are unsafe (for example, "rice" can match several
     # preparation states). Only accept a unique whole-token match.
     matches = [f for f in foods if re.search(rf"\b{re.escape(q)}\b", _norm(f["food_item"]))]
-    return matches[0] if len(matches) == 1 else None
+    if len(matches) == 1:
+        return matches[0]
+    # Correct only a clear typo. A close-score margin prevents silently picking
+    # one of several preparation states such as rice, dosa, or paneer dishes.
+    scored = sorted(
+        ((SequenceMatcher(None, q, _norm(food["food_item"])).ratio(), food) for food in foods),
+        key=lambda item: item[0], reverse=True,
+    )
+    if scored and scored[0][0] >= 0.86 and (len(scored) == 1 or scored[0][0] - scored[1][0] >= 0.04):
+        return scored[0][1]
+    return None
+
+
+def _ingredient_match(name: str):
+    """Resolve verified ingredient aliases, including an unambiguous typo."""
+    records = load_ingredient_records()
+    query = _norm(name)
+    if not query:
+        return None
+    exact = [record for record in records if query in {_norm(record.canonical_name), *(_norm(alias) for alias in record.aliases)}]
+    if len(exact) == 1:
+        return exact[0]
+    if len(exact) > 1:
+        return None
+    candidates = []
+    for record in records:
+        for alias in (record.canonical_name, *record.aliases):
+            candidates.append((SequenceMatcher(None, query, _norm(alias)).ratio(), record))
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    if candidates and candidates[0][0] >= 0.84 and (len(candidates) == 1 or candidates[0][0] - candidates[1][0] >= 0.04):
+        return candidates[0][1]
+    return None
 
 
 def _quantity(text: str) -> tuple[float | None, str | None]:
@@ -159,7 +214,11 @@ def _quantity(text: str) -> tuple[float | None, str | None]:
     found = None
     for candidate in re.finditer(r"(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|g|gm|grams?)\b", lowered):
         prefix = lowered[:candidate.start()].rstrip()
-        if re.search(r"(?:at least|minimum|min|less than|under|maximum|max|not more than)\s*$", prefix):
+        if re.search(r"(?:at least|minimum|min|less than|under|maximum|max|not more than|no more than|no less than|below|at most|more than|over|above|>=|<=)\s*$", prefix):
+            continue
+        # Constraint lists commonly say “at least 25g protein, 10g fibre”.
+        # The second quantity is still a bound, not a serving quantity.
+        if re.search(r"\b(?:protein|calories?|kcal|carbs?|carbohydrates?|fats?|fib(?:re|er)|sodium|sugar|saturated\s+fats?)\b", lowered[candidate.end():candidate.end() + 24]):
             continue
         found = candidate
         break
@@ -196,17 +255,61 @@ def _proposal(user_id: int, result: dict[str, Any], action: str, base_history_id
 
 
 def _extract_bounds(message: str) -> dict[str, float | str]:
-    bounds: dict[str, float | str] = {}
-    metric = _nutrient(message)
-    if not metric:
-        return bounds
-    key = metric[0]
-    match = re.search(r"(?:at least|minimum|min)\s+(\d+(?:\.\d+)?)\s*(?:g|grams?|mg|kcal|calories)?", message, re.I)
-    if match:
-        bounds[f"{key}_min"] = float(match.group(1))
-    match = re.search(r"(?:less than|under|maximum|max|not more than)\s+(\d+(?:\.\d+)?)\s*(?:g|grams?|mg|kcal|calories)?", message, re.I)
-    if match:
-        bounds[f"{key}_max"] = float(match.group(1))
+    bounds: dict[str, float] = {}
+    nutrient_terms = {
+        "calories": r"calories?|kcal|energy",
+        "protein": r"protein",
+        "carbs": r"carbs?|carbohydrates?",
+        "fat": r"fats?",
+        "fibre": r"fib(?:re|er)",
+        "sodium": r"sodium",
+        "sugar": r"(?:added\s+)?sugars?",
+        "saturated_fat": r"saturated\s+fats?",
+    }
+    operators = {
+        "min": r"at\s+least|minimum|min\b|greater\s+than|no\s+less\s+than|not\s+less\s+than|(?<!no\s)(?<!not\s)more\s+than|over|above|>=",
+        "max": r"(?<!no\s)(?<!not\s)less\s+than|under|maximum|max\b|no\s+more\s+than|not\s+more\s+than|at\s+most|below|<=",
+    }
+    number = r"(\d+(?:\.\d+)?)"
+    unit = r"(?:g|grams?|mg|kcal|calories?)?"
+    # Both “protein at least 25 g” and “at least 25 g protein” are accepted.
+    for key, nutrient in nutrient_terms.items():
+        for direction, operator in operators.items():
+            patterns = (
+                rf"\b(?:{nutrient})\b\s*(?:{operator})\s*{number}\s*{unit}",
+                rf"(?:{operator})\s*{number}\s*{unit}\s*\b(?:{nutrient})\b",
+            )
+            for pattern in patterns:
+                for match in re.finditer(pattern, message, re.I):
+                    bounds[f"{key}_{direction}"] = float(match.group(1))
+            between_patterns = (
+                rf"\b(?:{nutrient})\b\s*(?:between)\s*{number}\s*(?:and|-)\s*{number}\s*{unit}",
+                rf"(?:between)\s*{number}\s*(?:and|-)\s*{number}\s*{unit}\s*\b(?:{nutrient})\b",
+            )
+            for pattern in between_patterns:
+                for match in re.finditer(pattern, message, re.I):
+                    bounds[f"{key}_min"] = float(match.group(1))
+                    bounds[f"{key}_max"] = float(match.group(2))
+            if key == "calories":
+                for match in re.finditer(r"\bbetween\s*(\d+(?:\.\d+)?)\s*(?:and|-)\s*(\d+(?:\.\d+)?)\s*(?:kcal|calories?)\b", message, re.I):
+                    bounds["calories_min"] = float(match.group(1))
+                    bounds["calories_max"] = float(match.group(2))
+        implicit_list = rf"(?:,\s*|and\s+)(\d+(?:\.\d+)?)(?!\s*kcal\b)\s*(?:g|grams?|mg)?\s*\b(?:{nutrient})\b"
+        if re.search(r"\b(?:must\s+have|at\s+least)\b", message, re.I):
+            for match in re.finditer(implicit_list, message, re.I):
+                bounds[f"{key}_min"] = float(match.group(1))
+        # A second bound may omit the nutrient name: “fibre at least 10 but
+        # less than 30”. Keep this scoped to the same nutrient so a following
+        # protein bound is never attributed to fibre (or vice versa).
+        for first_direction, first_operator in operators.items():
+            for second_direction, second_operator in operators.items():
+                pattern = rf"\b(?:{nutrient})\b\s*(?:{first_operator})\s*{number}\s*{unit}\s*(?:and|but)\s*(?:{second_operator})\s*{number}\s*{unit}"
+                for match in re.finditer(pattern, message, re.I):
+                    bounds[f"{key}_{first_direction}"] = float(match.group(1))
+                    bounds[f"{key}_{second_direction}"] = float(match.group(2))
+    if any(key.startswith("saturated_fat_") for key in bounds):
+        bounds.pop("fat_min", None)
+        bounds.pop("fat_max", None)
     return bounds
 
 
@@ -223,45 +326,126 @@ def _day_index(message: str) -> int | None:
     return None
 
 
-def extract_chat_entities(message: str, context: dict[str, Any] | None = None) -> dict[str, Any]:
+def _selected_date(message: str) -> str | None:
+    index = _day_index(message)
+    if index is None:
+        return None
+    today = datetime.now(IST).date()
+    return (today + timedelta(days=(index - today.weekday()) % 7)).isoformat()
+
+
+def _normalized_meal(message: str) -> str | None:
+    lowered = message.casefold()
+    if re.search(r"\bsnacks?\b|\btea[- ]?time\b", lowered):
+        return "snacks"
+    return next((meal for meal in ("breakfast", "lunch", "dinner") if re.search(rf"\b{meal}\b", lowered)), None)
+
+
+def _food_candidates_from_text(message: str, foods: list[dict]) -> list[str]:
+    terms = re.findall(r"(?:avoid|exclude|without|do\s+not\s+(?:include|use)|(?<!\w)no(?!\s+(?:more|less)\s+than)|skip)\s+([^,.;]+)", message.casefold())
+    resolved = []
+    for term in terms:
+        for phrase in re.split(r"\s+(?:and|or)\s+", term):
+            phrase = re.sub(r"^\s*no\s+", "", phrase)
+            phrase = re.split(r"\b(?:but|for|from|in|under|over|less|more|at\s+least)\b", phrase, maxsplit=1)[0].strip(" ,.")
+            if not phrase:
+                continue
+            record = _catalogue_match(phrase, foods) or _ingredient_match(phrase)
+            if record:
+                resolved.append(record.get("food_item") if isinstance(record, dict) else record.canonical_name)
+            elif phrase:
+                resolved.append(phrase)
+    return list(dict.fromkeys(resolved))
+
+
+def extract_chat_entities(message: str, context: dict[str, Any] | None = None) -> ChatEntities:
     """Extract non-clinical request entities without selecting a food silently."""
     lowered = message.casefold()
     quantity, unit = _quantity(message)
     nutrient = _nutrient(message)
-    preference = (
-        "vegetarian" if re.search(r"\bvegetarian\b|\bveg\b", lowered)
-        else "non_vegetarian" if re.search(r"\bnon[ -]?vegetarian\b|\bnon[ -]?veg\b", lowered)
-        else None
-    )
-    meal = next((m for m in MEALS if re.search(rf"\b{m}\b", lowered)), None)
-    food_phrase = _food_phrase(message)
+    preference = None
+    # Check non-vegetarian first; its substring contains “vegetarian”.
+    if re.search(r"\bnon[ -]?vegetarian\b|\bnon[ -]?veg\b", lowered):
+        preference = "non_vegetarian"
+    elif re.search(r"\bvegetarian\b|\bveg\b", lowered):
+        preference = "vegetarian"
+    elif re.search(r"\bomni(?:vore|vorous)?\b", lowered):
+        preference = "omnivore"
+    meal = _normalized_meal(message)
+    explicit_food_context = bool(re.search(r"\b(?:it|this|that|same|another)\b", lowered))
+    food_phrase = "" if explicit_food_context and not re.search(r"\b(?:paneer|rice|tomato|oats|chana|chickpeas|channa|rajma|moong|dal|lentils|apple|curd|cheese)\b", lowered) else _food_phrase(message)
     catalogue_food = _catalogue_match(food_phrase, load_foods()) if food_phrase else None
-    ingredient = find_ingredient(food_phrase) if food_phrase else None
+    ingredient = _ingredient_match(food_phrase) if food_phrase else None
     food = catalogue_food["food_item"] if catalogue_food else ingredient.canonical_name if ingredient else None
-    if not food and context:
-        food = context.get("last_food")
+    contextual = bool(re.search(r"\b(it|this|that|same|another|what about|does it|contain)\b", lowered))
+    inherited = context or {}
+    if not food and contextual:
+        food = inherited.get("last_food")
+    if not nutrient and contextual and inherited.get("last_nutrient"):
+        nutrient = (inherited["last_nutrient"], "", "")
+    bounds = _extract_bounds(message)
+    if not bounds and contextual and inherited.get("requested_bounds"):
+        bounds = dict(inherited["requested_bounds"])
+    if not meal and contextual:
+        meal = inherited.get("selected_meal")
+    day_index = _day_index(message)
+    if day_index is None and contextual:
+        day_index = inherited.get("selected_day") if isinstance(inherited.get("selected_day"), int) else None
+    temporary = []
+    if re.search(r"\b(?:keep|stay|remain|make|for this request|temporarily)\b.*\bnon[ -]?vegetarian\b", lowered):
+        temporary.append("non_vegetarian")
+    elif re.search(r"\b(?:keep|stay|remain|make|for this request|temporarily)\b.*(?<!non[- ])\bvegetarian\b|\bvegetarian\s+for\s+(?:this|now)\b", lowered):
+        temporary.append("vegetarian")
+    excluded = _food_candidates_from_text(message, load_foods())
+    negated_terms = re.findall(r"\b(?:not|no|without|avoid|exclude|skip)\b", lowered)
+    clarification = []
+    if re.search(r"\b(?:another|different|option)\b", lowered) and not contextual:
+        clarification.append("which meal or food should be replaced?")
     return {
         "food": food or None,
         "quantity_g": quantity,
         "unit": unit,
         "nutrient": nutrient[0] if nutrient else None,
-        "bounds": _extract_bounds(message),
-        "day_index": _day_index(message),
+        "nutrients": _nutrients(message),
+        "bounds": bounds,
+        "day_index": day_index,
+        "selected_date": _selected_date(message),
         "meal": meal,
         "dietary_preference": preference,
-        "contextual_reference": bool(re.search(r"\b(it|this|that|same|another)\b", lowered)),
+        "temporary_preferences": temporary,
+        "excluded_foods": excluded,
+        "negated_terms": negated_terms,
+        "contextual_reference": contextual,
+        "clarification_needed": clarification,
     }
 
 
 def _nutrient(text: str) -> tuple[str, str, str] | None:
-    for key, (column, unit) in NUTRIENTS.items():
+    for key in sorted(NUTRIENTS, key=len, reverse=True):
+        column, unit = NUTRIENTS[key]
         if re.search(rf"\b{re.escape(key)}\b", text.casefold()):
             return key, column, unit
     return None
 
 
+def _nutrients(text: str) -> list[str]:
+    """Return every explicitly named nutrient, preserving mention order."""
+    lowered = text.casefold()
+    found = []
+    for key in NUTRIENTS:
+        match = re.search(rf"\b{re.escape(key)}\b", lowered)
+        if match:
+            found.append((match.start(), key))
+    return [key for _, key in sorted(found)]
+
+
 def _food_phrase(text: str) -> str:
-    cleaned = re.sub(r"\b(?:what are|what is|how much|how many|does|have|this|that|it|my|content|in|of|for|give me|calculate|nutrition|nutritional|value|values|per|grams?|g|calories|energy|protein|carbs?|carbohydrates?|fat|fats|fibre|fiber|sodium)\b", " ", text.casefold())
+    cleaned = text.casefold()
+    cleaned = re.sub(r"\b\d+(?:\.\d+)?\s*(?:kg|kgs|kilograms?|g|gm|grams?|ml|millilit(?:re|er)s?|cups?|tbsp|tablespoons?|tsp|teaspoons?)\b", " ", cleaned)
+    cleaned = re.sub(r"\b(?:tomorrow|today|tonight)'s\b", " ", cleaned)
+    cleaned = re.sub(r"\b(?:the|what are|what is|how much|how many|does|have|this|that|it|my|content|in|of|for|give me|calculate|show|include|add|put|nutrition|nutritional|value|values|per|amount|calories|energy|protein|carbs?|carbohydrates?|fat|fats|fibre|fiber|sodium|sugar|saturated\s+fat|tomorrow|today|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|breakfast|lunch|snacks?|dinner)\b", " ", cleaned)
+    cleaned = re.sub(r"\b(?:and|or)\b", " ", cleaned)
+    cleaned = re.sub(r"\b(?:kg|kgs|kilograms?|g|gm|ml)\b", " ", cleaned)
     cleaned = re.sub(r"\b\d+(?:\.\d+)?\b", " ", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip(" ?.,")
 
@@ -272,13 +456,17 @@ def _nutrition_answer(message: str, context_food: str | None = None, context_qua
     if not metric:
         metric = ("calories", "calories_per_100g", "kcal")
     key, column, unit = metric
-    phrase = _food_phrase(message) or (context_food or "")
+    contextual = bool(re.search(r"\b(?:it|this|that|contain)\b", message, re.I))
+    phrase = (context_food or "") if contextual and context_food else (_food_phrase(message) or (context_food or ""))
     ingredient = find_ingredient(phrase)
     if ingredient:
         quantity_match = re.search(r"(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|g|gm|grams?|ml|millilit(?:re|er)s?|cup|cups|tbsp|tablespoons?|tsp|teaspoons?)\b", message, re.I)
         if not quantity_match:
-            return (f"Please provide a quantity for {ingredient.canonical_name}; I will not assume a serving size.", {"matched": True, "food": ingredient.canonical_name, "source": ingredient.source})
-        quantity_text = f"{quantity_match.group(1)} {quantity_match.group(2)} {ingredient.canonical_name}"
+            if not context_quantity:
+                return (f"Please provide a quantity for {ingredient.canonical_name}; I will not assume a serving size.", {"matched": True, "food": ingredient.canonical_name, "source": ingredient.source})
+            quantity_text = f"{context_quantity:g} g {ingredient.canonical_name}"
+        else:
+            quantity_text = f"{quantity_match.group(1)} {quantity_match.group(2)} {ingredient.canonical_name}"
         amount, error = parse_quantity(quantity_text, ingredient)
         if error:
             return error, {"matched": True, "food": ingredient.canonical_name, "source": ingredient.source, "assumptions": [error]}
@@ -408,6 +596,24 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
     condition = profile.get("healthCondition", "healthy")
     from nutrition_assessment import estimate
     assessment = estimate(age=profile["age"], sex=profile["sex"], height_cm=profile["heightCm"], weight_kg=profile["weightKg"], activity=profile["activityLevel"], goal=profile["fitnessGoal"], condition=condition)
+    entities = extract_chat_entities(message, _memory(user_id))
+    lowered = message.casefold()
+    if re.search(r"\b(?:include|add|put)\b", lowered) and (entities.get("food") or _memory(user_id).get("last_food")):
+        requested_food = entities.get("food") or _memory(user_id).get("last_food")
+        catalogue_food = _catalogue_match(_food_phrase(message), load_foods())
+        if not catalogue_food:
+            token = _norm(str(requested_food)).split()[0]
+            suggestions = [food["food_item"] for food in load_foods() if token and token in _norm(food["food_item"])][:3]
+            return (
+                f"{requested_food} is not a single approved timetable food, so I did not insert it directly. "
+                "Choose an approved catalogue alternative and I will validate the complete meal through the planner.",
+                "include_food", {"success": False, "clarification_required": True, "requested_food": requested_food, "eligible_alternatives": suggestions},
+            )
+        return (
+            f"I found the approved catalogue item {catalogue_food['food_item']}, but direct insertion could bypass meal compatibility and daily constraints. "
+            "Please say “replace [day] [meal] with another option” so the optimizer can validate the full timetable.",
+            "include_food", {"success": False, "clarification_required": True, "catalogue_food": catalogue_food["food_item"]},
+        )
     if re.search(r"\b(generate|create|make)\b.*\b(plan|menu|timetable|diet)\b|whole diet|weekly plan", message.casefold()):
         preferences = read_preferences(user_id)[0]
         if condition == "diabetes":
@@ -434,14 +640,23 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
         if not food:
             return f"I do not have a catalogue recipe for {phrase or 'that food'}.", "recipe", None
         return f"Recipe for {food['food_item']}:\nIngredients: {food['ingredients']}\nPreparation: {food['preparation_method']}", "recipe", {"food": food["food_item"], "ingredients": food["ingredients"], "preparation_method": food["preparation_method"]}
-    if re.search(r"\b(replace|swap|change)\b", message.casefold()):
+    replacement_request = bool(re.search(r"\b(replace|swap|change)\b", lowered))
+    replacement_request = replacement_request or bool(re.search(r"\b(show|find)\s+(?:another|a different)\s+option\b|\blower\s+(?:in|the)\s+calories\b|\bkeep it\s+(?:vegetarian|non[ -]?vegetarian)\b", lowered))
+    if replacement_request:
         current = _latest_plan(user_id)
         day_match = _day_index(message)
-        meal = next((m for m in MEALS if m in message.casefold()), None)
-        requested_diet = "veg" if re.search(r"\bveg(etarian)?\b", message.casefold()) else "nonveg" if re.search(r"\bnon[ -]?veg", message.casefold()) else None
-        bounds = _extract_bounds(message)
+        if day_match is None:
+            selected_day = _memory(user_id).get("selected_day")
+            day_match = next((i for i, name in enumerate(DAY_NAMES) if selected_day and name == str(selected_day).casefold()), None)
+        meal = entities.get("meal") or _memory(user_id).get("selected_meal")
+        requested_diet = {"vegetarian": "veg", "non_vegetarian": "nonveg", "omnivore": "omnivore"}.get(entities.get("dietary_preference"))
+        bounds = entities.get("bounds") or _extract_bounds(message)
         if current is None or day_match is None or meal is None:
             return "Tell me the day and meal, for example: “replace Saturday lunch with a vegetarian option”.", "replace_meal", None
+        if condition != "healthy":
+            return ("Meal changes for diabetes or PCOS must use the authorized clinical/reference workflow so condition-specific constraints are revalidated. "
+                    "Please update the timetable from Weekly Timetable, then return here for nutrition questions.",
+                    "replace_meal", {"success": False, "clinical_review_required": True})
         plan_id, plan = current
         try:
             # The existing optimizer remains the source of truth for nutritional fit.
@@ -564,6 +779,25 @@ def chat(request: ChatRequest, user: dict = Depends(get_current_user)):
         return ChatResponse(reply="There is no pending timetable change to confirm.", intent="confirm")
     if re.fullmatch(r"(?:hi|hello|hey|hii|good morning|good afternoon|good evening)[!. ]*", lowered):
         return ChatResponse(reply="Hello! Welcome to POSHIKA. Ask me about nutrition, recipes, or your meal timetable.", intent="greeting")
+    memory = _memory(user_id)
+    entities = extract_chat_entities(message, memory)
+    if entities.get("food"):
+        memory["last_food"] = entities["food"]
+    if entities.get("quantity_g") is not None:
+        memory["last_quantity"] = entities["quantity_g"]
+        memory["last_unit"] = entities.get("unit")
+    if entities.get("nutrient"):
+        memory["last_nutrient"] = entities["nutrient"]
+    if entities.get("day_index") is not None:
+        memory["selected_day"] = DAY_NAMES[entities["day_index"]]
+        memory["selected_date"] = entities.get("selected_date")
+    if entities.get("meal"):
+        memory["selected_meal"] = entities["meal"]
+    if entities.get("bounds"):
+        memory["requested_bounds"] = entities["bounds"]
+    if entities.get("temporary_preferences"):
+        memory["temporary_preferences"] = entities["temporary_preferences"]
+    _persist_memory(user_id)
     try:
         predicted_intent, confidence, model_name, alternatives = classify_intent_details(message)
     except Exception:
