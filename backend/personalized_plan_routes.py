@@ -212,7 +212,7 @@ def build_personalized_response(profile: UserProfile, preferences=None):
 # ==========================================
 # MEAL PLAN HISTORY
 # ==========================================
-def save_meal_history(user_id, result):
+def save_meal_history(user_id, result, *, memory_payload=None):
 
     # Indian Standard Time
     ist = timezone(timedelta(hours=5, minutes=30))
@@ -243,6 +243,8 @@ def save_meal_history(user_id, result):
 
         # Prevent consecutive duplicate plans
 
+        history_id = None
+
         if previous:
 
             if (
@@ -250,11 +252,13 @@ def save_meal_history(user_id, result):
                 and previous["payload"] == payload
             ):
 
-                return previous["id"]
+                history_id = previous["id"]
 
-        # Save the new meal plan
+        # Save the new meal plan only when it is not an identical same-day copy.
+        if history_id is None:
+            # Save the new meal plan
 
-        cursor = conn.execute("""
+            cursor = conn.execute("""
 
             INSERT INTO meal_history (
                 user_id,
@@ -264,15 +268,24 @@ def save_meal_history(user_id, result):
 
             VALUES (?, ?, ?)
 
-        """, (
-            user_id,
-            created,
-            payload
-        ))
+            """, (
+                user_id,
+                created,
+                payload
+            ))
+            history_id = cursor.lastrowid
 
-        # Return the newly generated history ID
+        if memory_payload is not None:
+            conn.execute(
+                """INSERT INTO chat_memory(user_id, payload, updated_at)
+                   VALUES (?, ?, CURRENT_TIMESTAMP)
+                   ON CONFLICT(user_id) DO UPDATE SET
+                     payload=excluded.payload, updated_at=CURRENT_TIMESTAMP""",
+                (user_id, json.dumps(memory_payload, separators=(",", ":"), ensure_ascii=False)),
+            )
 
-        return cursor.lastrowid
+        # Return the durable history ID after both writes are in one transaction.
+        return history_id
 
 # ==========================================
 # GENERATE AND AUTOMATICALLY SAVE PLAN

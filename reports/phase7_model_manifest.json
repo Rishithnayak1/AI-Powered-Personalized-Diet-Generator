@@ -1,0 +1,18 @@
+{
+  "model_version": "poshika-chatbot-linear-svm-calibrated-char-v1",
+  "algorithm": "LinearSVC",
+  "calibration": "CalibratedClassifierCV(cv=3)",
+  "features": "TfidfVectorizer(analyzer=char_wb, ngram_range=[3,5], sublinear_tf=true)",
+  "C": 4.0,
+  "random_state": 20270101,
+  "training_dataset_sha256": "6ce39c4b54c4241d0bd0b77fc2b02bf4ca5b54d4f8500db38f273984b4802cb0",
+  "independent_dataset_sha256": "b9d430eee236d84c91b7363942833bc84d88b59efed2d485c741e1dcf885d150",
+  "independent_dataset_size": 48,
+  "selection_rule": "Model selection and calibration use training/held-out families; final independent rows are not used for selection.",
+  "metric_note": "production_evaluation (0.8958333) is distinct from the tuned model table independent score (0.8541667).",
+  "environment": {
+    "python": "3.13.14",
+    "scikit_learn": "1.10.0",
+    "numpy": "2.6.0"
+  }
+}

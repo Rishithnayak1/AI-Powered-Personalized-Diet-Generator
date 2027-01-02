@@ -1,0 +1,16 @@
+{"text": "protein in 200 g paneer", "expected": {"food": "paneer", "quantity_g": 200, "unit": "g", "nutrient": "protein"}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what about 1.5 kg rice", "expected": {"food": null, "quantity_g": 1500, "unit": "kg", "nutrient": null}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "Replace Saturday lunch with at least 25g protein", "expected": {"day_index": 5, "meal": "lunch", "dietary_preference": null, "nutrient": "protein", "bounds": {"protein_min": 25.0}}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "Replace tomorrow's breakfast with a vegetarian option", "expected": {"meal": "breakfast", "dietary_preference": "vegetarian"}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "Give me dinner under 500 calories", "expected": {"meal": "dinner", "bounds": {"calories_max": 500.0}}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "Make Friday snacks non-vegetarian", "expected": {"day_index": 4, "meal": "snacks", "dietary_preference": "non_vegetarian"}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "How much sodium is in 100 gm brown rice?", "expected": {"food": null, "quantity_g": 100, "unit": "gm", "nutrient": "sodium"}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "What about 150g?", "expected": {"quantity_g": 150, "unit": "g", "contextual_reference": true}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "include it in tomorrow's lunch", "expected": {"food": "paneer", "day_index": null, "meal": "lunch", "contextual_reference": true}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "replace Monday dinner below 10 g fat", "expected": {"day_index": 0, "meal": "dinner", "bounds": {"fat_max": 10.0}}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "create a weekly timetable", "expected": {}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "replace Sunday breakfast with a high fibre option", "expected": {"day_index": 6, "meal": "breakfast"}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "calories in 2 kilograms oats", "expected": {"food": null, "quantity_g": 2000, "unit": "kilograms", "nutrient": "calories"}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "sodium less than 1500 mg for Saturday lunch", "expected": {"day_index": 5, "meal": "lunch", "bounds": {"sodium_max": 1500.0}}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "protein at least 30 g in dinner", "expected": {"meal": "dinner", "nutrient": "protein", "bounds": {"protein_min": 30.0}}, "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "swap Tuesday lunch for veg", "expected": {"day_index": 1, "meal": "lunch", "dietary_preference": "vegetarian"}, "source": "reviewer-authored synthetic; not real user conversations"}

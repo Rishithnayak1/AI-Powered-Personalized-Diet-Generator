@@ -1,0 +1,4 @@
+# POSHIKA chatbot validation and production classifier dependencies.
+# Keep this separate from the CP-SAT experiment environment manifest.
+pytest==9.2.0
+scikit-learn==1.10.0

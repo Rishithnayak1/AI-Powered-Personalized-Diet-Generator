@@ -1,0 +1,208 @@
+{"text": "namaste POSHIKA", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hello there", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "good evening assistant", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hey, are you available", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hi nutrition coach", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "morning", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "good to see you", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hello again", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hii bot", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "can you hear me", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "namaskaram", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hey POSHIKA", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "I am back", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "good afternoon", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hello nutrition helper", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hi there", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "greetings", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "are you online", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "morning POSHIKA", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hello friend", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hey assistant", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "good day", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "start chat", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hi again", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "namaste bot", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "hello, let us begin", "intent": "greeting", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "calories in 200 g rice", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "protein in paneer", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how much fibre does dal have", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "sodium in sambar", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "carbs in cooked rice", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "fat content of curd", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "energy value of idli", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show paneer macros", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what is the protein amount in chicken", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "nutrients in 150 g tofu", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "is rice high in calories", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how many carbs are in chapati", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "tell me the sodium value of soup", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what are the fats in egg", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "give nutrition for 100 g lentils", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how much protein does this food contain", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "calorie value of oats", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "fibre content of apple", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "macro breakdown for beans", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "is paneer protein rich", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "nutrition in cooked dal", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how much energy is in curd", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "grams of fat in a dosa", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "protein amount for 250 g fish", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "sodium per serving", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what calories does this ingredient have", "intent": "nutrition_lookup", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "recipe for idli", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how do I cook sambar", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show the ingredients for chapati", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "prepare vegetable curry", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what is the method for dal", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "give me paneer cooking steps", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how should I make rice", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "recipe instructions for dosa", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "teach me to cook beans", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "ingredients in chicken curry", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how is curd rice prepared", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "walk me through making soup", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show cooking instructions for tofu", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what goes into an omelette", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "method for making pulao", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how to prepare oats", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "can I see a recipe for fish", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "list ingredients for salad", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how do I make roti", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "cooking method for vegetables", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "tell me how to make lentils", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "recipe and preparation for upma", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what do I need for curry", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "steps for cooking quinoa", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "prepare a simple breakfast", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show me the food recipe", "intent": "recipe", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "estimate nutrition for rice and lentils", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "calculate calories in my homemade paneer dish", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "macros for ingredients I cooked", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what nutrients did I eat from rice and oil", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "estimate per serving nutrition", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "break down my recipe ingredients", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "I cooked dal with vegetables, assess it", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "nutrition for a dish with tofu and rice", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "calculate my homemade meal calories", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what did I consume from chicken and vegetables", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "estimate this ingredient list", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show recipe nutrition per serving", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how many macros are in the meal I made", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "I used oats and milk, calculate nutrients", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "assess my cooked lentil dish", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "nutrition estimate for soup ingredients", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "calculate nutrients from 200 g rice and beans", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "per serving values for my recipe", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what is the nutrition of this homemade food", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "estimate calories from my ingredients", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "macros in the dish I prepared", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "break down a meal made with paneer", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "evaluate my cooked ingredients", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "nutrition estimate for vegetables and oil", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "calculate the food I made", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "ingredient nutrition for my meal", "intent": "recipe_nutrition", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "generate my weekly plan", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "create a seven day timetable", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "make a complete menu", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "plan all my meals", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "build my food schedule", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "prepare a full diet plan", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show my weekly meal timetable", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "start a fresh meal plan", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "arrange meals for the next week", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "design a seven day menu", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "create my diet schedule", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "generate a full week of food", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "I need a weekly timetable", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "make meals for every day", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "prepare my personalized menu", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "plan breakfast lunch and dinner", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "give me a new weekly diet", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "build a complete meal schedule", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "organize my meals this week", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "generate the full plan", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "create my food calendar", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "make a timetable using my profile", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "plan my meals for seven days", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show a new weekly menu", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "set up my diet timetable", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "I want a complete food plan", "intent": "generate_plan", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "replace Saturday lunch", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "swap Monday dinner", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "change Tuesday breakfast", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "find another Friday snack", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "give me a vegetarian option for lunch", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "replace the meal in my timetable", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "I dislike the Wednesday dinner", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "substitute my breakfast", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "change Saturday lunch to vegetarian", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "swap tomorrow's breakfast", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "update my planned dinner", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "find a different meal for Sunday", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "replace lunch with a high fibre option", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "make Saturday vegetarian", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "change the food scheduled tonight", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "give me another option for dinner", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "modify the snack on Thursday", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "replace my non vegetarian lunch", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "swap the meal without exceeding sodium", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "I need a different dish for Tuesday lunch", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "change my meal plan", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "find a replacement for breakfast", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "replace dinner under 500 calories", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "make the planned meal higher in protein", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "switch Saturday lunch to veg", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "choose another scheduled food", "intent": "replace_meal", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what can you do", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how do I use this chatbot", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show me examples", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "which questions can I ask", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "help with my meal plan", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "explain the available commands", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "guide me through POSHIKA", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what features are supported", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how can you help with nutrition", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "give me sample prompts", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "where should I start", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show chatbot instructions", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "can you explain the options", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what actions are available", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "help me ask a food question", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how does this assistant work", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "tell me the chat commands", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "I need help using the planner", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what can be checked here", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "give guidance for the chat", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "help me understand the timetable", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "how do I request a replacement", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what information can you provide", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show me how to ask about recipes", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "I need usage help", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "can you guide me", "intent": "help", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what is the weather today", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "write a poem", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "book a train ticket", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "send a message to my friend", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "who won yesterday's match", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "tell me the latest news", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "play a song", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "open my email", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what is the stock price", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "translate this sentence", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "set an alarm", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "find a hotel", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "call my doctor", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "order groceries", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "show a movie trailer", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "what is the capital of France", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "schedule a meeting", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "give me a joke", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "search social media", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "reserve a restaurant", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "calculate my taxes", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "find a flight", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "turn on the lights", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "write a letter", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "look up a phone number", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}
+{"text": "tell me a sports score", "intent": "unsupported", "source": "reviewer-authored synthetic; not real user conversations"}

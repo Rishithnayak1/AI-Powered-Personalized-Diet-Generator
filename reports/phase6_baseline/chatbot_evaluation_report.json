@@ -1,0 +1,2032 @@
+{
+  "dataset_size": 896,
+  "train_size": 616,
+  "test_size": 280,
+  "independent_test_size": 48,
+  "split": "held-out linguistic families plus fresh hand-authored independent set",
+  "cross_validation": "GroupKFold(4), grouped by linguistic family",
+  "random_state": 20270101,
+  "models": {
+    "logistic_regression": {
+      "accuracy": 0.8142857142857143,
+      "precision_macro": 0.8521133814102564,
+      "recall_macro": 0.8303571428571428,
+      "f1_macro": 0.8190814707251917,
+      "f1_weighted": 0.8083604146753915,
+      "confusion_matrix": [
+        [
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          49,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          25,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          15,
+          5,
+          35,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          14
+        ]
+      ],
+      "labels": [
+        "greeting",
+        "nutrition_lookup",
+        "recipe",
+        "recipe_nutrition",
+        "generate_plan",
+        "replace_meal",
+        "help",
+        "unsupported"
+      ],
+      "mean_inference_ms": 0.011675892857142857,
+      "independent": {
+        "accuracy": 0.8541666666666666,
+        "f1_macro": 0.8408119658119658,
+        "f1_weighted": 0.8408119658119658,
+        "mean_inference_ms": 0.01819010416666667,
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            2,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "classification_report": {
+          "greeting": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+          },
+          "nutrition_lookup": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4444444444444444,
+            "support": 6.0
+          },
+          "recipe": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 6.0
+          },
+          "recipe_nutrition": {
+            "precision": 0.7142857142857143,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.7692307692307693,
+            "support": 6.0
+          },
+          "generate_plan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6.0
+          },
+          "replace_meal": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 6.0
+          },
+          "help": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+          },
+          "unsupported": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6.0
+          },
+          "accuracy": 0.8541666666666666,
+          "macro avg": {
+            "precision": 0.8452380952380952,
+            "recall": 0.8541666666666667,
+            "f1-score": 0.8408119658119658,
+            "support": 48.0
+          },
+          "weighted avg": {
+            "precision": 0.8452380952380952,
+            "recall": 0.8541666666666666,
+            "f1-score": 0.8408119658119658,
+            "support": 48.0
+          }
+        },
+        "misclassified_examples": [
+          {
+            "text": "hello nutrition assistant",
+            "actual": "greeting",
+            "predicted": "help"
+          },
+          {
+            "text": "how much iron is in this meal",
+            "actual": "nutrition_lookup",
+            "predicted": "replace_meal"
+          },
+          {
+            "text": "what is the energy value of cooked rice",
+            "actual": "nutrition_lookup",
+            "predicted": "recipe_nutrition"
+          },
+          {
+            "text": "give me the carbohydrate estimate for dal",
+            "actual": "nutrition_lookup",
+            "predicted": "recipe_nutrition"
+          },
+          {
+            "text": "show the macros for curd",
+            "actual": "nutrition_lookup",
+            "predicted": "recipe"
+          },
+          {
+            "text": "what did I consume from 150 g paneer and vegetables",
+            "actual": "recipe_nutrition",
+            "predicted": "nutrition_lookup"
+          },
+          {
+            "text": "which POSHIKA actions are available",
+            "actual": "help",
+            "predicted": "greeting"
+          }
+        ]
+      },
+      "classification_report": {
+        "greeting": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 28.0
+        },
+        "nutrition_lookup": {
+          "precision": 0.765625,
+          "recall": 0.875,
+          "f1-score": 0.8166666666666667,
+          "support": 56.0
+        },
+        "recipe": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8928571428571429,
+          "f1-score": 0.8620689655172413,
+          "support": 28.0
+        },
+        "recipe_nutrition": {
+          "precision": 0.8333333333333334,
+          "recall": 0.625,
+          "f1-score": 0.7142857142857143,
+          "support": 56.0
+        },
+        "generate_plan": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 28.0
+        },
+        "replace_meal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 28.0
+        },
+        "help": {
+          "precision": 0.717948717948718,
+          "recall": 1.0,
+          "f1-score": 0.835820895522388,
+          "support": 28.0
+        },
+        "unsupported": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 28.0
+        },
+        "accuracy": 0.8142857142857143,
+        "macro avg": {
+          "precision": 0.8521133814102564,
+          "recall": 0.8303571428571428,
+          "f1-score": 0.8190814707251917,
+          "support": 280.0
+        },
+        "weighted avg": {
+          "precision": 0.8415865384615385,
+          "recall": 0.8142857142857143,
+          "f1-score": 0.8083604146753915,
+          "support": 280.0
+        }
+      },
+      "best_params": {
+        "classifier__C": 4.0
+      },
+      "cv_f1_macro": 0.36736326718439255,
+      "features": "char",
+      "misclassified_examples": [
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "calculate dal macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate idli macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate vegetable curry macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate chapati macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate curd macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate rice macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate paneer macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "what do I need for dal",
+          "actual": "recipe",
+          "predicted": "help"
+        },
+        {
+          "text": "what do I need for idli",
+          "actual": "recipe",
+          "predicted": "help"
+        },
+        {
+          "text": "what do I need for curd",
+          "actual": "recipe",
+          "predicted": "help"
+        },
+        {
+          "text": "nutrition for my recipe with 120 g paneer and 200 g rice",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutrition for my recipe with 10 ml oil, onion and spices",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutrition for my recipe with chicken, oil and vegetables",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutrition for my recipe with paneer, cumin and coriander",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutrition for my recipe with 200 g rice with 10 ml oil",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutrition for my recipe with onion, tomato and paneer",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "I cooked a dish with chicken, oil and vegetables",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "estimate calories for a recipe containing paneer, cumin and coriander",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing 200 g rice with 10 ml oil",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing onion, tomato and paneer",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing dal, rice and salt",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing 120 g paneer and 200 g rice",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing 10 ml oil, onion and spices",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "I made food using 200 g rice with 10 ml oil",
+          "actual": "recipe_nutrition",
+          "predicted": "help"
+        },
+        {
+          "text": "I made food using 120 g paneer and 200 g rice",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "I made food using chicken, oil and vegetables",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutritional value of this ingredient list dal, rice and salt",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutritional value of this ingredient list 120 g paneer and 200 g rice",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutritional value of this ingredient list chicken, oil and vegetables",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutritional value of this ingredient list paneer, cumin and coriander",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "calculate per serving for chicken, oil and vegetables",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        }
+      ]
+    },
+    "linear_svm": {
+      "accuracy": 0.8178571428571428,
+      "precision_macro": 0.8561898315572759,
+      "recall_macro": 0.8325892857142857,
+      "f1_macro": 0.8225953494659307,
+      "f1_weighted": 0.812470218966684,
+      "confusion_matrix": [
+        [
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          49,
+          0,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          25,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          15,
+          4,
+          36,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          14
+        ]
+      ],
+      "labels": [
+        "greeting",
+        "nutrition_lookup",
+        "recipe",
+        "recipe_nutrition",
+        "generate_plan",
+        "replace_meal",
+        "help",
+        "unsupported"
+      ],
+      "mean_inference_ms": 0.01132767857142857,
+      "independent": {
+        "accuracy": 0.8541666666666666,
+        "f1_macro": 0.840995115995116,
+        "f1_weighted": 0.840995115995116,
+        "mean_inference_ms": 0.0176875,
+        "confusion_matrix": [
+          [
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "classification_report": {
+          "greeting": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 6.0
+          },
+          "nutrition_lookup": {
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4444444444444444,
+            "support": 6.0
+          },
+          "recipe": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 6.0
+          },
+          "recipe_nutrition": {
+            "precision": 0.625,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.7142857142857143,
+            "support": 6.0
+          },
+          "generate_plan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6.0
+          },
+          "replace_meal": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 6.0
+          },
+          "help": {
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.8,
+            "support": 6.0
+          },
+          "unsupported": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6.0
+          },
+          "accuracy": 0.8541666666666666,
+          "macro avg": {
+            "precision": 0.8578869047619048,
+            "recall": 0.8541666666666667,
+            "f1-score": 0.840995115995116,
+            "support": 48.0
+          },
+          "weighted avg": {
+            "precision": 0.8578869047619048,
+            "recall": 0.8541666666666666,
+            "f1-score": 0.840995115995116,
+            "support": 48.0
+          }
+        },
+        "misclassified_examples": [
+          {
+            "text": "how much iron is in this meal",
+            "actual": "nutrition_lookup",
+            "predicted": "replace_meal"
+          },
+          {
+            "text": "what is the energy value of cooked rice",
+            "actual": "nutrition_lookup",
+            "predicted": "recipe_nutrition"
+          },
+          {
+            "text": "give me the carbohydrate estimate for dal",
+            "actual": "nutrition_lookup",
+            "predicted": "recipe_nutrition"
+          },
+          {
+            "text": "show the macros for curd",
+            "actual": "nutrition_lookup",
+            "predicted": "recipe_nutrition"
+          },
+          {
+            "text": "what did I consume from 150 g paneer and vegetables",
+            "actual": "recipe_nutrition",
+            "predicted": "nutrition_lookup"
+          },
+          {
+            "text": "which POSHIKA actions are available",
+            "actual": "help",
+            "predicted": "greeting"
+          },
+          {
+            "text": "can you guide me through the options",
+            "actual": "help",
+            "predicted": "recipe"
+          }
+        ]
+      },
+      "classification_report": {
+        "greeting": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 28.0
+        },
+        "nutrition_lookup": {
+          "precision": 0.765625,
+          "recall": 0.875,
+          "f1-score": 0.8166666666666667,
+          "support": 56.0
+        },
+        "recipe": {
+          "precision": 0.8620689655172413,
+          "recall": 0.8928571428571429,
+          "f1-score": 0.8771929824561403,
+          "support": 28.0
+        },
+        "recipe_nutrition": {
+          "precision": 0.8372093023255814,
+          "recall": 0.6428571428571429,
+          "f1-score": 0.7272727272727273,
+          "support": 56.0
+        },
+        "generate_plan": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 28.0
+        },
+        "replace_meal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 28.0
+        },
+        "help": {
+          "precision": 0.717948717948718,
+          "recall": 1.0,
+          "f1-score": 0.835820895522388,
+          "support": 28.0
+        },
+        "unsupported": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 28.0
+        },
+        "accuracy": 0.8178571428571428,
+        "macro avg": {
+          "precision": 0.8561898315572759,
+          "recall": 0.8325892857142857,
+          "f1-score": 0.8225953494659307,
+          "support": 280.0
+        },
+        "weighted avg": {
+          "precision": 0.845235295478379,
+          "recall": 0.8178571428571428,
+          "f1-score": 0.812470218966684,
+          "support": 280.0
+        }
+      },
+      "best_params": {
+        "classifier__C": 4.0
+      },
+      "cv_f1_macro": 0.38934846238417664,
+      "features": "char",
+      "misclassified_examples": [
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "calculate dal macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate idli macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate vegetable curry macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate chapati macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate curd macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate rice macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate paneer macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "what do I need for dal",
+          "actual": "recipe",
+          "predicted": "help"
+        },
+        {
+          "text": "what do I need for idli",
+          "actual": "recipe",
+          "predicted": "help"
+        },
+        {
+          "text": "what do I need for curd",
+          "actual": "recipe",
+          "predicted": "help"
+        },
+        {
+          "text": "nutrition for my recipe with 120 g paneer and 200 g rice",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutrition for my recipe with 10 ml oil, onion and spices",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutrition for my recipe with chicken, oil and vegetables",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutrition for my recipe with paneer, cumin and coriander",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutrition for my recipe with 200 g rice with 10 ml oil",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutrition for my recipe with onion, tomato and paneer",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "estimate calories for a recipe containing paneer, cumin and coriander",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing 200 g rice with 10 ml oil",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing onion, tomato and paneer",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing dal, rice and salt",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing 120 g paneer and 200 g rice",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing 10 ml oil, onion and spices",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "I made food using 200 g rice with 10 ml oil",
+          "actual": "recipe_nutrition",
+          "predicted": "help"
+        },
+        {
+          "text": "I made food using chicken, oil and vegetables",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutritional value of this ingredient list onion, tomato and paneer",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutritional value of this ingredient list dal, rice and salt",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutritional value of this ingredient list 120 g paneer and 200 g rice",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutritional value of this ingredient list 10 ml oil, onion and spices",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutritional value of this ingredient list chicken, oil and vegetables",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutritional value of this ingredient list paneer, cumin and coriander",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        }
+      ]
+    },
+    "complement_nb": {
+      "accuracy": 0.7785714285714286,
+      "precision_macro": 0.8028017046816485,
+      "recall_macro": 0.7790178571428572,
+      "f1_macro": 0.7733990017910829,
+      "f1_weighted": 0.7770298056150301,
+      "confusion_matrix": [
+        [
+          21,
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          47,
+          2,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          26,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          6,
+          10,
+          40,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          21,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          0,
+          0,
+          21,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          14
+        ]
+      ],
+      "labels": [
+        "greeting",
+        "nutrition_lookup",
+        "recipe",
+        "recipe_nutrition",
+        "generate_plan",
+        "replace_meal",
+        "help",
+        "unsupported"
+      ],
+      "mean_inference_ms": 0.013361014285714285,
+      "independent": {
+        "accuracy": 0.8333333333333334,
+        "f1_macro": 0.8187395937395938,
+        "f1_weighted": 0.8187395937395937,
+        "mean_inference_ms": 0.02226997916666667,
+        "confusion_matrix": [
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            5,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "classification_report": {
+          "greeting": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+          },
+          "nutrition_lookup": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.5,
+            "support": 6.0
+          },
+          "recipe": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 6.0
+          },
+          "recipe_nutrition": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 6.0
+          },
+          "generate_plan": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 6.0
+          },
+          "replace_meal": {
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1-score": 0.8571428571428571,
+            "support": 6.0
+          },
+          "help": {
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.7272727272727273,
+            "support": 6.0
+          },
+          "unsupported": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 6.0
+          },
+          "accuracy": 0.8333333333333334,
+          "macro avg": {
+            "precision": 0.8633928571428571,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8187395937395938,
+            "support": 48.0
+          },
+          "weighted avg": {
+            "precision": 0.8633928571428572,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8187395937395937,
+            "support": 48.0
+          }
+        },
+        "misclassified_examples": [
+          {
+            "text": "hello nutrition assistant",
+            "actual": "greeting",
+            "predicted": "help"
+          },
+          {
+            "text": "how much iron is in this meal",
+            "actual": "nutrition_lookup",
+            "predicted": "replace_meal"
+          },
+          {
+            "text": "what is the energy value of cooked rice",
+            "actual": "nutrition_lookup",
+            "predicted": "recipe_nutrition"
+          },
+          {
+            "text": "give me the carbohydrate estimate for dal",
+            "actual": "nutrition_lookup",
+            "predicted": "recipe_nutrition"
+          },
+          {
+            "text": "show the macros for curd",
+            "actual": "nutrition_lookup",
+            "predicted": "recipe_nutrition"
+          },
+          {
+            "text": "could you plan all my meals",
+            "actual": "generate_plan",
+            "predicted": "replace_meal"
+          },
+          {
+            "text": "which POSHIKA actions are available",
+            "actual": "help",
+            "predicted": "greeting"
+          },
+          {
+            "text": "can you guide me through the options",
+            "actual": "help",
+            "predicted": "recipe"
+          }
+        ]
+      },
+      "classification_report": {
+        "greeting": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1-score": 0.8571428571428571,
+          "support": 28.0
+        },
+        "nutrition_lookup": {
+          "precision": 0.8867924528301887,
+          "recall": 0.8392857142857143,
+          "f1-score": 0.8623853211009175,
+          "support": 56.0
+        },
+        "recipe": {
+          "precision": 0.6842105263157895,
+          "recall": 0.9285714285714286,
+          "f1-score": 0.7878787878787878,
+          "support": 28.0
+        },
+        "recipe_nutrition": {
+          "precision": 0.7272727272727273,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.7207207207207207,
+          "support": 56.0
+        },
+        "generate_plan": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1-score": 0.6666666666666666,
+          "support": 28.0
+        },
+        "replace_meal": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1-score": 0.8888888888888888,
+          "support": 28.0
+        },
+        "help": {
+          "precision": 0.7241379310344828,
+          "recall": 0.75,
+          "f1-score": 0.7368421052631579,
+          "support": 28.0
+        },
+        "unsupported": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 28.0
+        },
+        "accuracy": 0.7785714285714286,
+        "macro avg": {
+          "precision": 0.8028017046816485,
+          "recall": 0.7790178571428572,
+          "f1-score": 0.7733990017910829,
+          "support": 280.0
+        },
+        "weighted avg": {
+          "precision": 0.8036478817556104,
+          "recall": 0.7785714285714286,
+          "f1-score": 0.7770298056150301,
+          "support": 280.0
+        }
+      },
+      "best_params": {
+        "classifier__alpha": 0.25
+      },
+      "cv_f1_macro": 0.35179450666288425,
+      "features": "hybrid",
+      "misclassified_examples": [
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "hi assistant",
+          "actual": "greeting",
+          "predicted": "help"
+        },
+        {
+          "text": "nutrition values for idli",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutrition values for chapati",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe"
+        },
+        {
+          "text": "calculate dal macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate idli macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate vegetable curry macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate chapati macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate curd macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate rice macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "calculate paneer macros",
+          "actual": "nutrition_lookup",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "how is dal made",
+          "actual": "recipe",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "what do I need for dal",
+          "actual": "recipe",
+          "predicted": "help"
+        },
+        {
+          "text": "nutrition for my recipe with 120 g paneer and 200 g rice",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutrition for my recipe with 10 ml oil, onion and spices",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutrition for my recipe with chicken, oil and vegetables",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutrition for my recipe with paneer, cumin and coriander",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutrition for my recipe with 200 g rice with 10 ml oil",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutrition for my recipe with onion, tomato and paneer",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "estimate calories for a recipe containing paneer, cumin and coriander",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing 200 g rice with 10 ml oil",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing onion, tomato and paneer",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing dal, rice and salt",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing 120 g paneer and 200 g rice",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "estimate calories for a recipe containing 10 ml oil, onion and spices",
+          "actual": "recipe_nutrition",
+          "predicted": "nutrition_lookup"
+        },
+        {
+          "text": "nutritional value of this ingredient list onion, tomato and paneer",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutritional value of this ingredient list 10 ml oil, onion and spices",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutritional value of this ingredient list chicken, oil and vegetables",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "nutritional value of this ingredient list paneer, cumin and coriander",
+          "actual": "recipe_nutrition",
+          "predicted": "recipe"
+        },
+        {
+          "text": "plan all my meals",
+          "actual": "generate_plan",
+          "predicted": "replace_meal"
+        },
+        {
+          "text": "plan all my meals",
+          "actual": "generate_plan",
+          "predicted": "replace_meal"
+        },
+        {
+          "text": "plan all my meals",
+          "actual": "generate_plan",
+          "predicted": "replace_meal"
+        },
+        {
+          "text": "plan all my meals",
+          "actual": "generate_plan",
+          "predicted": "replace_meal"
+        },
+        {
+          "text": "plan all my meals",
+          "actual": "generate_plan",
+          "predicted": "replace_meal"
+        },
+        {
+          "text": "plan all my meals",
+          "actual": "generate_plan",
+          "predicted": "replace_meal"
+        },
+        {
+          "text": "plan all my meals",
+          "actual": "generate_plan",
+          "predicted": "replace_meal"
+        },
+        {
+          "text": "what are your features",
+          "actual": "help",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "what are your features",
+          "actual": "help",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "what are your features",
+          "actual": "help",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "what are your features",
+          "actual": "help",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "what are your features",
+          "actual": "help",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "what are your features",
+          "actual": "help",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "what are your features",
+          "actual": "help",
+          "predicted": "recipe_nutrition"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "play a song",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        },
+        {
+          "text": "reserve a table",
+          "actual": "unsupported",
+          "predicted": "generate_plan"
+        }
+      ]
+    },
+    "rule_based_baseline": {
+      "accuracy": 0.3964285714285714,
+      "precision_macro": 0.5159139784946236,
+      "recall_macro": 0.3995535714285714,
+      "f1_macro": 0.3696451902676659,
+      "f1_weighted": 0.40609319592450976,
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14
+        ],
+        [
+          12,
+          18,
+          0,
+          0,
+          0,
+          0,
+          0,
+          26
+        ],
+        [
+          4,
+          0,
+          12,
+          0,
+          0,
+          0,
+          0,
+          12
+        ],
+        [
+          13,
+          0,
+          6,
+          25,
+          0,
+          0,
+          0,
+          12
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          14
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28
+        ],
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          21
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28
+        ]
+      ],
+      "labels": [
+        "greeting",
+        "nutrition_lookup",
+        "recipe",
+        "recipe_nutrition",
+        "generate_plan",
+        "replace_meal",
+        "help",
+        "unsupported"
+      ],
+      "mean_inference_ms": 0.0012364571428571428
+    }
+  },
+  "best_model": "linear_svm",
+  "production_model": {
+    "algorithm": "linear_svm",
+    "features": "char",
+    "classifier": "CalibratedClassifierCV(LinearSVC)",
+    "params": {
+      "C": 4.0,
+      "cv": 3
+    },
+    "selection_basis": "highest independent macro-F1; calibrated probabilities required for fallback"
+  },
+  "production_evaluation": {
+    "accuracy": 0.8958333333333334,
+    "f1_macro": 0.8912296037296037,
+    "f1_weighted": 0.8912296037296037,
+    "mean_inference_ms": 0.033174479166666666
+  }
+}

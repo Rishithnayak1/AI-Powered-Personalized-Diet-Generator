@@ -91,7 +91,7 @@ def _memory(user_id: int) -> dict[str, Any]:
     if user_id not in CHAT_MEMORY:
         with get_db() as db:
             row = db.execute(
-                "SELECT payload FROM chat_memory WHERE user_id=?", (user_id,)
+                "SELECT payload, updated_at FROM chat_memory WHERE user_id=?", (user_id,)
             ).fetchone()
         try:
             value = json.loads(row["payload"]) if row else {}
@@ -155,8 +155,15 @@ def _catalogue_match(name: str, foods: list[dict]) -> dict | None:
 
 
 def _quantity(text: str) -> tuple[float | None, str | None]:
-    found = re.search(r"(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|g|gm|grams?)\b", text.casefold())
-    if not found:
+    lowered = text.casefold()
+    found = None
+    for candidate in re.finditer(r"(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|g|gm|grams?)\b", lowered):
+        prefix = lowered[:candidate.start()].rstrip()
+        if re.search(r"(?:at least|minimum|min|less than|under|maximum|max|not more than)\s*$", prefix):
+            continue
+        found = candidate
+        break
+    if found is None:
         return None, None
     amount = float(found.group(1))
     unit = found.group(2).casefold()
@@ -201,6 +208,49 @@ def _extract_bounds(message: str) -> dict[str, float | str]:
     if match:
         bounds[f"{key}_max"] = float(match.group(1))
     return bounds
+
+
+def _day_index(message: str) -> int | None:
+    lowered = message.casefold()
+    named = next((i for i, day in enumerate(DAY_NAMES) if re.search(rf"\b{day}\b", lowered)), None)
+    if named is not None:
+        return named
+    today = datetime.now(IST).date()
+    if re.search(r"\btomorrow\b", lowered):
+        return (today + timedelta(days=1)).weekday()
+    if re.search(r"\btoday\b|\btonight\b", lowered):
+        return today.weekday()
+    return None
+
+
+def extract_chat_entities(message: str, context: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Extract non-clinical request entities without selecting a food silently."""
+    lowered = message.casefold()
+    quantity, unit = _quantity(message)
+    nutrient = _nutrient(message)
+    preference = (
+        "vegetarian" if re.search(r"\bvegetarian\b|\bveg\b", lowered)
+        else "non_vegetarian" if re.search(r"\bnon[ -]?vegetarian\b|\bnon[ -]?veg\b", lowered)
+        else None
+    )
+    meal = next((m for m in MEALS if re.search(rf"\b{m}\b", lowered)), None)
+    food_phrase = _food_phrase(message)
+    catalogue_food = _catalogue_match(food_phrase, load_foods()) if food_phrase else None
+    ingredient = find_ingredient(food_phrase) if food_phrase else None
+    food = catalogue_food["food_item"] if catalogue_food else ingredient.canonical_name if ingredient else None
+    if not food and context:
+        food = context.get("last_food")
+    return {
+        "food": food or None,
+        "quantity_g": quantity,
+        "unit": unit,
+        "nutrient": nutrient[0] if nutrient else None,
+        "bounds": _extract_bounds(message),
+        "day_index": _day_index(message),
+        "meal": meal,
+        "dietary_preference": preference,
+        "contextual_reference": bool(re.search(r"\b(it|this|that|same|another)\b", lowered)),
+    }
 
 
 def _nutrient(text: str) -> tuple[str, str, str] | None:
@@ -250,7 +300,7 @@ def _nutrition_answer(message: str, context_food: str | None = None, context_qua
     if food is None:
         fallback_key = fallback_key or next((k for k in FALLBACK if k in phrase), None)
         if fallback_key is None:
-            return (f"I could not identify “{phrase or 'that food'}”. Please provide a more specific food name. Timetable replacements are limited to the POSHIKA CSV catalogue.", {"matched": False})
+            return (f"I could not identify “{phrase or 'that food'}”. Please provide a more specific food name. Timetable replacements are limited to the approved POSHIKA timetable catalogue.", {"matched": False})
         food = FALLBACK[fallback_key] | {"food_item": fallback_key}
         source = f"{UNLISTED_SOURCES.get(fallback_key, {}).get('authority', 'verified local evidence')} supplementary evidence"
     value = food.get(column)
@@ -324,7 +374,7 @@ def _latest_plan(user_id: int) -> tuple[int, dict] | None:
 
 def _progress_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any]] | None:
     lowered = message.casefold()
-    if not re.search(r"\b(consumed|remaining|met my targets|progress|scheduled)\b|\b(today|yesterday|weekly)\b", lowered):
+    if not re.search(r"\b(consumed|remaining|met my targets|progress|scheduled)\b|\b(today|yesterday)\b|\bweekly\s+(?:nutritional\s+)?progress\b", lowered):
         return None
     from progress import summarize, today, schedule
     end = today()
@@ -359,8 +409,24 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
     from nutrition_assessment import estimate
     assessment = estimate(age=profile["age"], sex=profile["sex"], height_cm=profile["heightCm"], weight_kg=profile["weightKg"], activity=profile["activityLevel"], goal=profile["fitnessGoal"], condition=condition)
     if re.search(r"\b(generate|create|make)\b.*\b(plan|menu|timetable|diet)\b|whole diet|weekly plan", message.casefold()):
-        plan = build_weekly_plan(preferences=read_preferences(user_id)[0], diet_type=diet, condition=condition, target_calories=assessment["dailyCalories"], target_protein=assessment["proteinGrams"], target_carbs=assessment.get("carbsGrams"), target_fats=assessment.get("fatsGrams"))
-        result = {"success": True, "message": "Weekly meal plan generated by POSHIKA chat", "assessment": assessment, "plan": plan, "notices": ["Nutritional values are development estimates."]}
+        preferences = read_preferences(user_id)[0]
+        if condition == "diabetes":
+            # This is the same non-therapeutic reference-menu path used by the
+            # dashboard. It deliberately does not infer personal intake targets.
+            plan = build_weekly_plan(
+                preferences=preferences, diet_type=diet, condition="diabetes",
+                target_calories=None, target_protein=None, carb_ranges=None,
+                mode="reference_menu", seed=None,
+            )
+            plan["condition"] = "diabetes"
+            result = {"success": True, "message": "Diabetes reference timetable generated by the authorized dashboard workflow", "mode": "reference_menu", "assessment": assessment, "plan": plan, "notices": ["This is a non-therapeutic reference menu and still requires professional review."]}
+        elif condition == "pcos":
+            # The dashboard requires an explicit PCOS reference confirmation and
+            # optional energy range. Do not infer either state in chat.
+            return ("PCOS planning follows the dashboard’s clinical/reference workflow. Open Weekly Timetable, choose the PCOS reference form, supply or confirm the energy range, and then return here for chat-based changes.", "generate_plan", {"success": False, "clinical_review_required": True, "workflow": "/api/personalized-plan/generate?mode=pcos_reference"})
+        else:
+            plan = build_weekly_plan(preferences=preferences, diet_type=diet, condition=condition, target_calories=assessment["dailyCalories"], target_protein=assessment["proteinGrams"], target_carbs=assessment.get("carbsGrams"), target_fats=assessment.get("fatsGrams"))
+            result = {"success": True, "message": "Weekly meal plan generated by POSHIKA chat", "assessment": assessment, "plan": plan, "notices": ["Nutritional values are development estimates."]}
         proposal = _proposal(user_id, result, "generate_plan", _latest_plan(user_id)[0] if _latest_plan(user_id) else None)
         return f"Your seven-day timetable is ready for review (proposal {proposal['proposal_id']}). Reply “confirm {proposal['proposal_id']}” to save it, or cancel it.", "generate_plan", proposal
     if re.search(r"\b(recipe|how do i cook|how to make|prepare)\b", message.casefold()):
@@ -370,7 +436,7 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
         return f"Recipe for {food['food_item']}:\nIngredients: {food['ingredients']}\nPreparation: {food['preparation_method']}", "recipe", {"food": food["food_item"], "ingredients": food["ingredients"], "preparation_method": food["preparation_method"]}
     if re.search(r"\b(replace|swap|change)\b", message.casefold()):
         current = _latest_plan(user_id)
-        day_match = next((i for i, day in enumerate(DAY_NAMES) if day in message.casefold()), None)
+        day_match = _day_index(message)
         meal = next((m for m in MEALS if m in message.casefold()), None)
         requested_diet = "veg" if re.search(r"\bveg(etarian)?\b", message.casefold()) else "nonveg" if re.search(r"\bnon[ -]?veg", message.casefold()) else None
         bounds = _extract_bounds(message)
@@ -403,6 +469,12 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
             return f"I prepared the {DAY_NAMES[day_match].title()} {meal} replacement for review (proposal {proposal['proposal_id']}). Reply “confirm {proposal['proposal_id']}” to save it, or cancel it.", "replace_meal", proposal
         except (ValueError, KeyError) as exc:
             return str(exc), "replace_meal", None
+    bounds = _extract_bounds(message)
+    meal_request = next((m for m in MEALS if re.search(rf"\b{m}\b", message.casefold())), None)
+    if meal_request and (bounds or re.search(r"\bhigh[- ]?fibr|low[- ]?sodium|low[- ]?sugar", message.casefold())):
+        return (f"I parsed this as a {meal_request} portion/constraint request, not a nutrition lookup. "
+                "Please specify the day or say “replace tomorrow’s dinner” so the existing constraint planner can validate it.",
+                "portion_adjustment", {"meal": meal_request, "requested_bounds": bounds, "needs_day": True})
     return "I can answer nutrition questions, estimate ingredient recipes, generate a weekly timetable, provide catalogue recipes, or replace a day’s meal. Try “protein in 200 g paneer” or “replace Saturday lunch with vegetarian”.", "help", None
 
 
@@ -444,12 +516,15 @@ def _confirm_pending(user_id: int) -> str | None:
     if pending.get("confirmed_at"):
         return "This proposal was already confirmed."
     pending["confirmed_at"] = now.isoformat()
-    # save_meal_history uses BEGIN IMMEDIATE and preserves the planner payload;
-    # only clear the proposal after the durable write succeeds.
-    history_id = save_meal_history(user_id, pending)
-    _memory(user_id)["pending"] = None
-    _memory(user_id)["last_confirmed_proposal"] = pending.get("proposal_id")
-    _persist_memory(user_id)
+    # Meal history and the consumed pending state are persisted in the same
+    # BEGIN IMMEDIATE transaction. Keep the in-process cache unchanged if the
+    # database write fails.
+    next_memory = deepcopy(_memory(user_id))
+    next_memory["pending"] = None
+    next_memory["last_confirmed_proposal"] = pending.get("proposal_id")
+    history_id = save_meal_history(user_id, pending, memory_payload=next_memory)
+    _memory(user_id).clear()
+    _memory(user_id).update(next_memory)
     return f"Confirmed and saved to meal history (version {history_id})."
 
 
@@ -494,6 +569,7 @@ def chat(request: ChatRequest, user: dict = Depends(get_current_user)):
     except Exception:
         predicted_intent, confidence, model_name, alternatives = "unsupported", 0.0, "unavailable", []
     explicit_action = bool(re.search(r"\b(replace|swap|change|generate|create|make)\b|\b(timetable|weekly plan|portion)\b", lowered))
+    explicit_action = explicit_action or bool(re.search(r"\b(breakfast|lunch|snacks?|dinner)\b", lowered) and _extract_bounds(message))
     direct_nutrition = _nutrient(message) and not explicit_action and not re.search(r"\bmy\b|\bweekly\b|\btimetable\b|\b(today|yesterday|consumed|remaining)\b", lowered)
     if direct_nutrition or (predicted_intent == "nutrition_lookup" and not explicit_action):
         context_food = _memory(user_id).get("last_food")

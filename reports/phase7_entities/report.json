@@ -1,0 +1,419 @@
+{
+  "dataset_size": 16,
+  "source": "reviewer-authored synthetic; not real user conversations",
+  "complete_query_accuracy": 0.25,
+  "entity_metrics": {
+    "food": {
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714285714285715,
+      "tp": 2,
+      "fp": 0,
+      "fn": 3
+    },
+    "quantity_g": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091,
+      "tp": 5,
+      "fp": 1,
+      "fn": 0
+    },
+    "unit": {
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1": 0.9090909090909091,
+      "tp": 5,
+      "fp": 1,
+      "fn": 0
+    },
+    "nutrient": {
+      "precision": 0.5555555555555556,
+      "recall": 0.8333333333333334,
+      "f1": 0.6666666666666667,
+      "tp": 5,
+      "fp": 4,
+      "fn": 1
+    },
+    "day_index": {
+      "precision": 0.7142857142857143,
+      "recall": 0.8333333333333334,
+      "f1": 0.7692307692307692,
+      "tp": 5,
+      "fp": 2,
+      "fn": 1
+    },
+    "meal": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "dietary_preference": {
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1": 0.6666666666666666,
+      "tp": 2,
+      "fp": 1,
+      "fn": 1
+    },
+    "bounds": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.888888888888889,
+      "tp": 4,
+      "fp": 0,
+      "fn": 1
+    },
+    "contextual_reference": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    }
+  },
+  "cases": [
+    {
+      "text": "protein in 200 g paneer",
+      "expected": {
+        "food": "paneer",
+        "quantity_g": 200,
+        "unit": "g",
+        "nutrient": "protein"
+      },
+      "actual": {
+        "food": "paneer",
+        "quantity_g": 200.0,
+        "unit": "g",
+        "nutrient": "protein",
+        "bounds": {},
+        "day_index": null,
+        "meal": null,
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": true
+    },
+    {
+      "text": "what about 1.5 kg rice",
+      "expected": {
+        "food": null,
+        "quantity_g": 1500,
+        "unit": "kg",
+        "nutrient": null
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": 1500.0,
+        "unit": "kg",
+        "nutrient": null,
+        "bounds": {},
+        "day_index": null,
+        "meal": null,
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "Replace Saturday lunch with at least 25g protein",
+      "expected": {
+        "day_index": 5,
+        "meal": "lunch",
+        "dietary_preference": null,
+        "nutrient": "protein",
+        "bounds": {
+          "protein_min": 25.0
+        }
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": null,
+        "unit": null,
+        "nutrient": "protein",
+        "bounds": {
+          "protein_min": 25.0
+        },
+        "day_index": 5,
+        "meal": "lunch",
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "Replace tomorrow's breakfast with a vegetarian option",
+      "expected": {
+        "meal": "breakfast",
+        "dietary_preference": "vegetarian"
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": null,
+        "unit": null,
+        "nutrient": null,
+        "bounds": {},
+        "day_index": 6,
+        "meal": "breakfast",
+        "dietary_preference": "vegetarian",
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "Give me dinner under 500 calories",
+      "expected": {
+        "meal": "dinner",
+        "bounds": {
+          "calories_max": 500.0
+        }
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": null,
+        "unit": null,
+        "nutrient": "calories",
+        "bounds": {
+          "calories_max": 500.0
+        },
+        "day_index": null,
+        "meal": "dinner",
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "Make Friday snacks non-vegetarian",
+      "expected": {
+        "day_index": 4,
+        "meal": "snacks",
+        "dietary_preference": "non_vegetarian"
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": null,
+        "unit": null,
+        "nutrient": null,
+        "bounds": {},
+        "day_index": 4,
+        "meal": "snacks",
+        "dietary_preference": "vegetarian",
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "How much sodium is in 100 gm brown rice?",
+      "expected": {
+        "food": null,
+        "quantity_g": 100,
+        "unit": "gm",
+        "nutrient": "sodium"
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": 100.0,
+        "unit": "gm",
+        "nutrient": "sodium",
+        "bounds": {},
+        "day_index": null,
+        "meal": null,
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "What about 150g?",
+      "expected": {
+        "quantity_g": 150,
+        "unit": "g",
+        "contextual_reference": true
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": 150.0,
+        "unit": "g",
+        "nutrient": null,
+        "bounds": {},
+        "day_index": null,
+        "meal": null,
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "include it in tomorrow's lunch",
+      "expected": {
+        "food": "paneer",
+        "day_index": null,
+        "meal": "lunch",
+        "contextual_reference": true
+      },
+      "actual": {
+        "food": "paneer",
+        "quantity_g": null,
+        "unit": null,
+        "nutrient": null,
+        "bounds": {},
+        "day_index": 6,
+        "meal": "lunch",
+        "dietary_preference": null,
+        "contextual_reference": true
+      },
+      "complete_match": false
+    },
+    {
+      "text": "replace Monday dinner below 10 g fat",
+      "expected": {
+        "day_index": 0,
+        "meal": "dinner",
+        "bounds": {
+          "fat_max": 10.0
+        }
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": 10.0,
+        "unit": "g",
+        "nutrient": "fat",
+        "bounds": {},
+        "day_index": 0,
+        "meal": "dinner",
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "create a weekly timetable",
+      "expected": {},
+      "actual": {
+        "food": null,
+        "quantity_g": null,
+        "unit": null,
+        "nutrient": null,
+        "bounds": {},
+        "day_index": null,
+        "meal": null,
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": true
+    },
+    {
+      "text": "replace Sunday breakfast with a high fibre option",
+      "expected": {
+        "day_index": 6,
+        "meal": "breakfast"
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": null,
+        "unit": null,
+        "nutrient": "fibre",
+        "bounds": {},
+        "day_index": 6,
+        "meal": "breakfast",
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "calories in 2 kilograms oats",
+      "expected": {
+        "food": null,
+        "quantity_g": 2000,
+        "unit": "kilograms",
+        "nutrient": "calories"
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": 2000.0,
+        "unit": "kilograms",
+        "nutrient": "calories",
+        "bounds": {},
+        "day_index": null,
+        "meal": null,
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "sodium less than 1500 mg for Saturday lunch",
+      "expected": {
+        "day_index": 5,
+        "meal": "lunch",
+        "bounds": {
+          "sodium_max": 1500.0
+        }
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": null,
+        "unit": null,
+        "nutrient": "sodium",
+        "bounds": {
+          "sodium_max": 1500.0
+        },
+        "day_index": 5,
+        "meal": "lunch",
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": false
+    },
+    {
+      "text": "protein at least 30 g in dinner",
+      "expected": {
+        "meal": "dinner",
+        "nutrient": "protein",
+        "bounds": {
+          "protein_min": 30.0
+        }
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": null,
+        "unit": null,
+        "nutrient": "protein",
+        "bounds": {
+          "protein_min": 30.0
+        },
+        "day_index": null,
+        "meal": "dinner",
+        "dietary_preference": null,
+        "contextual_reference": false
+      },
+      "complete_match": true
+    },
+    {
+      "text": "swap Tuesday lunch for veg",
+      "expected": {
+        "day_index": 1,
+        "meal": "lunch",
+        "dietary_preference": "vegetarian"
+      },
+      "actual": {
+        "food": null,
+        "quantity_g": null,
+        "unit": null,
+        "nutrient": null,
+        "bounds": {},
+        "day_index": 1,
+        "meal": "lunch",
+        "dietary_preference": "vegetarian",
+        "contextual_reference": false
+      },
+      "complete_match": true
+    }
+  ]
+}
