@@ -238,6 +238,18 @@ type ReferenceMenu = {
 };
 
 
+type ReferenceRevisionRequest = {
+  scope: "meal" | "week";
+  day?: number;
+  meal?: string;
+  previous_meals: Array<{
+    day: number;
+    meal: string;
+    food_id: string;
+    portion_g: number;
+  }>;
+};
+
 function ReferenceMenuView({
   profile,
   refreshKey,
@@ -263,6 +275,20 @@ function ReferenceMenuView({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [generation, setGeneration] = useState(0);
+  const revisionRequest = useRef<ReferenceRevisionRequest | null>(null);
+
+  function requestReferenceChange(scope: "meal" | "week", meal?: string) {
+    if (!menu || loading || revisionRequest.current) return;
+    revisionRequest.current = {
+      scope,
+      ...(scope === "meal" ? { day: selectedDay, meal } : {}),
+      previous_meals: menu.days.flatMap((d, day) => d.meals.map(m => ({
+        day, meal: m.meal, food_id: m.food_id, portion_g: m.reference_serving_g,
+      }))),
+    };
+    setLoading(true);
+    setGeneration(g => g + 1);
+  }
 
   const signIn = useRef(onSignInRequired);
 
@@ -273,8 +299,11 @@ function ReferenceMenuView({
   useEffect(() => {
 
     const controller = new AbortController();
+    const change = revisionRequest.current;
+    revisionRequest.current = null;
 
-    setMenu(null);
+    // A rejected replacement must leave the displayed reference draft intact.
+    if (!change) setMenu(null);
     setError("");
     setLoading(true);
 
@@ -298,6 +327,7 @@ function ReferenceMenuView({
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
+              reference_revision: change ?? undefined,
               carb_ranges: pcos ? undefined : carbs,
               review_ranges: ranges ? {calories:ranges.calories,protein:ranges.protein,carbs:ranges.carbs,fats:ranges.fats}:null,
               pcos_limits: pcos ? ranges?.limits : undefined,
@@ -370,7 +400,7 @@ function ReferenceMenuView({
 
         if (!controller.signal.aborted) {
           setMenu(data.plan as ReferenceMenu);
-          setSelectedDay(0);
+          if (change?.scope !== "meal") setSelectedDay(0);
         }
 
       } catch (e) {
@@ -378,7 +408,7 @@ function ReferenceMenuView({
         if (!controller.signal.aborted) {
           setError(
             e instanceof Error
-              ? e.message
+              ? e.message + (change ? " Your previous timetable is unchanged." : "")
               : "Unable to generate timetable."
           );
         }
@@ -643,7 +673,7 @@ function ReferenceMenuView({
           type="button"
           className="secondary-button"
           disabled={loading || (pcos && !ranges && !(referenceConfirmed&&referenceRequested))}
-          onClick={() => setGeneration(g => g + 1)}
+          onClick={() => menu ? requestReferenceChange("week") : setGeneration(g => g + 1)}
         >
           Regenerate Week
         </button>
@@ -775,6 +805,16 @@ function ReferenceMenuView({
                 ))}
 
               </div>
+
+              <button
+                type="button"
+                className="secondary-button"
+                disabled={loading}
+                aria-label={`Replace ${meal.food_item}`}
+                onClick={() => requestReferenceChange("meal", meal.meal)}
+              >
+                Replace Food
+              </button>
 
               <details>
                 <summary>View recipe</summary>

@@ -56,6 +56,60 @@ class TargetPolishTests(TestCase):
                     recovery_only=True)
         self.assertEqual(self.day, before)
 
+    def test_actual_energy_saturated_fat_rejects_optional_candidate(self):
+        # Synthetic solver values. Bad lunch improves the objective and
+        # satisfies the target-energy cap, but not actual-energy saturated fat.
+        from collections import defaultdict
+        from meal_planner import totals_for
+        from target_polish import _search
+        import numpy as np
+        foods = [dict(f, serving_size_g=100, calories_per_100g=400,
+                     protein_per_100g=20, carbs_per_100g=60, fats_per_100g=10,
+                     fibre_per_100g=7, saturated_fat_g_per_100g=4)
+                 for f in self.foods]
+        old = [dict(f, meal=f["food_category"], portion_g=100,
+                    nutrition=nutrients_for_portion(f, 100)) for f in foods]
+        bad = dict(foods[1], food_id="bad", food_item="bad",
+                   calories_per_100g=600, protein_per_100g=30,
+                   carbs_per_100g=90, fats_per_100g=15,
+                   saturated_fat_g_per_100g=9)
+        good = dict(foods[1], food_id="good", food_item="good",
+                    calories_per_100g=500, protein_per_100g=25,
+                    carbs_per_100g=75, fats_per_100g=12.5,
+                    saturated_fat_g_per_100g=4)
+        index = {f["food_id"]: f for f in foods + [bad, good]}
+        choices = defaultdict(list)
+        for f in (foods[0], bad, good):
+            choices[f["food_category"], "veg"].append((f,100,food_key(f),values(f,100)))
+        day = dict(day="Monday", meals=old, totals=totals_for(old))
+        counts = Counter(map(food_key, old))
+        verify(old, index, 2000)
+        invalid = old.copy()
+        invalid[1] = dict(old[1], food_id="bad")
+        with self.assertRaisesRegex(ValueError, "Daily limits violated"):
+            verify(invalid, index, 2000)
+        _search([day], index, choices, counts, set(), 2000,
+                np.array([100,300,50]), False)
+        self.assertEqual(day["meals"][1]["food_id"], "good")
+        self.assertEqual(counts, Counter(map(food_key,day["meals"])))
+        verify(day["meals"], index, 2000)
+
+    def test_rejected_optional_trial_leaves_verified_day_intact(self):
+        from copy import deepcopy
+        from meal_planner import totals_for
+        from unittest.mock import patch
+        self.day["totals"] = totals_for(self.day["meals"])
+        before = deepcopy(self.day)
+        held = [m["portion_g"] for m in before["meals"]]
+        def reject_trial(items, index, kcal):
+            if [m["portion_g"] for m in items] != held:
+                raise ValueError("Synthetic rejected trial")
+            return verify(items, index, kcal)
+        with patch("target_polish.verify", side_effect=reject_trial):
+            refine_week([self.day], self.foods, set(), self.targets)
+        self.assertEqual(self.day, before)
+        verify(self.day["meals"], {f["food_id"]: f for f in self.foods}, 2000)
+
     def test_joint_recovery(self):
         from meal_planner import totals_for
         self.day["totals"] = totals_for(self.day["meals"])

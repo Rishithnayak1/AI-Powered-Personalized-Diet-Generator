@@ -28,6 +28,7 @@ def review_week(
     population_reference=False,
     goal_context=None,
     meal_carb_targets=(),
+    reference_revision=None,
 ):
     foods = load_foods()
         # ==========================================
@@ -112,16 +113,17 @@ def review_week(
     index = {f["food_id"]: f for f in foods}
     choices = {slot: [] for slot in MEALS}
     for f in foods:
-        if f.get("serving_size_g") and 0 < f["serving_size_g"] <= 1000:
-                        scales = (
-                (0.75, 1.0, 1.25, 1.5)
-                if population_reference
-                else (0.75, 1.0, 1.25)
-            )
+        if not f.get("serving_size_g") or not 0 < f["serving_size_g"] <= 1000:
+            continue
+        scales = (0.75, 1.0, 1.25, 1.5) if population_reference else (0.75, 1.0, 1.25)
+        if (population_reference and diet == "nonveg" and reference_revision
+                and reference_revision.scope == "meal"):
+            # Previously generated guided portions must remain lockable.
+            scales = (*scales, 0.8, 0.9, 1.1, 1.2, 1.3, 1.4)
         for scale in scales:
-                grams=round(f["serving_size_g"]*scale,2)
-                if 0 < grams <= 1000:
-                    choices[f["food_category"]].append(dict(food_id=f["food_id"], portion_g=grams))
+            grams = round(f["serving_size_g"] * scale, 2)
+            if 0 < grams <= 1000:
+                choices[f["food_category"]].append(dict(food_id=f["food_id"], portion_g=grams))
     bounds = []
     for key, (lo, hi) in ranges.model_dump().items():
         if lo > hi:
@@ -165,6 +167,7 @@ def review_week(
             preferences=prefs,
 
             foods=foods,
+            reference_revision=reference_revision,
         )
 
     plan = solve(
@@ -274,6 +277,9 @@ def review_week(
                     values.append(raw*m["reference_serving_g"]/100)
                     m["nutrition"][key] = values[-1]
             totals[key] = sum(values) if len(values)==4 else None
+    if reference_revision:
+        from meal_planner import food_key
+        reference_revision.verify(plan["days"], {f["food_id"]:food_key(f) for f in foods})
     if pcos is not None:
         plan["quality_preferences"] = ["lower_added_sugar_density", "capped_fibre_density", "pulse_or_selected_grain"]
     plan.update(condition="pcos" if pcos is not None else "diabetes", applied_bounds=bounds)

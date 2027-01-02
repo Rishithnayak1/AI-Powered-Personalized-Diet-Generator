@@ -91,9 +91,10 @@ def _search(days, index, pool, counts, favorites, kcal, macros, recovery_only):
                 valid = (energy_error <= old_energy + 1e-8) & (macro_error <= old_macro + 1e-8)
                 valid &= (t[6] >= floor) & (t[6] >= min(total[6], macros[0]) - 1e-8)
                 valid &= np.asarray([v[2] for v in left])[ix] != np.asarray([v[2] for v in right])[iy]
+                # Screen every hard limit, including saturated fat relative
+                # to the actual generated energy (margin 4).
                 for k, slack in enumerate(margins(t[:6], kcal)):
-                    if k != 4:
-                        valid &= slack >= (1e-5 if k in STRICT else 1e-8)
+                    valid &= slack >= (1e-5 if k in STRICT else 1e-8)
                 if not valid.any():
                     continue
                 # Avoid trading target accuracy for highly uneven meal sizes.
@@ -120,9 +121,16 @@ def _search(days, index, pool, counts, favorites, kcal, macros, recovery_only):
                     trial[p] = m
                 if sum(m["nutrition"]["protein"] for m in trial) < floor:
                     continue
-                verify(trial, index, kcal)
+                try:
+                    verify(trial, index, kcal)
+                except ValueError:
+                    # Optional polishing may reject a numerically marginal
+                    # candidate; keep the last verified day instead of losing
+                    # the entire week. No counts or meals have changed.
+                    continue
                 counts.subtract(map(food_key, current))
                 counts.update(map(food_key, trial))
                 current = trial
                 break
+        verify(current, index, kcal)
         day.update(meals=current, totals=totals_for(current))

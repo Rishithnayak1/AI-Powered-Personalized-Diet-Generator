@@ -26,7 +26,7 @@ from meal_planner import (
 # FIND SUITABLE FOOD ALTERNATIVES
 # ==========================================
 
-def alternatives(old, catalog, counts, calories, full_range=False):
+def alternatives(old, catalog, counts, calories, full_range=False, diet_type=None):
 
     slot = old["meal"]
 
@@ -37,7 +37,7 @@ def alternatives(old, catalog, counts, calories, full_range=False):
             continue
 
         # Maintain dietary preference
-        if food["diet_type"] != old["diet_type"]:
+        if food["diet_type"] != (diet_type or old["diet_type"]):
             continue
 
         # Exclude the current food
@@ -90,7 +90,7 @@ def alternatives(old, catalog, counts, calories, full_range=False):
 # MEAL REGENERATION ENGINE
 # ==========================================
 
-def revise(original, day=None, meal=None, *, rng=None, preferences=None):
+def revise(original, day=None, meal=None, *, rng=None, preferences=None, replacement_diet_type=None):
 
     rng = rng or random.Random()
 
@@ -116,6 +116,20 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
     )
 
     catalog, favorites = select_foods(result["eligible_foods"], preferences)
+    replacement_catalog = catalog
+    replacement_favorites = favorites
+    if replacement_diet_type:
+        replacement_result = filter_foods(
+            condition=plan["condition"],
+            diet_type=replacement_diet_type,
+        )
+        replacement_catalog, replacement_favorites = select_foods(
+            replacement_result["eligible_foods"], preferences
+        )
+    revision_catalog = {
+        food["food_id"]: food
+        for food in [*catalog, *replacement_catalog]
+    }
 
     calories = plan["target_calories"]
     protein = plan["target_protein"]
@@ -169,9 +183,10 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
                     list(
                         alternatives(
                             old,
-                            catalog,
+                            replacement_catalog,
                             counts,
-                            calories, full_range=bool(meal)
+                            calories, full_range=bool(meal),
+                            diet_type=replacement_diet_type,
                         )
                     )
                 )
@@ -271,7 +286,7 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
                 balance_cost(totals_for(items), calories, protein, previous["fibre"])
                 + repetition_penalty
                 + variation
-                - 0.025 * sum(item["food_id"] in favorites for item in items)
+                - 0.025 * sum(item["food_id"] in replacement_favorites for item in items)
             )
 
             if cost < score:
@@ -307,7 +322,7 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
             counts.subtract(food_key(m) for m in best if m["meal"] != meal)
         original_meals = entry["meals"]
         entry["meals"] = best
-        refine_day(entry, catalog, counts, favorites, calories, protein,
+        refine_day(entry, list(revision_catalog.values()), counts, replacement_favorites, calories, protein,
                    replaced=original_meals, slot=meal,
                    limits=(energy_limit, protein_floor))
         totals = entry["totals"]
@@ -324,9 +339,9 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
         # Daily nutrient second optimization pass
         refine_day(
             entry,
-            catalog,
+            list(revision_catalog.values()),
             counts,
-            favorites,
+            replacement_favorites,
             calories,
             protein,
             replaced=original_meals,
@@ -359,7 +374,7 @@ def revise(original, day=None, meal=None, *, rng=None, preferences=None):
     # ======================================
 
     from daily_limits import verify
-    index = {f["food_id"]: f for f in catalog}
+    index = revision_catalog
     for entry in days:
         verify(entry["meals"], index, calories)
     plan["summary"] = validate_plan(

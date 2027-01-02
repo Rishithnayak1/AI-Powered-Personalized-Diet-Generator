@@ -1,3 +1,4 @@
+from reference_revision import ReferenceRevision
 from review_week import Pair, ReviewRanges, review_week, PcosLimits
 from pcos_reference import generate_pcos_reference
 from food_preferences import read_preferences, compatible
@@ -29,6 +30,7 @@ from carb_ranges import CarbRanges
 
 
 class UserProfile(BaseModel):
+    reference_revision: ReferenceRevision | None = None
     carb_ranges: CarbRanges | None = None
     pcos_reference_confirmed: bool = False
     pcos_energy_range: Pair | None = None
@@ -302,6 +304,8 @@ def generate_personalized_plan(
 ):
 
     prefs, version = read_preferences(user["id"])
+    if profile.reference_revision and mode == "personalized":
+        raise HTTPException(422, "Reference revisions require the condition reference workflow.")
     if profile.pcos_energy_range is not None and mode != "pcos_reference":
         raise HTTPException(422, "Use the PCOS reference form for the supplied energy range.")
     carbs = profile.carb_ranges
@@ -348,7 +352,8 @@ def generate_personalized_plan(
         try:
             if mode == "pcos_reference":
                 return {"success": True, "mode": mode,
-                        "plan": generate_pcos_reference(saved, diet, prefs, profile.pcos_energy_range)}
+                        "plan": generate_pcos_reference(saved, diet, prefs, profile.pcos_energy_range,
+                                                        reference_revision=profile.reference_revision)}
             if mode == "target_review":
                 if profile.review_ranges is None:
                     raise ValueError("Supply all four daily ranges.")
@@ -390,6 +395,7 @@ def generate_personalized_plan(
                     prefs,
 
                     meal_carb_targets=carbs.meals if carbs else (),
+                    reference_revision=profile.reference_revision,
                     goal_context=(
                         normalize_value(
                             saved["fitnessGoal"]
@@ -511,6 +517,7 @@ def generate_personalized_plan(
                 seed=None,
                 carb_ranges=carbs,
                 mode="reference_menu",
+                reference_revision=profile.reference_revision,
             )
 
         except ValueError as exc:

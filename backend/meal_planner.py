@@ -612,26 +612,26 @@ def _portion_options(catalog):
                            portion_scale=scale)
 
 
-def reference_choices(catalog, diet, favorites, rng, carb_ranges=None):
+def reference_choices(catalog, diet, favorites, rng, carb_ranges=None, reference_revision=None):
     """Try recorded servings first. Never relax supplied limits."""
     if not catalog:
         raise ValueError("No eligible reference recipes.")
     try:
-        return _solve_reference(catalog, diet, favorites, rng, carb_ranges)
+        return _solve_reference(catalog, diet, favorites, rng, carb_ranges, reference_revision)
     except _NoReferenceWeek:
         if not carb_ranges:
             raise
     # Expand the original eligible pool before testing portion-specific carbs.
     try:
         return _solve_reference(list(_portion_options(catalog)), diet, favorites,
-                                rng, carb_ranges)
+                                rng, carb_ranges, reference_revision)
     except _NoReferenceWeek as exc:
         raise ValueError(
             "No week fits the available portions, nutrient ranges and variety limits."
         ) from exc
 
 
-def _solve_reference(catalog, diet, favorites, rng, carb_ranges):
+def _solve_reference(catalog, diet, favorites, rng, carb_ranges, reference_revision=None):
 
     import numpy as np
 
@@ -841,6 +841,22 @@ def _solve_reference(catalog, diet, favorites, rng, carb_ranges):
     # SPARSE CONSTRAINT MATRIX
     # ==========================================
 
+    upper = np.ones(7 * n)
+    if reference_revision:
+        from reference_revision import base_id
+        if reference_revision.scope == "meal":
+            positions = reference_revision.positions()
+            names = {f["food_id"]: food_key(f) for f in catalog}
+            upper = np.array([
+                float(reference_revision.allows(d, f["food_category"], f["food_id"],
+                                                f["serving_size_g"], positions, names))
+                for d in range(7) for f in catalog
+            ])
+        else:
+            old_ids = reference_revision.old_ids()
+            add([d*n+i for d in range(7) for i, f in enumerate(catalog)
+                 if base_id(f["food_id"]) not in old_ids], 1, np.inf)
+
     matrix = csr_matrix(
         (
             vals,
@@ -886,7 +902,7 @@ def _solve_reference(catalog, diet, favorites, rng, carb_ranges):
 
         bounds=Bounds(
             0,
-            1,
+            upper,
         ),
 
         constraints=LinearConstraint(
@@ -927,7 +943,8 @@ def _solve_reference(catalog, diet, favorites, rng, carb_ranges):
 
     if (
 
-        np.any(
+        np.any(x > upper)
+        or np.any(
             matrix @ x
             < np.array(lo) - 1e-7
         )
@@ -968,6 +985,7 @@ def build_weekly_plan(
     carb_ranges=None,
     target_carbs=None,
     target_fats=None,
+    reference_revision=None,
 ):
 
     from math import isfinite, fsum
@@ -989,6 +1007,9 @@ def build_weekly_plan(
         ):
             raise ValueError("Supply four positive finite targets for general planning.")
         macro_targets = dict(zip(("calories", "protein", "carbs", "fats"), amounts))
+
+    if reference_revision and not reference_menu:
+        raise ValueError("Reference revisions require reference menu mode.")
 
     if carb_ranges and not reference_menu:
         raise ValueError("Carbohydrate ranges require a diabetes reference menu.")
@@ -1146,6 +1167,7 @@ def build_weekly_plan(
             favorites,
             rng,
             carb_ranges,
+            reference_revision,
         )
 
     weekly_counts = Counter()
@@ -1557,6 +1579,8 @@ def build_weekly_plan(
 
     if reference_menu:
 
+        if reference_revision:
+            reference_revision.verify(weekly_plan, {f["food_id"]: food_key(f) for f in catalog})
         return {
             "mode": "reference_menu",
             "scaled_meals": sum(
@@ -1724,6 +1748,7 @@ def build_target_review_week(
     guided_retry=False,
     flexible_review=False,
     goal_context=None,
+    reference_revision=None,
 ):
     """
     Arrange externally established food and portion
@@ -2100,6 +2125,9 @@ def build_target_review_week(
                 contributions
             ))
 
+    if reference_revision and not (diabetes_limits or pcos_review):
+        raise ValueError("Reference revisions require a condition-specific optimizer.")
+
     if not all(pools.values()):
 
         return stop(
@@ -2155,11 +2183,13 @@ def build_target_review_week(
         # WEEKLY MILP SOLVER
         # ======================================
 
-        if population_reference or flexible_review:
+        if (population_reference or flexible_review) and not (
+            reference_revision and reference_revision.scope == "meal"
+        ):
             # Screen candidate days in vectorized batches before selecting a
             # week via MILP. Sampling is bounded; failure is not infeasibility.
             from types import SimpleNamespace
-            rng=np.random.default_rng(42)
+            rng=np.random.default_rng(None if reference_revision else 42)
             columns=np.array([[float(v[k]) for k in keys] for v in nutrients])
             idx={k:i for i,k in enumerate(keys)}
             slots=[np.array([i for i,m in enumerate(meals) if m["meal"]==slot]) for slot in MEALS]
@@ -2369,11 +2399,21 @@ def build_target_review_week(
                     preferred[np.asarray(day_options)].mean(axis=1),
                 )
 
+            week_low = [7]+[0]*len(name_index)
+            week_high = [7]+[3]*len(name_index)
+            if reference_revision:
+                from reference_revision import base_id
+                old_ids = reference_revision.old_ids()
+                new_counts = np.array([sum(base_id(meals[i]["food_id"]) not in old_ids
+                                           for i in row) for row in day_options])
+                week_matrix = vstack([week_matrix, csr_matrix(new_counts.reshape(1, -1))], format="csc")
+                week_low.append(1)
+                week_high.append(28)
             r = milp(
                 costs,
                 integrality=1,
                 bounds=Bounds(0,1),
-                constraints=LinearConstraint(week_matrix,[7]+[0]*len(name_index),[7]+[3]*len(name_index)),
+                constraints=LinearConstraint(week_matrix,week_low,week_high),
                 options={"time_limit":8},
             )
             if r.x is None: return stop("weekly_search_limit")
@@ -2551,16 +2591,26 @@ def build_target_review_week(
             # WEEKLY REPETITION CONSTRAINT
             # ======================================
 
-            constraints = LinearConstraint(
-
-                matrix,
-
-                low * 7
-                + [0] * len(groups),
-
-                high * 7
-                + [3] * len(groups),
-            )
+            week_low = low * 7 + [0] * len(groups)
+            week_high = high * 7 + [3] * len(groups)
+            upper = np.ones(7 * n)
+            if reference_revision:
+                from reference_revision import base_id
+                if reference_revision.scope == "meal":
+                    positions = reference_revision.positions()
+                    names_by_id = {f["food_id"]: food_key(f) for f in source}
+                    upper = np.array([
+                        float(reference_revision.allows(d, m["meal"], m["food_id"],
+                                                        m["approved_portion_g"], positions, names_by_id))
+                        for d in range(7) for m in meals
+                    ])
+                else:
+                    old_ids = reference_revision.old_ids()
+                    new = [float(base_id(m["food_id"]) not in old_ids) for m in meals]
+                    matrix = vstack([matrix, csr_matrix(np.tile(new, 7).reshape(1,-1))], format="csc")
+                    week_low.append(1)
+                    week_high.append(28)
+            constraints = LinearConstraint(matrix, week_low, week_high)
 
             costs = np.zeros(n)
             if pcos_review:
@@ -2577,7 +2627,7 @@ def build_target_review_week(
 
             bounds=Bounds(
                 0,
-                1,
+                upper,
             ),
 
             constraints=constraints,

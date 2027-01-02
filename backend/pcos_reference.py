@@ -3,7 +3,7 @@ import math
 from nutrition_assessment import estimate, _energy_estimates, normalize
 from review_week import ReviewRanges, PcosLimits, review_week
 
-def generate_pcos_reference(saved, diet, prefs, energy_range=None):
+def generate_pcos_reference(saved, diet, prefs, energy_range=None, *, reference_revision=None):
     age=saved["age"]
     sex=normalize(saved["sex"])
     height=float(saved["heightCm"])
@@ -38,7 +38,8 @@ def generate_pcos_reference(saved, diet, prefs, energy_range=None):
                         fats=(lo*.15/9,hi*.30/9))
     try:
         plan=review_week(ranges,diet,prefs,pcos=PcosLimits(),population_reference=True,
-                         goal_context=(goal, expenditure) if energy_range else None)
+                         goal_context=(goal, expenditure) if energy_range else None,
+                         reference_revision=reference_revision)
     except ValueError as exc:
         if str(exc)=="Search timed out. Please retry.":
             raise ValueError("No verified reference week was found within the search budget. Try the mixed diet preference if it suits you, or use clinician-supplied targets.") from exc

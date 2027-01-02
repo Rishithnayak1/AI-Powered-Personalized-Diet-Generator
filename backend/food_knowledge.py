@@ -175,7 +175,8 @@ def query_matches(message: str, parsed_phrase: str, context_food: str | None = N
         matches = expanded_matches(phrase)
         if matches:
             return matches
-    if context_food and re.search(r"\b(?:it|its|this|that|same)\b", message, re.I):
+    if context_food and (re.search(r"\b(?:it|its|this|that|same)\b", message, re.I)
+                         or _QUANTITY.fullmatch(message.strip(" ?.,!"))):
         return expanded_matches(context_food)
     return []
 
@@ -196,16 +197,19 @@ def expanded_answer(message: str, parsed_phrase: str, metric: tuple[str, str, st
         grams = float(quantity.group(1)) * (1000 if quantity.group(2).casefold().startswith("k") else 1)
     elif _VOLUME.search(message):
         return ("This reference has no documented volume conversion. Please give the edible weight in grams.",
-                {"matched":True,"food":name,"source":source,"needs_quantity":True})
+                {"matched":True,"food":name,"source":source,"needs_quantity":True,
+                 "nutrient":metric[0] if metric else None})
     elif context_food == name and context_quantity is not None and re.search(r"\b(?:it|its|this|that|same)\b",message,re.I):
         grams = context_quantity
     else:
         return (f"Please provide the weight in grams or kilograms for {name}.",
-                {"matched":True,"food":name,"source":source,"needs_quantity":True})
+                {"matched":True,"food":name,"source":source,"needs_quantity":True,
+                 "nutrient":metric[0] if metric else None})
     try:
         values = scale_reference(food, grams)
     except ValueError as error:
-        return str(error), {"matched":True,"food":name,"source":source,"needs_quantity":True}
+        return str(error), {"matched":True,"food":name,"source":source,"needs_quantity":True,
+                 "nutrient":metric[0] if metric else None}
     # Numeric backend results and source metadata are identical to calculator.
     all_macros = bool(re.search(r"\b(?:macros?|nutrition(?:al)? (?:values?|information|facts))\b",message,re.I))
     if metric is None or all_macros:

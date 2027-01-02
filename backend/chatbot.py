@@ -143,6 +143,7 @@ def _memory(user_id: int) -> dict[str, Any]:
             "last_quantity": None if stale else value.get("last_quantity"),
             "last_unit": None if stale else value.get("last_unit"),
             "last_nutrient": None if stale else value.get("last_nutrient"),
+            "awaiting_food_weight": False if stale else bool(value.get("awaiting_food_weight")),
             "selected_day": None if stale else value.get("selected_day"),
             "selected_date": None if stale else value.get("selected_date"),
             "selected_meal": None if stale else value.get("selected_meal"),
@@ -518,8 +519,11 @@ def _food_phrase(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip(" ?.,")
 
 
-def _nutrition_answer(message: str, context_food: str | None = None, context_quantity: float | None = None) -> tuple[str, dict[str, Any]]:
+def _nutrition_answer(message: str, context_food: str | None = None, context_quantity: float | None = None,
+                      context_nutrient: str | None = None) -> tuple[str, dict[str, Any]]:
     metric = _nutrient(message)
+    if metric is None and context_nutrient in NUTRIENTS:
+        metric = (context_nutrient, *NUTRIENTS[context_nutrient])
     reference_answer = expanded_answer(message, _food_phrase(message), metric, context_food, context_quantity)
     if reference_answer is not None:
         return reference_answer
@@ -534,7 +538,8 @@ def _nutrition_answer(message: str, context_food: str | None = None, context_qua
         quantity_match = re.search(r"(\d+(?:\.\d+)?)\s*(kg|kgs|kilograms?|g|gm|grams?|ml|millilit(?:re|er)s?|cup|cups|tbsp|tablespoons?|tsp|teaspoons?)\b", message, re.I)
         if not quantity_match:
             if not context_quantity:
-                return (f"Please provide a quantity for {ingredient.canonical_name}; I will not assume a serving size.", {"matched": True, "food": ingredient.canonical_name, "source": ingredient.source})
+                return (f"Please provide a quantity for {ingredient.canonical_name}; I will not assume a serving size.", {"matched": True, "food": ingredient.canonical_name, "source": ingredient.source,
+                         "nutrient": key, "needs_quantity": True})
             quantity_text = f"{context_quantity:g} g {ingredient.canonical_name}"
         else:
             quantity_text = f"{quantity_match.group(1)} {quantity_match.group(2)} {ingredient.canonical_name}"
@@ -718,6 +723,12 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
     replacement_request = bool(re.search(r"\b(replace|swap|change)\b", lowered))
     replacement_request = replacement_request or bool(re.search(r"\b(show|find)\s+(?:another|a different)\s+option\b|\blower\s+(?:in|the)\s+calories\b|\bkeep it\s+(?:vegetarian|non[ -]?vegetarian)\b", lowered))
     if replacement_request:
+        if condition != "healthy":
+            return ("Open Weekly Timetable, select the requested day, then use Replace Food on the meal. "
+                    "The reference planner will revalidate the complete week while keeping all other meals and the dietary balance unchanged. "
+                    "A different dietary type may require regenerating the week after updating your dietary preference. "
+                    "No timetable change was made here.",
+                    "replace_meal", {"success": False, "clinical_review_required": True})
         current = _latest_plan(user_id)
         day_match = _day_index(message)
         if day_match is None:
@@ -729,10 +740,6 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
         bound_operators = entities.get("bound_operators") or _extract_bound_operators(message)
         if current is None or day_match is None or meal is None:
             return "Tell me the day and meal, for example: “replace Saturday lunch with a vegetarian option”.", "replace_meal", None
-        if condition != "healthy":
-            return ("Meal changes for diabetes or PCOS must use the authorized clinical/reference workflow so condition-specific constraints are revalidated. "
-                    "Please update the timetable from Weekly Timetable, then return here for nutrition questions.",
-                    "replace_meal", {"success": False, "clinical_review_required": True})
         plan_id, plan = current
         try:
             for name in bounds:
@@ -752,9 +759,14 @@ def _plan_answer(message: str, user_id: int) -> tuple[str, str, dict[str, Any] |
             # The existing optimizer remains the source of truth for nutritional fit.
             revision_plan = deepcopy(plan)
             if requested_diet:
-                target = next(m for m in revision_plan["days"][day_match]["meals"] if m["meal"] == meal)
-                target["diet_type"] = requested_diet
-            updated = revise(revision_plan, day=day_match, meal=meal, preferences=effective_prefs)
+                revision_plan["diet_type"] = revision_plan.get("diet_type") or diet
+            updated = revise(
+                revision_plan,
+                day=day_match,
+                meal=meal,
+                preferences=effective_prefs,
+                replacement_diet_type=requested_diet,
+            )
             replacement = next(m for m in updated["days"][day_match]["meals"] if m["meal"] == meal)
             current_meal = next(m for m in plan["days"][day_match]["meals"] if m["meal"] == meal)
             if replacement.get("food_id") == current_meal.get("food_id"):
@@ -885,7 +897,13 @@ def chat(request: ChatRequest, user: dict = Depends(get_current_user)):
     if re.fullmatch(r"(?:hi|hello|hey|hii|good morning|good afternoon|good evening)[!. ]*", lowered):
         return ChatResponse(reply="Hello! Welcome to POSHIKA. Ask me about nutrition, recipes, or your meal timetable.", intent="greeting")
     memory = _memory(user_id)
+    weight_followup = bool(
+        memory.get("awaiting_food_weight") and memory.get("last_food")
+        and re.fullmatch(r"[+-]?\d+(?:\.\d+)?\s*(?:kg|kgs|kilograms?|g|gm|grams?)[?!. ]*", lowered)
+    )
     entities = extract_chat_entities(message, memory)
+    if not weight_followup:
+        memory["awaiting_food_weight"] = False
     if entities.get("food"):
         memory["last_food"] = entities["food"]
     if entities.get("quantity_g") is not None:
@@ -914,14 +932,20 @@ def chat(request: ChatRequest, user: dict = Depends(get_current_user)):
                         and not re.search(r"\b(?:my|weekly|timetable|today|yesterday|consumed|remaining)\b", lowered)
                         and re.search(r"\b(?:macros?|nutrition(?:al)?)\b", lowered)
                         and query_matches(message, _food_phrase(message), _memory(user_id).get("last_food")))
-    if direct_nutrition or reference_macros or (predicted_intent == "nutrition_lookup" and not explicit_action):
-        context_food = _memory(user_id).get("last_food")
-        reply, data = _nutrition_answer(message, context_food, _memory(user_id).get("last_quantity"))
+    if weight_followup or direct_nutrition or reference_macros or (predicted_intent == "nutrition_lookup" and not explicit_action):
+        context_food = memory.get("last_food")
+        if weight_followup:
+            reply, data = _nutrition_answer(message, context_food, None, memory.get("last_nutrient"))
+        else:
+            reply, data = _nutrition_answer(message, context_food, memory.get("last_quantity"))
+        memory["awaiting_food_weight"] = bool(data.get("needs_quantity"))
         if data.get("matched") is not False and data.get("food"):
             _memory(user_id)["last_food"] = data["food"]
             _memory(user_id)["last_quantity"] = data.get("grams")
             _memory(user_id)["last_unit"] = "g" if data.get("grams") is not None else None
-            _memory(user_id)["last_nutrient"] = data.get("nutrient")
+            _memory(user_id)["last_nutrient"] = data.get("nutrient") or (
+                entities.get("nutrient") if data.get("needs_quantity") else None
+            ) or (memory.get("last_nutrient") if weight_followup and data.get("needs_quantity") else None)
             _persist_memory(user_id)
         response = ChatResponse(reply=reply, intent="nutrition_lookup", data={**data, "classifier": model_name, "confidence": round(confidence, 4), "alternatives": alternatives})
         _remember(user_id, "assistant", reply)
