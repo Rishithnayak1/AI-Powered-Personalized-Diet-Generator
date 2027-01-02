@@ -230,8 +230,6 @@ def verify(items, index, kcal):
         else value < -1e-9
 
         for i, value in enumerate(slack)
-
-        if i != 4
     ):
 
         raise ValueError(
@@ -669,14 +667,8 @@ def solve(
 
     for j, row in enumerate(nutrient_rows):
 
-        # The saturated-fat/energy ratio is already covered by the
-        # absolute saturated-fat upper limit.  Removing this duplicate
-        # constraint avoids rejecting otherwise valid days with a
-        # different meal mix.
-        if j == 4:
-
-            continue
-
+        # Target-energy and generated-energy saturated-fat limits are
+        # distinct when the selected timetable differs from its calorie target.
         add(
 
             row,

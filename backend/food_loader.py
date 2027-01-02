@@ -23,9 +23,10 @@ REQUIRED_COLUMNS = {
 
 
 def load_foods():
-    """Use only the 270 refined main foods. Never append archived rows."""
+    """Load the base catalogue and reviewed published meals."""
     from catalogue import refined
-    return refined(DATASET_DIR)
+    from published_meals import append_reviewed
+    return append_reviewed(refined(DATASET_DIR), DATASET_DIR)
 
 
 def load_supplementary_foods():

@@ -1,12 +1,14 @@
 """Read POSHIKA catalogue releases. Pilot sides never enter the meal pool."""
 import csv
 import math
+import re
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "datasets"
 BASE = "POSHIKA_270_Refined.csv"
 PILOT = "supplementary_foods_pilot.csv"
+ADDITIONS = "POSHIKA_approved_additions.csv"
 MACROS = ("calories", "protein", "carbs", "fats", "fibre")
 EXTRA = ("total_sugars_g", "added_sugars_g", "saturated_fat_g", "sodium_mg",
          "potassium_mg", "calcium_mg", "iron_mg", "vitamin_b12_ug", "folate_ug",
@@ -30,7 +32,8 @@ def read_table(path, size, width, required):
         require(len(fields) == len(set(fields)) == width and required <= set(fields),
                 f"{path.name}: invalid column schema")
         rows = list(reader)
-    require(len(rows) == size, f"{path.name}: expected {size} rows")
+    if size is not None:
+        require(len(rows) == size, f"{path.name}: expected {size} rows")
     seen = set()
     for n, row in enumerate(rows, 2):
         require(None not in row and None not in row.values(), f"{path.name}:{n}: bad row")
@@ -66,12 +69,48 @@ def added_sugar_reference_rate(food):
     return food.get("total_sugars_g_per_100g") if food.get("added_sugar_proxy") else point
 
 
+def _name_key(name):
+    return re.sub(r"[\W_]+", "", name.casefold())
+
+
+def _approved_additions(root, base_rows):
+    """A separate release file for reviewed, complete meal entries."""
+    path = root / ADDITIONS
+    if not path.exists():
+        return []
+    required = set(base_rows[0])
+    rows = read_table(path, None, len(required), required)
+    ids = {r["food_id"].casefold() for r in base_rows}
+    names = {_name_key(r["food_item"]) for r in base_rows}
+    for row in rows:
+        key = row["food_id"]
+        name = _name_key(row["food_item"])
+        require(key.casefold() not in ids and name and name not in names,
+                f"{key}: duplicate meal ID or name")
+        require(not key.upper().startswith("PLAIN") and not key.upper().endswith("-HS1"),
+                f"{key}: reserved ID")
+        require((row["diet_type"], row["food_category"]) in COUNTS,
+                f"{key}: invalid diet or meal category")
+        require(row["validation_status"] == "Reference-based computational estimate",
+                f"{key}: unsupported validation status")
+        for field in ("recipe_reference", "nutrition_source", "yield_method",
+                      "primary_ingredient"):
+            require(row[field].strip(), f"{key}: missing {field}")
+        # Unknown added salt must not be treated as zero by the half-salt variant.
+        number(row, "salt_added_g")
+        ids.add(key.casefold())
+        names.add(name)
+    return rows
+
+
 def refined(root=ROOT):
+    root = Path(root)
     rows = read_table(root / BASE, 270, 81, COMMON | {"serving_size_g"})
     require(Counter((r["diet_type"], r["food_category"]) for r in rows) == COUNTS,
             "Unexpected diet or meal split")
+    rows += _approved_additions(root, rows)
     result = []
-    for r in rows:
+    for row_index, r in enumerate(rows):
         require(r["carb_basis"] == "Available carbohydrate estimate" and
                 not r["food_id"].startswith("PLAIN"), "Invalid main food basis or ID")
         g = number(r, "serving_size_g")
@@ -82,7 +121,15 @@ def refined(root=ROOT):
         for name, label in zip(MACROS + EXTRA, ("kcal", "protein_g", "available_carbs_g",
                                                "fat_g", "fibre_g") + EXTRA):
             k, s = name+"_per_100g", label+"_per_serving"
-            v, w = number(r,k,name in OPTIONAL), number(r,s,name in OPTIONAL)
+            # Only supplementary releases may declare missing total sugar or B12.
+            # Existing base completeness is unchanged, and both units must agree.
+            declared = set(r.get("missing_nutrients", "").split(";"))
+            optional = name in OPTIONAL or (
+                row_index >= 270
+                and name in {"total_sugars_g", "vitamin_b12_ug"}
+                and name in declared
+            )
+            v, w = number(r,k,optional), number(r,s,optional)
             require((v is None and w is None) or (v is not None and w is not None and
                     abs(v*g/100-w) < .002), f"{r['food_id']}: serving mismatch for {k}")
             item[k], item[s] = v, w
@@ -92,7 +139,6 @@ def refined(root=ROOT):
         # ======================================
 
         import os
-        import re
 
         if os.getenv("POSHIKA_HALF_SALT") == "1":
 
@@ -168,9 +214,12 @@ def refined(root=ROOT):
         item["added_sugar_proxy"] = item["added_sugar_basis"].startswith(PROXY_PREFIX)
         if item["added_sugar_proxy"]:
             require(item["added_sugars_g_per_100g"] is not None and
+                    item["total_sugars_g_per_100g"] is not None and
                     item["added_sugars_g_per_100g"] <= item["total_sugars_g_per_100g"],
                     f"{r['food_id']}: invalid sugar proxy")
         result.append(item)
+    require(len({r["food_id"] for r in result}) == len(result),
+            "Duplicate resulting meal ID")
     return result
 
 

@@ -88,10 +88,19 @@ class BackendIntegrationTests(unittest.TestCase):
 
     def test_actual_catalogue_coverage_not_clinical_pass(self):
         report = constraint_readiness("diabetes")
-        self.assertEqual(report["catalogue_count"], 270)
-        self.assertEqual(report["coverage"]["added_sugars_g_per_100g"], {"present": 270, "missing": 0})
-        self.assertEqual(report["coverage"]["free_sugars_g_per_100g"], {"present": 0, "missing": 270})
-        self.assertEqual(report["coverage"]["trans_fat_g_per_100g"]["missing"], 270)
+        import csv
+        from catalogue import ROOT, ADDITIONS
+        additions = ROOT / ADDITIONS
+        extra = []
+        if additions.exists():
+            with additions.open(encoding="utf-8-sig", newline="") as stream:
+                extra = list(csv.DictReader(stream))
+        count = 270 + len(extra)
+        known = 270 + sum(bool(row["added_sugars_g_per_100g"].strip()) for row in extra)
+        self.assertEqual(report["catalogue_count"], count)
+        self.assertEqual(report["coverage"]["added_sugars_g_per_100g"], {"present": known, "missing": count - known})
+        self.assertEqual(report["coverage"]["free_sugars_g_per_100g"], {"present": 0, "missing": count})
+        self.assertEqual(report["coverage"]["trans_fat_g_per_100g"]["missing"], count)
         self.assertEqual(report["status"], "clinical_review_required")
         self.assertIs(report["production_enabled"], False)
 

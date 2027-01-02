@@ -37,7 +37,14 @@ class ConditionPlanning(unittest.TestCase):
             return api.generate_personalized_plan(profile, user={"id": 1}, mode=mode)["plan"]
 
     def test_weeks(self):
-        self.assertEqual(len(load_foods()), 270)
+        import csv
+        from catalogue import ROOT, ADDITIONS
+        extra = ROOT / ADDITIONS
+        count = 270
+        if extra.exists():
+            with extra.open(encoding="utf-8-sig", newline="") as stream:
+                count += len(list(csv.DictReader(stream)))
+        self.assertEqual(len(load_foods()), count)
         for diet in ("vegetarian", "non_vegetarian", "omnivore"):
             for mode in ("reference_menu", "target_review", "pcos_reference"):
                 with self.subTest(diet=diet, mode=mode):

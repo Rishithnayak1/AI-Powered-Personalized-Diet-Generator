@@ -78,7 +78,8 @@ type DashboardTab =
   | "weekly"
   | "history"
   | "progress"
-  | "settings";
+  | "settings"
+  | "chatbot";
 
 
 type DashboardNav =
@@ -1294,7 +1295,7 @@ async function changePlan(
 
     if (item === "Chatbot") {
 
-      setActiveTab("overview");
+      setActiveTab("chatbot");
       setActiveNav("Chatbot");
 
       window.scrollTo({
@@ -1507,8 +1508,17 @@ async function changePlan(
       {/* MAIN CONTENT */}
 
       <main className="dashboard-main">
-{profile.healthCondition === "healthy" && activeDay && <PlanChat day={activeDay} days={days}/>}
+{activeTab !== "chatbot" && <PlanChat day={activeDay} days={days}/>}
         <FoodPreferences onSaved={retry} busy={changing} />
+
+        {activeTab === "chatbot" && (
+          <section className="dashboard-panel" style={{ maxWidth: 760, margin: "0 auto" }}>
+            <p className="eyebrow">POSHIKA ASSISTANT</p>
+            <h1>Chat with POSHIKA</h1>
+            <p>Ask about nutrition, recipes, or your meal timetable.</p>
+            <PlanChat day={activeDay} days={days} inline />
+          </section>
+        )}
 
 
 

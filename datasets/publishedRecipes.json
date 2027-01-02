@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Sorghum roti",
+    "publisher": "ICAR-IIMR",
+    "ingredients": "100 g sorghum flour. Hot water quantity unspecified.",
+    "method": "Sift flour, add hot water, knead and flatten roughly 50 g dough pieces. Cook both faces on a hot griddle.",
+    "salt": "Not listed",
+    "fat": "Not listed",
+    "yieldText": "Not specified",
+    "url": "https://www.millets.res.in/m_recipes/Millets_Recipes-A_Healthy_choice.pdf"
+  },
+  {
+    "name": "Soft finger millet mudde",
+    "publisher": "ICAR-IIMR",
+    "ingredients": "¼ cup finger millet flour and 1 cup water. Method mentions salt without a weight.",
+    "method": "Blend 2 tsp flour with water. Bring salted water to a boil, stir in the slurry, then the remaining flour. Simmer 3–4 minutes. Temporarily remove half the liquid, beat smooth, return the liquid and cover for another 2–3 minutes before shaping.",
+    "salt": "Method mentions salt, amount unspecified",
+    "fat": "Not listed",
+    "yieldText": "Not specified",
+    "url": "https://www.millets.res.in/m_recipes/Millets_Recipes-A_Healthy_choice.pdf"
+  },
+  {
+    "name": "Millet idli",
+    "publisher": "ICAR-IIMR",
+    "ingredients": "3 cups millet rawa and 1 cup black gram dal. Salt as desired.",
+    "method": "Soak rawa and dal separately for 3 hours. Grind the dal, add drained rawa and ferment 2 hours. Season and steam in moulds.",
+    "salt": "As desired",
+    "fat": "Not listed",
+    "yieldText": "Not specified",
+    "url": "https://www.millets.res.in/m_recipes/Millets_Recipes-A_Healthy_choice.pdf"
+  },
+  {
+    "name": "Mixed millet paniyaram (sweet)",
+    "publisher": "ICAR-IIMR",
+    "ingredients": "½ cup each of sorghum, little, foxtail, barnyard and pearl millets plus parboiled rice. Black gram 1 cup, jaggery ½ cup, fenugreek 3 tsp. ",
+    "method": "Soak grains and dal for 2 hours, drain, grind, ferment for 4 hours, add melted jaggery and cook in an oiled cavity pan. Record oil retained.",
+    "salt": "Not listed for sweet version",
+    "fat": "1 tsp oil per pan cavity",
+    "yieldText": "Not specified",
+    "url": "https://www.millets.res.in/m_recipes/Millets_Recipes-A_Healthy_choice.pdf"
+  },
+  {
+    "name": "Kodo millet upma",
+    "publisher": "ICAR-IIMR",
+    "ingredients": "1 cup kodo. Onion, green chilli, carrot, beans, potato, ginger, mustard, black gram, Bengal gram, curry leaves, water and oil as required. Salt is mentioned in the method.",
+    "method": "Rinse and drain grain. Prepare the vegetable tempering and cook with grain and water.",
+    "salt": "Method mentions salt, amount unspecified",
+    "fat": "Oil as required",
+    "yieldText": "Not specified",
+    "url": "https://www.millets.res.in/m_recipes/Millets_Recipes-A_Healthy_choice.pdf"
+  },
+  {
+    "name": "Kodo millet pulao",
+    "publisher": "ICAR-IIMR",
+    "ingredients": "Kodo 1 cup, water 1½ cups, carrot/beans/green peas 1 cup combined, onion 1, ginger-garlic paste 1 tsp, green chillies 2, mint 12 leaves, salt to taste. Oil or ghee 3 tsp, cinnamon 1 inch, fennel 1 tsp, bay leaf 1.",
+    "method": "Temper the whole spices. Cook the vegetables and aromatics with grain and water according to the source pressure method.",
+    "salt": "As needed",
+    "fat": "3 tsp oil or ghee",
+    "yieldText": "Not specified",
+    "url": "https://www.millets.res.in/m_recipes/Millets_Recipes-A_Healthy_choice.pdf"
+  },
+  {
+    "name": "Sorghum khichidi",
+    "publisher": "ICAR-IIMR",
+    "ingredients": "Sorghum rawa 1 cup and moong dal ½ cup. Mustard, onion, green chillies, tomato, curry leaves, ginger-garlic paste, turmeric, salt and water as needed.",
+    "method": "Soak grain and dal for 15 minutes, prepare tempering and simmer together.",
+    "salt": "As required",
+    "fat": "Not listed",
+    "yieldText": "Not specified",
+    "url": "https://www.millets.res.in/m_recipes/Millets_Recipes-A_Healthy_choice.pdf"
+  },
+  {
+    "name": "Little millet rice (open pot)",
+    "publisher": "Simple Indian Recipes",
+    "ingredients": "Open-pot version. 1 cup little millet, 3 cups water, ¼ tsp salt in the method.",
+    "method": "Wash millet, add to boiling salted water, cover and cook gently for 10–15 minutes. Rest 10 minutes before fluffing.",
+    "salt": "¼ tsp",
+    "fat": "Not listed",
+    "yieldText": "3–4 servings",
+    "url": "https://simpleindianrecipes.com/Home/Little-Millet-Rice-Samai-Sadam.aspx"
+  },
+  {
+    "name": "Ragi roti",
+    "publisher": "Simple Indian Recipes",
+    "ingredients": "1 cup finger millet flour, ¼ cup wheat flour and 1 boiled potato. Salt to taste, oil for cooking.",
+    "method": "Mash potato and combine with both flours. Rest dough, roll and cook on a griddle. Cook both sides using oil.",
+    "salt": "To taste",
+    "fat": "Oil for griddle, amount unspecified",
+    "yieldText": "4 servings",
+    "url": "https://simpleindianrecipes.com/Home/Ragi-Roti.aspx"
+  },
+  {
+    "name": "Chickpea sundal",
+    "publisher": "Simple Indian Recipes",
+    "ingredients": "Chickpeas 1 cup, optional ¼ onion, grated coconut 2 tbsp, mustard ½ tsp, 2 dried chillies, curry leaves 1 sprig, asafoetida 1 pinch, oil 1 tbsp and salt to taste.",
+    "method": "Soak chickpeas overnight, cook and drain. Temper spices, toss with cooked chickpeas, season and finish with coconut.",
+    "salt": "To taste",
+    "fat": "1 tbsp oil",
+    "yieldText": "Not specified",
+    "url": "https://simpleindianrecipes.com/sundal.aspx"
+  },
+  {
+    "name": "Undrallu",
+    "publisher": "Cook’s Hideout",
+    "ingredients": "Rice rava 1 cup, chana dal 2 tbsp, cumin and oil 1 tsp each, water 2½ cups, salt to taste.",
+    "method": "Soak the dal at least 10 minutes and drain. Temper cumin in oil, add water, salt and dal, then stir in rava until thick. Cool, form balls and steam on a greased plate for 10–12 minutes. Rest for 5 minutes.",
+    "salt": "To taste",
+    "fat": "1 tsp oil plus light greasing",
+    "yieldText": "18 pieces",
+    "url": "https://www.cookshideout.com/undrallu-allam-pachadi-recipe"
+  },
+  {
+    "name": "Gongura pappu",
+    "publisher": "Cook’s Hideout",
+    "ingredients": "Chana dal ½ cup, water 1½ cups then ¼–½ cup as needed. Oil 1 tbsp. Urad, mustard and cumin 1 tsp each. Curry leaves 8–10, optional garlic 1–2 cloves, onion 1, green chillies 2, gongura 3–4 cups, turmeric and chilli powder ½ tsp each. Salt to taste.",
+    "method": "Cook the dal separately, soften the greens with seasonings, combine and simmer.",
+    "salt": "To taste",
+    "fat": "1 tbsp oil",
+    "yieldText": "4 servings",
+    "url": "https://www.cookshideout.com/gongura-pappu-dal-with-sorrel-leaves-recipe"
+  },
+  {
+    "name": "Amaranth dal",
+    "publisher": "Cook’s Hideout",
+    "ingredients": "Toor dal ½ cup, water 1¼ cups plus as needed, oil 2 tsp, mustard and cumin 1 tsp each, dried chilli 1–2, curry leaves 8, optional garlic 1–2 cloves, onion 1, green chillies 2–3, amaranth 3 cups, tomatoes 2, tamarind paste 1 tbsp and salt to taste.",
+    "method": "Cook dal until soft. Prepare seasoned greens and tomato, combine with dal and adjust sourness.",
+    "salt": "To taste",
+    "fat": "2 tsp oil",
+    "yieldText": "4 servings",
+    "url": "https://www.cookshideout.com/thotakura-pappu-amaranth-leaves-dal-recipe"
+  },
+  {
+    "name": "Snake gourd kootu",
+    "publisher": "Simple Indian Recipes",
+    "ingredients": "1 snake gourd, ½ cup toor, chana or moong dal, ginger-garlic 1 tsp, salt to taste. Mustard ½ tsp, curry leaves 1 sprig, 2 dried chillies, asafoetida 1 pinch. Coconut 3–4 tbsp, cumin 1 tsp, 2 chillies and turmeric ¼ tsp.",
+    "method": "Grind coconut and spices. Cook dal separately. Temper, cook the gourd, then combine with dal and paste.",
+    "salt": "To taste",
+    "fat": "Tempering oil unspecified",
+    "yieldText": "4 servings",
+    "url": "https://simpleindianrecipes.com/snakegourdkootu.aspx"
+  },
+  {
+    "name": "Mukkala pulusu",
+    "publisher": "Cook’s Hideout",
+    "ingredients": "Pumpkin or sweet potato 2 cups, baby brinjal 4, drumstick pods 1 cup. Oil 2 tbsp, mustard and fenugreek 1 tsp each, asafoetida ½ tsp, water 1–2 cups, green chillies 2–3, curry leaves 8–10, salt to taste, coriander 3 tbsp. Paste uses urad and chana 1 tbsp each, sesame 1 tsp, sambar powder 2 tbsp, jaggery 1½ tbsp, tamarind pulp 3 tbsp and water 1–1½ cups.",
+    "method": "Prepare the ground mixture separately. Temper spices, cook vegetables and simmer in the sour sauce.",
+    "salt": "To taste",
+    "fat": "2 tbsp oil",
+    "yieldText": "8 servings",
+    "url": "https://www.cookshideout.com/mukkala-pulusu-recipe"
+  },
+  {
+    "name": "Khara pongal",
+    "publisher": "Simple Indian Recipes",
+    "ingredients": "Rice 1 cup, moong dal ½ cup, water 4 cups, cumin 1 tsp, pepper ½ tsp, crushed pepper/cumin ½ tsp, cashews 7–8, ginger 1 inch, asafoetida 1 pinch, curry leaves, ghee 2 tbsp, oil 1 tbsp and salt to taste.",
+    "method": "Toast dal, rinse, temper spices, cook grain and pulse until soft. Finish with ghee and cashews.",
+    "salt": "To taste",
+    "fat": "2 tbsp ghee and 1 tbsp oil",
+    "yieldText": "3–4 servings",
+    "url": "https://simpleindianrecipes.com/Home/One-Pot-Khara-Pongal.aspx"
+  },
+  {
+    "name": "Rava coconut upma",
+    "publisher": "Simple Indian Recipes",
+    "ingredients": "Semolina 1 cup, 1 small onion, 2–3 green chillies, ginger ½ inch, coconut 2 tbsp, water 1½ cups. Ghee and oil 2 tsp each, mustard ½ tsp, urad and chana dal 1 tsp each, 2 dried chillies, optional 8–10 cashews and curry leaves 1 sprig.",
+    "method": "Toast the semolina in ghee. Combine the coconut and water. Temper the spices and dal, cook the aromatics, add the coconut liquid and semolina, then finish with ghee and simmer covered.",
+    "salt": "Not listed",
+    "fat": "2 tsp each of oil and ghee",
+    "yieldText": "2–3 servings",
+    "url": "https://simpleindianrecipes.com/ravacoconutupma.aspx"
+  },
+  {
+    "name": "Bhakri",
+    "publisher": "Simple Indian Recipes",
+    "ingredients": "Bajra flour 1½ cups, salt ½ tsp and about ¾ cup water as needed. ",
+    "method": "Make a dough with hot salted water, flatten and griddle on both sides. Finish with butter or ghee.",
+    "salt": "½ tsp",
+    "fat": "Butter or ghee to finish, amount unspecified",
+    "yieldText": "3 servings",
+    "url": "https://simpleindianrecipes.com/bhakri.aspx"
+  }
+]

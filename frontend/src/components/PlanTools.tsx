@@ -145,7 +145,7 @@ type Day={day:string};
 }
 */
 const CHAT_API=import.meta.env.DEV?"":(import.meta.env.VITE_API_BASE_URL||"").replace(/\/$/,"");
-export function PlanChat({day}:{day:Day;days:Day[]}){
+export function PlanChat({day,inline=false}:{day?:Day;days?:Day[];inline?:boolean}){
  const [open,toggle]=useState(false);
  const [messages,set]=useState<Array<{role:"user"|"assistant";text:string}>>([]);
  const [busy,setBusy]=useState(false);
@@ -161,14 +161,15 @@ export function PlanChat({day}:{day:Day;days:Day[]}){
   finally {setBusy(false)}
  }
  const btn={background:"#07594e",color:"white",border:0,borderRadius:18,padding:"10px 14px",cursor:"pointer",fontWeight:600};
- return createPortal(<div style={{position:"fixed",bottom:18,right:16,zIndex:9999,font:"15px/1.5 system-ui",color:"#193b36",textAlign:"left"}}>
+ const chat = <div style={{position:inline?"static":"fixed",bottom:inline?undefined:18,right:inline?undefined:16,zIndex:inline?undefined:9999,font:"15px/1.5 system-ui",color:"#193b36",textAlign:"left",width:inline?"100%":undefined}}>
  {!open?<button type="button" style={{...btn,padding:"14px 22px",boxShadow:"0 4px 16px #0003"}} onClick={()=>toggle(true)}>Ask POSHIKA</button>:
- <section aria-label="POSHIKA chat" style={{display:"flex",flexDirection:"column",gap:10,width:"min(365px,calc(100vw - 64px))",height:"min(500px,70dvh)",background:"white",border:"1px solid #bedad3",borderRadius:20,padding:14,boxShadow:"0 10px 45px #0003"}}>
- <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><strong>Ask POSHIKA · {day.day}</strong><button type="button" style={btn} onClick={()=>toggle(false)}>Close</button></div>
- <div ref={setLog} role="log" style={{overflowY:"auto",flex:1}}>Ask about nutrition, recipes, or your timetable. Current day: {day.day}.
+ <section aria-label="POSHIKA chat" style={{display:"flex",flexDirection:"column",gap:10,width:inline?"100%":"min(365px,calc(100vw - 64px))",height:"min(500px,70dvh)",background:"white",border:"1px solid #bedad3",borderRadius:20,padding:14,boxShadow:"0 10px 45px #0003"}}>
+ <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><strong>Ask POSHIKA · {day?.day ?? "your plan"}</strong><button type="button" style={btn} onClick={()=>toggle(false)}>Close</button></div>
+ <div ref={setLog} role="log" style={{overflowY:"auto",flex:1}}>Ask about nutrition, recipes, or your timetable. {day ? `Current day: ${day.day}.` : "Your personalized plan will be used when available."}
  {messages.map((m,i)=><div key={i} style={{margin:"9px 0",marginLeft:m.role==="assistant"?0:32,background:m.role==="assistant"?"#edf5f2":"#07594e",color:m.role==="assistant"?"#173b36":"white",borderRadius:14,padding:10,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{m.text}</div>)}</div>
  <div style={{display:"flex",flexWrap:"wrap",gap:5}}>{["Protein in 200 g paneer","Generate my weekly plan","Replace Saturday lunch with vegetarian"].map(q=><button type="button" key={q} style={{...btn,fontSize:12,padding:7}} onClick={()=>ask(q)}>{q}</button>)}</div>
  <form style={{display:"flex",gap:6}} onSubmit={e=>{e.preventDefault();ask(String(new FormData(e.currentTarget).get("question")||""));e.currentTarget.reset()}}>
  <input autoFocus name="question" aria-label="Your question" placeholder="Ask POSHIKA…" maxLength={2000} required style={{flex:1,minWidth:0,padding:10,border:"1px solid #9ebbb5",borderRadius:14,color:"#123",background:"white"}}/><button style={btn} type="submit" disabled={busy}>{busy?"…":"Send"}</button></form></section>}
- </div>,document.body)
+ </div>;
+ return inline ? chat : createPortal(chat,document.body);
 }
