@@ -1,0 +1,23 @@
+{
+  "python_313": {
+    "version": "3.13.9",
+    "ortools": "9.14.6206",
+    "minimal_test": "segmentation fault during ortools.sat.python.cp_model import",
+    "result": "incompatible"
+  },
+  "python_312": {
+    "version": "3.12.16",
+    "ortools": "9.14.6206",
+    "minimal_test": "CP-SAT solve returned status 4 and value 1",
+    "result": "compatible",
+    "environment": "/tmp/poshika-py312"
+  },
+  "full_backend_suite": {
+    "passed": 239,
+    "failed": 22,
+    "skipped": 6,
+    "subtests_passed": 59,
+    "warnings": 64,
+    "classification": "genuine active-dataset/schema contract drift; no test weakening or evidence hash changes"
+  }
+}

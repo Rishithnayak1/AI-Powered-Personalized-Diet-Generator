@@ -294,6 +294,7 @@ def _extract_bounds(message: str) -> dict[str, float | str]:
             patterns = (
                 rf"\b(?:{nutrient})\b\s*(?:{operator})\s*{number}\s*{unit}",
                 rf"(?:{operator})\s*{number}\s*{unit}\s*\b(?:{nutrient})\b",
+                rf"\b(?:{nutrient})\b\s*(?:=|is)\s*{number}\s*{unit}",
             )
             for pattern in patterns:
                 for match in re.finditer(pattern, message, re.I):
@@ -508,6 +509,8 @@ def _food_phrase(text: str) -> str:
     cleaned = re.sub(r"\b\d+(?:\.\d+)?\s*(?:kg|kgs|kilograms?|g|gm|grams?|ml|millilit(?:re|er)s?|cups?|tbsp|tablespoons?|tsp|teaspoons?)\b", " ", cleaned)
     cleaned = re.sub(r"\b(?:tomorrow|today|tonight)'s\b", " ", cleaned)
     cleaned = re.sub(r"\b(?:the|what are|what is|how much|how many|does|have|are|this|that|it|my|content|in|of|for|give me|calculate|show|include|add|put|nutrition|nutritional|value|values|per|amount|count|calories?|energy|protein|carbs?|carbohydrates?|fat|fats|fibre|fiber|sodium|sugar|saturated\s+fat|tomorrow|today|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|breakfast|lunch|snacks?|dinner)\b", " ", cleaned)
+    cleaned = re.sub(r"\b(?:me|a|the)\b", " ", cleaned)
+    cleaned = re.sub(r"\b(?:recipe|cooking|cook|prepare|ingredients?|steps?|method)\b", " ", cleaned)
     cleaned = re.sub(r"\b(?:and|or)\b", " ", cleaned)
     cleaned = re.sub(r"\b(?:kg|kgs|kilograms?|g|gm|grams?|ml)\b", " ", cleaned)
     cleaned = re.sub(r"\b\d+(?:\.\d+)?\b", " ", cleaned)

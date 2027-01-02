@@ -14,11 +14,22 @@
       "prompt": "how many calories does it contain?",
       "status": "visible_contextual_response",
       "response": "The verified record for paneer does not provide calories; unavailable is not treated as zero."
+    },
+    {
+      "prompt": "protein in 200 g rice",
+      "status": "visible_numerical_result",
+      "response": "parboiled white rice (200 g edible portion) has approximately 5.8 g of protein."
+    },
+    {
+      "prompt": "show me a recipe for Oats with Milk",
+      "status": "visible_recipe_response",
+      "response": "Catalogue recipe ingredients and preparation method shown."
     }
   ],
-  "result": "passed",
+  "result": "passed_with_remaining_ui_work",
   "limitations": [
     "The browser test account is isolated and not the production database.",
-    "Paneer calorie and protein values are unavailable in the verified record, so the UI correctly showed unavailable rather than zero."
+    "Paneer calorie and protein values are unavailable in the verified record, so the UI correctly showed unavailable rather than zero.",
+    "Timetable preview, meal replacement Apply/Cancel and dashboard synchronization require a separate browser session with a newly confirmed timetable and were not claimed as passed."
   ]
 }
